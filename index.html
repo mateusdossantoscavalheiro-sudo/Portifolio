@@ -3,104 +3,287 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mateus - Portfolio for Projects</title>
+    <title>Mateus — Portfolio</title>
     <link rel="icon" type="image/png" href="./assets/logo/logo_pi.png">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
 
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark-mode">
 
-<div id="contact-modal" class="modal-overlay">
-    <div class="modal-content" style="max-width: 450px;">
-        <button class="close-modal" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
-        <h3 data-i18n="contactTitle" style="margin-top: 0;">Vamos conversar?</h3>
-        <div style="margin-top: 20px;">
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mateusdossantoscavalheiro@gmail.com" target="_blank" class="list-item"><i class="fa-solid fa-envelope"></i> <strong>Gmail</strong></a>
-            <a href="https://wa.me/5547991814413" target="_blank" class="list-item"><i class="fa-brands fa-whatsapp" style="color: #25D366;"></i> <strong>WhatsApp</strong></a>
-            <a href="https://www.linkedin.com/in/mateusdosscavalheiro/" target="_blank" class="list-item"><i class="fa-brands fa-linkedin" style="color: #0A66C2;"></i> <strong>LinkedIn</strong></a>
-            <a href="https://www.instagram.com/mattz_cavalheiro/" target="_blank" class="list-item"><i class="fa-brands fa-instagram" style="color: #E1306C;"></i> <strong>Instagram</strong></a>
-            <a href="https://github.com/mateusdossantoscavalheiro-sudo" target="_blank" class="list-item"><i class="fa-brands fa-github"></i> <strong>GitHub</strong></a>
-        </div>
+    <!-- Fundo ambiente -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="glow glow-primary"></div>
+        <div class="glow glow-secondary"></div>
+        <div class="bg-grid"></div>
     </div>
-</div>
 
-<div id="lang-modal" class="modal-overlay">
-    <div class="modal-content" style="max-width: 450px;">
-        <button class="close-modal" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
-        <h3 data-i18n="langTitle" style="margin-top: 0; text-align: center;">Selecione o idioma</h3>
-        <div class="flag-display-container"><span id="animated-flag" class="fi fi-br big-flag"></span></div>
-        <div class="lang-grid">
-            <button class="lang-btn" onclick="changeLanguage('pt')"><span class="fi fi-br"></span> Português</button>
-            <button class="lang-btn" onclick="changeLanguage('en')"><span class="fi fi-us"></span> English</button>
-            <button class="lang-btn" onclick="changeLanguage('es')"><span class="fi fi-es"></span> Español</button>
-            <button class="lang-btn" onclick="changeLanguage('de')"><span class="fi fi-de"></span> Deutsch</button>
+    <!-- Barra superior minimalista -->
+    <header class="topbar">
+        <div class="brand" onclick="cycleWelcomeMessage()" title="Mateus">
+            <div class="logo-wrapper">
+                <img src="./assets/logo/logo_pi.png" id="main-logo" alt="Logo Mateus">
+            </div>
+            <span class="brand-name" data-i18n="headerTitle">Mateus</span>
         </div>
-    </div>
-</div>
 
-<div id="project-modal" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-modal" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
-        <div class="project-grid">
-            <div class="project-left">
-                <div class="miniature-display" id="modal-media"></div>
-                <div style="margin-top: 15px; font-size: 0.8rem; opacity: 0.8; line-height: 1.6;">
-                    <p style="margin: 5px 0;"><i class="fa-regular fa-calendar-days"></i> <strong id="label-date"></strong> <span id="modal-date"></span></p>
-                    <p style="margin: 5px 0;"><i class="fa-solid fa-check-double"></i> <strong id="label-status"></strong> <span id="modal-status"></span></p>
-                    <p style="margin: 5px 0;"><i class="fa-solid fa-laptop-code"></i> <strong id="label-platform"></strong> <span id="modal-platform"></span></p>
+        <div class="topbar-actions">
+            <button class="pill-btn" onclick="openModal('lang-modal')" aria-label="Selecionar idioma">
+                <span id="current-lang-flag" class="fi fi-br"></span>
+                <span id="current-lang-code">PT</span>
+                <i class="fa-solid fa-chevron-down chevron-sm"></i>
+            </button>
+
+            <button class="icon-pill-btn" onclick="toggleTheme()" aria-label="Alternar tema">
+                <i id="theme-icon" class="fa-solid fa-sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Palco principal estilo Gemini -->
+    <main class="hero-stage">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                <span data-i18n="heroBadge">Portfólio Interativo</span>
+            </div>
+
+            <h1 id="welcome-title" class="hero-title">Olá, bem-vindo ao portfólio do Mateus</h1>
+            <p id="welcome-subtitle" class="hero-subtitle" data-i18n="heroSubtitle">
+                Explore projetos, competências técnicas e formas de contato.
+            </p>
+
+            <!-- Campo de ações estilo Gemini -->
+            <div class="command-capsule">
+                <div class="capsule-prompt">
+                    <span class="sparkle-icon" aria-hidden="true">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </span>
+                    <span id="capsule-placeholder" class="capsule-text" data-i18n="capsulePrompt">
+                        O que você gostaria de explorar hoje?
+                    </span>
+                </div>
+
+                <div class="capsule-actions">
+                    <button class="action-chip primary-chip" onclick="openProjectsGallery()">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span data-i18n="btnProjects">Projetos</span>
+                    </button>
+
+                    <button class="action-chip" onclick="openSkillsModal()">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span data-i18n="btnSkills">Habilidades</span>
+                    </button>
+
+                    <button class="action-chip" onclick="openModal('contact-modal')">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span data-i18n="btnContact">Contato</span>
+                    </button>
                 </div>
             </div>
-            <div style="width: 1px; background: rgba(128,128,128,0.2);"></div>
-            <div class="project-right">
-                <h2 id="modal-title" style="margin-top:0; color:var(--header-color);"></h2>
-                <p id="modal-desc" style="font-size: 0.9rem; line-height: 1.6; opacity: 0.9;"></p>
-                <div style="margin-top: 30px; border-top: 1px solid rgba(128,128,128,0.1); padding-top: 20px;">
-                    <p id="label-action" style="font-size: 0.8rem; margin-bottom: 12px; opacity: 0.8;"></p>
-                    <div style="display: flex; gap: 10px;">
-                        <a id="modal-github" href="#" target="_blank" class="opt-btn"><i class="fa-brands fa-github"></i> GITHUB</a>
-                        <a id="modal-pdf" href="#" target="_blank" class="opt-btn"><i class="fa-solid fa-file-pdf"></i> PDF</a>
-                        <a id="modal-demo" href="#" target="_blank" class="opt-btn"><i class="fa-solid fa-play"></i> <span id="label-demo">TESTAR</span></a>
+        </div>
+    </main>
+
+    <!-- MODAL 1: Galeria de Projetos -->
+    <div id="projects-gallery-modal" class="modal-overlay">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker" data-i18n="sidebarProjects">PROJETOS</span>
+                    <h2 class="modal-heading" data-i18n="projectsGalleryTitle">Meus Projetos</h2>
+                </div>
+                <button class="close-modal" onclick="closeAllModals()" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="modal-sub" data-i18n="projectsGallerySub">Selecione um projeto para abrir os detalhes completos.</p>
+            <div id="projects-grid" class="projects-grid"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Flashcard de Detalhes do Projeto -->
+    <div id="project-modal" class="modal-overlay">
+        <div class="modal-content modal-lg">
+            <div class="flashcard-top-bar">
+                <button class="back-btn" onclick="backToProjectsGallery()">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span data-i18n="btnBack">Voltar</span>
+                </button>
+                <button class="close-modal static-close" onclick="closeAllModals()" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="project-grid">
+                <div class="project-left">
+                    <div class="carousel-wrapper">
+                        <div class="miniature-display" id="modal-media"></div>
+                        <button class="carousel-nav prev" id="carousel-prev" onclick="stepCarousel(-1)" aria-label="Anterior">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-nav next" id="carousel-next" onclick="stepCarousel(1)" aria-label="Próxima">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                        <div class="carousel-dots" id="carousel-dots"></div>
+                    </div>
+
+                    <div class="project-meta">
+                        <div class="meta-row">
+                            <i class="fa-regular fa-calendar-days"></i>
+                            <strong id="label-date"></strong>
+                            <span id="modal-date"></span>
+                        </div>
+                        <div class="meta-row">
+                            <i class="fa-solid fa-check-double"></i>
+                            <strong id="label-status"></strong>
+                            <span id="modal-status" class="status-pill"></span>
+                        </div>
+                        <div class="meta-row">
+                            <i class="fa-solid fa-laptop-code"></i>
+                            <strong id="label-platform"></strong>
+                            <span id="modal-platform"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-divider"></div>
+
+                <div class="project-right">
+                    <span id="modal-subtitle" class="modal-kicker"></span>
+                    <h2 id="modal-title" class="project-detail-title"></h2>
+                    <p id="modal-desc" class="project-detail-desc"></p>
+
+                    <div class="project-actions-block">
+                        <p id="label-action" class="actions-label"></p>
+                        <div class="project-action-buttons">
+                            <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="opt-btn">
+                                <i class="fa-brands fa-github"></i> GITHUB
+                            </a>
+                            <a id="modal-pdf" href="#" target="_blank" rel="noopener noreferrer" class="opt-btn">
+                                <i class="fa-solid fa-file-pdf"></i> PDF
+                            </a>
+                            <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="opt-btn opt-btn-accent">
+                                <i class="fa-solid fa-play"></i> <span id="label-demo">TESTAR</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<div style="display: flex; flex-direction: column; width: 100%;">
-    <header class="chat-header">
-        <div class="header-left">
-            <button class="menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i> <span data-i18n="menu"></span></button>
-            <div class="logo-wrapper"><img src="./assets/logo/logo_pi.png" id="main-logo" alt="Logo"></div>
-            <span data-i18n="headerTitle"></span>
-        </div>
-        <div class="header-right">
-            <button class="header-icon-btn" onclick="openModal('contact-modal')"><i class="fa-solid fa-phone"></i> <span data-i18n="btnContact"></span></button>
-            <button class="header-icon-btn" onclick="openModal('lang-modal')"><i class="fa-solid fa-globe"></i></button>
-            <button class="header-icon-btn" onclick="toggleTheme()"><i id="theme-icon" class="fa-solid fa-sun"></i></button>
-        </div>
-    </header>
-
-    <div class="layout-wrapper">
-        <aside class="sidebar collapsed" id="sidebar">
-            <h4 style="opacity: 0.5; font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 20px; margin-top: 0;" data-i18n="sidebarProjects"></h4>
-            <div id="project-list"></div>
-        </aside>
-
-        <main class="chat-container">
-            <div class="chat-box" id="chat-box"></div>
-            <div class="options">
-                <button class="opt-btn" onclick="ask('btnSkills')" data-i18n="btnSkills"></button>
-                <button class="opt-btn" onclick="toggleSidebar()" data-i18n="btnProjects"></button>
-                <button class="opt-btn" onclick="openModal('contact-modal')" data-i18n="btnContact"></button>
+    <!-- MODAL 3: Habilidades por Ramo -->
+    <div id="skills-modal" class="modal-overlay">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker" data-i18n="skillsKicker">COMPETÊNCIAS</span>
+                    <h2 class="modal-heading" data-i18n="skillsTitle">Habilidades & Áreas</h2>
+                </div>
+                <button class="close-modal" onclick="closeAllModals()" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-        </main>
-    </div>
-</div>
+            <p class="modal-sub" data-i18n="skillsSub">Filtre por área de conhecimento ou visualize o panorama completo.</p>
 
-<script src="script.js"></script>
+            <div id="skills-tabs" class="skills-tabs"></div>
+            <div id="skills-content" class="skills-content"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Contatos -->
+    <div id="contact-modal" class="modal-overlay">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker" data-i18n="btnContact">CONTATO</span>
+                    <h2 class="modal-heading" data-i18n="contactTitle">Vamos conversar?</h2>
+                </div>
+                <button class="close-modal" onclick="closeAllModals()" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="contact-list">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mateusdossantoscavalheiro@gmail.com" target="_blank" rel="noopener noreferrer" class="list-item contact-gmail">
+                    <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
+                    <span class="contact-info">
+                        <strong>Gmail</strong>
+                        <small>mateusdossantoscavalheiro@gmail.com</small>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+                </a>
+
+                <a href="https://wa.me/5547991814413" target="_blank" rel="noopener noreferrer" class="list-item contact-whatsapp">
+                    <span class="contact-icon"><i class="fa-brands fa-whatsapp"></i></span>
+                    <span class="contact-info">
+                        <strong>WhatsApp</strong>
+                        <small data-i18n="whatsappSub">Enviar mensagem</small>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+                </a>
+
+                <a href="https://www.linkedin.com/in/mateusdosscavalheiro/" target="_blank" rel="noopener noreferrer" class="list-item contact-linkedin">
+                    <span class="contact-icon"><i class="fa-brands fa-linkedin"></i></span>
+                    <span class="contact-info">
+                        <strong>LinkedIn</strong>
+                        <small>/in/mateusdosscavalheiro</small>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+                </a>
+
+                <a href="https://www.instagram.com/mattz_cavalheiro/" target="_blank" rel="noopener noreferrer" class="list-item contact-instagram">
+                    <span class="contact-icon"><i class="fa-brands fa-instagram"></i></span>
+                    <span class="contact-info">
+                        <strong>Instagram</strong>
+                        <small>@mattz_cavalheiro</small>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+                </a>
+
+                <a href="https://github.com/mateusdossantoscavalheiro-sudo" target="_blank" rel="noopener noreferrer" class="list-item contact-github">
+                    <span class="contact-icon"><i class="fa-brands fa-github"></i></span>
+                    <span class="contact-info">
+                        <strong>GitHub</strong>
+                        <small>@mateusdossantoscavalheiro-sudo</small>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: Idioma -->
+    <div id="lang-modal" class="modal-overlay">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker">IDIOMA / LANGUAGE</span>
+                    <h2 class="modal-heading" data-i18n="langTitle">Selecione o idioma</h2>
+                </div>
+                <button class="close-modal" onclick="closeAllModals()" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="flag-display-container">
+                <span id="animated-flag" class="fi fi-br big-flag"></span>
+            </div>
+
+            <div class="lang-grid">
+                <button class="lang-btn" data-lang="pt" onclick="changeLanguage('pt')"><span class="fi fi-br"></span> Português</button>
+                <button class="lang-btn" data-lang="en" onclick="changeLanguage('en')"><span class="fi fi-us"></span> English</button>
+                <button class="lang-btn" data-lang="es" onclick="changeLanguage('es')"><span class="fi fi-es"></span> Español</button>
+                <button class="lang-btn" data-lang="de" onclick="changeLanguage('de')"><span class="fi fi-de"></span> Deutsch</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
