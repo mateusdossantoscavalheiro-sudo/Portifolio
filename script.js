@@ -44,107 +44,6 @@ const projectsData = [
     }
 ];
 
-let currentLang = localStorage.getItem('portfolio_lang') || 'pt';
-let translations = {};
-
-// Carregamento dinâmico do ficheiro JSON correspondente
-async function setLanguage(lang) {
-    currentLang = lang;
-    localStorage.setItem('portfolio_lang', lang);
-    try {
-        const res = await fetch(`./locales/${lang}.json`);
-        translations = await res.json();
-        applyTranslations();
-        renderProjects();
-    } catch (err) {
-        console.error("Falha ao carregar idioma:", err);
-    }
-}
-
-function applyTranslations() {
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (translations[key]) el.textContent = translations[key];
-    });
-}
-
-function renderProjects() {
-    const list = document.getElementById('project-list');
-    if (!list) return;
-    list.innerHTML = "";
-    projectsData.forEach(p => {
-        const data = p[currentLang] || p['pt'];
-        list.innerHTML += `
-            <div class="project-card" onclick="openProject('${p.id}')">
-                <div class="project-thumb-mini"><i class="fa-solid ${p.icon}"></i></div>
-                <div>
-                    <strong style="font-size: 0.9rem;">${data.title}</strong>
-                    <div style="font-size: 0.75rem; opacity: 0.6;">${data.subtitle}</div>
-                </div>
-            </div>`;
-    });
-}
-
-function openProject(id) {
-    const p = projectsData.find(item => item.id === id);
-    if (!p) return;
-    const data = p[currentLang] || p['pt'];
-
-    document.getElementById('modal-title').innerText = data.title;
-    document.getElementById('modal-desc').innerText = data.desc;
-    document.getElementById('modal-date').innerText = p.date;
-    document.getElementById('modal-platform').innerText = data.platform;
-    document.getElementById('modal-status').innerText = translations[p.statusKey] || p.statusKey;
-
-    document.getElementById('modal-github').href = p.github;
-    
-    const docUrl = (p.docs && p.docs[currentLang]) ? p.docs[currentLang] : p.docs.default;
-    document.getElementById('modal-pdf').href = docUrl;
-
-    openModal('project-modal');
-}
-
-let currentLang = localStorage.getItem('portfolio_lang') || 'pt';
-let translations = {};
-
-// Carrega as traduções dinamicamente sem recarregar a página
-async function setLanguage(lang) {
-    currentLang = lang;
-    localStorage.setItem('portfolio_lang', lang);
-    try {
-        const res = await fetch(`./locales/${lang}.json`);
-        translations = await res.json();
-        applyTranslations();
-        renderProjects();
-    } catch (err) {
-        console.error("Falha ao carregar idioma:", err);
-    }
-}
-
-function applyTranslations() {
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (translations[key]) el.textContent = translations[key];
-    });
-}
-
-function renderProjects() {
-    const list = document.getElementById('project-list');
-    if (!list) return;
-    list.innerHTML = "";
-    projectsData.forEach(p => {
-        const data = p[currentLang] || p['pt'];
-        list.innerHTML += `
-            <div class="project-card" onclick="openProject('${p.id}')">
-                <div class="project-thumb-mini"><i class="fa-solid ${p.icon}"></i></div>
-                <div>
-                    <strong style="font-size: 0.9rem;">${data.title}</strong>
-                    <div style="font-size: 0.75rem; opacity: 0.6;">${data.subtitle}</div>
-                </div>
-            </div>`;
-    });
-}
-
 const uiStrings = {
     pt: { 
         menu: "Menu", 
@@ -288,35 +187,44 @@ function openProject(id) {
 
     // Carrossel de imagens e mídias
     const mediaBox = document.getElementById('modal-media');
-    if (p.media && p.media.type === "image" && Array.isArray(p.media.src)) {
+    const imagesList = Array.isArray(p.images) && p.images.length > 0
+        ? p.images
+        : (p.media && p.media.type === "image" && Array.isArray(p.media.src) ? p.media.src : null);
+
+    if (imagesList) {
         let currentIndex = 0;
         const fadeTime = 1200;
         const stayTime = 4000;
         const totalCycle = stayTime + (fadeTime * 2);
         const updateImage = (index) => {
-            mediaBox.innerHTML = `<img src="${p.media.src[index]}" id="carousel-img" style="opacity: 1; transition: opacity ${fadeTime}ms ease-in-out; width: 100%; height: 100%; object-fit: cover;">`;
+            mediaBox.innerHTML = `<img src="${imagesList[index]}" id="carousel-img" style="opacity: 1; transition: opacity ${fadeTime}ms ease-in-out; width: 100%; height: 100%; object-fit: cover;">`;
         };
         updateImage(currentIndex);
-        carouselInterval = setInterval(() => {
-            const img = document.getElementById('carousel-img');
-            if (img) {
-                img.style.opacity = '0';
-                setTimeout(() => {
-                    currentIndex = (currentIndex + 1) % p.media.src.length;
-                    img.src = p.media.src[currentIndex];
-                    setTimeout(() => { img.style.opacity = '1'; }, 100);
-                }, fadeTime);
-            }
-        }, totalCycle);
+        if (imagesList.length > 1) {
+            carouselInterval = setInterval(() => {
+                const img = document.getElementById('carousel-img');
+                if (img) {
+                    img.style.opacity = '0';
+                    setTimeout(() => {
+                        currentIndex = (currentIndex + 1) % imagesList.length;
+                        img.src = imagesList[currentIndex];
+                        setTimeout(() => { img.style.opacity = '1'; }, 100);
+                    }, fadeTime);
+                }
+            }, totalCycle);
+        }
     } else if (p.media) {
         mediaBox.innerHTML = p.media.type === "video" 
             ? `<video autoplay muted loop playsinline style="width:100%; height:100%; object-fit:cover;"><source src="${p.media.src}" type="video/mp4"></video>` 
             : `<img src="${p.media.src}" style="width:100%; height:100%; object-fit:cover;">`;
+    } else {
+        mediaBox.innerHTML = "";
     }
 
     // Links de ação
     document.getElementById('modal-github').href = p.github;
-    document.getElementById('modal-pdf').href = p.pdf || "#";
+    const docUrl = (p.docs && (p.docs[currentLang] || p.docs.default)) || p.pdf || "#";
+    document.getElementById('modal-pdf').href = docUrl;
 
     // Configuração do botão de Teste / Demo
     const demoBtn = document.getElementById('modal-demo');
@@ -350,6 +258,21 @@ function toggleTheme() {
     const isDark = document.body.classList.contains('dark-mode');
     document.getElementById('theme-icon').className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
     saveState();
+}
+
+function ask(key) {
+    const box = document.getElementById("chat-box");
+    const ui = uiStrings[currentLang];
+    if (!box || !ui) return;
+
+    const question = ui[key];
+    if (question) {
+        box.innerHTML += `<div class="message user-msg">${question}</div>`;
+    }
+    if (key === 'btnSkills' && ui.skillAnswer) {
+        box.innerHTML += `<div class="message bot-msg">${ui.skillAnswer}</div>`;
+    }
+    box.scrollTop = box.scrollHeight;
 }
 
 function openModal(id) { document.getElementById(id).style.display = 'flex'; }
