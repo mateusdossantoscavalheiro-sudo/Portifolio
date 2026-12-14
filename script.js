@@ -46,10 +46,10 @@ const projectsData = [
         date: "Set. 2026",
         statusKey: "statusIncomplete",
         icon: "fa-brain",
-        github: "#",
+        github: "https://github.com/mateusdossantoscavalheiro-sudo/PRAESCIO.git",
         demo: "",
         docs: {
-            default: "#"
+            default: ""
         },
         images: [
             "./assets/praescio/miniature_p1.png",
@@ -438,8 +438,14 @@ function openProject(id) {
     setupCarousel(p);
 
     document.getElementById("modal-github").href = p.github || "#";
-    const docUrl = (p.docs && (p.docs[currentLang] || p.docs.default)) || p.pdf || "#";
-    document.getElementById("modal-pdf").href = docUrl;
+    const docUrl = (p.docs && (p.docs[currentLang] || p.docs.default)) || p.pdf || "";
+    const pdfBtn = document.getElementById("modal-pdf");
+    if (docUrl && docUrl !== "#") {
+        pdfBtn.href = docUrl;
+        pdfBtn.style.display = "inline-flex";
+    } else {
+        pdfBtn.style.display = "none";
+    }
 
     const demoBtn = document.getElementById("modal-demo");
     const demoLabel = document.getElementById("label-demo");
