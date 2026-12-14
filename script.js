@@ -40,6 +40,48 @@ const projectsData = [
             platform: "VSCode (C++) & IntelliJ (Java)",
             desc: "Entwicklung eines cyber-physischen Systems zur industriellen Motorüberwachung. Integration von Hardware (ESP32) und Software (Java) über das MQTT-Protokoll zur Erfassung von Telemetriedaten in Echtzeit."
         }
+    },
+    {
+        id: "praescio",
+        date: "Set. 2026",
+        statusKey: "statusIncomplete",
+        icon: "fa-brain",
+        github: "#",
+        demo: "",
+        docs: {
+            default: "#"
+        },
+        images: [
+            "./assets/praescio/miniature_p1.png",
+            "./assets/praescio/miniature_p2.png",
+            "./assets/praescio/miniature_p3.png",
+            "./assets/praescio/miniature_p4.png",
+            "./assets/praescio/miniature_p5.jpg"
+        ],
+        pt: {
+            title: "PRAESCIO",
+            subtitle: "Telemetria & Machine Learning",
+            platform: "VSCode (Python & Pygame)",
+            desc: "Desenvolvimento de um jogo 2D top-down de survival horror industrial, integrando telemetria comportamental em tempo real e Machine Learning para antecipar rotas e hábitos do jogador."
+        },
+        en: {
+            title: "PRAESCIO",
+            subtitle: "Telemetry & Machine Learning",
+            platform: "VSCode (Python & Pygame)",
+            desc: "Development of a 2D top-down industrial survival horror game, integrating real-time behavioral telemetry and Machine Learning to anticipate player routes and habits."
+        },
+        es: {
+            title: "PRAESCIO",
+            subtitle: "Telemetría y Machine Learning",
+            platform: "VSCode (Python & Pygame)",
+            desc: "Desarrollo de un juego 2D top-down de survival horror industrial, integrando telemetría conductual en tiempo real y Machine Learning para anticipar rutas y hábitos del jugador."
+        },
+        de: {
+            title: "PRAESCIO",
+            subtitle: "Telemetrie & Machine Learning",
+            platform: "VSCode (Python & Pygame)",
+            desc: "Entwicklung eines 2D-Top-Down-Survival-Horror-Spiels im Industriesetting mit Echtzeit-Verhaltenstelemetrie und Machine Learning zur Vorhersage von Spielerwegen und -gewohnheiten."
+        }
     }
 ];
 
