@@ -658,49 +658,104 @@ let carouselInterval = null;
 let currentCarouselImages = [];
 let currentCarouselIndex = 0;
 
-/* ================= STATE & INIT ================= */
+/* Cached Runtime Tokens (eliminates getComputedStyle inside 60fps rAF loops) */
+let cachedAccentColor = "#c8ff00";
+let cachedIsDark = true;
+let prefersReducedMotion = false;
+let canHoverSpotlight = true;
+let bootCompleted = false;
+
+/* Viewport & Scroll Pipeline State */
+let maxScrollHeight = 1;
+let viewportHeight = 800;
+let heroRectLeft = 0;
+let heroRectTop = 0;
+let heroRectDirty = true;
+let heroCanvasResizeFn = null;
+const visibleKineticDividers = new Set();
+
+function refreshThemeCache() {
+    cachedIsDark = document.body.classList.contains("dark-mode");
+    const raw = getComputedStyle(document.body).getPropertyValue("--accent").trim();
+    if (raw) cachedAccentColor = raw;
+}
+
+function updateViewportMetrics() {
+    viewportHeight = window.innerHeight || 800;
+    maxScrollHeight = Math.max(1, document.documentElement.scrollHeight - viewportHeight);
+    heroRectDirty = true;
+}
+
+/* ================= STATE & FAST BOOT ================= */
 function saveState() {
-    localStorage.setItem("portfolio_lang", currentLang);
-    localStorage.setItem("portfolio_theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
-    localStorage.setItem("portfolio_accent", currentAccent);
+    try {
+        localStorage.setItem("portfolio_lang", currentLang);
+        localStorage.setItem("portfolio_theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
+        localStorage.setItem("portfolio_accent", currentAccent);
+    } catch (e) {}
+}
+
+function dismissPreloader() {
+    const pre = document.getElementById("preloader");
+    if (pre && pre.parentNode) {
+        pre.parentNode.removeChild(pre);
+    }
 }
 
 function loadState() {
-    const savedLang = localStorage.getItem("portfolio_lang");
-    const savedTheme = localStorage.getItem("portfolio_theme");
-    const savedAccent = localStorage.getItem("portfolio_accent");
+    if (bootCompleted) return;
+    bootCompleted = true;
+
+    prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    canHoverSpotlight = window.matchMedia ? window.matchMedia("(hover: hover)").matches : true;
+
+    let savedLang = null;
+    let savedTheme = null;
+    let savedAccent = null;
+    try {
+        savedLang = localStorage.getItem("portfolio_lang");
+        savedTheme = localStorage.getItem("portfolio_theme");
+        savedAccent = localStorage.getItem("portfolio_accent");
+    } catch (e) {}
 
     if (savedLang && uiStrings[savedLang]) currentLang = savedLang;
     if (savedAccent && accentsOrder.includes(savedAccent)) currentAccent = savedAccent;
 
+    const themeIcon = document.getElementById("theme-icon");
     if (savedTheme === "light") {
         document.body.classList.remove("dark-mode");
-        document.getElementById("theme-icon").className = "fa-solid fa-moon";
+        if (themeIcon) themeIcon.className = "fa-solid fa-moon";
     } else {
         document.body.classList.add("dark-mode");
-        document.getElementById("theme-icon").className = "fa-solid fa-sun";
+        if (themeIcon) themeIcon.className = "fa-solid fa-sun";
     }
 
     setAccent(currentAccent, false);
     updateLanguageIndicators();
     updateUI(false);
-    startWelcomeAutoCycle();
     renderProjectsShowcase();
     renderProjectsGallery();
     renderAwardsSection();
     renderSkillsModal();
+
+    updateViewportMetrics();
     initHudClock();
-    initPointerAndTilt();
+    initUnifiedEvents();
+    initScrollRevealsAndKinetic();
     initHeroCanvas();
     initMotorLab();
     initAiLab();
+    startWelcomeAutoCycle();
+
+    // Safety removal of entrance curtain right after <=0.68s CSS animation finishes
+    setTimeout(dismissPreloader, prefersReducedMotion ? 50 : 700);
 }
 
 function scrollToSection(id) {
     const el = document.getElementById(id);
     if (!el) return;
     const y = el.getBoundingClientRect().top + window.scrollY - 70;
-    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    window.scrollTo({ top: Math.max(0, y), behavior: prefersReducedMotion ? "auto" : "smooth" });
 }
 
 function showToast(msg) {
@@ -717,9 +772,11 @@ function setAccent(accent, persist = true) {
     if (!accentsOrder.includes(accent)) return;
     currentAccent = accent;
     document.body.setAttribute("data-accent", accent);
+    document.documentElement.setAttribute("data-init-accent", accent);
     document.querySelectorAll(".fan-swatch").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-accent-btn") === accent);
     });
+    refreshThemeCache();
     drawSkillsRadar();
     if (persist) saveState();
 }
@@ -748,7 +805,9 @@ function cycleAccent() {
 function toggleTheme() {
     document.body.classList.toggle("dark-mode");
     const isDark = document.body.classList.contains("dark-mode");
-    document.getElementById("theme-icon").className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    const icon = document.getElementById("theme-icon");
+    if (icon) icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    refreshThemeCache();
     drawSkillsRadar();
     saveState();
 }
@@ -770,6 +829,10 @@ function updateLanguageIndicators() {
 
 function scrambleText(el, targetText) {
     if (!el) return;
+    if (prefersReducedMotion) {
+        el.textContent = targetText;
+        return;
+    }
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*";
     let step = 0;
     const totalSteps = 12;
@@ -829,6 +892,7 @@ function updateUI(animateTitle = true) {
 
 function startWelcomeAutoCycle() {
     clearInterval(welcomeAutoTimer);
+    if (prefersReducedMotion) return;
     welcomeAutoTimer = setInterval(() => {
         cycleWelcomeMessage(false);
     }, 6200);
@@ -855,11 +919,12 @@ function changeLanguage(lang) {
     renderAwardsSection();
     renderSkillsModal();
     renderAiBars();
+    updateViewportMetrics();
     saveState();
     closeAllModals();
 }
 
-/* ================= HUD CLOCK, CURSOR & 3D TILT ================= */
+/* ================= HUD CLOCK & UNIFIED DELEGATED EVENTS (rAF) ================= */
 function initHudClock() {
     const clockEl = document.getElementById("hud-clock");
     const updateClock = () => {
@@ -871,27 +936,24 @@ function initHudClock() {
     };
     updateClock();
     setInterval(updateClock, 1000);
-
-    window.addEventListener("scroll", () => {
-        const bar = document.getElementById("scroll-progress");
-        if (!bar) return;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-        bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-    }, { passive: true });
 }
 
 let mouseX = 0;
 let mouseY = 0;
+let lastPointerTarget = null;
+let pointerRafPending = false;
+let scrollRafPending = false;
+let resizeRafPending = false;
+let activeTiltEl = null;
 
-function initPointerAndTilt() {
-    const isCoarse = window.matchMedia("(pointer: coarse)").matches;
+function initUnifiedEvents() {
     const coords = document.getElementById("hud-coords");
     const preview = document.getElementById("hover-preview");
+    const progressBar = document.getElementById("scroll-progress");
 
-    window.addEventListener("mousemove", e => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
+    // 1. Single Delegated Mousemove Listener + Single rAF (Spotlight + 3D Tilt + HUD + List Preview)
+    const flushPointerFrame = () => {
+        pointerRafPending = false;
 
         if (coords) {
             coords.textContent = `XY: ${String(mouseX).padStart(4, "0")} · ${String(mouseY).padStart(4, "0")}`;
@@ -902,21 +964,126 @@ function initPointerAndTilt() {
             const py = Math.max(80, mouseY - 90);
             preview.style.transform = `translate3d(${px}px, ${py}px, 0) scale(1)`;
         }
+
+        if (!canHoverSpotlight || !lastPointerTarget || typeof lastPointerTarget.closest !== "function") {
+            if (activeTiltEl) {
+                activeTiltEl.style.transform = "";
+                activeTiltEl = null;
+            }
+            return;
+        }
+
+        // Delegated Spotlight CSS Variables (--mouse-x, --mouse-y)
+        const spotCard = lastPointerTarget.closest(".spotlight-card");
+        if (spotCard) {
+            const rect = spotCard.getBoundingClientRect();
+            spotCard.style.setProperty("--mouse-x", `${(mouseX - rect.left).toFixed(1)}px`);
+            spotCard.style.setProperty("--mouse-y", `${(mouseY - rect.top).toFixed(1)}px`);
+        }
+
+        // Delegated 3D Tilt for elements with [data-tilt]
+        const tiltTarget = !prefersReducedMotion ? lastPointerTarget.closest("[data-tilt]") : null;
+        if (activeTiltEl && activeTiltEl !== tiltTarget) {
+            activeTiltEl.style.transform = "";
+            activeTiltEl = null;
+        }
+        if (tiltTarget) {
+            activeTiltEl = tiltTarget;
+            const tRect = tiltTarget.getBoundingClientRect();
+            const maxDeg = Number(tiltTarget.getAttribute("data-tilt")) || 12;
+            const nx = (mouseX - tRect.left) / (tRect.width || 1) - 0.5;
+            const ny = (mouseY - tRect.top) / (tRect.height || 1) - 0.5;
+            tiltTarget.style.transform = `rotateX(${(-ny * maxDeg).toFixed(2)}deg) rotateY(${(nx * (maxDeg + 2)).toFixed(2)}deg)`;
+        }
+    };
+
+    window.addEventListener("mousemove", e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        lastPointerTarget = e.target;
+        if (!pointerRafPending) {
+            pointerRafPending = true;
+            requestAnimationFrame(flushPointerFrame);
+        }
     }, { passive: true });
 
-    // 3D Tilt on Hero Telemetry Pass
-    const pass = document.getElementById("hero-card-3d");
-    if (pass && !isCoarse) {
-        pass.addEventListener("mousemove", e => {
-            const rect = pass.getBoundingClientRect();
-            const nx = (e.clientX - rect.left) / rect.width - 0.5;
-            const ny = (e.clientY - rect.top) / rect.height - 0.5;
-            pass.style.transform = `rotateX(${(-ny * 14).toFixed(2)}deg) rotateY(${(nx * 16).toFixed(2)}deg)`;
-        });
-        pass.addEventListener("mouseleave", () => {
-            pass.style.transform = "rotateX(0deg) rotateY(0deg)";
-        });
+    // 2. Single Consolidated Scroll Listener + Single rAF (GPU scaleX Progress + Kinetic Outline Text)
+    const flushScrollFrame = () => {
+        scrollRafPending = false;
+        heroRectDirty = true;
+
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        if (progressBar) {
+            const ratio = Math.min(1, Math.max(0, scrollY / maxScrollHeight));
+            progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+
+        if (!prefersReducedMotion && visibleKineticDividers.size > 0) {
+            visibleKineticDividers.forEach(divider => {
+                const rect = divider.getBoundingClientRect();
+                const centerDelta = (rect.top + rect.height * 0.5 - viewportHeight * 0.5) / viewportHeight;
+                const rows = divider._rows || (divider._rows = Array.from(divider.querySelectorAll(".outline-ticker-row")));
+                for (let i = 0; i < rows.length; i++) {
+                    const row = rows[i];
+                    const dir = Number(row.getAttribute("data-kinetic-dir")) || 1;
+                    const shift = centerDelta * dir * -150;
+                    row.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+                }
+            });
+        }
+    };
+
+    window.addEventListener("scroll", () => {
+        if (!scrollRafPending) {
+            scrollRafPending = true;
+            requestAnimationFrame(flushScrollFrame);
+        }
+    }, { passive: true });
+
+    // 3. Single Consolidated Resize Listener + Single rAF
+    window.addEventListener("resize", () => {
+        if (!resizeRafPending) {
+            resizeRafPending = true;
+            requestAnimationFrame(() => {
+                resizeRafPending = false;
+                updateViewportMetrics();
+                if (heroCanvasResizeFn) heroCanvasResizeFn();
+            });
+        }
+    }, { passive: true });
+}
+
+/* ================= INTERSECTION OBSERVER: TITLE REVEALS & KINETIC DIVIDERS ================= */
+function initScrollRevealsAndKinetic() {
+    const revealEls = document.querySelectorAll("[data-reveal]");
+    const dividers = document.querySelectorAll(".kinetic-divider");
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        revealEls.forEach(el => el.classList.add("is-revealed"));
+        return;
     }
+
+    // One-shot Section Title Reveal with unobserve
+    const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                revealObs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.16, rootMargin: "0px 0px -40px 0px" });
+
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // Track only visible kinetic typography dividers for scroll parallax
+    const kineticObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) visibleKineticDividers.add(entry.target);
+            else visibleKineticDividers.delete(entry.target);
+        });
+    }, { rootMargin: "160px 0px 160px 0px" });
+
+    dividers.forEach(div => kineticObs.observe(div));
 }
 
 /* ================= HERO TELEMETRY CANVAS & WAVE ================= */
@@ -932,14 +1099,14 @@ function initHeroCanvas() {
     let heroVisible = true;
     let phase = 0;
 
-    const resize = () => {
+    heroCanvasResizeFn = () => {
         width = hero.clientWidth;
         height = hero.clientHeight;
         canvas.width = width;
         canvas.height = height;
+        heroRectDirty = true;
     };
-    resize();
-    window.addEventListener("resize", resize);
+    heroCanvasResizeFn();
 
     if ("IntersectionObserver" in window) {
         const obs = new IntersectionObserver(entries => {
@@ -950,26 +1117,30 @@ function initHeroCanvas() {
 
     const step = () => {
         if (heroVisible) {
-            ctx.clearRect(0, 0, width, height);
-            const isDark = document.body.classList.contains("dark-mode");
-            const accentColor = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#c8ff00";
-            const baseDot = isDark ? "rgba(255,255,255,0.11)" : "rgba(11,13,18,0.12)";
+            if (heroRectDirty) {
+                const rect = hero.getBoundingClientRect();
+                heroRectLeft = rect.left;
+                heroRectTop = rect.top;
+                heroRectDirty = false;
+            }
 
-            const rect = hero.getBoundingClientRect();
-            const localX = mouseX - rect.left;
-            const localY = mouseY - rect.top;
-            const spacing = 54;
+            ctx.clearRect(0, 0, width, height);
+            const baseDot = cachedIsDark ? "rgba(255,255,255,0.10)" : "rgba(11,13,18,0.12)";
+            const localX = mouseX - heroRectLeft;
+            const localY = mouseY - heroRectTop;
+            const spacing = 56;
 
             for (let x = 28; x < width; x += spacing) {
                 for (let y = 28; y < height; y += spacing) {
                     const dx = x - localX;
                     const dy = y - localY;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 150) {
+                    const distSq = dx * dx + dy * dy;
+                    if (canHoverSpotlight && distSq < 22500) { // 150^2
+                        const dist = Math.sqrt(distSq);
                         const force = (150 - dist) / 150;
                         const ox = x + (dx / (dist || 1)) * force * 9;
                         const oy = y + (dy / (dist || 1)) * force * 9;
-                        ctx.fillStyle = accentColor;
+                        ctx.fillStyle = cachedAccentColor;
                         ctx.beginPath();
                         ctx.arc(ox, oy, 1.6 + force * 1.6, 0, Math.PI * 2);
                         ctx.fill();
@@ -981,8 +1152,8 @@ function initHeroCanvas() {
             }
 
             // Animate SVG wave inside 3D card
-            phase += 0.07;
-            if (wavePath) {
+            if (!prefersReducedMotion && wavePath) {
+                phase += 0.07;
                 const pts = [];
                 for (let x = 0; x <= 280; x += 14) {
                     const y = 24 + Math.sin(x * 0.05 + phase) * 11 + Math.cos(x * 0.09 - phase * 1.4) * 5;
@@ -1066,7 +1237,6 @@ function handleHeroCommand(e) {
     const cmd = raw.toLowerCase();
     closeHeroSuggestions();
 
-    // Check direct accent or language shortcuts first
     if (accentsOrder.includes(cmd)) {
         setAccent(cmd);
         output.hidden = false;
@@ -1179,6 +1349,7 @@ function swapCardCover(projectId, imgIndex, event) {
 }
 
 function showHoverPreview(imgSrc, statusText) {
+    if (!canHoverSpotlight) return;
     const preview = document.getElementById("hover-preview");
     const img = document.getElementById("hover-preview-img");
     const tag = document.getElementById("hover-preview-tag");
@@ -1212,8 +1383,7 @@ function renderProjectsShowcase() {
                 <div class="track-row"
                      onclick="openProject('${p.id}')"
                      onmouseenter="showHoverPreview('${cover}', '${statusTxt}')"
-                     onmouseleave="hideHoverPreview()"
-                     data-cursor="OPEN">
+                     onmouseleave="hideHoverPreview()">
                     <span class="track-num">0${i + 1}</span>
                     <strong class="track-name">${data.title}</strong>
                     <span class="track-sub">${data.subtitle}</span>
@@ -1223,6 +1393,7 @@ function renderProjectsShowcase() {
                 </div>
             `;
         }).join("");
+        updateViewportMetrics();
         return;
     }
 
@@ -1239,7 +1410,7 @@ function renderProjectsShowcase() {
                             data-thumb-for="${p.id}"
                             onclick="swapCardCover('${p.id}', ${idx}, event)"
                             aria-label="Preview ${idx + 1}">
-                        <img src="${src}" alt="" loading="lazy">
+                        <img src="${src}" alt="" loading="lazy" decoding="async">
                     </button>
                 `).join("")}
                </div>`
@@ -1248,9 +1419,9 @@ function renderProjectsShowcase() {
         const tagsHtml = (p.tags || []).map(t => `<span class="tech-tag">${t}</span>`).join("");
 
         return `
-            <article class="showcase-card" id="showcase-card-${p.id}">
-                <div class="showcase-cover" onclick="openProject('${p.id}')" data-cursor="OPEN">
-                    <img id="cover-img-${p.id}" src="${coverSrc}" alt="${data.title}">
+            <article class="showcase-card spotlight-card" id="showcase-card-${p.id}">
+                <div class="showcase-cover" onclick="openProject('${p.id}')">
+                    <img id="cover-img-${p.id}" src="${coverSrc}" alt="${data.title}" loading="lazy" decoding="async">
                     <div class="showcase-top-badges">
                         <span class="idx-badge">0${i + 1} // <i class="fa-solid ${p.icon}"></i></span>
                         <span class="state-badge">${statusTxt}</span>
@@ -1264,7 +1435,7 @@ function renderProjectsShowcase() {
                     <div class="project-tags-row">${tagsHtml}</div>
                     <div class="showcase-footer">
                         <span class="showcase-date"><i class="fa-regular fa-calendar-days"></i> ${p.date}</span>
-                        <button class="open-card-btn" onclick="openProject('${p.id}')" data-cursor="VIEW">
+                        <button class="open-card-btn" onclick="openProject('${p.id}')">
                             ${ui.btnInspect} <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
@@ -1272,6 +1443,7 @@ function renderProjectsShowcase() {
             </article>
         `;
     }).join("");
+    updateViewportMetrics();
 }
 
 function renderProjectsGallery() {
@@ -1282,11 +1454,11 @@ function renderProjectsGallery() {
         const data = p[currentLang] || p.pt;
         const coverSrc = Array.isArray(p.images) && p.images.length > 0 ? p.images[0] : "";
         const coverHtml = coverSrc
-            ? `<img src="${coverSrc}" alt="${data.title}">`
+            ? `<img src="${coverSrc}" alt="${data.title}" loading="lazy" decoding="async">`
             : `<i class="fa-solid ${p.icon}" style="font-size: 2rem; opacity: 0.4;"></i>`;
 
         return `
-            <article class="project-square-card" onclick="openProject('${p.id}')">
+            <article class="project-square-card spotlight-card" onclick="openProject('${p.id}')">
                 <div class="project-card-cover">
                     ${coverHtml}
                     <div class="project-card-icon-badge"><i class="fa-solid ${p.icon}"></i></div>
@@ -1381,13 +1553,13 @@ function setupCarousel(p) {
     currentCarouselIndex = 0;
 
     if (currentCarouselImages.length > 0) {
-        mediaBox.innerHTML = `<img src="${currentCarouselImages[0]}" id="carousel-img" alt="Project preview" style="opacity: 1; transition: opacity 260ms ease; cursor: zoom-in;" onclick="openLightboxFromCarousel()">`;
+        mediaBox.innerHTML = `<img src="${currentCarouselImages[0]}" id="carousel-img" alt="Project preview" decoding="async" style="opacity: 1; transition: opacity 240ms ease; cursor: zoom-in;" onclick="openLightboxFromCarousel()">`;
         const showControls = currentCarouselImages.length > 1;
         prevBtn.style.display = showControls ? "inline-flex" : "none";
         nextBtn.style.display = showControls ? "inline-flex" : "none";
         renderCarouselDots();
 
-        if (showControls) {
+        if (showControls && !prefersReducedMotion) {
             carouselInterval = setInterval(() => stepCarousel(1), 4800);
         }
     } else {
@@ -1420,11 +1592,11 @@ function goToSlide(index) {
         setTimeout(() => {
             img.src = currentCarouselImages[currentCarouselIndex];
             img.style.opacity = "1";
-        }, 140);
+        }, 130);
     }
     renderCarouselDots();
 
-    if (currentCarouselImages.length > 1) {
+    if (currentCarouselImages.length > 1 && !prefersReducedMotion) {
         clearInterval(carouselInterval);
         carouselInterval = setInterval(() => stepCarousel(1), 4800);
     }
@@ -1470,7 +1642,6 @@ function renderAwardsSection() {
 
     const ui = uiStrings[currentLang];
 
-    // 1. Selector Pills
     let selectorHtml = awardsData.map(aw => {
         const loc = aw[currentLang] || aw.pt;
         const isActive = aw.id === activeAwardId;
@@ -1493,7 +1664,6 @@ function renderAwardsSection() {
     `;
     selectorEl.innerHTML = selectorHtml;
 
-    // 2. Thematic Award Stage
     const aw = awardsData.find(a => a.id === activeAwardId) || awardsData[0];
     const loc = aw[currentLang] || aw.pt;
     const starSvg = `<svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 0 C22 14, 26 18, 40 20 C26 22, 22 26, 20 40 C18 26, 14 22, 0 20 C14 18, 18 14, 20 0 Z"/></svg>`;
@@ -1502,7 +1672,7 @@ function renderAwardsSection() {
     const partnersHtml = (aw.partners || []).map(p => `<span class="gp-partner-chip">${p}</span>`).join("");
 
     stageWrap.innerHTML = `
-        <article class="award-stage" id="award-stage" style="
+        <article class="award-stage spotlight-card" id="award-stage" style="
             --aw-primary: ${aw.palette.primary};
             --aw-secondary: ${aw.palette.secondary};
             --aw-dark: ${aw.palette.dark};
@@ -1511,7 +1681,6 @@ function renderAwardsSection() {
         ">
             <canvas id="award-fx-canvas"></canvas>
 
-            <!-- Formas geométricas oficiais inspiradas no certificado -->
             <div class="gp-geo-left"></div>
             <div class="gp-vertical-word">${aw.verticalWord}</div>
             <div class="gp-top-wedge"></div>
@@ -1560,9 +1729,9 @@ function renderAwardsSection() {
                 </div>
 
                 <div class="gp-cert-showcase">
-                    <div class="gp-cert-frame" id="gp-cert-frame" onclick="openImageLightbox('${aw.image}')">
+                    <div class="gp-cert-frame" id="gp-cert-frame" data-tilt="10" onclick="openImageLightbox('${aw.image}')">
                         <span class="gp-medal-floating"><i class="fa-solid fa-crown"></i> 1º LUGAR</span>
-                        <img src="${aw.image}" alt="${loc.titleMain} ${loc.titleAccent}">
+                        <img src="${aw.image}" alt="${loc.titleMain} ${loc.titleAccent}" loading="lazy" decoding="async">
                         <span class="gp-zoom-chip"><i class="fa-solid fa-magnifying-glass-plus"></i> ZOOM</span>
                     </div>
                 </div>
@@ -1578,21 +1747,6 @@ function renderAwardsSection() {
         </article>
     `;
 
-    // Bind 3D tilt to the certificate frame on desktop
-    const certFrame = document.getElementById("gp-cert-frame");
-    if (certFrame && !window.matchMedia("(pointer: coarse)").matches) {
-        certFrame.addEventListener("mousemove", e => {
-            const rect = certFrame.getBoundingClientRect();
-            const nx = (e.clientX - rect.left) / rect.width - 0.5;
-            const ny = (e.clientY - rect.top) / rect.height - 0.5;
-            certFrame.style.transform = `rotateX(${(-ny * 10).toFixed(2)}deg) rotateY(${(nx * 12).toFixed(2)}deg)`;
-        });
-        certFrame.addEventListener("mouseleave", () => {
-            certFrame.style.transform = "rotateX(0deg) rotateY(0deg)";
-        });
-    }
-
-    // 3. Certificates & Licenses Grid
     certsGrid.innerHTML = certificatesData.map(c => {
         const cLoc = c[currentLang] || c.pt;
         const actionHtml = c.image
@@ -1601,7 +1755,7 @@ function renderAwardsSection() {
         const iconClass = c.icon.includes("fa-brands") ? c.icon : `fa-solid ${c.icon}`;
 
         return `
-            <article class="cert-card">
+            <article class="cert-card spotlight-card">
                 <div class="cert-card-top">
                     <span class="cert-issuer-badge" style="background:${c.badgeBg}; color:${c.badgeColor};">
                         <i class="${iconClass}"></i>
@@ -1619,9 +1773,11 @@ function renderAwardsSection() {
             </article>
         `;
     }).join("");
+    updateViewportMetrics();
 }
 
 function celebrateAward() {
+    if (prefersReducedMotion) return;
     const stage = document.getElementById("award-stage");
     const canvas = document.getElementById("award-fx-canvas");
     if (!stage || !canvas) return;
@@ -1635,7 +1791,7 @@ function celebrateAward() {
 
     cancelAnimationFrame(awardConfettiAnim);
 
-    const particles = Array.from({ length: 48 }, () => ({
+    const particles = Array.from({ length: 46 }, () => ({
         x: canvas.width * (0.25 + Math.random() * 0.5),
         y: canvas.height * 0.45,
         vx: (Math.random() - 0.5) * 11,
@@ -1644,7 +1800,7 @@ function celebrateAward() {
         rot: Math.random() * Math.PI * 2,
         vrot: (Math.random() - 0.5) * 0.2,
         color: colors[Math.floor(Math.random() * colors.length)],
-        shape: Math.floor(Math.random() * 3), // 0: checkered square, 1: triangle, 2: 4-point star
+        shape: Math.floor(Math.random() * 3),
         alpha: 1
     }));
 
@@ -1652,12 +1808,13 @@ function celebrateAward() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         let alive = false;
 
-        particles.forEach(p => {
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
             p.x += p.vx;
             p.y += p.vy;
-            p.vy += 0.28; // gravity
+            p.vy += 0.28;
             p.rot += p.vrot;
-            p.alpha -= 0.013;
+            p.alpha -= 0.014;
 
             if (p.alpha > 0 && p.y < canvas.height + 20) {
                 alive = true;
@@ -1689,7 +1846,7 @@ function celebrateAward() {
                 }
                 ctx.restore();
             }
-        });
+        }
 
         if (alive) {
             awardConfettiAnim = requestAnimationFrame(tick);
@@ -1700,7 +1857,7 @@ function celebrateAward() {
     awardConfettiAnim = requestAnimationFrame(tick);
 }
 
-/* ================= 02. SKILLS RADAR & MATRIX ================= */
+/* ================= 03. SKILLS RADAR & MATRIX ================= */
 function setSkillFilter(filterId) {
     activeSkillFilter = filterId;
     renderSkillsModal();
@@ -1794,7 +1951,7 @@ function renderSkillsModal() {
         const tag = cat.type === "soft" ? ui.softTag : ui.hardTag;
 
         return `
-            <section class="skill-category-card">
+            <section class="skill-category-card spotlight-card">
                 <div class="skill-cat-header">
                     <span class="skill-cat-icon"><i class="fa-solid ${cat.icon}"></i></span>
                     <h3 class="skill-cat-title">${title}</h3>
@@ -1804,7 +1961,7 @@ function renderSkillsModal() {
                     ${items.map(skill => {
                         const escaped = skill.replace(/'/g, "\\'");
                         const isSel = selectedSkillName === skill;
-                        return `<button type="button" class="skill-pill ${isSel ? "selected" : ""}" onclick="inspectSkillConnection('${escaped}')" data-cursor="TRACE">${skill}</button>`;
+                        return `<button type="button" class="skill-pill ${isSel ? "selected" : ""}" onclick="inspectSkillConnection('${escaped}')">${skill}</button>`;
                     }).join("")}
                 </div>
             </section>
@@ -1812,6 +1969,7 @@ function renderSkillsModal() {
     }).join("");
 
     drawSkillsRadar();
+    updateViewportMetrics();
 }
 
 function drawSkillsRadar() {
@@ -1826,13 +1984,11 @@ function drawSkillsRadar() {
 
     ctx.clearRect(0, 0, w, h);
 
-    const isDark = document.body.classList.contains("dark-mode");
-    const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#c8ff00";
-    const gridStroke = isDark ? "rgba(255,255,255,0.12)" : "rgba(11,13,18,0.14)";
-    const labelColor = isDark ? "#cbd5e1" : "#334155";
+    const accent = cachedAccentColor;
+    const gridStroke = cachedIsDark ? "rgba(255,255,255,0.12)" : "rgba(11,13,18,0.15)";
+    const labelColor = cachedIsDark ? "#cbd5e1" : "#283244";
     const n = skillsData.length;
 
-    // Concentric pentagons
     for (let ring = 1; ring <= 4; ring++) {
         const r = (radius / 4) * ring;
         ctx.beginPath();
@@ -1849,7 +2005,6 @@ function drawSkillsRadar() {
         ctx.stroke();
     }
 
-    // Spokes & Labels
     ctx.font = "700 10px 'JetBrains Mono', monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -1872,7 +2027,6 @@ function drawSkillsRadar() {
         ctx.fillText(skillsData[i].shortLabel, lx, ly);
     }
 
-    // Data Polygon
     ctx.beginPath();
     const pts = [];
     for (let i = 0; i < n; i++) {
@@ -1887,7 +2041,7 @@ function drawSkillsRadar() {
     }
     ctx.closePath();
     ctx.save();
-    ctx.globalAlpha = isDark ? 0.17 : 0.22;
+    ctx.globalAlpha = cachedIsDark ? 0.17 : 0.22;
     ctx.fillStyle = accent;
     ctx.fill();
     ctx.restore();
@@ -1895,15 +2049,16 @@ function drawSkillsRadar() {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    pts.forEach(pt => {
+    for (let i = 0; i < pts.length; i++) {
+        const pt = pts[i];
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, pt.active ? 5.5 : 3.8, 0, Math.PI * 2);
         ctx.fillStyle = accent;
         ctx.fill();
-    });
+    }
 }
 
-/* ================= 03. LIVE TELEMETRY LAB ================= */
+/* ================= 04. LIVE TELEMETRY LAB ================= */
 let labMode = "motor";
 let motorCooling = true;
 let motorRpm = 1750;
@@ -2021,7 +2176,6 @@ function initMotorLab() {
             const h = canvas.height;
             ctx.clearRect(0, 0, w, h);
 
-            // Grid lines
             ctx.strokeStyle = "rgba(255,255,255,0.06)";
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -2029,10 +2183,11 @@ function initMotorLab() {
             ctx.lineTo(w, h / 2);
             ctx.stroke();
 
-            const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#c8ff00";
             const freq = 0.015 + (motorRpm / 3600) * 0.075;
             const amp = 8 + (motorLoad / 100) * 38;
-            oscPhase += 0.09 + (motorRpm / 3600) * 0.22;
+            if (!prefersReducedMotion) {
+                oscPhase += 0.09 + (motorRpm / 3600) * 0.22;
+            }
 
             ctx.beginPath();
             for (let x = 0; x < w; x += 3) {
@@ -2041,7 +2196,7 @@ function initMotorLab() {
                 if (x === 0) ctx.moveTo(x, y);
                 else ctx.lineTo(x, y);
             }
-            ctx.strokeStyle = motorTemp > 82 ? "#ef4444" : accent;
+            ctx.strokeStyle = motorTemp > 82 ? "#ef4444" : cachedAccentColor;
             ctx.lineWidth = 2;
             ctx.stroke();
         }
@@ -2108,6 +2263,7 @@ function renderAiBars() {
             topPct = pct;
             topEntry = e;
         }
+        const scale = Math.max(0.02, pct / 100).toFixed(3);
         return `
             <div class="ai-bar-row">
                 <div class="ai-bar-top">
@@ -2115,7 +2271,7 @@ function renderAiBars() {
                     <strong>${pct}%</strong>
                 </div>
                 <div class="ai-bar-track">
-                    <div class="ai-bar-fill" style="width: ${pct}%;"></div>
+                    <div class="ai-bar-fill" style="transform: scaleX(${scale});"></div>
                 </div>
             </div>
         `;
@@ -2165,9 +2321,13 @@ function closeAllModals() {
     });
 }
 
-window.onload = loadState;
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadState);
+} else {
+    loadState();
+}
 
-window.onclick = e => {
+window.addEventListener("click", e => {
     if (!e.target.closest("#color-picker-wrap")) {
         closeColorFan();
     }
@@ -2184,7 +2344,7 @@ window.onclick = e => {
     if (e.target.classList.contains("modal-overlay")) {
         closeAllModals();
     }
-};
+});
 
 window.addEventListener("keydown", e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
