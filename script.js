@@ -52,10 +52,10 @@ const projectsData = [
             default: ""
         },
         images: [
-            "./assets/praescio/miniature_p1.png",
-            "./assets/praescio/miniature_p2.png",
-            "./assets/praescio/miniature_p3.png",
-            "./assets/praescio/miniature_p4.png",
+            "./assets/praescio/miniature_p1.jpg",
+            "./assets/praescio/miniature_p2.jpg",
+            "./assets/praescio/miniature_p3.jpg",
+            "./assets/praescio/miniature_p4.jpg",
             "./assets/praescio/miniature_p5.jpg"
         ],
         pt: {
