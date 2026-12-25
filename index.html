@@ -3,36 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mateus — Portfolio</title>
+    <title>MATEUS — Engineering, Telemetry & Software</title>
     <link rel="icon" type="image/png" href="./assets/logo/logo_pi.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
 
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="dark-mode">
+<body class="dark-mode" data-accent="volt">
 
-    <!-- Fundo ambiente -->
-    <div class="ambient-bg" aria-hidden="true">
-        <div class="glow glow-primary"></div>
-        <div class="glow glow-secondary"></div>
-        <div class="bg-grid"></div>
+    <!-- Barra de progresso de leitura/scroll -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Preview flutuante para o modo Lista dos projetos -->
+    <div class="hover-preview" id="hover-preview" aria-hidden="true">
+        <img id="hover-preview-img" src="" alt="">
+        <div class="hover-preview-tag" id="hover-preview-tag">OPEN</div>
     </div>
 
-    <!-- Barra superior minimalista -->
-    <header class="topbar">
-        <div class="brand" onclick="cycleWelcomeMessage()" title="Mateus">
+    <!-- Notificação Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Fundo Topográfico + Malha Técnica (leve, zero blur pesado) -->
+    <div class="topo-bg" aria-hidden="true">
+        <svg class="topo-svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+            <path d="M-100 180 C 260 40, 520 340, 880 190 C 1150 80, 1320 260, 1560 140" stroke="currentColor" stroke-width="1"/>
+            <path d="M-100 320 C 220 180, 560 470, 920 310 C 1180 195, 1350 380, 1560 270" stroke="currentColor" stroke-width="1"/>
+            <path d="M-100 480 C 300 340, 610 620, 960 450 C 1220 325, 1380 510, 1560 420" stroke="currentColor" stroke-width="1"/>
+            <path d="M-100 650 C 340 520, 650 770, 1010 610 C 1260 495, 1400 670, 1560 590" stroke="currentColor" stroke-width="1"/>
+            <path d="M-100 810 C 380 690, 700 910, 1060 760 C 1300 650, 1420 810, 1560 740" stroke="currentColor" stroke-width="1"/>
+        </svg>
+    </div>
+
+    <!-- HUD TOPBAR -->
+    <header class="topbar" id="topbar">
+        <div class="brand" onclick="scrollToSection('hero')" data-cursor="TOP">
             <div class="logo-wrapper">
                 <img src="./assets/logo/logo_pi.png" id="main-logo" alt="Logo Mateus">
             </div>
-            <span class="brand-name" data-i18n="headerTitle">Mateus</span>
+            <div class="brand-meta">
+                <span class="brand-name" data-i18n="headerTitle">MATEUS</span>
+                <span class="hud-clock" id="hud-clock">BR // 00:00:00</span>
+            </div>
         </div>
 
         <div class="topbar-actions">
+            <!-- Caixinha compacta de cor com leque expansível (8 cores) -->
+            <div class="color-picker-wrap" id="color-picker-wrap">
+                <button type="button" class="color-box-btn" id="color-box-btn" onclick="toggleColorFan(event)" aria-label="Selecionar cor tema" title="Cor do tema">
+                    <span class="color-current-swatch" id="color-current-swatch"></span>
+                    <i class="fa-solid fa-chevron-down chevron-sm"></i>
+                </button>
+
+                <div class="color-fan-popover" id="color-fan-popover" role="menu" aria-label="Paleta de 8 cores">
+                    <button type="button" class="fan-swatch active" data-accent-btn="volt" onclick="selectAccentFromFan('volt')" title="Volt Lime"></button>
+                    <button type="button" class="fan-swatch" data-accent-btn="cyan" onclick="selectAccentFromFan('cyan')" title="Cyber Cyan"></button>
+                    <button type="button" class="fan-swatch" data-accent-btn="amber" onclick="selectAccentFromFan('amber')" title="Industrial Amber"></button>
+                    <button type="button" class="fan-swatch" data-accent-btn="blue" onclick="selectAccentFromFan('blue')" title="Cobalt Blue"></button>
+                    <button type="button" class="fan-swatch" data-accent-btn="crimson" onclick="selectAccentFromFan('crimson')" title="Racing Crimson"></button>
+                    <button type="button" class="fan-swatch" data-accent-btn="emerald" onclick="selectAccentFromFan('emerald')" title="Matrix Emerald"></button>
+                    <button type="button" class="fan-swatch" data-accent-btn="violet" onclick="selectAccentFromFan('violet')" title="Neural Violet"></button>
+                    <button type="button" class="fan-swatch" data-accent-btn="gold" onclick="selectAccentFromFan('gold')" title="Championship Gold"></button>
+                </div>
+            </div>
+
             <button class="pill-btn" onclick="openModal('lang-modal')" aria-label="Selecionar idioma">
                 <span id="current-lang-flag" class="fi fi-br"></span>
                 <span id="current-lang-code">PT</span>
@@ -45,51 +83,491 @@
         </div>
     </header>
 
-    <!-- Palco principal estilo Gemini -->
-    <main class="hero-stage">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <span class="pulse-dot"></span>
-                <span data-i18n="heroBadge">Portfólio Interativo</span>
-            </div>
+    <!-- ================= 00. HERO SECTION ================= -->
+    <section class="hero-section" id="hero">
+        <canvas id="telemetry-canvas" aria-hidden="true"></canvas>
 
-            <h1 id="welcome-title" class="hero-title">Olá, bem-vindo ao portfólio do Mateus</h1>
-            <p id="welcome-subtitle" class="hero-subtitle" data-i18n="heroSubtitle">
-                Explore projetos, competências técnicas e formas de contato.
-            </p>
-
-            <!-- Campo de ações estilo Gemini -->
-            <div class="command-capsule">
-                <div class="capsule-prompt">
-                    <span class="sparkle-icon" aria-hidden="true">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </span>
-                    <span id="capsule-placeholder" class="capsule-text" data-i18n="capsulePrompt">
-                        O que você gostaria de explorar hoje?
-                    </span>
+        <div class="container hero-grid">
+            <div class="hero-left">
+                <div class="hero-hud-row">
+                    <div class="hero-badge" onclick="cycleWelcomeMessage()" data-cursor="NEXT">
+                        <span class="pulse-dot"></span>
+                        <span data-i18n="heroBadge">SISTEMA ONLINE • PORTFÓLIO INTERATIVO</span>
+                    </div>
+                    <span class="hud-coords" id="hud-coords">XY: 0000 · 0000</span>
                 </div>
 
-                <div class="capsule-actions">
-                    <button class="action-chip primary-chip" onclick="openProjectsGallery()">
-                        <i class="fa-solid fa-layer-group"></i>
-                        <span data-i18n="btnProjects">Projetos</span>
-                    </button>
+                <h1 id="welcome-title" class="hero-title" onclick="cycleWelcomeMessage()" data-cursor="SWAP">
+                    ONDE TO, TI E DESIGN SE CONECTAM
+                </h1>
 
-                    <button class="action-chip" onclick="openSkillsModal()">
-                        <i class="fa-solid fa-bolt"></i>
-                        <span data-i18n="btnSkills">Habilidades</span>
-                    </button>
+                <p id="welcome-subtitle" class="hero-subtitle" data-i18n="heroSubtitle">
+                    Engenharia aplicada, telemetria em tempo real, IoT industrial e software interativo. Explore os sistemas, teste o laboratório ao vivo ou execute comandos abaixo.
+                </p>
 
-                    <button class="action-chip" onclick="openModal('contact-modal')">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span data-i18n="btnContact">Contato</span>
-                    </button>
+                <!-- Barra Única de Pesquisa / Navegação Interativa -->
+                <div class="command-capsule" id="hero-search-capsule">
+                    <form class="capsule-input-row" onsubmit="handleHeroCommand(event)">
+                        <span class="prompt-prefix"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input
+                            type="text"
+                            id="hero-cmd-input"
+                            class="hero-cmd-input"
+                            autocomplete="off"
+                            spellcheck="false"
+                            onfocus="openHeroSuggestions()"
+                            oninput="filterHeroSuggestions(this.value)"
+                            placeholder="Pesquise ou selecione uma área, projeto ou comando..."
+                        >
+                        <button type="submit" class="cmd-run-btn" aria-label="Ir">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <!-- Sugestões selecionáveis de pesquisa rápida -->
+                    <div id="hero-suggestions" class="hero-suggestions" hidden></div>
+
+                    <div id="hero-cmd-output" class="hero-cmd-output" hidden></div>
+
+                    <div class="capsule-actions capsule-actions-5">
+                        <button type="button" class="action-chip primary-chip" onclick="scrollToSection('sec-projects')">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span data-i18n="btnProjects">Projetos</span>
+                        </button>
+                        <button type="button" class="action-chip" onclick="scrollToSection('sec-awards')">
+                            <i class="fa-solid fa-trophy"></i>
+                            <span data-i18n="navAwards">Premiações</span>
+                        </button>
+                        <button type="button" class="action-chip" onclick="scrollToSection('sec-skills')">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span data-i18n="btnSkills">Habilidades</span>
+                        </button>
+                        <button type="button" class="action-chip" onclick="scrollToSection('sec-lab')">
+                            <i class="fa-solid fa-wave-square"></i>
+                            <span data-i18n="navLab">Lab Ao Vivo</span>
+                        </button>
+                        <button type="button" class="action-chip" onclick="scrollToSection('sec-contact')">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span data-i18n="btnContact">Contato</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cartão 3D Interativo de Telemetria (Substitui foto pessoal com identidade técnica forte) -->
+            <div class="hero-right">
+                <div class="telemetry-pass" id="hero-card-3d" data-cursor="TILT">
+                    <div class="pass-corner tl"></div>
+                    <div class="pass-corner tr"></div>
+                    <div class="pass-corner bl"></div>
+                    <div class="pass-corner br"></div>
+
+                    <div class="pass-header">
+                        <span class="mono-tag">ID // MTS-2026</span>
+                        <span class="pass-live"><span class="live-dot"></span> TELEMETRY</span>
+                    </div>
+
+                    <div class="pass-emblem-wrap" onclick="cycleAccent()" title="Clique para alternar cor de telemetria">
+                        <div class="emblem-ring ring-outer"></div>
+                        <div class="emblem-ring ring-inner"></div>
+                        <img src="./assets/logo/logo_pi.png" alt="Emblema Mateus" class="pass-logo">
+                    </div>
+
+                    <div class="pass-identity">
+                        <div class="pass-role" data-i18n="passRole">HARDWARE • SOFTWARE • DESIGN</div>
+                        <h2 class="pass-name">MATEUS CAVALHEIRO</h2>
+                    </div>
+
+                    <!-- Mini forma de onda animada -->
+                    <div class="pass-wave-box">
+                        <svg viewBox="0 0 280 48" class="pass-wave-svg" preserveAspectRatio="none">
+                            <path id="hero-wave-path" d="M0,24 Q35,6 70,24 T140,24 T210,24 T280,24" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+
+                    <div class="pass-stats">
+                        <div class="pass-stat" onclick="scrollToSection('sec-projects')">
+                            <span class="stat-val" id="stat-projects">02</span>
+                            <span class="stat-lbl" data-i18n="statProjects">Projetos</span>
+                        </div>
+                        <div class="pass-stat" onclick="scrollToSection('sec-awards')">
+                            <span class="stat-val" id="stat-awards">01</span>
+                            <span class="stat-lbl" data-i18n="statAwards">1º Lugar</span>
+                        </div>
+                        <div class="pass-stat" onclick="scrollToSection('sec-skills')">
+                            <span class="stat-val" id="stat-domains">05</span>
+                            <span class="stat-lbl" data-i18n="statDomains">Áreas</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </main>
+    </section>
 
-    <!-- MODAL 1: Galeria de Projetos -->
+    <!-- FAIXA MARQUEE CINÉTICA -->
+    <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track">
+            <span>IOT INDUSTRIAL</span><i class="fa-solid fa-asterisk"></i>
+            <span>MACHINE LEARNING</span><i class="fa-solid fa-asterisk"></i>
+            <span>TELEMETRIA EM TEMPO REAL</span><i class="fa-solid fa-asterisk"></i>
+            <span>ESP32 &amp; C++</span><i class="fa-solid fa-asterisk"></i>
+            <span>PYTHON &amp; JAVA</span><i class="fa-solid fa-asterisk"></i>
+            <span>PROTOCOLO MQTT</span><i class="fa-solid fa-asterisk"></i>
+            <span>UI / UX ENGINEERING</span><i class="fa-solid fa-asterisk"></i>
+            <span>IOT INDUSTRIAL</span><i class="fa-solid fa-asterisk"></i>
+            <span>MACHINE LEARNING</span><i class="fa-solid fa-asterisk"></i>
+            <span>TELEMETRIA EM TEMPO REAL</span><i class="fa-solid fa-asterisk"></i>
+            <span>ESP32 &amp; C++</span><i class="fa-solid fa-asterisk"></i>
+            <span>PYTHON &amp; JAVA</span><i class="fa-solid fa-asterisk"></i>
+            <span>PROTOCOLO MQTT</span><i class="fa-solid fa-asterisk"></i>
+            <span>UI / UX ENGINEERING</span><i class="fa-solid fa-asterisk"></i>
+        </div>
+    </div>
+
+    <!-- ================= 01. PROJETOS EM DESTAQUE ================= -->
+    <section class="section-block" id="sec-projects">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-title-group">
+                    <span class="section-index">01 // <span data-i18n="sidebarProjects">PROJETOS</span></span>
+                    <h2 class="section-title" data-i18n="projectsGalleryTitle">Meus Projetos</h2>
+                </div>
+
+                <div class="section-controls">
+                    <div class="filter-pills" id="project-cat-filters">
+                        <button class="filter-pill active" data-cat="all" onclick="setProjectCategory('all')" data-i18n="skillsAll">Todas</button>
+                        <button class="filter-pill" data-cat="iot" onclick="setProjectCategory('iot')">IoT &amp; Hardware</button>
+                        <button class="filter-pill" data-cat="ai" onclick="setProjectCategory('ai')">AI &amp; Game Dev</button>
+                    </div>
+
+                    <div class="view-toggle" role="group" aria-label="Modo de visualização">
+                        <button class="view-btn active" id="view-grid-btn" onclick="setProjectView('grid')" title="Cards 3D">
+                            <i class="fa-solid fa-table-cells-large"></i>
+                        </button>
+                        <button class="view-btn" id="view-list-btn" onclick="setProjectView('list')" title="Lista Interativa">
+                            <i class="fa-solid fa-bars-staggered"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="projects-showcase" class="projects-showcase-grid"></div>
+        </div>
+    </section>
+
+    <!-- ================= 02. PREMIAÇÕES & CERTIFICADOS ================= -->
+    <section class="section-block section-alt" id="sec-awards">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-title-group">
+                    <span class="section-index">02 // <span data-i18n="awardsKicker">CONQUISTAS &amp; CREDENCIAIS</span></span>
+                    <h2 class="section-title" data-i18n="awardsTitle">Premiações &amp; Certificados</h2>
+                </div>
+
+                <!-- Seletor Interativo de Premiações -->
+                <div id="awards-selector" class="awards-selector" role="tablist" aria-label="Selecionar premiação"></div>
+            </div>
+
+            <!-- Palco Temático Animado da Conquista Selecionada -->
+            <div id="award-stage-wrap" class="award-stage-wrap"></div>
+
+            <!-- Cofre de Certificados & Licenças -->
+            <div class="certs-vault">
+                <div class="certs-vault-head">
+                    <div>
+                        <span class="mono-tag" data-i18n="certsKicker">CREDENCIAIS VERIFICADAS</span>
+                        <h3 class="certs-vault-title" data-i18n="certsTitle">Licenças &amp; Certificados</h3>
+                    </div>
+                    <a href="https://www.linkedin.com/in/mateusdosscavalheiro/" target="_blank" rel="noopener noreferrer" class="linkedin-verify-btn">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <span data-i18n="btnSeeLinkedinCerts">Ver Perfil &amp; Certificados no LinkedIn</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <div id="certs-grid" class="certs-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 03. MATRIZ & RADAR DE HABILIDADES ================= -->
+    <section class="section-block" id="sec-skills">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-title-group">
+                    <span class="section-index">03 // <span data-i18n="skillsKicker">COMPETÊNCIAS</span></span>
+                    <h2 class="section-title" data-i18n="skillsTitle">Habilidades &amp; Áreas</h2>
+                </div>
+
+                <div class="skill-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="text"
+                        id="skill-search-input"
+                        oninput="handleSkillSearch(this.value)"
+                        placeholder="Filtrar skill (ex: MQTT, Python, ESP32)..."
+                    >
+                </div>
+            </div>
+
+            <div id="skills-tabs" class="skills-tabs"></div>
+
+            <div class="skills-matrix-layout">
+                <aside class="radar-panel">
+                    <div class="radar-header">
+                        <span class="mono-tag" data-i18n="radarTag">TELEMETRY // RADAR</span>
+                        <span class="radar-count" id="radar-total-count">30 SKILLS</span>
+                    </div>
+                    <div class="radar-canvas-wrap">
+                        <canvas id="skills-radar" width="320" height="300"></canvas>
+                    </div>
+                    <div class="radar-caption" id="radar-caption" data-i18n="skillsSub">
+                        Clique em uma habilidade para destacar projetos conectados.
+                    </div>
+                </aside>
+
+                <div id="skills-content" class="skills-content"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 04. LABORATÓRIO INTERATIVO DE TELEMETRIA ================= -->
+    <section class="section-block section-alt" id="sec-lab">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-title-group">
+                    <span class="section-index">04 // SANDBOX</span>
+                    <h2 class="section-title" data-i18n="labTitle">Laboratório de Telemetria Ao Vivo</h2>
+                </div>
+
+                <div class="lab-mode-switch">
+                    <button class="filter-pill active" id="lab-tab-motor" onclick="switchLabMode('motor')" data-cursor="SIM">
+                        <i class="fa-solid fa-microchip"></i> <span data-i18n="labMotorTab">Simulador Motor MQTT</span>
+                    </button>
+                    <button class="filter-pill" id="lab-tab-ai" onclick="switchLabMode('ai')" data-cursor="SIM">
+                        <i class="fa-solid fa-brain"></i> <span data-i18n="labAiTab">Preditor Neural PRAESCIO</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MODO A: SIMULADOR DE MOTOR INDUSTRIAL -->
+            <div class="lab-console" id="lab-panel-motor">
+                <div class="lab-controls">
+                    <div class="lab-control-head">
+                        <span class="mono-tag">ESP32 // SENSOR_NODE_01</span>
+                        <span class="lab-status-badge nominal" id="motor-health-badge">NOMINAL</span>
+                    </div>
+
+                    <label class="slider-group">
+                        <div class="slider-label-row">
+                            <span data-i18n="labRpm">Rotação do Motor (RPM)</span>
+                            <strong id="rpm-val">1750 RPM</strong>
+                        </div>
+                        <input type="range" id="rpm-slider" min="0" max="3600" value="1750" step="50" oninput="updateMotorLab()">
+                    </label>
+
+                    <label class="slider-group">
+                        <div class="slider-label-row">
+                            <span data-i18n="labLoad">Carga Mecânica (%)</span>
+                            <strong id="load-val">45%</strong>
+                        </div>
+                        <input type="range" id="load-slider" min="0" max="100" value="45" step="5" oninput="updateMotorLab()">
+                    </label>
+
+                    <div class="lab-btn-row">
+                        <button class="lab-toggle-btn active" id="cooling-btn" onclick="toggleMotorCooling()">
+                            <i class="fa-solid fa-fan"></i> <span data-i18n="labCooling">Cooler Ativo</span>
+                        </button>
+                        <button class="lab-toggle-btn" onclick="triggerMotorSpike()">
+                            <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="labSpike">Simular Sobrecarga</span>
+                        </button>
+                        <button class="lab-toggle-btn" onclick="openProject('engine_monitoring')">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="labSeeProject">Ver Projeto</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lab-monitor">
+                    <div class="lab-gauges">
+                        <div class="gauge-box">
+                            <span class="gauge-lbl" data-i18n="labTemp">TEMPERATURA</span>
+                            <strong class="gauge-num" id="gauge-temp">52.4 °C</strong>
+                        </div>
+                        <div class="gauge-box">
+                            <span class="gauge-lbl" data-i18n="labVib">VIBRAÇÃO</span>
+                            <strong class="gauge-num" id="gauge-vib">1.8 mm/s</strong>
+                        </div>
+                        <div class="gauge-box">
+                            <span class="gauge-lbl">BROKER MQTT</span>
+                            <strong class="gauge-num accent-txt">HIVEMQ:1883</strong>
+                        </div>
+                    </div>
+
+                    <div class="oscilloscope-wrap">
+                        <canvas id="lab-oscilloscope" width="520" height="130"></canvas>
+                    </div>
+
+                    <div class="mqtt-stream" id="mqtt-stream"></div>
+                </div>
+            </div>
+
+            <!-- MODO B: PREDITOR COMPORTAMENTAL PRAESCIO -->
+            <div class="lab-console" id="lab-panel-ai" hidden>
+                <div class="lab-controls">
+                    <div class="lab-control-head">
+                        <span class="mono-tag">DUAL-AI // MLP_BEHAVIOR_TRACKER</span>
+                        <span class="lab-status-badge warning" id="ai-state-badge">CALIBRATING</span>
+                    </div>
+                    <p class="lab-hint" data-i18n="labAiHint">
+                        Simule ações de sobrevivência nos setores abaixo e observe a Rede Neural (MLP) aprender seus hábitos em tempo real:
+                    </p>
+
+                    <div class="sector-pad">
+                        <button class="sector-btn" onclick="recordPlayerAction('gerador')" data-cursor="ACT">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span data-i18n="actGenerator">Reparar Gerador (G1)</span>
+                        </button>
+                        <button class="sector-btn" onclick="recordPlayerAction('cftv')" data-cursor="ACT">
+                            <i class="fa-solid fa-video"></i>
+                            <span data-i18n="actCftv">Checar Câmeras CFTV</span>
+                        </button>
+                        <button class="sector-btn" onclick="recordPlayerAction('dutos')" data-cursor="ACT">
+                            <i class="fa-solid fa-wind"></i>
+                            <span data-i18n="actVents">Usar Dutos</span>
+                        </button>
+                        <button class="sector-btn" onclick="recordPlayerAction('lanterna')" data-cursor="ACT">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span data-i18n="actFlashlight">Correr c/ Lanterna</span>
+                        </button>
+                    </div>
+
+                    <div class="lab-btn-row">
+                        <button class="lab-toggle-btn" onclick="resetAiLab()">
+                            <i class="fa-solid fa-rotate-left"></i> <span data-i18n="labReset">Resetar Memória Volátil</span>
+                        </button>
+                        <button class="lab-toggle-btn" onclick="openProject('praescio')">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="labSeeProject">Ver Projeto</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lab-monitor">
+                    <div class="ai-prediction-header">
+                        <span class="mono-tag" data-i18n="aiDecisionLbl">DECISÃO PREVISTA DA IA:</span>
+                        <strong class="ai-decision-text" id="ai-decision-text">VASCULHAR COMPLEXO</strong>
+                    </div>
+
+                    <div class="ai-bars" id="ai-bars"></div>
+
+                    <div class="mqtt-stream" id="ai-log-stream"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 05. CONTATO & FOOTER EDITORIAL ================= -->
+    <section class="section-block section-contact" id="sec-contact">
+        <div class="container">
+            <div class="contact-hero-box">
+                <span class="section-index">05 // <span data-i18n="btnContact">CONTATO</span></span>
+                <h2 class="contact-big-title" data-i18n="contactTitle">Vamos conversar?</h2>
+                <p class="contact-sub" data-i18n="contactSub">
+                    Aberto para projetos, oportunidades em Engenharia/TI/TO e colaborações técnicas.
+                </p>
+
+                <div class="email-copy-bar">
+                    <span class="email-text">mateusdossantoscavalheiro@gmail.com</span>
+                    <button class="copy-email-btn" onclick="copyEmail()" data-cursor="COPY">
+                        <i class="fa-regular fa-copy"></i> <span data-i18n="btnCopyEmail">Copiar E-mail</span>
+                    </button>
+                </div>
+
+                <div class="contact-bento-grid">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mateusdossantoscavalheiro@gmail.com" target="_blank" rel="noopener noreferrer" class="list-item contact-gmail" data-cursor="MAIL">
+                        <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
+                        <span class="contact-info">
+                            <strong>Gmail</strong>
+                            <small data-i18n="gmailSub">Enviar e-mail direto</small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+                    </a>
+
+                    <a href="https://wa.me/5547991814413" target="_blank" rel="noopener noreferrer" class="list-item contact-whatsapp" data-cursor="CHAT">
+                        <span class="contact-icon"><i class="fa-brands fa-whatsapp"></i></span>
+                        <span class="contact-info">
+                            <strong>WhatsApp</strong>
+                            <small data-i18n="whatsappSub">Enviar mensagem</small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/mateusdosscavalheiro/" target="_blank" rel="noopener noreferrer" class="list-item contact-linkedin" data-cursor="OPEN">
+                        <span class="contact-icon"><i class="fa-brands fa-linkedin"></i></span>
+                        <span class="contact-info">
+                            <strong>LinkedIn</strong>
+                            <small>/in/mateusdosscavalheiro</small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/mattz_cavalheiro/" target="_blank" rel="noopener noreferrer" class="list-item contact-instagram" data-cursor="OPEN">
+                        <span class="contact-icon"><i class="fa-brands fa-instagram"></i></span>
+                        <span class="contact-info">
+                            <strong>Instagram</strong>
+                            <small>@mattz_cavalheiro</small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+                    </a>
+
+                    <a href="https://github.com/mateusdossantoscavalheiro-sudo" target="_blank" rel="noopener noreferrer" class="list-item contact-github" data-cursor="CODE">
+                        <span class="contact-icon"><i class="fa-brands fa-github"></i></span>
+                        <span class="contact-info">
+                            <strong>GitHub</strong>
+                            <small>@mateusdossantoscavalheiro-sudo</small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+                    </a>
+                </div>
+            </div>
+
+            <footer class="site-footer">
+                <span>© 2026 MATEUS CAVALHEIRO</span>
+                <span class="mono-tag">TELEMETRY UI // V3.0</span>
+            </footer>
+        </div>
+    </section>
+
+    <!-- BOTÃO FLUTUANTE COMPACTO E RETRÁTIL (CANTO INFERIOR DIREITO) -->
+    <div class="quick-fab" id="quick-fab" onmouseenter="resetFabAutoClose()" onmousemove="resetFabAutoClose()">
+        <div class="quick-fab-menu" id="quick-fab-menu" aria-hidden="true">
+            <button type="button" class="fab-item" onclick="fabGo('hero')">
+                <i class="fa-solid fa-arrow-up"></i> <span data-i18n="fabTop">Topo</span>
+            </button>
+            <button type="button" class="fab-item" onclick="fabGo('sec-projects')">
+                <i class="fa-solid fa-layer-group"></i> <span data-i18n="btnProjects">Projetos</span>
+            </button>
+            <button type="button" class="fab-item" onclick="fabGo('sec-awards')">
+                <i class="fa-solid fa-trophy"></i> <span data-i18n="navAwards">Premiações</span>
+            </button>
+            <button type="button" class="fab-item" onclick="fabGo('sec-skills')">
+                <i class="fa-solid fa-bolt"></i> <span data-i18n="btnSkills">Habilidades</span>
+            </button>
+            <button type="button" class="fab-item" onclick="fabGo('sec-lab')">
+                <i class="fa-solid fa-wave-square"></i> <span data-i18n="navLab">Lab Ao Vivo</span>
+            </button>
+            <button type="button" class="fab-item" onclick="fabGo('sec-contact')">
+                <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btnContact">Contato</span>
+            </button>
+        </div>
+
+        <button type="button" class="quick-fab-trigger" id="quick-fab-trigger" onclick="toggleQuickFab(event)" aria-label="Menu rápido de navegação" title="Navegação rápida">
+            <i class="fa-solid fa-compass" id="quick-fab-icon"></i>
+        </button>
+    </div>
+
+    <!-- ================= MODAIS ================= -->
+
+    <!-- MODAL 1: Galeria Rápida de Projetos -->
     <div id="projects-gallery-modal" class="modal-overlay">
         <div class="modal-content modal-lg">
             <div class="modal-header">
@@ -106,23 +584,29 @@
         </div>
     </div>
 
-    <!-- MODAL 2: Flashcard de Detalhes do Projeto -->
+    <!-- MODAL 2: Flashcard Completa do Projeto -->
     <div id="project-modal" class="modal-overlay">
         <div class="modal-content modal-lg">
             <div class="flashcard-top-bar">
                 <button class="back-btn" onclick="backToProjectsGallery()">
                     <i class="fa-solid fa-arrow-left"></i>
-                    <span data-i18n="btnBack">Voltar</span>
+                    <span data-i18n="btnBack">Todos os Projetos</span>
                 </button>
-                <button class="close-modal static-close" onclick="closeAllModals()" aria-label="Fechar">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <div class="flashcard-top-right">
+                    <span class="mono-tag" id="modal-index-tag">PRJ // 01</span>
+                    <button class="close-modal" onclick="closeAllModals()" aria-label="Fechar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
             </div>
 
             <div class="project-grid">
                 <div class="project-left">
                     <div class="carousel-wrapper">
                         <div class="miniature-display" id="modal-media"></div>
+                        <button class="carousel-zoom-btn" onclick="openLightboxFromCarousel()" title="Tela cheia">
+                            <i class="fa-solid fa-expand"></i>
+                        </button>
                         <button class="carousel-nav prev" id="carousel-prev" onclick="stepCarousel(-1)" aria-label="Anterior">
                             <i class="fa-solid fa-chevron-left"></i>
                         </button>
@@ -158,6 +642,8 @@
                     <h2 id="modal-title" class="project-detail-title"></h2>
                     <p id="modal-desc" class="project-detail-desc"></p>
 
+                    <div id="modal-tags" class="project-tags-row"></div>
+
                     <div class="project-actions-block">
                         <p id="label-action" class="actions-label"></p>
                         <div class="project-action-buttons">
@@ -177,26 +663,17 @@
         </div>
     </div>
 
-    <!-- MODAL 3: Habilidades por Ramo -->
-    <div id="skills-modal" class="modal-overlay">
-        <div class="modal-content modal-lg">
-            <div class="modal-header">
-                <div>
-                    <span class="modal-kicker" data-i18n="skillsKicker">COMPETÊNCIAS</span>
-                    <h2 class="modal-heading" data-i18n="skillsTitle">Habilidades & Áreas</h2>
-                </div>
-                <button class="close-modal" onclick="closeAllModals()" aria-label="Fechar">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <p class="modal-sub" data-i18n="skillsSub">Filtre por área de conhecimento ou visualize o panorama completo.</p>
-
-            <div id="skills-tabs" class="skills-tabs"></div>
-            <div id="skills-content" class="skills-content"></div>
+    <!-- MODAL 3: Lightbox Tela Cheia para Imagens -->
+    <div id="lightbox-modal" class="modal-overlay">
+        <div class="lightbox-box">
+            <button class="close-modal lightbox-close" onclick="closeLightbox()" aria-label="Fechar zoom">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Preview ampliado">
         </div>
     </div>
 
-    <!-- MODAL 4: Contatos -->
+    <!-- MODAL 4: Contatos Rápidos -->
     <div id="contact-modal" class="modal-overlay">
         <div class="modal-content modal-sm">
             <div class="modal-header">

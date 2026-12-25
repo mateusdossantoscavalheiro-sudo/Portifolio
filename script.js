@@ -1,9 +1,11 @@
 const projectsData = [
     {
         id: "engine_monitoring",
+        category: "iot",
         date: "Fev. 2026",
         statusKey: "statusComplete",
         icon: "fa-microchip",
+        tags: ["ESP32", "C++", "Java", "MQTT", "HiveMQ", "IIoT", "Telemetria"],
         github: "https://github.com/mateusscavalheiro-afk/PROVA2_MONITORAMENTO_DE_MOTOR",
         demo: "https://wokwi.com/projects/456836244021857281",
         docs: {
@@ -43,9 +45,11 @@ const projectsData = [
     },
     {
         id: "praescio",
+        category: "ai",
         date: "Set. 2026",
         statusKey: "statusIncomplete",
         icon: "fa-brain",
+        tags: ["Python", "Pygame", "Machine Learning", "Rede Neural (MLP)", "Telemetria"],
         github: "https://github.com/mateusdossantoscavalheiro-sudo/PRAESCIO.git",
         demo: "",
         docs: {
@@ -85,11 +89,141 @@ const projectsData = [
     }
 ];
 
+const awardsData = [
+    {
+        id: "grand_prix_senai_2026",
+        year: "2026",
+        image: "./assets/awards/grand_prix_senai_2026.jpg",
+        palette: {
+            primary: "#E0533C",
+            secondary: "#394A6D",
+            dark: "#1E283D",
+            cream: "#F2EFE9",
+            cream2: "#E5E0D5"
+        },
+        verticalWord: "CERTIFICADO",
+        partners: ["SENAI", "PETROBRAS", "LHOIST", "SCHNEIDER ELECTRIC", "IVECO GROUP", "VALE"],
+        pt: {
+            pillLabel: "1º Lugar • Grand Prix SENAI",
+            programTag: "SAGA SENAI DE INOVAÇÃO // NACIONAL",
+            rankRibbon: "1º LUGAR NO DESAFIO",
+            titleMain: "GRAND PRIX SENAI",
+            titleAccent: "DE INOVAÇÃO",
+            themeValue: "Robótica Colaborativa e Automação de Processos",
+            desc: "Conquista do 1º lugar no desafio do Grand Prix SENAI de Inovação, desenvolvendo soluções aplicadas em robótica colaborativa e automação industrial sob desafios reais propostos por grandes indústrias.",
+            dateChallenge: "13–14 Abr. 2026",
+            locationIssued: "Brasília • 25 Mai. 2026",
+            signer: "Chancela: Diretoria Geral SENAI"
+        },
+        en: {
+            pillLabel: "1st Place • Grand Prix SENAI",
+            programTag: "SAGA SENAI OF INNOVATION // NATIONAL",
+            rankRibbon: "1ST PLACE WINNER",
+            titleMain: "SENAI GRAND PRIX",
+            titleAccent: "OF INNOVATION",
+            themeValue: "Collaborative Robotics & Process Automation",
+            desc: "1st place winner in the SENAI Innovation Grand Prix challenge, engineering applied solutions in collaborative robotics and industrial process automation backed by major industry partners.",
+            dateChallenge: "Apr 13–14, 2026",
+            locationIssued: "Brasília • May 25, 2026",
+            signer: "Endorsed: SENAI General Directorate"
+        },
+        es: {
+            pillLabel: "1º Lugar • Grand Prix SENAI",
+            programTag: "SAGA SENAI DE INNOVACIÓN // NACIONAL",
+            rankRibbon: "1º LUGAR EN EL DESAFÍO",
+            titleMain: "GRAND PRIX SENAI",
+            titleAccent: "DE INNOVACIÓN",
+            themeValue: "Robótica Colaborativa y Automatización de Procesos",
+            desc: "Ganador del 1º lugar en el desafío Grand Prix SENAI de Innovación, desarrollando soluciones en robótica colaborativa y automatización industrial junto a grandes empresas del sector.",
+            dateChallenge: "13–14 Abr. 2026",
+            locationIssued: "Brasilia • 25 May. 2026",
+            signer: "Aval: Dirección General SENAI"
+        },
+        de: {
+            pillLabel: "1. Platz • Grand Prix SENAI",
+            programTag: "SAGA SENAI INNOVATION // NATIONAL",
+            rankRibbon: "1. PLATZ IM WETTBEWERB",
+            titleMain: "GRAND PRIX SENAI",
+            titleAccent: "FÜR INNOVATION",
+            themeValue: "Kollaborative Robotik & Prozessautomatisierung",
+            desc: "1. Platz beim Grand Prix SENAI für Innovation mit praxisnahen Lösungen für kollaborative Robotik und industrielle Prozessautomatisierung in Zusammenarbeit mit führenden Industrieunternehmen.",
+            dateChallenge: "13.–14. Apr. 2026",
+            locationIssued: "Brasília • 25. Mai 2026",
+            signer: "Direktion SENAI National"
+        }
+    }
+];
+
+const certificatesData = [
+    {
+        id: "cert_gp_senai_2026",
+        issuer: "SENAI NACIONAL",
+        date: "Mai. 2026",
+        icon: "fa-trophy",
+        badgeBg: "rgba(224, 83, 60, 0.16)",
+        badgeColor: "#E0533C",
+        image: "./assets/awards/grand_prix_senai_2026.jpg",
+        url: "",
+        pt: {
+            title: "1º Lugar — Grand Prix SENAI de Inovação",
+            desc: "Certificação oficial pela conquista do 1º lugar na temática Robótica Colaborativa e Automação de Processos.",
+            btn: "VER CERTIFICADO"
+        },
+        en: {
+            title: "1st Place — SENAI Innovation Grand Prix",
+            desc: "Official credential for winning 1st place in Collaborative Robotics & Process Automation.",
+            btn: "VIEW CERTIFICATE"
+        },
+        es: {
+            title: "1º Lugar — Grand Prix SENAI de Innovación",
+            desc: "Certificación oficial por obtener el 1º lugar en Robótica Colaborativa y Automatización de Procesos.",
+            btn: "VER CERTIFICADO"
+        },
+        de: {
+            title: "1. Platz — Grand Prix SENAI für Innovation",
+            desc: "Offizielles Zertifikat für den 1. Platz in Kollaborativer Robotik & Prozessautomatisierung.",
+            btn: "ZERTIFIKAT ANSEHEN"
+        }
+    },
+    {
+        id: "cert_linkedin_hub",
+        issuer: "LINKEDIN CREDENTIALS",
+        date: "Atualizado",
+        icon: "fa-brands fa-linkedin-in",
+        badgeBg: "rgba(10, 102, 194, 0.16)",
+        badgeColor: "#0A66C2",
+        image: "",
+        url: "https://www.linkedin.com/in/mateusdosscavalheiro/details/certifications/",
+        pt: {
+            title: "Catálogo Completo de Licenças & Certificados",
+            desc: "Acesse todas as certificações técnicas, cursos complementares e credenciais verificadas diretamente no meu LinkedIn.",
+            btn: "ABRIR NO LINKEDIN"
+        },
+        en: {
+            title: "Full Licenses & Certifications Catalog",
+            desc: "View all verified technical certifications, courses, and credentials directly on my LinkedIn profile.",
+            btn: "OPEN ON LINKEDIN"
+        },
+        es: {
+            title: "Catálogo Completo de Licencias y Certificados",
+            desc: "Consulta todas las certificaciones técnicas y credenciales verificadas directamente en mi LinkedIn.",
+            btn: "ABRIR EN LINKEDIN"
+        },
+        de: {
+            title: "Vollständiger Zertifikatskatalog",
+            desc: "Alle verifizierten Lizenzen, Kurse und technischen Zertifikate direkt auf meinem LinkedIn-Profil ansehen.",
+            btn: "AUF LINKEDIN ÖFFNEN"
+        }
+    }
+];
+
 const skillsData = [
     {
         id: "to",
         icon: "fa-industry",
         type: "hard",
+        score: 0.92,
+        shortLabel: "TO / IIoT",
         names: { pt: "TO & Automação", en: "OT & Automation", es: "TO y Automatización", de: "OT & Automatisierung" },
         items: {
             pt: ["IoT Industrial (IIoT)", "Protocolo MQTT", "Telemetria em Tempo Real", "Integração Hardware & Software", "Monitoramento de Máquinas", "Indústria 4.0"],
@@ -102,19 +236,23 @@ const skillsData = [
         id: "ti",
         icon: "fa-code",
         type: "hard",
-        names: { pt: "TI & Desenvolvimento", en: "IT & Development", es: "TI y Desarrollo", de: "IT & Entwicklung" },
+        score: 0.94,
+        shortLabel: "TI / DEV",
+        names: { pt: "TI & Software", en: "IT & Software", es: "TI y Software", de: "IT & Software" },
         items: {
-            pt: ["Java", "C / C++", "HTML5 & CSS3", "JavaScript", "UI / UX Design", "Git & GitHub", "VSCode & IntelliJ"],
-            en: ["Java", "C / C++", "HTML5 & CSS3", "JavaScript", "UI / UX Design", "Git & GitHub", "VSCode & IntelliJ"],
-            es: ["Java", "C / C++", "HTML5 y CSS3", "JavaScript", "Diseño UI / UX", "Git y GitHub", "VSCode e IntelliJ"],
-            de: ["Java", "C / C++", "HTML5 & CSS3", "JavaScript", "UI / UX Design", "Git & GitHub", "VSCode & IntelliJ"]
+            pt: ["Python & Pygame", "Machine Learning (MLP)", "Java", "C / C++", "HTML5, CSS3 & JS", "UI / UX Design", "Git & GitHub"],
+            en: ["Python & Pygame", "Machine Learning (MLP)", "Java", "C / C++", "HTML5, CSS3 & JS", "UI / UX Design", "Git & GitHub"],
+            es: ["Python y Pygame", "Machine Learning (MLP)", "Java", "C / C++", "HTML5, CSS3 y JS", "Diseño UI / UX", "Git y GitHub"],
+            de: ["Python & Pygame", "Machine Learning (MLP)", "Java", "C / C++", "HTML5, CSS3 & JS", "UI / UX Design", "Git & GitHub"]
         }
     },
     {
         id: "eletrica",
         icon: "fa-bolt",
         type: "hard",
-        names: { pt: "Elétrica & Eletrônica", en: "Electrical & Electronics", es: "Eléctrica y Electrónica", de: "Elektrotechnik & Elektronik" },
+        score: 0.88,
+        shortLabel: "ELÉTRICA",
+        names: { pt: "Elétrica & Embarcados", en: "Electrical & Embedded", es: "Eléctrica y Embebidos", de: "Elektrotechnik & Embedded" },
         items: {
             pt: ["ESP32 & Microcontroladores", "Sensores Industriais", "Motores Elétricos", "Prototipagem (Wokwi)", "Leitura de Esquemas", "Sistemas Embarcados"],
             en: ["ESP32 & Microcontrollers", "Industrial Sensors", "Electric Motors", "Prototyping (Wokwi)", "Schematic Reading", "Embedded Systems"],
@@ -126,23 +264,27 @@ const skillsData = [
         id: "gestao",
         icon: "fa-diagram-project",
         type: "hard",
-        names: { pt: "Gestão & Projetos", en: "Management & Projects", es: "Gestión y Proyectos", de: "Management & Projekte" },
+        score: 0.84,
+        shortLabel: "GESTÃO",
+        names: { pt: "Gestão & Produto", en: "Management & Product", es: "Gestión y Producto", de: "Management & Produkt" },
         items: {
-            pt: ["Documentação Técnica", "Planejamento de Projetos", "Resolução de Problemas", "Organização & Entregas", "Visão de Produto"],
-            en: ["Technical Documentation", "Project Planning", "Problem Solving", "Organization & Delivery", "Product Vision"],
-            es: ["Documentación Técnica", "Planificación de Proyectos", "Resolución de Problemas", "Organización y Entregas", "Visión de Producto"],
-            de: ["Technische Dokumentation", "Projektplanung", "Problemlösung", "Organisation & Lieferung", "Produktvision"]
+            pt: ["Documentação Técnica", "Arquitetura de Sistemas", "Planejamento de Projetos", "Resolução de Problemas", "Visão de Produto"],
+            en: ["Technical Documentation", "Systems Architecture", "Project Planning", "Problem Solving", "Product Vision"],
+            es: ["Documentación Técnica", "Arquitectura de Sistemas", "Planificación de Proyectos", "Resolución de Problemas", "Visión de Producto"],
+            de: ["Technische Dokumentation", "Systemarchitektur", "Projektplanung", "Problemlösung", "Produktvision"]
         }
     },
     {
         id: "softskills",
         icon: "fa-comments",
         type: "soft",
+        score: 0.90,
+        shortLabel: "SOFT",
         names: { pt: "Soft Skills", en: "Soft Skills", es: "Habilidades Blandas", de: "Soft Skills" },
         items: {
             pt: ["Comunicação Clara", "Trabalho em Equipe", "Aprendizado Contínuo", "Proatividade", "Adaptabilidade", "Pensamento Analítico"],
             en: ["Clear Communication", "Teamwork", "Continuous Learning", "Proactivity", "Adaptability", "Analytical Thinking"],
-            es: ["Comunicación Clara", "Trabajo en Equipo", "Aprendizaje Continuo", "Proactividad", "Adaptabilidad", "Pensamiento Analítico"],
+            es: ["Comunicación Clara", "Trabajo en Equipo", "Aprendizaje Continuo", "Proactividad", "Adaptabilidad", "Pensamento Analítico"],
             de: ["Klare Kommunikation", "Teamarbeit", "Kontinuierliches Lernen", "Proaktivität", "Anpassungsfähigkeit", "Analytisches Denken"]
         }
     }
@@ -150,166 +292,386 @@ const skillsData = [
 
 const uiStrings = {
     pt: {
-        headerTitle: "Mateus",
-        heroBadge: "Portfólio Interativo",
-        heroSubtitle: "Explore projetos, competências técnicas e formas de contato.",
-        capsulePrompt: "O que você gostaria de explorar hoje?",
+        headerTitle: "MATEUS",
+        fabTop: "Topo",
+        navAwards: "Premiações",
+        navLab: "Lab Ao Vivo",
+        heroBadge: "SISTEMA ONLINE • CLIQUE PARA TROCAR FRASE",
+        heroSubtitle: "Engenharia aplicada, telemetria em tempo real, IoT industrial e software interativo. Pesquise ou selecione abaixo para explorar.",
+        cmdPlaceholder: "Pesquise ou selecione: projetos, grand prix, praescio, motor, lab...",
+        skillSearchPlaceholder: "Filtrar skill (ex: MQTT, Python, ESP32)...",
         welcomeMessages: [
-            "Olá! Conheça os projetos do Mateus",
-            "Onde TO, TI e Design se conectam",
-            "Bem-vindo ao meu espaço de projetos"
+            "ONDE TO, TI E DESIGN SE CONECTAM",
+            "TELEMETRIA, HARDWARE & SOFTWARE",
+            "ENGENHARIA INTERATIVA EM TEMPO REAL",
+            "1º LUGAR NACIONAL • GRAND PRIX SENAI",
+            "ROBÓTICA COLABORATIVA & AUTOMAÇÃO",
+            "DO SENSOR ESP32 À REDE NEURAL",
+            "SISTEMAS CIBERFÍSICOS & INDÚSTRIA 4.0",
+            "MACHINE LEARNING APLICADO EM TEMPO REAL",
+            "ARQUITETURA DE DADOS, MQTT & IIOT",
+            "CÓDIGO LIMPO, PRECISÃO INDUSTRIAL"
         ],
+        passRole: "HARDWARE • SOFTWARE • DESIGN",
+        statProjects: "Projetos",
+        statAwards: "1º Lugar",
+        statDomains: "Áreas",
+        statLangs: "Idiomas",
+        awardsKicker: "CONQUISTAS & CREDENCIAIS",
+        awardsTitle: "Premiações & Certificados",
+        nextAwardLocked: "Próxima Conquista // Em Breve",
+        themeChallengeLbl: "TEMÁTICA DO DESAFIO",
+        partnersLbl: "PARCEIROS DO DESAFIO:",
+        btnCelebrate: "CELEBRAR CONQUISTA",
+        btnZoomCert: "AMPLIAR CERTIFICADO",
+        certsKicker: "CREDENCIAIS VERIFICADAS",
+        certsTitle: "Licenças & Certificados",
+        btnSeeLinkedinCerts: "Ver Todos no LinkedIn",
         sidebarProjects: "PROJETOS",
         projectsGalleryTitle: "Meus Projetos",
-        projectsGallerySub: "Selecione um projeto para abrir os detalhes completos.",
+        projectsGallerySub: "Selecione um projeto para inspecionar arquitetura, mídia e links.",
         btnProjects: "Projetos",
         btnSkills: "Habilidades",
         btnContact: "Contato",
-        btnBack: "Voltar",
+        btnBack: "Todos os Projetos",
+        btnInspect: "ABRIR PROJETO",
         skillsKicker: "COMPETÊNCIAS",
         skillsTitle: "Habilidades & Áreas",
-        skillsSub: "Filtre por área de conhecimento ou visualize o panorama completo.",
+        skillsSub: "Clique em uma habilidade para rastrear projetos conectados.",
         skillsAll: "Todas",
         hardTag: "Hard Skills",
         softTag: "Soft Skills",
+        radarTag: "TELEMETRIA // RADAR",
+        labTitle: "Laboratório de Telemetria Ao Vivo",
+        labMotorTab: "Simulador Motor MQTT",
+        labAiTab: "Preditor Neural PRAESCIO",
+        labRpm: "Rotação do Motor (RPM)",
+        labLoad: "Carga Mecânica (%)",
+        labCooling: "Cooler Ativo",
+        labSpike: "Simular Sobrecarga",
+        labSeeProject: "Ver Projeto",
+        labTemp: "TEMPERATURA",
+        labVib: "VIBRAÇÃO",
+        labAiHint: "Simule ações nos setores abaixo e observe a Rede Neural (MLP) aprender seus hábitos em tempo real:",
+        actGenerator: "Reparar Gerador (G1)",
+        actCftv: "Checar Câmeras CFTV",
+        actVents: "Usar Dutos",
+        actFlashlight: "Correr c/ Lanterna",
+        labReset: "Resetar Memória Volátil",
+        aiDecisionLbl: "DECISÃO PREVISTA DA IA:",
         langTitle: "Selecione o idioma",
         contactTitle: "Vamos conversar?",
+        contactSub: "Aberto para projetos, oportunidades em Engenharia/TI/TO e colaborações técnicas.",
+        btnCopyEmail: "Copiar E-mail",
+        gmailSub: "Enviar e-mail direto",
         whatsappSub: "Enviar mensagem",
+        emailCopied: "E-mail copiado para a área de transferência!",
         dateLabel: "Criado em:",
         statusLabel: "Status:",
         platformLabel: "Plataforma:",
         statusComplete: "Completo",
         statusIncomplete: "Em desenvolvimento",
-        actionLabel: "Acesse o projeto:",
-        btnDemo: "TESTAR"
+        actionLabel: "ACESSE O PROJETO:",
+        btnDemo: "TESTAR",
+        connectedTo: "Conectado a:",
+        noProjectMatch: "Competência transversal aplicada em todos os projetos."
     },
     en: {
-        headerTitle: "Mateus",
-        heroBadge: "Interactive Portfolio",
-        heroSubtitle: "Explore projects, technical skills, and ways to get in touch.",
-        capsulePrompt: "What would you like to explore today?",
+        headerTitle: "MATEUS",
+        fabTop: "Top",
+        navAwards: "Awards",
+        navLab: "Live Lab",
+        heroBadge: "SYSTEM ONLINE • CLICK TO CYCLE PHRASE",
+        heroSubtitle: "Applied engineering, real-time telemetry, industrial IoT, and interactive software. Search or select an area below.",
+        cmdPlaceholder: "Search or select: projects, grand prix, praescio, motor, lab...",
+        skillSearchPlaceholder: "Filter skill (e.g. MQTT, Python, ESP32)...",
         welcomeMessages: [
-            "Hi! Explore Mateus' work & projects",
-            "Where OT, IT, and Design connect",
-            "Welcome to my interactive portfolio"
+            "WHERE OT, IT AND DESIGN CONNECT",
+            "TELEMETRY, HARDWARE & SOFTWARE",
+            "REAL-TIME INTERACTIVE ENGINEERING",
+            "1ST PLACE WINNER • SENAI GRAND PRIX",
+            "COLLABORATIVE ROBOTICS & AUTOMATION",
+            "FROM ESP32 SENSORS TO NEURAL NETS",
+            "CYBER-PHYSICAL SYSTEMS & INDUSTRY 4.0",
+            "APPLIED REAL-TIME MACHINE LEARNING",
+            "DATA ARCHITECTURE, MQTT & IIOT",
+            "CLEAN CODE, INDUSTRIAL PRECISION"
         ],
+        passRole: "HARDWARE • SOFTWARE • DESIGN",
+        statProjects: "Projects",
+        statAwards: "1st Place",
+        statDomains: "Domains",
+        statLangs: "Languages",
+        awardsKicker: "HONORS & CREDENTIALS",
+        awardsTitle: "Awards & Certifications",
+        nextAwardLocked: "Next Achievement // Soon",
+        themeChallengeLbl: "CHALLENGE THEME",
+        partnersLbl: "CHALLENGE PARTNERS:",
+        btnCelebrate: "CELEBRATE WIN",
+        btnZoomCert: "ZOOM CERTIFICATE",
+        certsKicker: "VERIFIED CREDENTIALS",
+        certsTitle: "Licenses & Certifications",
+        btnSeeLinkedinCerts: "View All on LinkedIn",
         sidebarProjects: "PROJECTS",
         projectsGalleryTitle: "My Projects",
-        projectsGallerySub: "Select a project to open its full details.",
+        projectsGallerySub: "Select a project to inspect architecture, media, and links.",
         btnProjects: "Projects",
         btnSkills: "Skills",
         btnContact: "Contact",
-        btnBack: "Back",
+        btnBack: "All Projects",
+        btnInspect: "OPEN PROJECT",
         skillsKicker: "COMPETENCIES",
         skillsTitle: "Skills & Domains",
-        skillsSub: "Filter by knowledge area or view the full overview.",
+        skillsSub: "Click any skill to trace connected projects.",
         skillsAll: "All",
         hardTag: "Hard Skills",
         softTag: "Soft Skills",
+        radarTag: "TELEMETRY // RADAR",
+        labTitle: "Live Telemetry Sandbox",
+        labMotorTab: "Motor MQTT Simulator",
+        labAiTab: "PRAESCIO Neural Predictor",
+        labRpm: "Motor Speed (RPM)",
+        labLoad: "Mechanical Load (%)",
+        labCooling: "Active Cooling",
+        labSpike: "Simulate Overload",
+        labSeeProject: "Open Project",
+        labTemp: "TEMPERATURE",
+        labVib: "VIBRATION",
+        labAiHint: "Simulate player actions below and watch the Neural Net (MLP) adapt to your habits in real time:",
+        actGenerator: "Repair Generator (G1)",
+        actCftv: "Check CCTV Cameras",
+        actVents: "Use Air Vents",
+        actFlashlight: "Sprint w/ Flashlight",
+        labReset: "Reset Volatile Memory",
+        aiDecisionLbl: "PREDICTED AI COUNTER-MOVE:",
         langTitle: "Select language",
         contactTitle: "Let's talk?",
+        contactSub: "Open to projects, Engineering/IT/OT opportunities, and technical collaborations.",
+        btnCopyEmail: "Copy Email",
+        gmailSub: "Send direct email",
         whatsappSub: "Send a message",
+        emailCopied: "Email copied to clipboard!",
         dateLabel: "Created on:",
         statusLabel: "Status:",
         platformLabel: "Platform:",
         statusComplete: "Complete",
         statusIncomplete: "Under Development",
-        actionLabel: "Access the project:",
-        btnDemo: "DEMO"
+        actionLabel: "ACCESS PROJECT:",
+        btnDemo: "DEMO",
+        connectedTo: "Connected to:",
+        noProjectMatch: "Core competency applied across all engineering workflows."
     },
     es: {
-        headerTitle: "Mateus",
-        heroBadge: "Portafolio Interactivo",
-        heroSubtitle: "Explora proyectos, competencias técnicas y formas de contacto.",
-        capsulePrompt: "¿Qué te gustaría explorar hoy?",
+        headerTitle: "MATEUS",
+        fabTop: "Inicio",
+        navAwards: "Premios",
+        navLab: "Lab en Vivo",
+        heroBadge: "SISTEMA EN LÍNEA • CLIC PARA CAMBIAR FRASE",
+        heroSubtitle: "Ingeniería aplicada, telemetría en tiempo real, IoT industrial y software interactivo. Busca o selecciona una sección abajo.",
+        cmdPlaceholder: "Busca o selecciona: proyectos, grand prix, praescio, motor, lab...",
+        skillSearchPlaceholder: "Filtrar habilidad (ej: MQTT, Python, ESP32)...",
         welcomeMessages: [
-            "¡Hola! Conoce los proyectos de Mateus",
-            "Donde TO, TI y Diseño se conectan",
-            "Bienvenido a mi espacio de proyectos"
+            "DONDE TO, TI Y DISEÑO SE CONECTAN",
+            "TELEMETRÍA, HARDWARE Y SOFTWARE",
+            "INGENIERÍA INTERACTIVA EN TIEMPO REAL",
+            "1º LUGAR NACIONAL • GRAND PRIX SENAI",
+            "ROBÓTICA COLABORATIVA Y AUTOMATIZACIÓN",
+            "DEL SENSOR ESP32 A LA RED NEURONAL",
+            "SISTEMAS CIBERFÍSICOS E INDUSTRIA 4.0",
+            "MACHINE LEARNING EN TIEMPO REAL",
+            "ARQUITECTURA DE DATOS, MQTT E IIOT",
+            "CÓDIGO LIMPIO, PRECISIÓN INDUSTRIAL"
         ],
+        passRole: "HARDWARE • SOFTWARE • DISEÑO",
+        statProjects: "Proyectos",
+        statAwards: "1º Lugar",
+        statDomains: "Áreas",
+        statLangs: "Idiomas",
+        awardsKicker: "LOGROS Y CREDENCIALES",
+        awardsTitle: "Premios y Certificados",
+        nextAwardLocked: "Próximo Logro // Pronto",
+        themeChallengeLbl: "TEMÁTICA DEL DESAFÍO",
+        partnersLbl: "SOCIOS DEL DESAFÍO:",
+        btnCelebrate: "CELEBRAR LOGRO",
+        btnZoomCert: "AMPLIAR CERTIFICADO",
+        certsKicker: "CREDENCIALES VERIFICADAS",
+        certsTitle: "Licencias y Certificados",
+        btnSeeLinkedinCerts: "Ver Todos en LinkedIn",
         sidebarProjects: "PROYECTOS",
         projectsGalleryTitle: "Mis Proyectos",
-        projectsGallerySub: "Selecciona un proyecto para ver todos los detalles.",
+        projectsGallerySub: "Selecciona un proyecto para ver arquitectura, medios y enlaces.",
         btnProjects: "Proyectos",
         btnSkills: "Habilidades",
         btnContact: "Contacto",
-        btnBack: "Volver",
+        btnBack: "Todos los Proyectos",
+        btnInspect: "ABRIR PROYECTO",
         skillsKicker: "COMPETENCIAS",
         skillsTitle: "Habilidades y Áreas",
-        skillsSub: "Filtra por área de conocimiento o visualiza el panorama completo.",
+        skillsSub: "Haz clic en una habilidad para rastrear proyectos conectados.",
         skillsAll: "Todas",
         hardTag: "Hard Skills",
         softTag: "Soft Skills",
+        radarTag: "TELEMETRÍA // RADAR",
+        labTitle: "Laboratorio de Telemetría en Vivo",
+        labMotorTab: "Simulador Motor MQTT",
+        labAiTab: "Predictor Neural PRAESCIO",
+        labRpm: "Rotación del Motor (RPM)",
+        labLoad: "Carga Mecánica (%)",
+        labCooling: "Cooler Activo",
+        labSpike: "Simular Sobrecarga",
+        labSeeProject: "Ver Proyecto",
+        labTemp: "TEMPERATURA",
+        labVib: "VIBRACIÓN",
+        labAiHint: "Simula acciones abajo y observa cómo la Red Neuronal (MLP) aprende tus hábitos en tiempo real:",
+        actGenerator: "Reparar Generador (G1)",
+        actCftv: "Ver Cámaras CCTV",
+        actVents: "Usar Ductos",
+        actFlashlight: "Correr con Linterna",
+        labReset: "Reiniciar Memoria Volátil",
+        aiDecisionLbl: "DECISIÓN PREVISTA DE LA IA:",
         langTitle: "Seleccionar idioma",
         contactTitle: "¿Hablamos?",
+        contactSub: "Abierto a proyectos, oportunidades en Ingeniería/TI/TO y colaboraciones técnicas.",
+        btnCopyEmail: "Copiar Correo",
+        gmailSub: "Enviar correo directo",
         whatsappSub: "Enviar mensaje",
+        emailCopied: "¡Correo copiado al portapapeles!",
         dateLabel: "Creado en:",
         statusLabel: "Estado:",
         platformLabel: "Plataforma:",
         statusComplete: "Completo",
         statusIncomplete: "En desarrollo",
-        actionLabel: "Acceder al proyecto:",
-        btnDemo: "PROBAR"
+        actionLabel: "ACCEDER AL PROYECTO:",
+        btnDemo: "PROBAR",
+        connectedTo: "Conectado a:",
+        noProjectMatch: "Competencia transversal aplicada en todos los proyectos."
     },
     de: {
-        headerTitle: "Mateus",
-        heroBadge: "Interaktives Portfolio",
-        heroSubtitle: "Entdecke Projekte, technische Kompetenzen und Kontaktmöglichkeiten.",
-        capsulePrompt: "Was möchtest du heute entdecken?",
+        headerTitle: "MATEUS",
+        fabTop: "Oben",
+        navAwards: "Auszeichnungen",
+        navLab: "Live-Labor",
+        heroBadge: "SYSTEM ONLINE • KLICKEN ZUM WECHSELN",
+        heroSubtitle: "Angewandte Technik, Echtzeit-Telemetrie, industrielles IoT und interaktive Software. Suche oder wähle unten einen Bereich.",
+        cmdPlaceholder: "Suchen oder wählen: Projekte, Grand Prix, Praescio, Motor, Labor...",
+        skillSearchPlaceholder: "Skill filtern (z.B. MQTT, Python, ESP32)...",
         welcomeMessages: [
-            "Hallo! Entdecke Mateus' Projekte",
-            "Wo OT, IT und Design sich verbinden",
-            "Willkommen in meinem Portfolio"
+            "WO OT, IT UND DESIGN SICH VERBINDEN",
+            "TELEMETRIE, HARDWARE & SOFTWARE",
+            "INTERAKTIVES ECHTZEIT-ENGINEERING",
+            "1. PLATZ NATIONAL • GRAND PRIX SENAI",
+            "KOLLABORATIVE ROBOTIK & AUTOMATION",
+            "VOM ESP32-SENSOR ZUM NEURONALEN NETZ",
+            "CYBER-PHYSISCHE SYSTEME & INDUSTRIE 4.0",
+            "ECHTZEIT-MACHINE-LEARNING",
+            "DATENARCHITEKTUR, MQTT & IIOT",
+            "SAUBERER CODE, INDUSTRIELLE PRÄZISION"
         ],
+        passRole: "HARDWARE • SOFTWARE • DESIGN",
+        statProjects: "Projekte",
+        statAwards: "1. Platz",
+        statDomains: "Bereiche",
+        statLangs: "Sprachen",
+        awardsKicker: "ERFOLGE & ZERTIFIKATE",
+        awardsTitle: "Auszeichnungen & Zertifikate",
+        nextAwardLocked: "Nächster Erfolg // Bald",
+        themeChallengeLbl: "WETTBEWERBSTHEMA",
+        partnersLbl: "INDUSTRIEPARTNER:",
+        btnCelebrate: "ERFOLG FEIERN",
+        btnZoomCert: "ZERTIFIKAT VERGRÖSSERN",
+        certsKicker: "VERIFIZIERTE NACHWEISE",
+        certsTitle: "Lizenzen & Zertifikate",
+        btnSeeLinkedinCerts: "Alle auf LinkedIn ansehen",
         sidebarProjects: "PROJEKTE",
         projectsGalleryTitle: "Meine Projekte",
-        projectsGallerySub: "Wähle ein Projekt aus, um alle Details zu öffnen.",
+        projectsGallerySub: "Wähle ein Projekt, um Architektur, Medien und Links zu öffnen.",
         btnProjects: "Projekte",
         btnSkills: "Fähigkeiten",
         btnContact: "Kontakt",
-        btnBack: "Zurück",
+        btnBack: "Alle Projekte",
+        btnInspect: "PROJEKT ÖFFNEN",
         skillsKicker: "KOMPETENZEN",
         skillsTitle: "Fähigkeiten & Bereiche",
-        skillsSub: "Nach Fachbereich filtern oder die gesamte Übersicht ansehen.",
+        skillsSub: "Klicke auf einen Skill, um verbundene Projekte zu sehen.",
         skillsAll: "Alle",
         hardTag: "Hard Skills",
         softTag: "Soft Skills",
+        radarTag: "TELEMETRIE // RADAR",
+        labTitle: "Live-Telemetrie-Labor",
+        labMotorTab: "Motor-MQTT-Simulator",
+        labAiTab: "PRAESCIO Neural-Prädiktor",
+        labRpm: "Motordrehzahl (RPM)",
+        labLoad: "Mechanische Last (%)",
+        labCooling: "Kühlung Aktiv",
+        labSpike: "Überlast Simulieren",
+        labSeeProject: "Projekt Öffnen",
+        labTemp: "TEMPERATUR",
+        labVib: "VIBRATION",
+        labAiHint: "Simuliere Spieleraktionen und beobachte, wie das Neuronale Netz (MLP) deine Gewohnheiten lernt:",
+        actGenerator: "Generator Reparieren (G1)",
+        actCftv: "CCTV-Kameras Prüfen",
+        actVents: "Lüftungsschächte",
+        actFlashlight: "Sprint mit Lampe",
+        labReset: "Speicher Zurücksetzen",
+        aiDecisionLbl: "VORHERGESAGTE KI-ENTSCHEIDUNG:",
         langTitle: "Sprache auswählen",
         contactTitle: "Reden wir?",
+        contactSub: "Offen für Projekte, Engineering/IT/OT-Chancen und technische Zusammenarbeit.",
+        btnCopyEmail: "E-Mail Kopieren",
+        gmailSub: "Direkte E-Mail senden",
         whatsappSub: "Nachricht senden",
+        emailCopied: "E-Mail in die Zwischenablage kopiert!",
         dateLabel: "Erstellt am:",
         statusLabel: "Status:",
         platformLabel: "Plattform:",
         statusComplete: "Vollständig",
         statusIncomplete: "In Entwicklung",
-        actionLabel: "Projekt aufrufen:",
-        btnDemo: "TESTEN"
+        actionLabel: "PROJEKT AUFRUFEN:",
+        btnDemo: "TESTEN",
+        connectedTo: "Verbunden mit:",
+        noProjectMatch: "Übergreifende Kompetenz in allen Projekten."
     }
 };
 
 const flagMap = { pt: "br", en: "us", es: "es", de: "de" };
+const accentsOrder = ["volt", "cyan", "amber", "blue", "crimson", "emerald", "violet", "gold"];
 
 let currentLang = "pt";
+let currentAccent = "volt";
 let welcomeIndex = 0;
-let welcomeInterval = null;
+let scrambleTimer = null;
+let welcomeAutoTimer = null;
+let fabAutoCloseTimer = null;
+
+let activeProjectCat = "all";
+let activeProjectView = "grid";
+let cardImageIndices = {};
+
+let activeAwardId = "grand_prix_senai_2026";
+let awardConfettiAnim = null;
+
 let activeSkillFilter = "all";
+let skillSearchQuery = "";
+let selectedSkillName = "";
 
 let carouselInterval = null;
 let currentCarouselImages = [];
 let currentCarouselIndex = 0;
 
+/* ================= STATE & INIT ================= */
 function saveState() {
     localStorage.setItem("portfolio_lang", currentLang);
     localStorage.setItem("portfolio_theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
+    localStorage.setItem("portfolio_accent", currentAccent);
 }
 
 function loadState() {
     const savedLang = localStorage.getItem("portfolio_lang");
     const savedTheme = localStorage.getItem("portfolio_theme");
+    const savedAccent = localStorage.getItem("portfolio_accent");
 
-    if (savedLang && uiStrings[savedLang]) {
-        currentLang = savedLang;
-    }
+    if (savedLang && uiStrings[savedLang]) currentLang = savedLang;
+    if (savedAccent && accentsOrder.includes(savedAccent)) currentAccent = savedAccent;
 
     if (savedTheme === "light") {
         document.body.classList.remove("dark-mode");
@@ -319,11 +681,76 @@ function loadState() {
         document.getElementById("theme-icon").className = "fa-solid fa-sun";
     }
 
+    setAccent(currentAccent, false);
     updateLanguageIndicators();
-    updateUI();
+    updateUI(false);
+    startWelcomeAutoCycle();
+    renderProjectsShowcase();
     renderProjectsGallery();
+    renderAwardsSection();
     renderSkillsModal();
-    startWelcomeRotation();
+    initHudClock();
+    initPointerAndTilt();
+    initHeroCanvas();
+    initMotorLab();
+    initAiLab();
+}
+
+function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 70;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+}
+
+function showToast(msg) {
+    const t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._hideTimer);
+    t._hideTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+/* ================= ACCENT (8 COLORS FAN), THEME & LANGUAGE ================= */
+function setAccent(accent, persist = true) {
+    if (!accentsOrder.includes(accent)) return;
+    currentAccent = accent;
+    document.body.setAttribute("data-accent", accent);
+    document.querySelectorAll(".fan-swatch").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-accent-btn") === accent);
+    });
+    drawSkillsRadar();
+    if (persist) saveState();
+}
+
+function toggleColorFan(e) {
+    if (e) e.stopPropagation();
+    const fan = document.getElementById("color-fan-popover");
+    if (fan) fan.classList.toggle("open");
+}
+
+function closeColorFan() {
+    const fan = document.getElementById("color-fan-popover");
+    if (fan) fan.classList.remove("open");
+}
+
+function selectAccentFromFan(accent) {
+    setAccent(accent);
+    closeColorFan();
+}
+
+function cycleAccent() {
+    const idx = (accentsOrder.indexOf(currentAccent) + 1) % accentsOrder.length;
+    setAccent(accentsOrder[idx]);
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("dark-mode");
+    const isDark = document.body.classList.contains("dark-mode");
+    document.getElementById("theme-icon").className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    drawSkillsRadar();
+    saveState();
 }
 
 function updateLanguageIndicators() {
@@ -341,52 +768,524 @@ function updateLanguageIndicators() {
     });
 }
 
-function updateUI() {
+function scrambleText(el, targetText) {
+    if (!el) return;
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*";
+    let step = 0;
+    const totalSteps = 12;
+    clearInterval(scrambleTimer);
+
+    scrambleTimer = setInterval(() => {
+        step++;
+        const progress = step / totalSteps;
+        const revealCount = Math.floor(targetText.length * progress);
+        let out = "";
+        for (let i = 0; i < targetText.length; i++) {
+            const ch = targetText[i];
+            if (ch === " " || i < revealCount) {
+                out += ch;
+            } else {
+                out += chars[(i + step * 3) % chars.length];
+            }
+        }
+        el.textContent = out;
+        if (step >= totalSteps) {
+            clearInterval(scrambleTimer);
+            el.textContent = targetText;
+        }
+    }, 24);
+}
+
+function updateUI(animateTitle = true) {
     const ui = uiStrings[currentLang];
     document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         if (ui[key]) el.textContent = ui[key];
     });
 
+    const cmdInput = document.getElementById("hero-cmd-input");
+    if (cmdInput) cmdInput.placeholder = ui.cmdPlaceholder;
+
+    const skillInput = document.getElementById("skill-search-input");
+    if (skillInput) skillInput.placeholder = ui.skillSearchPlaceholder;
+
+    const statProjects = document.getElementById("stat-projects");
+    if (statProjects) statProjects.textContent = String(projectsData.length).padStart(2, "0");
+
+    const statAwards = document.getElementById("stat-awards");
+    if (statAwards) statAwards.textContent = String(awardsData.length).padStart(2, "0");
+
+    const statDomains = document.getElementById("stat-domains");
+    if (statDomains) statDomains.textContent = String(skillsData.length).padStart(2, "0");
+
     const titleEl = document.getElementById("welcome-title");
-    if (titleEl && ui.welcomeMessages && ui.welcomeMessages.length > 0) {
+    if (titleEl && ui.welcomeMessages) {
         welcomeIndex = welcomeIndex % ui.welcomeMessages.length;
-        titleEl.textContent = ui.welcomeMessages[welcomeIndex];
+        const target = ui.welcomeMessages[welcomeIndex];
+        if (animateTitle) scrambleText(titleEl, target);
+        else titleEl.textContent = target;
     }
 }
 
-function cycleWelcomeMessage() {
+function startWelcomeAutoCycle() {
+    clearInterval(welcomeAutoTimer);
+    welcomeAutoTimer = setInterval(() => {
+        cycleWelcomeMessage(false);
+    }, 6200);
+}
+
+function cycleWelcomeMessage(manual = true) {
     const ui = uiStrings[currentLang];
     const titleEl = document.getElementById("welcome-title");
-    if (!titleEl || !ui.welcomeMessages || ui.welcomeMessages.length < 2) return;
-
-    titleEl.classList.add("swapping");
-    setTimeout(() => {
-        welcomeIndex = (welcomeIndex + 1) % ui.welcomeMessages.length;
-        titleEl.textContent = ui.welcomeMessages[welcomeIndex];
-        titleEl.classList.remove("swapping");
-    }, 240);
+    if (!titleEl || !ui.welcomeMessages) return;
+    welcomeIndex = (welcomeIndex + 1) % ui.welcomeMessages.length;
+    scrambleText(titleEl, ui.welcomeMessages[welcomeIndex]);
+    if (manual) startWelcomeAutoCycle();
 }
 
-function startWelcomeRotation() {
-    clearInterval(welcomeInterval);
-    welcomeInterval = setInterval(cycleWelcomeMessage, 6500);
+function changeLanguage(lang) {
+    if (!uiStrings[lang]) return;
+    currentLang = lang;
+    welcomeIndex = 0;
+
+    updateLanguageIndicators();
+    updateUI(true);
+    renderProjectsShowcase();
+    renderProjectsGallery();
+    renderAwardsSection();
+    renderSkillsModal();
+    renderAiBars();
+    saveState();
+    closeAllModals();
 }
 
-/* ================= PROJECTS GALLERY & FLASHCARD ================= */
+/* ================= HUD CLOCK, CURSOR & 3D TILT ================= */
+function initHudClock() {
+    const clockEl = document.getElementById("hud-clock");
+    const updateClock = () => {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+        if (clockEl) clockEl.textContent = `BR // ${hh}:${mm}:${ss}`;
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    window.addEventListener("scroll", () => {
+        const bar = document.getElementById("scroll-progress");
+        if (!bar) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+        bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }, { passive: true });
+}
+
+let mouseX = 0;
+let mouseY = 0;
+
+function initPointerAndTilt() {
+    const isCoarse = window.matchMedia("(pointer: coarse)").matches;
+    const coords = document.getElementById("hud-coords");
+    const preview = document.getElementById("hover-preview");
+
+    window.addEventListener("mousemove", e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        if (coords) {
+            coords.textContent = `XY: ${String(mouseX).padStart(4, "0")} · ${String(mouseY).padStart(4, "0")}`;
+        }
+
+        if (preview && preview.classList.contains("visible")) {
+            const px = Math.min(window.innerWidth - 290, mouseX + 22);
+            const py = Math.max(80, mouseY - 90);
+            preview.style.transform = `translate3d(${px}px, ${py}px, 0) scale(1)`;
+        }
+    }, { passive: true });
+
+    // 3D Tilt on Hero Telemetry Pass
+    const pass = document.getElementById("hero-card-3d");
+    if (pass && !isCoarse) {
+        pass.addEventListener("mousemove", e => {
+            const rect = pass.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            pass.style.transform = `rotateX(${(-ny * 14).toFixed(2)}deg) rotateY(${(nx * 16).toFixed(2)}deg)`;
+        });
+        pass.addEventListener("mouseleave", () => {
+            pass.style.transform = "rotateX(0deg) rotateY(0deg)";
+        });
+    }
+}
+
+/* ================= HERO TELEMETRY CANVAS & WAVE ================= */
+function initHeroCanvas() {
+    const canvas = document.getElementById("telemetry-canvas");
+    const hero = document.getElementById("hero");
+    const wavePath = document.getElementById("hero-wave-path");
+    if (!canvas || !hero) return;
+
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let heroVisible = true;
+    let phase = 0;
+
+    const resize = () => {
+        width = hero.clientWidth;
+        height = hero.clientHeight;
+        canvas.width = width;
+        canvas.height = height;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver(entries => {
+            heroVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        obs.observe(hero);
+    }
+
+    const step = () => {
+        if (heroVisible) {
+            ctx.clearRect(0, 0, width, height);
+            const isDark = document.body.classList.contains("dark-mode");
+            const accentColor = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#c8ff00";
+            const baseDot = isDark ? "rgba(255,255,255,0.11)" : "rgba(11,13,18,0.12)";
+
+            const rect = hero.getBoundingClientRect();
+            const localX = mouseX - rect.left;
+            const localY = mouseY - rect.top;
+            const spacing = 54;
+
+            for (let x = 28; x < width; x += spacing) {
+                for (let y = 28; y < height; y += spacing) {
+                    const dx = x - localX;
+                    const dy = y - localY;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        const force = (150 - dist) / 150;
+                        const ox = x + (dx / (dist || 1)) * force * 9;
+                        const oy = y + (dy / (dist || 1)) * force * 9;
+                        ctx.fillStyle = accentColor;
+                        ctx.beginPath();
+                        ctx.arc(ox, oy, 1.6 + force * 1.6, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.fillStyle = baseDot;
+                        ctx.fillRect(x, y, 2, 2);
+                    }
+                }
+            }
+
+            // Animate SVG wave inside 3D card
+            phase += 0.07;
+            if (wavePath) {
+                const pts = [];
+                for (let x = 0; x <= 280; x += 14) {
+                    const y = 24 + Math.sin(x * 0.05 + phase) * 11 + Math.cos(x * 0.09 - phase * 1.4) * 5;
+                    pts.push(`${x === 0 ? "M" : "L"}${x},${y.toFixed(1)}`);
+                }
+                wavePath.setAttribute("d", pts.join(" "));
+            }
+        }
+        requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+
+/* ================= UNIFIED HERO SEARCH & RETRACTABLE FAB ================= */
+function getSearchableDestinations() {
+    const ui = uiStrings[currentLang];
+    return [
+        { icon: "fa-layer-group", label: `01 · ${ui.btnProjects}`, tag: "SECTION", keywords: "projetos projects vitrine", run: () => scrollToSection("sec-projects") },
+        { icon: "fa-trophy", label: `02 · ${ui.navAwards} — 1º Lugar Grand Prix SENAI`, tag: "AWARD", keywords: "premiacoes premios certificados senai grand prix 1 lugar", run: () => { scrollToSection("sec-awards"); setTimeout(celebrateAward, 380); } },
+        { icon: "fa-bolt", label: `03 · ${ui.btnSkills}`, tag: "SECTION", keywords: "habilidades skills radar competencias", run: () => scrollToSection("sec-skills") },
+        { icon: "fa-wave-square", label: `04 · ${ui.navLab}`, tag: "SANDBOX", keywords: "lab simulador mqtt neural sandbox", run: () => scrollToSection("sec-lab") },
+        { icon: "fa-paper-plane", label: `05 · ${ui.btnContact}`, tag: "SECTION", keywords: "contato whatsapp linkedin email github", run: () => scrollToSection("sec-contact") },
+        { icon: "fa-brain", label: "PRAESCIO — Telemetria & Machine Learning", tag: "PROJECT", keywords: "praescio python pygame ml ia jogo", run: () => openProject("praescio") },
+        { icon: "fa-microchip", label: "Monitoramento de Motor — ESP32 & MQTT", tag: "PROJECT", keywords: "motor esp32 java c++ mqtt iot", run: () => openProject("engine_monitoring") },
+        { icon: "fa-copy", label: `${ui.btnCopyEmail} (mateusdossantoscavalheiro@gmail.com)`, tag: "ACTION", keywords: "copiar email gmail", run: () => copyEmail() },
+        { icon: "fa-circle-half-stroke", label: "Alternar Tema (Escuro / Claro)", tag: "THEME", keywords: "tema theme dark light claro escuro", run: () => toggleTheme() }
+    ];
+}
+
+function openHeroSuggestions() {
+    const input = document.getElementById("hero-cmd-input");
+    filterHeroSuggestions(input ? input.value : "");
+}
+
+function closeHeroSuggestions() {
+    const box = document.getElementById("hero-suggestions");
+    if (box) box.hidden = true;
+}
+
+function filterHeroSuggestions(query) {
+    const box = document.getElementById("hero-suggestions");
+    if (!box) return;
+    const q = (query || "").toLowerCase().trim();
+    const items = getSearchableDestinations().filter(item =>
+        !q || item.label.toLowerCase().includes(q) || item.keywords.includes(q) || item.tag.toLowerCase().includes(q)
+    );
+
+    if (items.length === 0) {
+        box.hidden = true;
+        return;
+    }
+
+    box.innerHTML = "";
+    items.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hero-sug-item";
+        btn.innerHTML = `<i class="fa-solid ${item.icon}"></i><span>${item.label}</span><span class="hero-sug-tag">${item.tag}</span>`;
+        btn.onclick = () => {
+            const input = document.getElementById("hero-cmd-input");
+            if (input) input.value = "";
+            closeHeroSuggestions();
+            item.run();
+        };
+        box.appendChild(btn);
+    });
+    box.hidden = false;
+}
+
+function handleHeroCommand(e) {
+    e.preventDefault();
+    const input = document.getElementById("hero-cmd-input");
+    const output = document.getElementById("hero-cmd-output");
+    if (!input || !output) return;
+
+    const raw = input.value.trim();
+    if (!raw) {
+        openHeroSuggestions();
+        return;
+    }
+    const cmd = raw.toLowerCase();
+    closeHeroSuggestions();
+
+    // Check direct accent or language shortcuts first
+    if (accentsOrder.includes(cmd)) {
+        setAccent(cmd);
+        output.hidden = false;
+        output.textContent = `> Cor tema alterada para [${cmd.toUpperCase()}].`;
+        input.value = "";
+        return;
+    }
+    if (["pt", "en", "es", "de"].includes(cmd)) {
+        changeLanguage(cmd);
+        input.value = "";
+        return;
+    }
+    if (cmd === "clear" || cmd === "cls") {
+        output.hidden = true;
+        input.value = "";
+        return;
+    }
+    if (cmd === "help" || cmd === "?") {
+        output.hidden = false;
+        output.textContent = "> Digite ou selecione: projetos | grandprix | praescio | motor | skills | lab | contato | email | theme | volt..gold";
+        input.value = "";
+        return;
+    }
+
+    const match = getSearchableDestinations().find(item =>
+        item.label.toLowerCase().includes(cmd) || item.keywords.split(" ").some(k => k.includes(cmd) || cmd.includes(k))
+    );
+
+    if (match) {
+        output.hidden = true;
+        input.value = "";
+        match.run();
+    } else {
+        output.hidden = false;
+        output.textContent = `> '${raw}' não encontrado. Clique na barra para ver as opções disponíveis.`;
+        input.value = "";
+    }
+}
+
+/* Compact Auto-Collapsing Floating Button */
+function toggleQuickFab(e) {
+    if (e) e.stopPropagation();
+    const fab = document.getElementById("quick-fab");
+    if (!fab) return;
+    const willOpen = !fab.classList.contains("open");
+    if (willOpen) {
+        fab.classList.add("open");
+        syncFabIcon(true);
+        resetFabAutoClose();
+    } else {
+        closeQuickFab();
+    }
+}
+
+function syncFabIcon(isOpen) {
+    const icon = document.getElementById("quick-fab-icon");
+    if (icon) icon.className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-compass";
+}
+
+function resetFabAutoClose() {
+    const fab = document.getElementById("quick-fab");
+    if (!fab || !fab.classList.contains("open")) return;
+    clearTimeout(fabAutoCloseTimer);
+    fabAutoCloseTimer = setTimeout(() => {
+        closeQuickFab();
+    }, 3200);
+}
+
+function closeQuickFab() {
+    clearTimeout(fabAutoCloseTimer);
+    const fab = document.getElementById("quick-fab");
+    if (fab) fab.classList.remove("open");
+    syncFabIcon(false);
+}
+
+function fabGo(sectionId) {
+    closeQuickFab();
+    scrollToSection(sectionId);
+}
+
+/* ================= 01. PROJECTS SHOWCASE & FLASHCARD ================= */
+function setProjectCategory(cat) {
+    activeProjectCat = cat;
+    document.querySelectorAll("#project-cat-filters .filter-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-cat") === cat);
+    });
+    renderProjectsShowcase();
+}
+
+function setProjectView(mode) {
+    activeProjectView = mode;
+    document.getElementById("view-grid-btn").classList.toggle("active", mode === "grid");
+    document.getElementById("view-list-btn").classList.toggle("active", mode === "list");
+    hideHoverPreview();
+    renderProjectsShowcase();
+}
+
+function swapCardCover(projectId, imgIndex, event) {
+    if (event) event.stopPropagation();
+    cardImageIndices[projectId] = imgIndex;
+    const p = projectsData.find(x => x.id === projectId);
+    if (!p || !p.images[imgIndex]) return;
+
+    const imgEl = document.getElementById(`cover-img-${projectId}`);
+    if (imgEl) imgEl.src = p.images[imgIndex];
+
+    document.querySelectorAll(`[data-thumb-for="${projectId}"]`).forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === imgIndex);
+    });
+}
+
+function showHoverPreview(imgSrc, statusText) {
+    const preview = document.getElementById("hover-preview");
+    const img = document.getElementById("hover-preview-img");
+    const tag = document.getElementById("hover-preview-tag");
+    if (!preview || !img) return;
+    img.src = imgSrc;
+    if (tag) tag.textContent = statusText;
+    preview.classList.add("visible");
+}
+
+function hideHoverPreview() {
+    const preview = document.getElementById("hover-preview");
+    if (preview) preview.classList.remove("visible");
+}
+
+function renderProjectsShowcase() {
+    const box = document.getElementById("projects-showcase");
+    if (!box) return;
+    const ui = uiStrings[currentLang];
+
+    const list = activeProjectCat === "all"
+        ? projectsData
+        : projectsData.filter(p => p.category === activeProjectCat);
+
+    if (activeProjectView === "list") {
+        box.className = "projects-showcase-list";
+        box.innerHTML = list.map((p, i) => {
+            const data = p[currentLang] || p.pt;
+            const cover = (p.images && p.images[0]) || "";
+            const statusTxt = ui[p.statusKey] || p.statusKey;
+            return `
+                <div class="track-row"
+                     onclick="openProject('${p.id}')"
+                     onmouseenter="showHoverPreview('${cover}', '${statusTxt}')"
+                     onmouseleave="hideHoverPreview()"
+                     data-cursor="OPEN">
+                    <span class="track-num">0${i + 1}</span>
+                    <strong class="track-name">${data.title}</strong>
+                    <span class="track-sub">${data.subtitle}</span>
+                    <span class="track-plat">${data.platform}</span>
+                    <span class="track-date">${p.date}</span>
+                    <span class="track-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </div>
+            `;
+        }).join("");
+        return;
+    }
+
+    box.className = "projects-showcase-grid";
+    box.innerHTML = list.map((p, i) => {
+        const data = p[currentLang] || p.pt;
+        const activeIdx = cardImageIndices[p.id] || 0;
+        const coverSrc = (p.images && p.images[activeIdx]) || (p.images && p.images[0]) || "";
+        const statusTxt = ui[p.statusKey] || p.statusKey;
+        const thumbsHtml = Array.isArray(p.images) && p.images.length > 1
+            ? `<div class="thumb-strip">
+                ${p.images.map((src, idx) => `
+                    <button class="mini-thumb-btn ${idx === activeIdx ? "active" : ""}"
+                            data-thumb-for="${p.id}"
+                            onclick="swapCardCover('${p.id}', ${idx}, event)"
+                            aria-label="Preview ${idx + 1}">
+                        <img src="${src}" alt="" loading="lazy">
+                    </button>
+                `).join("")}
+               </div>`
+            : "";
+
+        const tagsHtml = (p.tags || []).map(t => `<span class="tech-tag">${t}</span>`).join("");
+
+        return `
+            <article class="showcase-card" id="showcase-card-${p.id}">
+                <div class="showcase-cover" onclick="openProject('${p.id}')" data-cursor="OPEN">
+                    <img id="cover-img-${p.id}" src="${coverSrc}" alt="${data.title}">
+                    <div class="showcase-top-badges">
+                        <span class="idx-badge">0${i + 1} // <i class="fa-solid ${p.icon}"></i></span>
+                        <span class="state-badge">${statusTxt}</span>
+                    </div>
+                </div>
+                ${thumbsHtml}
+                <div class="showcase-body">
+                    <span class="showcase-kicker">${data.subtitle}</span>
+                    <h3 class="showcase-title" onclick="openProject('${p.id}')">${data.title}</h3>
+                    <p class="showcase-desc">${data.desc}</p>
+                    <div class="project-tags-row">${tagsHtml}</div>
+                    <div class="showcase-footer">
+                        <span class="showcase-date"><i class="fa-regular fa-calendar-days"></i> ${p.date}</span>
+                        <button class="open-card-btn" onclick="openProject('${p.id}')" data-cursor="VIEW">
+                            ${ui.btnInspect} <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
 function renderProjectsGallery() {
     const grid = document.getElementById("projects-grid");
     if (!grid) return;
 
-    grid.innerHTML = "";
-    projectsData.forEach(p => {
+    grid.innerHTML = projectsData.map(p => {
         const data = p[currentLang] || p.pt;
         const coverSrc = Array.isArray(p.images) && p.images.length > 0 ? p.images[0] : "";
         const coverHtml = coverSrc
             ? `<img src="${coverSrc}" alt="${data.title}">`
             : `<i class="fa-solid ${p.icon}" style="font-size: 2rem; opacity: 0.4;"></i>`;
 
-        grid.innerHTML += `
+        return `
             <article class="project-square-card" onclick="openProject('${p.id}')">
                 <div class="project-card-cover">
                     ${coverHtml}
@@ -397,12 +1296,12 @@ function renderProjectsGallery() {
                     <p class="project-card-subtitle">${data.subtitle}</p>
                     <div class="project-card-footer">
                         <span><i class="fa-regular fa-calendar-days"></i> ${p.date}</span>
-                        <i class="fa-solid fa-arrow-right project-card-arrow"></i>
+                        <i class="fa-solid fa-arrow-right accent-txt"></i>
                     </div>
                 </div>
             </article>
         `;
-    });
+    }).join("");
 }
 
 function openProjectsGallery() {
@@ -416,13 +1315,18 @@ function backToProjectsGallery() {
 }
 
 function openProject(id) {
-    const p = projectsData.find(item => item.id === id);
-    if (!p) return;
+    const idx = projectsData.findIndex(item => item.id === id);
+    if (idx === -1) return;
+    const p = projectsData[idx];
 
     const lang = p[currentLang] || p.pt;
     const ui = uiStrings[currentLang];
 
+    hideHoverPreview();
     closeAllModals();
+
+    const idxTag = document.getElementById("modal-index-tag");
+    if (idxTag) idxTag.textContent = `PRJ // 0${idx + 1}`;
 
     document.getElementById("modal-subtitle").textContent = lang.subtitle;
     document.getElementById("modal-title").textContent = lang.title;
@@ -434,6 +1338,11 @@ function openProject(id) {
     document.getElementById("label-status").textContent = ui.statusLabel;
     document.getElementById("label-platform").textContent = ui.platformLabel;
     document.getElementById("label-action").textContent = ui.actionLabel;
+
+    const tagsEl = document.getElementById("modal-tags");
+    if (tagsEl) {
+        tagsEl.innerHTML = (p.tags || []).map(t => `<span class="tech-tag">${t}</span>`).join("");
+    }
 
     setupCarousel(p);
 
@@ -449,9 +1358,7 @@ function openProject(id) {
 
     const demoBtn = document.getElementById("modal-demo");
     const demoLabel = document.getElementById("label-demo");
-    if (demoLabel && ui.btnDemo) {
-        demoLabel.textContent = ui.btnDemo;
-    }
+    if (demoLabel && ui.btnDemo) demoLabel.textContent = ui.btnDemo;
 
     if (p.demo) {
         demoBtn.href = p.demo;
@@ -470,13 +1377,11 @@ function setupCarousel(p) {
     const nextBtn = document.getElementById("carousel-next");
     const dotsBox = document.getElementById("carousel-dots");
 
-    currentCarouselImages = Array.isArray(p.images) && p.images.length > 0
-        ? p.images
-        : (p.media && p.media.type === "image" && Array.isArray(p.media.src) ? p.media.src : []);
+    currentCarouselImages = Array.isArray(p.images) && p.images.length > 0 ? p.images : [];
     currentCarouselIndex = 0;
 
     if (currentCarouselImages.length > 0) {
-        mediaBox.innerHTML = `<img src="${currentCarouselImages[0]}" id="carousel-img" alt="Project preview" style="opacity: 1; transition: opacity 450ms ease;">`;
+        mediaBox.innerHTML = `<img src="${currentCarouselImages[0]}" id="carousel-img" alt="Project preview" style="opacity: 1; transition: opacity 260ms ease; cursor: zoom-in;" onclick="openLightboxFromCarousel()">`;
         const showControls = currentCarouselImages.length > 1;
         prevBtn.style.display = showControls ? "inline-flex" : "none";
         nextBtn.style.display = showControls ? "inline-flex" : "none";
@@ -485,13 +1390,6 @@ function setupCarousel(p) {
         if (showControls) {
             carouselInterval = setInterval(() => stepCarousel(1), 4800);
         }
-    } else if (p.media) {
-        prevBtn.style.display = "none";
-        nextBtn.style.display = "none";
-        dotsBox.innerHTML = "";
-        mediaBox.innerHTML = p.media.type === "video"
-            ? `<video autoplay muted loop playsinline><source src="${p.media.src}" type="video/mp4"></video>`
-            : `<img src="${p.media.src}" alt="Project preview">`;
     } else {
         prevBtn.style.display = "none";
         nextBtn.style.display = "none";
@@ -507,7 +1405,6 @@ function renderCarouselDots() {
         dotsBox.innerHTML = "";
         return;
     }
-
     dotsBox.innerHTML = currentCarouselImages
         .map((_, idx) => `<button class="carousel-dot ${idx === currentCarouselIndex ? "active" : ""}" onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}"></button>`)
         .join("");
@@ -523,7 +1420,7 @@ function goToSlide(index) {
         setTimeout(() => {
             img.src = currentCarouselImages[currentCarouselIndex];
             img.style.opacity = "1";
-        }, 200);
+        }, 140);
     }
     renderCarouselDots();
 
@@ -537,23 +1434,334 @@ function stepCarousel(delta) {
     goToSlide(currentCarouselIndex + delta);
 }
 
-/* ================= SKILLS MODAL ================= */
-function openSkillsModal() {
-    renderSkillsModal();
-    openModal("skills-modal");
+function openImageLightbox(src) {
+    if (!src) return;
+    const img = document.getElementById("lightbox-img");
+    const modal = document.getElementById("lightbox-modal");
+    if (img && modal) {
+        img.src = src;
+        modal.style.display = "flex";
+    }
 }
 
+function openLightboxFromCarousel() {
+    if (!currentCarouselImages.length) return;
+    openImageLightbox(currentCarouselImages[currentCarouselIndex]);
+}
+
+function closeLightbox() {
+    const modal = document.getElementById("lightbox-modal");
+    if (modal) modal.style.display = "none";
+}
+
+/* ================= 02. AWARDS ARENA & CERTIFICATES VAULT ================= */
+function selectAward(awardId) {
+    if (!awardsData.some(a => a.id === awardId)) return;
+    activeAwardId = awardId;
+    renderAwardsSection();
+    setTimeout(() => celebrateAward(), 120);
+}
+
+function renderAwardsSection() {
+    const selectorEl = document.getElementById("awards-selector");
+    const stageWrap = document.getElementById("award-stage-wrap");
+    const certsGrid = document.getElementById("certs-grid");
+    if (!selectorEl || !stageWrap || !certsGrid) return;
+
+    const ui = uiStrings[currentLang];
+
+    // 1. Selector Pills
+    let selectorHtml = awardsData.map(aw => {
+        const loc = aw[currentLang] || aw.pt;
+        const isActive = aw.id === activeAwardId;
+        return `
+            <button type="button"
+                    class="award-select-pill ${isActive ? "active" : ""}"
+                    style="--pill-color: ${aw.palette.primary};"
+                    onclick="selectAward('${aw.id}')">
+                <i class="fa-solid fa-trophy"></i>
+                <span>${loc.pillLabel}</span>
+            </button>
+        `;
+    }).join("");
+
+    selectorHtml += `
+        <span class="award-select-pill locked">
+            <i class="fa-solid fa-lock"></i>
+            <span>${ui.nextAwardLocked}</span>
+        </span>
+    `;
+    selectorEl.innerHTML = selectorHtml;
+
+    // 2. Thematic Award Stage
+    const aw = awardsData.find(a => a.id === activeAwardId) || awardsData[0];
+    const loc = aw[currentLang] || aw.pt;
+    const starSvg = `<svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 0 C22 14, 26 18, 40 20 C26 22, 22 26, 20 40 C18 26, 14 22, 0 20 C14 18, 18 14, 20 0 Z"/></svg>`;
+    const ticksHtml = Array.from({ length: 11 }, (_, idx) => `<span class="gp-pill-tick" style="animation-delay:${(idx * 0.12).toFixed(2)}s"></span>`).join("");
+    const checkersHtml = Array.from({ length: 6 }, () => `<span class="gp-checker-tile"></span>`).join("");
+    const partnersHtml = (aw.partners || []).map(p => `<span class="gp-partner-chip">${p}</span>`).join("");
+
+    stageWrap.innerHTML = `
+        <article class="award-stage" id="award-stage" style="
+            --aw-primary: ${aw.palette.primary};
+            --aw-secondary: ${aw.palette.secondary};
+            --aw-dark: ${aw.palette.dark};
+            --aw-cream: ${aw.palette.cream};
+            --aw-cream-2: ${aw.palette.cream2};
+        ">
+            <canvas id="award-fx-canvas"></canvas>
+
+            <!-- Formas geométricas oficiais inspiradas no certificado -->
+            <div class="gp-geo-left"></div>
+            <div class="gp-vertical-word">${aw.verticalWord}</div>
+            <div class="gp-top-wedge"></div>
+            <div class="gp-right-corner"></div>
+            <div class="gp-bottom-peak"></div>
+            <div class="gp-star star-1">${starSvg}</div>
+            <div class="gp-star star-2">${starSvg}</div>
+            <div class="gp-star star-3">${starSvg}</div>
+
+            <div class="award-stage-inner">
+                <div class="gp-info-col">
+                    <div class="gp-top-bar">
+                        <span class="gp-saga-tag"><i class="fa-solid fa-bolt"></i> ${loc.programTag}</span>
+                        <div class="gp-pill-meter" aria-hidden="true">${ticksHtml}</div>
+                    </div>
+
+                    <div class="gp-rank-ribbon">
+                        <i class="fa-solid fa-medal"></i> ${loc.rankRibbon}
+                    </div>
+
+                    <h3 class="gp-stage-title">
+                        ${loc.titleMain} <span>${loc.titleAccent}</span>
+                    </h3>
+
+                    <div class="gp-theme-box">
+                        <span class="gp-theme-lbl">${ui.themeChallengeLbl}</span>
+                        <span class="gp-theme-val">${loc.themeValue}</span>
+                    </div>
+
+                    <p class="gp-stage-desc">${loc.desc}</p>
+
+                    <div class="gp-meta-pills">
+                        <span class="gp-meta-pill"><i class="fa-regular fa-calendar-check"></i> ${loc.dateChallenge}</span>
+                        <span class="gp-meta-pill"><i class="fa-solid fa-location-dot"></i> ${loc.locationIssued}</span>
+                        <span class="gp-meta-pill"><i class="fa-solid fa-signature"></i> ${loc.signer}</span>
+                    </div>
+
+                    <div class="gp-actions-row">
+                        <button type="button" class="gp-btn-primary" onclick="celebrateAward()">
+                            <i class="fa-solid fa-trophy"></i> ${ui.btnCelebrate}
+                        </button>
+                        <button type="button" class="gp-btn-secondary" onclick="openImageLightbox('${aw.image}')">
+                            <i class="fa-solid fa-expand"></i> ${ui.btnZoomCert}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gp-cert-showcase">
+                    <div class="gp-cert-frame" id="gp-cert-frame" onclick="openImageLightbox('${aw.image}')">
+                        <span class="gp-medal-floating"><i class="fa-solid fa-crown"></i> 1º LUGAR</span>
+                        <img src="${aw.image}" alt="${loc.titleMain} ${loc.titleAccent}">
+                        <span class="gp-zoom-chip"><i class="fa-solid fa-magnifying-glass-plus"></i> ZOOM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gp-checkered-footer">
+                <div class="gp-checkers-deco" aria-hidden="true">${checkersHtml}</div>
+                <div class="gp-partners-row">
+                    <span class="gp-partners-lbl">${ui.partnersLbl}</span>
+                    ${partnersHtml}
+                </div>
+            </div>
+        </article>
+    `;
+
+    // Bind 3D tilt to the certificate frame on desktop
+    const certFrame = document.getElementById("gp-cert-frame");
+    if (certFrame && !window.matchMedia("(pointer: coarse)").matches) {
+        certFrame.addEventListener("mousemove", e => {
+            const rect = certFrame.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            certFrame.style.transform = `rotateX(${(-ny * 10).toFixed(2)}deg) rotateY(${(nx * 12).toFixed(2)}deg)`;
+        });
+        certFrame.addEventListener("mouseleave", () => {
+            certFrame.style.transform = "rotateX(0deg) rotateY(0deg)";
+        });
+    }
+
+    // 3. Certificates & Licenses Grid
+    certsGrid.innerHTML = certificatesData.map(c => {
+        const cLoc = c[currentLang] || c.pt;
+        const actionHtml = c.image
+            ? `<button type="button" class="cert-view-btn" onclick="openImageLightbox('${c.image}')"><i class="fa-solid fa-eye"></i> ${cLoc.btn}</button>`
+            : `<a href="${c.url}" target="_blank" rel="noopener noreferrer" class="cert-view-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${cLoc.btn}</a>`;
+        const iconClass = c.icon.includes("fa-brands") ? c.icon : `fa-solid ${c.icon}`;
+
+        return `
+            <article class="cert-card">
+                <div class="cert-card-top">
+                    <span class="cert-issuer-badge" style="background:${c.badgeBg}; color:${c.badgeColor};">
+                        <i class="${iconClass}"></i>
+                    </span>
+                    <div class="cert-meta-top">
+                        <span class="cert-issuer-name">${c.issuer}</span>
+                        <h4 class="cert-title">${cLoc.title}</h4>
+                    </div>
+                </div>
+                <p class="cert-desc">${cLoc.desc}</p>
+                <div class="cert-footer">
+                    <span class="cert-date"><i class="fa-regular fa-calendar"></i> ${c.date}</span>
+                    ${actionHtml}
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+function celebrateAward() {
+    const stage = document.getElementById("award-stage");
+    const canvas = document.getElementById("award-fx-canvas");
+    if (!stage || !canvas) return;
+
+    const aw = awardsData.find(a => a.id === activeAwardId) || awardsData[0];
+    const colors = [aw.palette.primary, aw.palette.secondary, "#FFB703", "#FFFFFF"];
+
+    canvas.width = stage.clientWidth;
+    canvas.height = stage.clientHeight;
+    const ctx = canvas.getContext("2d");
+
+    cancelAnimationFrame(awardConfettiAnim);
+
+    const particles = Array.from({ length: 48 }, () => ({
+        x: canvas.width * (0.25 + Math.random() * 0.5),
+        y: canvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -4 - Math.random() * 8,
+        size: 6 + Math.random() * 7,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        shape: Math.floor(Math.random() * 3), // 0: checkered square, 1: triangle, 2: 4-point star
+        alpha: 1
+    }));
+
+    const tick = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+
+        particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.28; // gravity
+            p.rot += p.vrot;
+            p.alpha -= 0.013;
+
+            if (p.alpha > 0 && p.y < canvas.height + 20) {
+                alive = true;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = p.color;
+
+                if (p.shape === 0) {
+                    ctx.transform(1, 0, -0.25, 1, 0, 0);
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                } else if (p.shape === 1) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, -p.size * 0.7);
+                    ctx.lineTo(p.size * 0.65, p.size * 0.6);
+                    ctx.lineTo(-p.size * 0.65, p.size * 0.6);
+                    ctx.closePath();
+                    ctx.fill();
+                } else {
+                    const s = p.size * 0.8;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -s);
+                    ctx.quadraticCurveTo(s * 0.2, -s * 0.2, s, 0);
+                    ctx.quadraticCurveTo(s * 0.2, s * 0.2, 0, s);
+                    ctx.quadraticCurveTo(-s * 0.2, s * 0.2, -s, 0);
+                    ctx.quadraticCurveTo(-s * 0.2, -s * 0.2, 0, -s);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        });
+
+        if (alive) {
+            awardConfettiAnim = requestAnimationFrame(tick);
+        } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    };
+    awardConfettiAnim = requestAnimationFrame(tick);
+}
+
+/* ================= 02. SKILLS RADAR & MATRIX ================= */
 function setSkillFilter(filterId) {
     activeSkillFilter = filterId;
     renderSkillsModal();
 }
 
+function handleSkillSearch(val) {
+    skillSearchQuery = (val || "").toLowerCase().trim();
+    renderSkillsModal();
+}
+
+function inspectSkillConnection(skillText) {
+    selectedSkillName = skillText;
+    const ui = uiStrings[currentLang];
+    const caption = document.getElementById("radar-caption");
+    const norm = skillText.toLowerCase();
+
+    const matched = projectsData.filter(p => {
+        const hay = [
+            ...(p.tags || []),
+            p.pt.title, p.pt.desc, p.pt.platform,
+            p.en.title, p.en.desc
+        ].join(" ").toLowerCase();
+
+        if (norm.includes("mqtt") || norm.includes("esp32") || norm.includes("java") || norm.includes("c++") || norm.includes("motor") || norm.includes("iiot") || norm.includes("wokwi") || norm.includes("sensor")) {
+            return p.id === "engine_monitoring";
+        }
+        if (norm.includes("python") || norm.includes("pygame") || norm.includes("machine") || norm.includes("mlp")) {
+            return p.id === "praescio";
+        }
+        if (norm.includes("telemetr")) {
+            return true;
+        }
+        return hay.includes(norm);
+    });
+
+    renderSkillsModal();
+
+    if (caption) {
+        if (matched.length > 0) {
+            const links = matched.map(p => {
+                const t = (p[currentLang] || p.pt).title;
+                return `<a href="#sec-projects" onclick="openProject('${p.id}'); return false;" class="accent-txt" style="font-weight:700; text-decoration:underline;">${t}</a>`;
+            }).join(" • ");
+            caption.innerHTML = `<strong>[${skillText}]</strong> — ${ui.connectedTo} ${links}`;
+        } else {
+            caption.innerHTML = `<strong>[${skillText}]</strong> — ${ui.noProjectMatch}`;
+        }
+    }
+}
+
 function renderSkillsModal() {
     const tabsEl = document.getElementById("skills-tabs");
     const contentEl = document.getElementById("skills-content");
+    const countEl = document.getElementById("radar-total-count");
     if (!tabsEl || !contentEl) return;
 
     const ui = uiStrings[currentLang];
+
+    let totalSkills = 0;
+    skillsData.forEach(c => { totalSkills += (c.items[currentLang] || c.items.pt).length; });
+    if (countEl) countEl.textContent = `${totalSkills} SKILLS`;
 
     let tabsHtml = `
         <button class="skill-tab-btn ${activeSkillFilter === "all" ? "active" : ""}" onclick="setSkillFilter('all')">
@@ -571,13 +1779,18 @@ function renderSkillsModal() {
     });
     tabsEl.innerHTML = tabsHtml;
 
-    const filtered = activeSkillFilter === "all"
+    const filteredCats = activeSkillFilter === "all"
         ? skillsData
         : skillsData.filter(cat => cat.id === activeSkillFilter);
 
-    contentEl.innerHTML = filtered.map(cat => {
+    contentEl.innerHTML = filteredCats.map(cat => {
         const title = cat.names[currentLang] || cat.names.pt;
-        const items = cat.items[currentLang] || cat.items.pt;
+        const rawItems = cat.items[currentLang] || cat.items.pt;
+        const items = skillSearchQuery
+            ? rawItems.filter(s => s.toLowerCase().includes(skillSearchQuery))
+            : rawItems;
+
+        if (items.length === 0) return "";
         const tag = cat.type === "soft" ? ui.softTag : ui.hardTag;
 
         return `
@@ -588,32 +1801,356 @@ function renderSkillsModal() {
                     <span class="skill-cat-tag">${tag}</span>
                 </div>
                 <div class="skill-pills">
-                    ${items.map(skill => `<span class="skill-pill">${skill}</span>`).join("")}
+                    ${items.map(skill => {
+                        const escaped = skill.replace(/'/g, "\\'");
+                        const isSel = selectedSkillName === skill;
+                        return `<button type="button" class="skill-pill ${isSel ? "selected" : ""}" onclick="inspectSkillConnection('${escaped}')" data-cursor="TRACE">${skill}</button>`;
+                    }).join("")}
                 </div>
             </section>
         `;
     }).join("");
+
+    drawSkillsRadar();
 }
 
-/* ================= LANGUAGE, THEME & MODALS ================= */
-function changeLanguage(lang) {
-    if (!uiStrings[lang]) return;
-    currentLang = lang;
-    welcomeIndex = 0;
+function drawSkillsRadar() {
+    const canvas = document.getElementById("skills-radar");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    const cx = w / 2;
+    const cy = h / 2 + 4;
+    const radius = 96;
 
-    updateLanguageIndicators();
-    updateUI();
-    renderProjectsGallery();
-    renderSkillsModal();
-    saveState();
-    closeAllModals();
-}
+    ctx.clearRect(0, 0, w, h);
 
-function toggleTheme() {
-    document.body.classList.toggle("dark-mode");
     const isDark = document.body.classList.contains("dark-mode");
-    document.getElementById("theme-icon").className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
-    saveState();
+    const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#c8ff00";
+    const gridStroke = isDark ? "rgba(255,255,255,0.12)" : "rgba(11,13,18,0.14)";
+    const labelColor = isDark ? "#cbd5e1" : "#334155";
+    const n = skillsData.length;
+
+    // Concentric pentagons
+    for (let ring = 1; ring <= 4; ring++) {
+        const r = (radius / 4) * ring;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+            const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+            const x = cx + Math.cos(angle) * r;
+            const y = cy + Math.sin(angle) * r;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = gridStroke;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+    }
+
+    // Spokes & Labels
+    ctx.font = "700 10px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    for (let i = 0; i < n; i++) {
+        const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const x = cx + Math.cos(angle) * radius;
+        const y = cy + Math.sin(angle) * radius;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = gridStroke;
+        ctx.stroke();
+
+        const lx = cx + Math.cos(angle) * (radius + 26);
+        const ly = cy + Math.sin(angle) * (radius + 20);
+        const isHighlighted = activeSkillFilter === skillsData[i].id;
+        ctx.fillStyle = isHighlighted ? accent : labelColor;
+        ctx.fillText(skillsData[i].shortLabel, lx, ly);
+    }
+
+    // Data Polygon
+    ctx.beginPath();
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+        const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const boost = activeSkillFilter === skillsData[i].id ? 1.0 : skillsData[i].score;
+        const r = radius * boost;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        pts.push({ x, y, active: activeSkillFilter === skillsData[i].id });
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.save();
+    ctx.globalAlpha = isDark ? 0.17 : 0.22;
+    ctx.fillStyle = accent;
+    ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    pts.forEach(pt => {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.active ? 5.5 : 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = accent;
+        ctx.fill();
+    });
+}
+
+/* ================= 03. LIVE TELEMETRY LAB ================= */
+let labMode = "motor";
+let motorCooling = true;
+let motorRpm = 1750;
+let motorLoad = 45;
+let motorTemp = 52.4;
+let motorVib = 1.8;
+let oscPhase = 0;
+let labVisible = false;
+
+function switchLabMode(mode) {
+    labMode = mode;
+    document.getElementById("lab-tab-motor").classList.toggle("active", mode === "motor");
+    document.getElementById("lab-tab-ai").classList.toggle("active", mode === "ai");
+    document.getElementById("lab-panel-motor").hidden = mode !== "motor";
+    document.getElementById("lab-panel-ai").hidden = mode !== "ai";
+}
+
+function updateMotorLab() {
+    const rpmEl = document.getElementById("rpm-slider");
+    const loadEl = document.getElementById("load-slider");
+    if (!rpmEl || !loadEl) return;
+
+    motorRpm = Number(rpmEl.value);
+    motorLoad = Number(loadEl.value);
+
+    document.getElementById("rpm-val").textContent = `${motorRpm} RPM`;
+    document.getElementById("load-val").textContent = `${motorLoad}%`;
+
+    const coolingFactor = motorCooling ? 0 : 16;
+    motorTemp = 26 + (motorRpm / 3600) * 34 + (motorLoad / 100) * 24 + coolingFactor;
+    motorVib = 0.3 + (motorRpm / 3600) * 2.8 + Math.pow(motorLoad / 100, 2) * 3.4;
+
+    document.getElementById("gauge-temp").textContent = `${motorTemp.toFixed(1)} °C`;
+    document.getElementById("gauge-vib").textContent = `${motorVib.toFixed(2)} mm/s`;
+
+    const badge = document.getElementById("motor-health-badge");
+    if (badge) {
+        if (motorTemp > 82 || motorVib > 5.0) {
+            badge.className = "lab-status-badge critical";
+            badge.textContent = "CRITICAL";
+        } else if (motorTemp > 68 || motorVib > 3.5) {
+            badge.className = "lab-status-badge warning";
+            badge.textContent = "WARNING";
+        } else {
+            badge.className = "lab-status-badge nominal";
+            badge.textContent = "NOMINAL";
+        }
+    }
+}
+
+function toggleMotorCooling() {
+    motorCooling = !motorCooling;
+    const btn = document.getElementById("cooling-btn");
+    if (btn) btn.classList.toggle("active", motorCooling);
+    updateMotorLab();
+    pushMqttPacket();
+}
+
+function triggerMotorSpike() {
+    const rpmEl = document.getElementById("rpm-slider");
+    const loadEl = document.getElementById("load-slider");
+    if (rpmEl && loadEl) {
+        rpmEl.value = 3450;
+        loadEl.value = 95;
+        motorCooling = false;
+        const btn = document.getElementById("cooling-btn");
+        if (btn) btn.classList.remove("active");
+        updateMotorLab();
+        pushMqttPacket("ALERT_OVERLOAD");
+    }
+}
+
+function pushMqttPacket(flag = "TELEMETRY") {
+    const stream = document.getElementById("mqtt-stream");
+    if (!stream) return;
+    const payload = JSON.stringify({
+        rpm: motorRpm,
+        tempC: Number(motorTemp.toFixed(1)),
+        vib: Number(motorVib.toFixed(2)),
+        fan: motorCooling ? "ON" : "OFF",
+        tag: flag
+    });
+    const line = document.createElement("div");
+    line.className = "mqtt-line";
+    line.innerHTML = `<span class="mqtt-topic">[MQTT factory/motor01]</span> ${payload}`;
+    stream.prepend(line);
+    while (stream.children.length > 8) stream.removeChild(stream.lastChild);
+}
+
+function initMotorLab() {
+    updateMotorLab();
+    pushMqttPacket("BOOT_OK");
+
+    const labSec = document.getElementById("sec-lab");
+    const canvas = document.getElementById("lab-oscilloscope");
+    if (!canvas || !labSec) return;
+    const ctx = canvas.getContext("2d");
+
+    if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver(entries => {
+            labVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        obs.observe(labSec);
+    } else {
+        labVisible = true;
+    }
+
+    setInterval(() => {
+        if (labVisible && labMode === "motor") pushMqttPacket();
+    }, 1800);
+
+    const drawOsc = () => {
+        if (labVisible && labMode === "motor") {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Grid lines
+            ctx.strokeStyle = "rgba(255,255,255,0.06)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, h / 2);
+            ctx.lineTo(w, h / 2);
+            ctx.stroke();
+
+            const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#c8ff00";
+            const freq = 0.015 + (motorRpm / 3600) * 0.075;
+            const amp = 8 + (motorLoad / 100) * 38;
+            oscPhase += 0.09 + (motorRpm / 3600) * 0.22;
+
+            ctx.beginPath();
+            for (let x = 0; x < w; x += 3) {
+                const harmonic = Math.sin(x * freq * 2.7 - oscPhase * 1.6) * (motorVib * 2.4);
+                const y = h / 2 + Math.sin(x * freq + oscPhase) * amp + harmonic;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = motorTemp > 82 ? "#ef4444" : accent;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+        requestAnimationFrame(drawOsc);
+    };
+    requestAnimationFrame(drawOsc);
+}
+
+/* Mode B: PRAESCIO Behavioral MLP Simulator */
+let aiMemory = { gerador: 1, cftv: 1, dutos: 1, lanterna: 1 };
+let aiEpochs = 0;
+
+function initAiLab() {
+    renderAiBars();
+    pushAiLog("MLP_VOLATILE_INIT // pesos uniformes [25%]");
+}
+
+function recordPlayerAction(key) {
+    if (!aiMemory[key]) return;
+    aiMemory[key] += 2.2;
+    aiEpochs++;
+
+    const badge = document.getElementById("ai-state-badge");
+    if (badge) {
+        badge.className = aiEpochs > 3 ? "lab-status-badge critical" : "lab-status-badge warning";
+        badge.textContent = `EPOCH #${aiEpochs}`;
+    }
+
+    renderAiBars();
+    pushAiLog(`INPUT_EVENT(${key.toUpperCase()}) -> pesos MLP recalculados`);
+}
+
+function resetAiLab() {
+    aiMemory = { gerador: 1, cftv: 1, dutos: 1, lanterna: 1 };
+    aiEpochs = 0;
+    const badge = document.getElementById("ai-state-badge");
+    if (badge) {
+        badge.className = "lab-status-badge warning";
+        badge.textContent = "CALIBRATING";
+    }
+    renderAiBars();
+    pushAiLog("MEMORY_RESET // nova partida iniciada");
+}
+
+function renderAiBars() {
+    const box = document.getElementById("ai-bars");
+    const decisionEl = document.getElementById("ai-decision-text");
+    if (!box) return;
+
+    const total = Object.values(aiMemory).reduce((a, b) => a + b, 0);
+    const entries = [
+        { key: "gerador", label: "Emboscada / Vigiando Gerador G1", move: "ARMAR CILADA NO SETOR G1" },
+        { key: "cftv", label: "Sabotagem de Rede CFTV", move: "CORTAR SINAL DE CÂMERAS CFTV" },
+        { key: "dutos", label: "Interceptação em Dutos", move: "BLOQUEAR SAÍDA DE DUTOS" },
+        { key: "lanterna", label: "Caça por Estímulo Luminoso", move: "CAÇAR FEIXE DE LANTERNA" }
+    ];
+
+    let topEntry = entries[0];
+    let topPct = 0;
+
+    box.innerHTML = entries.map(e => {
+        const pct = Math.round((aiMemory[e.key] / total) * 100);
+        if (pct > topPct) {
+            topPct = pct;
+            topEntry = e;
+        }
+        return `
+            <div class="ai-bar-row">
+                <div class="ai-bar-top">
+                    <span>${e.label}</span>
+                    <strong>${pct}%</strong>
+                </div>
+                <div class="ai-bar-track">
+                    <div class="ai-bar-fill" style="width: ${pct}%;"></div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    if (decisionEl) {
+        decisionEl.textContent = aiEpochs === 0 ? "VASCULHAR COMPLEXO (25%)" : `${topEntry.move} (${topPct}%)`;
+    }
+}
+
+function pushAiLog(text) {
+    const stream = document.getElementById("ai-log-stream");
+    if (!stream) return;
+    const line = document.createElement("div");
+    line.className = "mqtt-line";
+    line.innerHTML = `<span class="mqtt-topic">[DUAL-AI]</span> ${text}`;
+    stream.prepend(line);
+    while (stream.children.length > 8) stream.removeChild(stream.lastChild);
+}
+
+/* ================= COPY EMAIL & MODALS ================= */
+function copyEmail() {
+    const email = "mateusdossantoscavalheiro@gmail.com";
+    const ui = uiStrings[currentLang];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => showToast(ui.emailCopied));
+    } else {
+        const ta = document.createElement("textarea");
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(ui.emailCopied);
+    }
 }
 
 function openModal(id) {
@@ -629,11 +2166,51 @@ function closeAllModals() {
 }
 
 window.onload = loadState;
+
 window.onclick = e => {
+    if (!e.target.closest("#color-picker-wrap")) {
+        closeColorFan();
+    }
+    if (!e.target.closest("#quick-fab")) {
+        closeQuickFab();
+    }
+    if (!e.target.closest("#hero-search-capsule")) {
+        closeHeroSuggestions();
+    }
+    if (e.target.id === "lightbox-modal") {
+        closeLightbox();
+        return;
+    }
     if (e.target.classList.contains("modal-overlay")) {
         closeAllModals();
     }
 };
+
 window.addEventListener("keydown", e => {
-    if (e.key === "Escape") closeAllModals();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        scrollToSection("hero");
+        const heroInput = document.getElementById("hero-cmd-input");
+        if (heroInput) {
+            heroInput.focus();
+            openHeroSuggestions();
+        }
+        return;
+    }
+    if (e.key === "Escape") {
+        closeColorFan();
+        closeQuickFab();
+        closeHeroSuggestions();
+        const lb = document.getElementById("lightbox-modal");
+        if (lb && lb.style.display === "flex") {
+            closeLightbox();
+        } else {
+            closeAllModals();
+        }
+    }
+    const prjModal = document.getElementById("project-modal");
+    if (prjModal && prjModal.style.display === "flex") {
+        if (e.key === "ArrowRight") stepCarousel(1);
+        if (e.key === "ArrowLeft") stepCarousel(-1);
+    }
 });
