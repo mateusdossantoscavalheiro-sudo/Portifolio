@@ -52,6 +52,7 @@ const projectsData = [
         tags: ["Python", "Pygame", "Machine Learning", "Rede Neural (MLP)", "Telemetria"],
         github: "https://github.com/mateusdossantoscavalheiro-sudo/PRAESCIO.git",
         demo: "",
+        install: "https://github.com/mateusdossantoscavalheiro-sudo/PRAESCIO/releases",
         docs: {
             default: ""
         },
@@ -419,6 +420,7 @@ const uiStrings = {
         statusIncomplete: "Em desenvolvimento",
         actionLabel: "ACESSE O PROJETO:",
         btnDemo: "TESTAR",
+        btnInstall: "INSTALAR",
         connectedTo: "Conectado a:",
         noProjectMatch: "Competência transversal aplicada em todos os projetos."
     },
@@ -506,6 +508,7 @@ const uiStrings = {
         statusIncomplete: "Under Development",
         actionLabel: "ACCESS PROJECT:",
         btnDemo: "DEMO",
+        btnInstall: "INSTALL",
         connectedTo: "Connected to:",
         noProjectMatch: "Core competency applied across all engineering workflows."
     },
@@ -593,6 +596,7 @@ const uiStrings = {
         statusIncomplete: "En desarrollo",
         actionLabel: "ACCEDER AL PROYECTO:",
         btnDemo: "PROBAR",
+        btnInstall: "INSTALAR",
         connectedTo: "Conectado a:",
         noProjectMatch: "Competencia transversal aplicada en todos los proyectos."
     },
@@ -680,6 +684,7 @@ const uiStrings = {
         statusIncomplete: "In Entwicklung",
         actionLabel: "PROJEKT AUFRUFEN:",
         btnDemo: "TESTEN",
+        btnInstall: "INSTALLIEREN",
         connectedTo: "Verbunden mit:",
         noProjectMatch: "Übergreifende Kompetenz in allen Projekten."
     }
@@ -1591,6 +1596,18 @@ function openProject(id) {
         demoBtn.style.display = "inline-flex";
     } else {
         demoBtn.style.display = "none";
+    }
+
+    const installBtn = document.getElementById("modal-install");
+    const installLabel = document.getElementById("label-install");
+    if (installLabel && ui.btnInstall) installLabel.textContent = ui.btnInstall;
+    if (installBtn) {
+        if (p.install) {
+            installBtn.href = p.install;
+            installBtn.style.display = "inline-flex";
+        } else {
+            installBtn.style.display = "none";
+        }
     }
 
     openModal("project-modal");
