@@ -86,6 +86,50 @@ const projectsData = [
             platform: "VSCode (Python & Pygame)",
             desc: "Entwicklung eines 2D-Top-Down-Survival-Horror-Spiels im Industriesetting mit Echtzeit-Verhaltenstelemetrie und Machine Learning zur Vorhersage von Spielerwegen und -gewohnheiten."
         }
+    },
+    {
+        id: "vigilia",
+        category: "iot",
+        date: "Dez. 2026",
+        statusKey: "statusComplete",
+        icon: "fa-network-wired",
+        tags: ["UNS", "OPC UA", "Sparkplug B", "Protobuf", "ISA-95", "OEE & ML", "Digital Twin"],
+        github: "https://github.com/mateusdossantoscavalheiro-sudo/VIGILIA",
+        demo: "",
+        docs: {
+            default: ""
+        },
+        images: [
+            "./assets/vigilia/miniature_p1.jpg",
+            "./assets/vigilia/miniature_p2.png",
+            "./assets/vigilia/miniature_p3.jpg",
+            "./assets/vigilia/miniature_p4.jpg",
+            "./assets/vigilia/miniature_p5.png"
+        ],
+        pt: {
+            title: "VIGILIA // UNS",
+            subtitle: "Unified Namespace • OPC UA • Sparkplug B",
+            platform: "ISA-95 • Edge Gateway • OPC UA & MQTT SpB",
+            desc: "Plataforma industrial de convergência OT/IT baseada em Unified Namespace (viraldi_stamping). Integra servidores OPC UA (IEC 62541), gateway Edge DIN-Rail com Sparkplug B v3.0 (Protobuf/LWT), análise de OEE, detecção de anomalias via Z-Score multivariado, Digital Twin e controle de acesso autenticado."
+        },
+        en: {
+            title: "VIGILIA // UNS",
+            subtitle: "Unified Namespace • OPC UA • Sparkplug B",
+            platform: "ISA-95 • Edge Gateway • OPC UA & MQTT SpB",
+            desc: "Industrial OT/IT convergence platform built around a Unified Namespace (viraldi_stamping). Bridges OPC UA servers (IEC 62541) through a DIN-Rail Edge Gateway publishing MQTT Sparkplug B v3.0 (Protobuf/LWT), featuring live OEE & Pareto losses, multivariate Z-Score ML anomaly detection, Digital Twin, and role-based auth."
+        },
+        es: {
+            title: "VIGILIA // UNS",
+            subtitle: "Unified Namespace • OPC UA • Sparkplug B",
+            platform: "ISA-95 • Edge Gateway • OPC UA & MQTT SpB",
+            desc: "Plataforma industrial de convergencia OT/IT basada en Unified Namespace (viraldi_stamping). Conecta servidores OPC UA (IEC 62541) mediante Edge Gateway DIN-Rail con Sparkplug B v3.0 (Protobuf/LWT), OEE en tiempo real, detección de anomalías Z-Score, Digital Twin y autenticación."
+        },
+        de: {
+            title: "VIGILIA // UNS",
+            subtitle: "Unified Namespace • OPC UA • Sparkplug B",
+            platform: "ISA-95 • Edge Gateway • OPC UA & MQTT SpB",
+            desc: "Industrielle OT/IT-Konvergenzplattform auf Basis eines Unified Namespace (viraldi_stamping). Verbindet OPC-UA-Server (IEC 62541) über ein DIN-Rail-Edge-Gateway mit Sparkplug B v3.0 (Protobuf/LWT), Live-OEE, multivariater Z-Score-Anomalieerkennung, Digital Twin und Authentifizierung."
+        }
     }
 ];
 
@@ -345,6 +389,8 @@ const uiStrings = {
         labTitle: "Laboratório de Telemetria Ao Vivo",
         labMotorTab: "Simulador Motor MQTT",
         labAiTab: "Preditor Neural PRAESCIO",
+        labVigiliaTab: "Fluxo UNS VIGILIA",
+        labVigiliaNext: "Avançar Pacote",
         labRpm: "Rotação do Motor (RPM)",
         labLoad: "Carga Mecânica (%)",
         labCooling: "Cooler Ativo",
@@ -430,6 +476,8 @@ const uiStrings = {
         labTitle: "Live Telemetry Sandbox",
         labMotorTab: "Motor MQTT Simulator",
         labAiTab: "PRAESCIO Neural Predictor",
+        labVigiliaTab: "VIGILIA UNS Flow",
+        labVigiliaNext: "Next Hop",
         labRpm: "Motor Speed (RPM)",
         labLoad: "Mechanical Load (%)",
         labCooling: "Active Cooling",
@@ -515,6 +563,8 @@ const uiStrings = {
         labTitle: "Laboratorio de Telemetría en Vivo",
         labMotorTab: "Simulador Motor MQTT",
         labAiTab: "Predictor Neural PRAESCIO",
+        labVigiliaTab: "Flujo UNS VIGILIA",
+        labVigiliaNext: "Avanzar Paquete",
         labRpm: "Rotación del Motor (RPM)",
         labLoad: "Carga Mecánica (%)",
         labCooling: "Cooler Activo",
@@ -600,6 +650,8 @@ const uiStrings = {
         labTitle: "Live-Telemetrie-Labor",
         labMotorTab: "Motor-MQTT-Simulator",
         labAiTab: "PRAESCIO Neural-Prädiktor",
+        labVigiliaTab: "VIGILIA UNS-Fluss",
+        labVigiliaNext: "Nächster Schritt",
         labRpm: "Motordrehzahl (RPM)",
         labLoad: "Mechanische Last (%)",
         labCooling: "Kühlung Aktiv",
@@ -745,6 +797,7 @@ function loadState() {
     initHeroCanvas();
     initMotorLab();
     initAiLab();
+    initVigiliaLab();
     startWelcomeAutoCycle();
 
     // Safety removal of entrance curtain right after <=0.68s CSS animation finishes
@@ -1176,6 +1229,7 @@ function getSearchableDestinations() {
         { icon: "fa-bolt", label: `03 · ${ui.btnSkills}`, tag: "SECTION", keywords: "habilidades skills radar competencias", run: () => scrollToSection("sec-skills") },
         { icon: "fa-wave-square", label: `04 · ${ui.navLab}`, tag: "SANDBOX", keywords: "lab simulador mqtt neural sandbox", run: () => scrollToSection("sec-lab") },
         { icon: "fa-paper-plane", label: `05 · ${ui.btnContact}`, tag: "SECTION", keywords: "contato whatsapp linkedin email github", run: () => scrollToSection("sec-contact") },
+        { icon: "fa-network-wired", label: "VIGILIA // UNS — OPC UA & Sparkplug B", tag: "PROJECT", keywords: "vigilia uns opc ua sparkplug protobuf isa-95 oee digital twin scada", run: () => openProject("vigilia") },
         { icon: "fa-brain", label: "PRAESCIO — Telemetria & Machine Learning", tag: "PROJECT", keywords: "praescio python pygame ml ia jogo", run: () => openProject("praescio") },
         { icon: "fa-microchip", label: "Monitoramento de Motor — ESP32 & MQTT", tag: "PROJECT", keywords: "motor esp32 java c++ mqtt iot", run: () => openProject("engine_monitoring") },
         { icon: "fa-copy", label: `${ui.btnCopyEmail} (mateusdossantoscavalheiro@gmail.com)`, tag: "ACTION", keywords: "copiar email gmail", run: () => copyEmail() },
@@ -1881,11 +1935,14 @@ function inspectSkillConnection(skillText) {
             p.en.title, p.en.desc
         ].join(" ").toLowerCase();
 
+        if (norm.includes("opc") || norm.includes("sparkplug") || norm.includes("uns") || norm.includes("scada") || norm.includes("isa")) {
+            return p.id === "vigilia";
+        }
         if (norm.includes("mqtt") || norm.includes("esp32") || norm.includes("java") || norm.includes("c++") || norm.includes("motor") || norm.includes("iiot") || norm.includes("wokwi") || norm.includes("sensor")) {
-            return p.id === "engine_monitoring";
+            return p.id === "engine_monitoring" || p.id === "vigilia";
         }
         if (norm.includes("python") || norm.includes("pygame") || norm.includes("machine") || norm.includes("mlp")) {
-            return p.id === "praescio";
+            return p.id === "praescio" || p.id === "vigilia";
         }
         if (norm.includes("telemetr")) {
             return true;
@@ -2072,8 +2129,12 @@ function switchLabMode(mode) {
     labMode = mode;
     document.getElementById("lab-tab-motor").classList.toggle("active", mode === "motor");
     document.getElementById("lab-tab-ai").classList.toggle("active", mode === "ai");
+    const vTab = document.getElementById("lab-tab-vigilia");
+    if (vTab) vTab.classList.toggle("active", mode === "vigilia");
     document.getElementById("lab-panel-motor").hidden = mode !== "motor";
     document.getElementById("lab-panel-ai").hidden = mode !== "ai";
+    const vPanel = document.getElementById("lab-panel-vigilia");
+    if (vPanel) vPanel.hidden = mode !== "vigilia";
 }
 
 function updateMotorLab() {
@@ -2290,6 +2351,187 @@ function pushAiLog(text) {
     line.innerHTML = `<span class="mqtt-topic">[DUAL-AI]</span> ${text}`;
     stream.prepend(line);
     while (stream.children.length > 8) stream.removeChild(stream.lastChild);
+}
+
+/* Mode C: VIGILIA // UNS Interactive Flow Sandbox */
+const vigiliaAssets = {
+    cnc_01:      { port: 4841, gw: "line_01_gw", temp: 57.24, vib: 1.58, cycle: 2768, good: 100, bad: 6, oee: 86.2, z: 31.3 },
+    conveyor_01: { port: 4842, gw: "line_01_gw", temp: 37.09, vib: 0.90, cycle: 1123, good: 101, bad: 4, oee: 91.4, z: 19.8 },
+    press_01:    { port: 4840, gw: "line_01_gw", temp: 51.60, vib: 2.31, cycle: 3420, good: 63,  bad: 3, oee: 79.5, z: 34.7 },
+    robot_01:    { port: 4843, gw: "line_02_gw", temp: 52.60, vib: 2.29, cycle: 1940, good: 88,  bad: 2, oee: 88.9, z: 24.1 }
+};
+
+const vigiliaNodeOrder = ["opcua", "gateway", "spb", "ml"];
+let vigiliaAssetId = "cnc_01";
+let vigiliaEvent = "RUN";
+let vigiliaNode = "opcua";
+
+function initVigiliaLab() {
+    renderVigiliaLab();
+}
+
+function selectVigiliaAsset(assetId) {
+    if (!vigiliaAssets[assetId]) return;
+    vigiliaAssetId = assetId;
+    document.querySelectorAll(".v-asset-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-vasset") === assetId);
+    });
+    renderVigiliaLab();
+}
+
+function setVigiliaEvent(ev) {
+    vigiliaEvent = ev;
+    document.querySelectorAll(".v-ev-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-vevent") === ev);
+    });
+    renderVigiliaLab();
+}
+
+function inspectVigiliaNode(nodeId) {
+    if (!vigiliaNodeOrder.includes(nodeId)) return;
+    vigiliaNode = nodeId;
+    renderVigiliaLab();
+}
+
+function cycleVigiliaStep() {
+    const idx = (vigiliaNodeOrder.indexOf(vigiliaNode) + 1) % vigiliaNodeOrder.length;
+    vigiliaNode = vigiliaNodeOrder[idx];
+    renderVigiliaLab();
+}
+
+function copyVigiliaTopic() {
+    const el = document.getElementById("v-topic-display");
+    if (!el) return;
+    const text = el.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`Copiado: ${text}`));
+    }
+}
+
+function renderVigiliaLab() {
+    const asset = vigiliaAssets[vigiliaAssetId];
+    if (!asset) return;
+
+    const isOffline = vigiliaEvent === "DDEATH";
+    const isAnomaly = vigiliaEvent === "ANOMALY";
+    const isStop = vigiliaEvent === "MICROSTOP";
+
+    const temp = isOffline ? 0 : isAnomaly ? +(asset.temp + 24.6).toFixed(2) : isStop ? +(asset.temp - 4.1).toFixed(2) : asset.temp;
+    const vib = isOffline ? 0 : isAnomaly ? +(asset.vib + 4.8).toFixed(2) : isStop ? 0.12 : asset.vib;
+    const cycle = isOffline ? 0 : isAnomaly ? asset.cycle + 680 : isStop ? 0 : asset.cycle;
+    const oee = isOffline ? 0 : isAnomaly ? +(asset.oee - 21.4).toFixed(1) : isStop ? +(asset.oee - 32.8).toFixed(1) : asset.oee;
+    const zScore = isOffline ? 0 : isAnomaly ? 88.6 : isStop ? 54.2 : asset.z;
+    const cert = isOffline ? "DDEATH" : "DDATA";
+
+    const stage = document.getElementById("vigilia-flow-stage");
+    if (stage) stage.classList.toggle("is-offline", isOffline);
+
+    document.querySelectorAll(".v-node").forEach(n => {
+        const nid = n.getAttribute("data-vnode");
+        n.classList.toggle("active", nid === vigiliaNode);
+        n.classList.toggle("offline", isOffline && (nid === "spb" || nid === "opcua"));
+    });
+
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setText("v-node-asset", vigiliaAssetId);
+    setText("v-node-gw", asset.gw);
+    setText("v-node-cert", `${cert} • Protobuf`);
+    setText("v-node-oee", isOffline ? "OFFLINE" : `OEE ${oee}%`);
+    setText("v-node-zscore", isOffline ? "LWT Triggered" : `Z-Score: ${zScore} / 100`);
+
+    setText("v-kpi-oee", isOffline ? "0.0%" : `${oee}%`);
+    setText("v-kpi-tv", isOffline ? "— · —" : `${temp.toFixed(1)}°C · ${vib.toFixed(2)}`);
+    setText("v-kpi-z", isOffline ? "N/A" : `${zScore} / 100`);
+
+    const badge = document.getElementById("v-state-badge");
+    if (badge) {
+        badge.textContent = vigiliaEvent;
+        badge.className = "lab-status-badge " + (isOffline || isAnomaly ? "critical" : isStop ? "warning" : "nominal");
+    }
+
+    const opcEndpoint = `opc.tcp://127.0.0.1:${asset.port}/vigilia/${vigiliaAssetId}/`;
+    const spbTopic = `spBv1.0/viraldi_stamping/${cert}/${asset.gw}/${vigiliaAssetId}`;
+    const lwtTopic = `spBv1.0/viraldi_stamping/NDEATH/${asset.gw}`;
+    const tsUtc = new Date().toISOString();
+
+    let tag = "";
+    let topic = "";
+    let desc = "";
+    let frameTitle = "";
+    let frameSize = "";
+    let payload = {};
+
+    if (vigiliaNode === "opcua") {
+        tag = "NODE 01 // OPC UA SERVER";
+        topic = opcEndpoint;
+        desc = "Servidor IEC 62541 na rede OT expondo status, produção boa/refugo, temperatura, vibração e tempo de ciclo do ativo.";
+        frameTitle = "OUTBOUND IEC 62541 FRAME";
+        frameSize = `PORT :${asset.port}`;
+        payload = {
+            endpoint: opcEndpoint,
+            namespace: `urn:viraldi:stamping:${vigiliaAssetId}`,
+            browse_path: `Objects/Viraldi/Stamping/Line01/${vigiliaAssetId}`,
+            tags: { status: vigiliaEvent, good_parts: asset.good, bad_parts: asset.bad, temperature_c: temp, vibration_mm_s: vib, cycle_time_ms: cycle },
+            ts_utc: tsUtc
+        };
+    } else if (vigiliaNode === "gateway") {
+        tag = "NODE 02 // DIN-RAIL EDGE PLC";
+        topic = `bridge://ETH0_OT -> ETH1_IT (${asset.gw})`;
+        desc = "Convergência industrial: lê o nó OPC UA em ETH0, serializa em Protobuf Sparkplug B e publica em ETH1 com LWT armado.";
+        frameTitle = "EDGE BRIDGE CONTEXT";
+        frameSize = "ARM64 • QoS 0/1";
+        payload = {
+            edge_node_id: asset.gw,
+            bridge: "OT_NET (OPC UA) -> IT_NET (MQTT SpB)",
+            lwt_topic: lwtTopic,
+            acl_status: "LOCKED",
+            source_asset: vigiliaAssetId,
+            certificate: cert
+        };
+    } else if (vigiliaNode === "spb") {
+        tag = "NODE 03 // MQTT SPARKPLUG B v3.0";
+        topic = spbTopic;
+        desc = isOffline
+            ? "Queda detectada: o broker dispara o certificado DDEATH/NDEATH via Last Will & Testament para marcar o ativo como OFFLINE."
+            : "Frame binário Protobuf (~182 B no fio) publicado no Unified Namespace ISA-95 com métricas tipadas e timestamp UTC.";
+        frameTitle = "DECODED PROTOBUF FRAME";
+        frameSize = isOffline ? "LWT // ~64 B" : "~182 B WIRE";
+        payload = {
+            edge_node_id: asset.gw,
+            protocol: "MQTT Sparkplug B 3.0 (Binary Protobuf)",
+            topic: spbTopic,
+            lwt_topic: lwtTopic,
+            decoded_metrics: { status: vigiliaEvent, good_parts: asset.good, bad_parts: asset.bad, temperature_c: temp, vibration_mm_s: vib, cycle_time_ms: cycle },
+            ts_utc: tsUtc
+        };
+    } else {
+        tag = "NODE 04 // OEE & Z-SCORE ML";
+        topic = `uns://viraldi_stamping/analytics/${vigiliaAssetId}`;
+        desc = isAnomaly
+            ? "Desvio multivariado elevado detectado (Z-Score > 80): driver principal em temperatura e vibração RMS."
+            : isStop
+                ? "Perda classificada no Pareto de paradas como MICROSTOP, impactando Disponibilidade e OEE global."
+                : isOffline
+                    ? "Ativo offline: janela de análise pausada até recebimento do próximo certificado DBIRTH."
+                    : "Pipeline analítico consolidando OEE (Disponibilidade × Performance × Qualidade) e baseline Z-Score (N=220).";
+        frameTitle = "OEE & ANOMALY OUTPUT";
+        frameSize = isOffline ? "PAUSED" : "MODEL V1 • N=220";
+        payload = {
+            asset_id: vigiliaAssetId,
+            global_oee_pct: oee,
+            anomaly_score: zScore,
+            classification: isOffline ? "OFFLINE" : isAnomaly ? "CRITICAL" : isStop ? "WARNING" : "NORMAL",
+            top_driver: isAnomaly ? "temp_vib_ratio" : isStop ? "microstop_loss" : "cycle_dev_pct",
+            ts_utc: tsUtc
+        };
+    }
+
+    setText("v-inspector-tag", tag);
+    setText("v-topic-display", topic);
+    setText("v-node-desc", desc);
+    setText("v-frame-title", frameTitle);
+    setText("v-frame-size", frameSize);
+    setText("vigilia-json-box", JSON.stringify(payload, null, 2));
 }
 
 /* ================= COPY EMAIL & MODALS ================= */

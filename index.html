@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
 
-    <link rel="stylesheet" href="style.css?v=4.0">
+    <link rel="stylesheet" href="style.css?v=4.1">
 </head>
 <body class="dark-mode" data-accent="volt">
 
@@ -222,7 +222,7 @@
 
                         <div class="pass-stats">
                             <div class="pass-stat" onclick="scrollToSection('sec-projects')">
-                                <span class="stat-val" id="stat-projects">02</span>
+                                <span class="stat-val" id="stat-projects">03</span>
                                 <span class="stat-lbl" data-i18n="statProjects">Projetos</span>
                             </div>
                             <div class="pass-stat" onclick="scrollToSection('sec-awards')">
@@ -308,6 +308,16 @@
                             <span class="showcase-kicker">Telemetria &amp; Machine Learning</span>
                             <h3 class="showcase-title">PRAESCIO</h3>
                             <p class="showcase-desc">Jogo 2D top-down de survival horror industrial com telemetria comportamental em tempo real e Rede Neural (MLP).</p>
+                        </div>
+                    </article>
+                    <article class="showcase-card spotlight-card">
+                        <div class="showcase-cover">
+                            <img src="./assets/vigilia/miniature_p1.jpg" alt="VIGILIA // UNS" loading="lazy" decoding="async">
+                        </div>
+                        <div class="showcase-body">
+                            <span class="showcase-kicker">UNS • OPC UA • Sparkplug B</span>
+                            <h3 class="showcase-title">VIGILIA // UNS</h3>
+                            <p class="showcase-desc">Plataforma industrial de telemetria e convergência OT/IT com OPC UA, MQTT Sparkplug B (Protobuf), OEE, ML e Digital Twin.</p>
                         </div>
                     </article>
                 </div>
@@ -471,6 +481,9 @@
                         <button class="filter-pill" id="lab-tab-ai" onclick="switchLabMode('ai')">
                             <i class="fa-solid fa-brain"></i> <span data-i18n="labAiTab">Preditor Neural PRAESCIO</span>
                         </button>
+                        <button class="filter-pill" id="lab-tab-vigilia" onclick="switchLabMode('vigilia')">
+                            <i class="fa-solid fa-diagram-project"></i> <span data-i18n="labVigiliaTab">Fluxo UNS VIGILIA</span>
+                        </button>
                     </div>
                 </div>
 
@@ -584,6 +597,113 @@
                         <div class="ai-bars" id="ai-bars"></div>
 
                         <div class="mqtt-stream" id="ai-log-stream"></div>
+                    </div>
+                </div>
+
+                <!-- MODO C: FLUXO DE INFORMAÇÕES UNS VIGILIA (OPC UA -> GATEWAY -> SPARKPLUG B -> OEE & ML) -->
+                <div class="lab-console vigilia-lab-console spotlight-card" id="lab-panel-vigilia" hidden>
+                    <div class="vigilia-top-strip">
+                        <div class="vigilia-asset-bar" id="vigilia-asset-bar" role="group" aria-label="Selecionar ativo industrial">
+                            <button type="button" class="v-asset-btn active" data-vasset="cnc_01" onclick="selectVigiliaAsset('cnc_01')">
+                                <span class="v-dot"></span> cnc_01 <small>:4841</small>
+                            </button>
+                            <button type="button" class="v-asset-btn" data-vasset="conveyor_01" onclick="selectVigiliaAsset('conveyor_01')">
+                                <span class="v-dot"></span> conveyor_01 <small>:4842</small>
+                            </button>
+                            <button type="button" class="v-asset-btn" data-vasset="press_01" onclick="selectVigiliaAsset('press_01')">
+                                <span class="v-dot"></span> press_01 <small>:4840</small>
+                            </button>
+                            <button type="button" class="v-asset-btn" data-vasset="robot_01" onclick="selectVigiliaAsset('robot_01')">
+                                <span class="v-dot"></span> robot_01 <small>:4843</small>
+                            </button>
+                        </div>
+
+                        <div class="vigilia-event-bar">
+                            <button type="button" class="v-ev-btn active" data-vevent="RUN" onclick="setVigiliaEvent('RUN')">RUN</button>
+                            <button type="button" class="v-ev-btn" data-vevent="MICROSTOP" onclick="setVigiliaEvent('MICROSTOP')">MICROSTOP</button>
+                            <button type="button" class="v-ev-btn" data-vevent="ANOMALY" onclick="setVigiliaEvent('ANOMALY')">Z-SPIKE</button>
+                            <button type="button" class="v-ev-btn danger" data-vevent="DDEATH" onclick="setVigiliaEvent('DDEATH')">DDEATH</button>
+                        </div>
+                    </div>
+
+                    <div class="vigilia-flow-stage" id="vigilia-flow-stage">
+                        <button type="button" class="v-node active" data-vnode="opcua" onclick="inspectVigiliaNode('opcua')">
+                            <span class="v-node-step">01 // OT_NET</span>
+                            <i class="fa-solid fa-industry"></i>
+                            <strong id="v-node-asset">cnc_01</strong>
+                            <small>OPC UA • IEC 62541</small>
+                        </button>
+
+                        <div class="v-link" aria-hidden="true"><span class="v-pulse"></span></div>
+
+                        <button type="button" class="v-node" data-vnode="gateway" onclick="inspectVigiliaNode('gateway')">
+                            <span class="v-node-step">02 // EDGE PLC</span>
+                            <i class="fa-solid fa-server"></i>
+                            <strong id="v-node-gw">line_01_gw</strong>
+                            <small>ETH0 OT → ETH1 IT</small>
+                        </button>
+
+                        <div class="v-link" aria-hidden="true"><span class="v-pulse"></span></div>
+
+                        <button type="button" class="v-node" data-vnode="spb" onclick="inspectVigiliaNode('spb')">
+                            <span class="v-node-step">03 // IT_NET</span>
+                            <i class="fa-solid fa-network-wired"></i>
+                            <strong>Sparkplug B</strong>
+                            <small id="v-node-cert">DDATA • Protobuf</small>
+                        </button>
+
+                        <div class="v-link" aria-hidden="true"><span class="v-pulse"></span></div>
+
+                        <button type="button" class="v-node" data-vnode="ml" onclick="inspectVigiliaNode('ml')">
+                            <span class="v-node-step">04 // UNS &amp; ML</span>
+                            <i class="fa-solid fa-chart-line"></i>
+                            <strong id="v-node-oee">OEE 86.2%</strong>
+                            <small id="v-node-zscore">Z-Score: 28.4 / 100</small>
+                        </button>
+                    </div>
+
+                    <div class="vigilia-bottom-grid">
+                        <div class="vigilia-detail-card">
+                            <div class="lab-control-head">
+                                <span class="mono-tag" id="v-inspector-tag">NODE 01 // OPC UA SERVER</span>
+                                <span class="lab-status-badge nominal" id="v-state-badge">RUN</span>
+                            </div>
+                            <div class="v-topic-row">
+                                <code id="v-topic-display">opc.tcp://127.0.0.1:4841/vigilia/cnc_01/</code>
+                                <button type="button" class="v-copy-btn" onclick="copyVigiliaTopic()">COPY</button>
+                            </div>
+                            <p class="lab-hint" id="v-node-desc"></p>
+                            <div class="v-kpi-strip">
+                                <div class="v-kpi">
+                                    <span>GLOBAL OEE</span>
+                                    <strong id="v-kpi-oee">86.2%</strong>
+                                </div>
+                                <div class="v-kpi">
+                                    <span>TEMP / VIB</span>
+                                    <strong id="v-kpi-tv">57.2°C · 1.58</strong>
+                                </div>
+                                <div class="v-kpi">
+                                    <span>Z-SCORE ML</span>
+                                    <strong id="v-kpi-z">28.4 / 100</strong>
+                                </div>
+                            </div>
+                            <div class="lab-btn-row">
+                                <button type="button" class="lab-toggle-btn" onclick="cycleVigiliaStep()">
+                                    <i class="fa-solid fa-forward-step"></i> <span data-i18n="labVigiliaNext">Avançar Pacote</span>
+                                </button>
+                                <button type="button" class="lab-toggle-btn" onclick="openProject('vigilia')">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="labSeeProject">Ver Projeto</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lab-monitor vigilia-monitor">
+                            <div class="lab-control-head">
+                                <span class="mono-tag" id="v-frame-title">OUTBOUND IEC 62541 FRAME</span>
+                                <span class="mono-tag accent-txt" id="v-frame-size">~182 B WIRE</span>
+                            </div>
+                            <pre class="vigilia-json" id="vigilia-json-box"></pre>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -890,6 +1010,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=4.0"></script>
+    <script src="script.js?v=4.1"></script>
 </body>
 </html>

@@ -22,6 +22,7 @@ Este repositório hospeda meu portfólio pessoal, projetado como uma interface c
 - **Laboratório de Telemetria Ao Vivo (Sandbox)**:
   - *Simulador Motor MQTT*: Controle ao vivo de RPM, carga mecânica e resfriamento com osciloscópio em tempo real e stream de pacotes JSON MQTT.
   - *Preditor Neural PRAESCIO*: Simulação interativa de pesos de Rede Neural (MLP) reagindo aos hábitos do jogador.
+  - *Fluxo UNS VIGILIA*: Pipeline interativo `OPC UA → Edge Gateway → MQTT Sparkplug B (Protobuf) → OEE & ML` com seleção de ativos (`cnc_01`, `conveyor_01`, `press_01`, `robot_01`), simulação de eventos (`RUN`, `MICROSTOP`, `Z-SPIKE`, `DDEATH`) e inspeção de payloads em tempo real.
 - **Personalização Completa**: Tema Escuro (Carbon) / Claro (Editorial), **4 frequências de cor de destaque** (*Volt*, *Cyan*, *Amber*, *Blue*) e suporte nativo a **4 idiomas** (`PT-BR`, `EN`, `ES`, `DE`) persistidos via `localStorage`.
 
 ---
@@ -32,6 +33,7 @@ Este repositório hospeda meu portfólio pessoal, projetado como uma interface c
 | :--- | :--- | :--- | :--- |
 | **Monitoramento de Motor** | IoT & Integração Industrial | `ESP32` `C++` `Java` `MQTT` `HiveMQ` | ✅ Completo |
 | **PRAESCIO** | Telemetria & Machine Learning | `Python` `Pygame` `MLP Neural Net` | 🛠️ Em Desenvolvimento |
+| **VIGILIA // UNS** | Convergência OT/IT & UNS | `OPC UA` `Sparkplug B` `Protobuf` `OEE & ML` `Digital Twin` | ✅ Completo |
 
 ---
 
@@ -43,7 +45,8 @@ Portifolio/
 │   ├── awards/                # Certificados e mídias de premiações (Grand Prix SENAI)
 │   ├── logo/                  # Identidade visual e favicon
 │   ├── engine_monitoring/     # Miniaturas e documentação PDF do projeto IoT
-│   └── praescio/              # Capturas de tela do projeto PRAESCIO
+│   ├── praescio/              # Capturas de tela do projeto PRAESCIO
+│   └── vigilia/               # Capturas de tela do projeto VIGILIA // UNS
 ├── locales/                   # Arquivos de referência de localização (PT, EN, ES, DE)
 ├── index.html                 # Estrutura semântica, seções interativas e modais
 ├── style.css                  # Tokens de tema/cores, layout responsivo e animações GPU
