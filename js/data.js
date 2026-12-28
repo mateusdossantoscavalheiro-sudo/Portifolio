@@ -11,6 +11,7 @@ const projectsData = [
         docs: {
             default: "./assets/engine_monitoring/Engine_Monitoring_Project.pdf"
         },
+        cover: "./assets/engine_monitoring/cover.jpg",
         images: [
             "./assets/engine_monitoring/miniature_p1.png",
             "./assets/engine_monitoring/miniature_p2.png",
@@ -56,6 +57,7 @@ const projectsData = [
         docs: {
             default: ""
         },
+        cover: "./assets/praescio/cover.jpg",
         images: [
             "./assets/praescio/miniature_p1.jpg",
             "./assets/praescio/miniature_p2.jpg",
@@ -100,6 +102,7 @@ const projectsData = [
         docs: {
             default: ""
         },
+        cover: "./assets/vigilia/cover.jpg",
         images: [
             "./assets/vigilia/miniature_p1.jpg",
             "./assets/vigilia/miniature_p2.png",
@@ -144,6 +147,7 @@ const projectsData = [
         docs: {
             default: ""
         },
+        cover: "./assets/praxis/cover.jpg",
         images: [
             "./assets/praxis/miniature_p1.jpg",
             "./assets/praxis/miniature_p2.png",
@@ -188,6 +192,7 @@ const projectsData = [
         docs: {
             default: ""
         },
+        cover: "./assets/aether/cover.jpg",
         images: [
             "./assets/aether/miniature_p1.png",
             "./assets/aether/miniature_p2.png",

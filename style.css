@@ -1365,7 +1365,7 @@ body:not(.dark-mode) .pass-logo {
 .showcase-cover {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9.5;
+    aspect-ratio: 16 / 9;
     background: #050608;
     overflow: hidden;
     cursor: pointer;
@@ -3738,7 +3738,7 @@ input[type="range"] {
 .project-card-cover {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     background: #06070a;
     overflow: hidden;
 }
@@ -3843,7 +3843,7 @@ input[type="range"] {
 
 .miniature-display {
     width: 100%;
-    height: 250px;
+    aspect-ratio: 16 / 9;
     background: #050608;
     border-radius: 18px;
     overflow: hidden;
