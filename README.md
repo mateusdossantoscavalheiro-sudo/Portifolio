@@ -54,9 +54,22 @@ Portifolio/
 │   ├── praxis/                # Capturas de tela do projeto PRAXIS // MES 3D
 │   └── aether/                # Capturas de tela do projeto AETHER // CMMS
 ├── locales/                   # Arquivos de referência de localização (PT, EN, ES, DE)
+├── js/                        # Arquitetura modular em JavaScript puro
+│   ├── data.js                # Projetos, premiações, certificados e habilidades
+│   ├── i18n.js                # Traduções (PT, EN, ES, DE)
+│   ├── state.js               # Estado global compartilhado e cache de tema
+│   ├── audio.js               # SoundEngine Web Audio API (SFX + Ambient Sci-Fi)
+│   ├── ui.js                  # Tema, 8 cores, HUD, spotlight, reveals e pesquisa
+│   ├── projects.js            # Vitrine, carrossel (capa + 5), lightbox e Skills Radar
+│   ├── awards.js              # Palco Grand Prix SENAI & certificados
+│   ├── lab-motor.js           # Sandbox: Motor MQTT + Osciloscópio
+│   ├── lab-praescio.js        # Sandbox: Preditor Neural PRAESCIO
+│   ├── lab-vigilia.js         # Sandbox: Fluxo UNS VIGILIA
+│   ├── lab-praxis.js          # Sandbox: MES & Célula Robótica PRAXIS
+│   ├── lab-aether.js          # Sandbox: CMMS & FMEA AETHER (integrado ao VIGILIA)
+│   └── main.js                # Boot rápido, modais, switchLabMode e listeners globais
 ├── index.html                 # Estrutura semântica, seções interativas e modais
 ├── style.css                  # Tokens de tema/cores, layout responsivo e animações GPU
-├── script.js                  # Estado, i18n, renderização, canvas radar e simuladores
 └── LICENSE                    # Licença do projeto
 ```
 
@@ -73,7 +86,7 @@ Nenhuma instalação ou servidor de build é necessário:
 2. Abra o arquivo `index.html` diretamente no seu navegador (Firefox, Chrome, Edge) ou utilize a extensão **Live Server** no VS Code.
 
 ### Como Adicionar um Novo Projeto
-Basta adicionar um novo objeto ao array `projectsData` em `script.js` contendo `id`, `category` (`"iot"` ou `"ai"`), `date`, `statusKey`, `tags`, `images` e os blocos de idioma (`pt`, `en`, `es`, `de`). A vitrine, os filtros, o Command Palette e o rastreador de habilidades serão atualizados automaticamente.
+Basta adicionar um novo objeto ao array `projectsData` em `js/data.js` contendo `id`, `category` (`"iot"` ou `"ai"`), `date`, `statusKey`, `tags`, `cover` (opcional), `images` e os blocos de idioma (`pt`, `en`, `es`, `de`). A vitrine, os filtros, o carrossel e o rastreador de habilidades serão atualizados automaticamente.
 
 ---
 

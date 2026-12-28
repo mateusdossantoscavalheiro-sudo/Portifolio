@@ -1,0 +1,198 @@
+/* ================= STATE & FAST BOOT ================= */
+function saveState() {
+    try {
+        localStorage.setItem("portfolio_lang", currentLang);
+        localStorage.setItem("portfolio_theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
+        localStorage.setItem("portfolio_accent", currentAccent);
+    } catch (e) {}
+}
+
+function dismissPreloader() {
+    const pre = document.getElementById("preloader");
+    if (pre && pre.parentNode) {
+        pre.parentNode.removeChild(pre);
+    }
+}
+
+function loadState() {
+    if (bootCompleted) return;
+    bootCompleted = true;
+
+    prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    canHoverSpotlight = window.matchMedia ? window.matchMedia("(hover: hover)").matches : true;
+
+    let savedLang = null;
+    let savedTheme = null;
+    let savedAccent = null;
+    try {
+        savedLang = localStorage.getItem("portfolio_lang");
+        savedTheme = localStorage.getItem("portfolio_theme");
+        savedAccent = localStorage.getItem("portfolio_accent");
+    } catch (e) {}
+
+    if (savedLang && uiStrings[savedLang]) currentLang = savedLang;
+    if (savedAccent && accentsOrder.includes(savedAccent)) currentAccent = savedAccent;
+
+    const themeIcon = document.getElementById("theme-icon");
+    if (savedTheme === "light") {
+        document.body.classList.remove("dark-mode");
+        if (themeIcon) themeIcon.className = "fa-solid fa-moon";
+    } else {
+        document.body.classList.add("dark-mode");
+        if (themeIcon) themeIcon.className = "fa-solid fa-sun";
+    }
+
+    setAccent(currentAccent, false);
+    updateLanguageIndicators();
+    updateUI(false);
+    renderProjectsShowcase();
+    renderProjectsGallery();
+    renderAwardsSection();
+    renderSkillsModal();
+
+    updateViewportMetrics();
+    initHudClock();
+    initUnifiedEvents();
+    initScrollRevealsAndKinetic();
+    initHeroCanvas();
+    initMotorLab();
+    initAiLab();
+    initVigiliaLab();
+    initPraxisLab();
+    initAetherLab();
+    syncAudioButton();
+    startWelcomeAutoCycle();
+
+    // Safety removal of entrance curtain right after <=0.68s CSS animation finishes
+    setTimeout(dismissPreloader, prefersReducedMotion ? 50 : 700);
+}
+
+function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    playSfx("nav");
+    const y = el.getBoundingClientRect().top + window.scrollY - 70;
+    window.scrollTo({ top: Math.max(0, y), behavior: prefersReducedMotion ? "auto" : "smooth" });
+}
+
+function showToast(msg) {
+    const t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._hideTimer);
+    t._hideTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+
+function switchLabMode(mode) {
+    labMode = mode;
+    document.getElementById("lab-tab-motor").classList.toggle("active", mode === "motor");
+    document.getElementById("lab-tab-ai").classList.toggle("active", mode === "ai");
+    const vTab = document.getElementById("lab-tab-vigilia");
+    if (vTab) vTab.classList.toggle("active", mode === "vigilia");
+    const pTab = document.getElementById("lab-tab-praxis");
+    if (pTab) pTab.classList.toggle("active", mode === "praxis");
+    const aTab = document.getElementById("lab-tab-aether");
+    if (aTab) aTab.classList.toggle("active", mode === "aether");
+    document.getElementById("lab-panel-motor").hidden = mode !== "motor";
+    document.getElementById("lab-panel-ai").hidden = mode !== "ai";
+    const vPanel = document.getElementById("lab-panel-vigilia");
+    if (vPanel) vPanel.hidden = mode !== "vigilia";
+    const pPanel = document.getElementById("lab-panel-praxis");
+    if (pPanel) pPanel.hidden = mode !== "praxis";
+    const aPanel = document.getElementById("lab-panel-aether");
+    if (aPanel) aPanel.hidden = mode !== "aether";
+    if (mode === "praxis") drawPraxisCellFrame();
+    if (mode === "aether") renderAetherLab();
+    playSfx("filter");
+}
+
+
+/* ================= COPY EMAIL & MODALS ================= */
+function copyEmail() {
+    const email = "mateusdossantoscavalheiro@gmail.com";
+    const ui = uiStrings[currentLang];
+    playSfx("copy");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => showToast(ui.emailCopied));
+    } else {
+        const ta = document.createElement("textarea");
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(ui.emailCopied);
+    }
+}
+
+function openModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) modal.style.display = "flex";
+}
+
+function closeAllModals(silent = false) {
+    clearInterval(carouselInterval);
+    let anyOpen = false;
+    document.querySelectorAll(".modal-overlay").forEach(m => {
+        if (m.style.display === "flex") anyOpen = true;
+        m.style.display = "none";
+    });
+    if (!silent && anyOpen) playSfx("closeModal");
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadState);
+} else {
+    loadState();
+}
+
+window.addEventListener("click", e => {
+    if (!e.target.closest("#color-picker-wrap")) {
+        closeColorFan();
+    }
+    if (!e.target.closest("#quick-fab")) {
+        closeQuickFab();
+    }
+    if (!e.target.closest("#hero-search-capsule")) {
+        closeHeroSuggestions();
+    }
+    if (e.target.id === "lightbox-modal") {
+        closeLightbox();
+        return;
+    }
+    if (e.target.classList.contains("modal-overlay")) {
+        closeAllModals();
+    }
+});
+
+window.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        scrollToSection("hero");
+        const heroInput = document.getElementById("hero-cmd-input");
+        if (heroInput) {
+            heroInput.focus();
+            openHeroSuggestions();
+        }
+        return;
+    }
+    if (e.key === "Escape") {
+        closeColorFan();
+        closeQuickFab();
+        closeHeroSuggestions();
+        const lb = document.getElementById("lightbox-modal");
+        if (lb && lb.style.display === "flex") {
+            closeLightbox();
+        } else {
+            closeAllModals();
+        }
+    }
+    const prjModal = document.getElementById("project-modal");
+    if (prjModal && prjModal.style.display === "flex") {
+        if (e.key === "ArrowRight") stepCarousel(1);
+        if (e.key === "ArrowLeft") stepCarousel(-1);
+    }
+});
+

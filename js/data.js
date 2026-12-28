@@ -1,0 +1,425 @@
+const projectsData = [
+    {
+        id: "engine_monitoring",
+        category: "iot",
+        date: "Fev. 2026",
+        statusKey: "statusComplete",
+        icon: "fa-microchip",
+        tags: ["ESP32", "C++", "Java", "MQTT", "HiveMQ", "IIoT", "Telemetria"],
+        github: "https://github.com/mateusscavalheiro-afk/PROVA2_MONITORAMENTO_DE_MOTOR",
+        demo: "https://wokwi.com/projects/456836244021857281",
+        docs: {
+            default: "./assets/engine_monitoring/Engine_Monitoring_Project.pdf"
+        },
+        images: [
+            "./assets/engine_monitoring/miniature_p1.png",
+            "./assets/engine_monitoring/miniature_p2.png",
+            "./assets/engine_monitoring/miniature_p3.png",
+            "./assets/engine_monitoring/miniature_p4.png",
+            "./assets/engine_monitoring/miniature_p5.png"
+        ],
+        pt: {
+            title: "Monitoramento de Motor",
+            subtitle: "IoT & Integração Industrial",
+            platform: "VSCode (C++) & IntelliJ (Java)",
+            desc: "Desenvolvimento de um cibersistema para monitoramento de motor industrial, integrando hardware (ESP32) e software (Java) através do protocolo MQTT para recolha de telemetria em tempo real."
+        },
+        en: {
+            title: "Engine Monitoring",
+            subtitle: "IoT & Industrial Integration",
+            platform: "VSCode (C++) & IntelliJ (Java)",
+            desc: "Development of a cyber-physical system for industrial motor monitoring, integrating hardware (ESP32) and software (Java) via MQTT protocol for real-time telemetry."
+        },
+        es: {
+            title: "Monitoreo de Motor",
+            subtitle: "IoT e Integración Industrial",
+            platform: "VSCode (C++) & IntelliJ (Java)",
+            desc: "Desarrollo de un cibersistema para el monitoreo de un motor industrial, integrando hardware (ESP32) y software (Java) mediante protocolo MQTT para la recolección de telemetría en tiempo real."
+        },
+        de: {
+            title: "Motorüberwachung",
+            subtitle: "IoT & Industrielle Integration",
+            platform: "VSCode (C++) & IntelliJ (Java)",
+            desc: "Entwicklung eines cyber-physischen Systems zur industriellen Motorüberwachung. Integration von Hardware (ESP32) und Software (Java) über das MQTT-Protokoll zur Erfassung von Telemetriedaten in Echtzeit."
+        }
+    },
+    {
+        id: "praescio",
+        category: "ai",
+        date: "Set. 2026",
+        statusKey: "statusIncomplete",
+        icon: "fa-brain",
+        tags: ["Python", "Pygame", "Machine Learning", "Rede Neural (MLP)", "Telemetria"],
+        github: "https://github.com/mateusdossantoscavalheiro-sudo/PRAESCIO.git",
+        demo: "",
+        install: "https://github.com/mateusdossantoscavalheiro-sudo/PRAESCIO/releases",
+        docs: {
+            default: ""
+        },
+        images: [
+            "./assets/praescio/miniature_p1.jpg",
+            "./assets/praescio/miniature_p2.jpg",
+            "./assets/praescio/miniature_p3.jpg",
+            "./assets/praescio/miniature_p4.jpg",
+            "./assets/praescio/miniature_p5.jpg"
+        ],
+        pt: {
+            title: "PRAESCIO",
+            subtitle: "Telemetria & Machine Learning",
+            platform: "VSCode (Python & Pygame)",
+            desc: "Desenvolvimento de um jogo 2D top-down de survival horror industrial, integrando telemetria comportamental em tempo real e Machine Learning para antecipar rotas e hábitos do jogador."
+        },
+        en: {
+            title: "PRAESCIO",
+            subtitle: "Telemetry & Machine Learning",
+            platform: "VSCode (Python & Pygame)",
+            desc: "Development of a 2D top-down industrial survival horror game, integrating real-time behavioral telemetry and Machine Learning to anticipate player routes and habits."
+        },
+        es: {
+            title: "PRAESCIO",
+            subtitle: "Telemetría y Machine Learning",
+            platform: "VSCode (Python & Pygame)",
+            desc: "Desarrollo de un juego 2D top-down de survival horror industrial, integrando telemetría conductual en tiempo real y Machine Learning para anticipar rutas y hábitos del jugador."
+        },
+        de: {
+            title: "PRAESCIO",
+            subtitle: "Telemetrie & Machine Learning",
+            platform: "VSCode (Python & Pygame)",
+            desc: "Entwicklung eines 2D-Top-Down-Survival-Horror-Spiels im Industriesetting mit Echtzeit-Verhaltenstelemetrie und Machine Learning zur Vorhersage von Spielerwegen und -gewohnheiten."
+        }
+    },
+    {
+        id: "vigilia",
+        category: "iot",
+        date: "Dez. 2026",
+        statusKey: "statusComplete",
+        icon: "fa-network-wired",
+        tags: ["UNS", "OPC UA", "Sparkplug B", "Protobuf", "ISA-95", "OEE & ML", "Digital Twin"],
+        github: "https://github.com/mateusdossantoscavalheiro-sudo/VIGILIA",
+        demo: "",
+        docs: {
+            default: ""
+        },
+        images: [
+            "./assets/vigilia/miniature_p1.jpg",
+            "./assets/vigilia/miniature_p2.png",
+            "./assets/vigilia/miniature_p3.jpg",
+            "./assets/vigilia/miniature_p4.jpg",
+            "./assets/vigilia/miniature_p5.png"
+        ],
+        pt: {
+            title: "VIGILIA // UNS",
+            subtitle: "Unified Namespace • OPC UA • Sparkplug B",
+            platform: "ISA-95 • Edge Gateway • OPC UA & MQTT SpB",
+            desc: "Plataforma industrial de convergência OT/IT baseada em Unified Namespace (viraldi_stamping). Integra servidores OPC UA (IEC 62541), gateway Edge DIN-Rail com Sparkplug B v3.0 (Protobuf/LWT), análise de OEE, detecção de anomalias via Z-Score multivariado, Digital Twin e controle de acesso autenticado."
+        },
+        en: {
+            title: "VIGILIA // UNS",
+            subtitle: "Unified Namespace • OPC UA • Sparkplug B",
+            platform: "ISA-95 • Edge Gateway • OPC UA & MQTT SpB",
+            desc: "Industrial OT/IT convergence platform built around a Unified Namespace (viraldi_stamping). Bridges OPC UA servers (IEC 62541) through a DIN-Rail Edge Gateway publishing MQTT Sparkplug B v3.0 (Protobuf/LWT), featuring live OEE & Pareto losses, multivariate Z-Score ML anomaly detection, Digital Twin, and role-based auth."
+        },
+        es: {
+            title: "VIGILIA // UNS",
+            subtitle: "Unified Namespace • OPC UA • Sparkplug B",
+            platform: "ISA-95 • Edge Gateway • OPC UA & MQTT SpB",
+            desc: "Plataforma industrial de convergencia OT/IT basada en Unified Namespace (viraldi_stamping). Conecta servidores OPC UA (IEC 62541) mediante Edge Gateway DIN-Rail con Sparkplug B v3.0 (Protobuf/LWT), OEE en tiempo real, detección de anomalías Z-Score, Digital Twin y autenticación."
+        },
+        de: {
+            title: "VIGILIA // UNS",
+            subtitle: "Unified Namespace • OPC UA • Sparkplug B",
+            platform: "ISA-95 • Edge Gateway • OPC UA & MQTT SpB",
+            desc: "Industrielle OT/IT-Konvergenzplattform auf Basis eines Unified Namespace (viraldi_stamping). Verbindet OPC-UA-Server (IEC 62541) über ein DIN-Rail-Edge-Gateway mit Sparkplug B v3.0 (Protobuf/LWT), Live-OEE, multivariater Z-Score-Anomalieerkennung, Digital Twin und Authentifizierung."
+        }
+    },
+    {
+        id: "praxis",
+        category: "iot",
+        date: "Dez. 2026",
+        statusKey: "statusComplete",
+        icon: "fa-robot",
+        tags: ["MES Level 3", "C# / .NET 8", "Three.js / WebGL", "OpenCV", "FastAPI", "SQLite", "PackML", "Sparkplug B"],
+        github: "https://github.com/mateusdossantoscavalheiro-sudo/PRAXIS",
+        demo: "",
+        docs: {
+            default: ""
+        },
+        images: [
+            "./assets/praxis/miniature_p1.jpg",
+            "./assets/praxis/miniature_p2.png",
+            "./assets/praxis/miniature_p3.jpg",
+            "./assets/praxis/miniature_p4.jpg",
+            "./assets/praxis/miniature_p5.jpg"
+        ],
+        pt: {
+            title: "PRAXIS // MES 3D",
+            subtitle: "MES Level 3 • Digital Twin 3D • OpenCV",
+            platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
+            desc: "Contraparte de execução do VIGILIA (Viraldi Estamparia): um MES em malha fechada (ISA-95 / IEC 62443) que transforma ordens de produção em manufatura simulada. Integra OT Engine em C# a 20 Hz, supervisão PackML sobre os mesmos ativos industriais (cnc_01, conveyor_01, press_01, robot_01), Gêmeo Digital 3D sob demanda em Three.js (6-DOF IK) e inspeção óptica real via OpenCV CPU."
+        },
+        en: {
+            title: "PRAXIS // MES 3D",
+            subtitle: "MES Level 3 • 3D Digital Twin • OpenCV",
+            platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
+            desc: "Execution counterpart to VIGILIA (Viraldi Estamparia): a closed-loop MES (ISA-95 / IEC 62443) that turns production orders into simulated manufacturing. Integrates a 20 Hz C# OT Engine, PackML supervision over the same industrial assets (cnc_01, conveyor_01, press_01, robot_01), an on-demand Three.js 3D Digital Twin (6-DOF IK), and real OpenCV CPU optical inspection."
+        },
+        es: {
+            title: "PRAXIS // MES 3D",
+            subtitle: "MES Level 3 • Gemelo Digital 3D • OpenCV",
+            platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
+            desc: "Contraparte de ejecución de VIGILIA (Viraldi Estamparia): un MES en lazo cerrado (ISA-95 / IEC 62443) que convierte órdenes de producción en manufactura simulada. Integra motor OT en C# a 20 Hz, supervisión PackML sobre los mismos activos (cnc_01, conveyor_01, press_01, robot_01), Gemelo Digital 3D en Three.js (6-DOF IK) e inspección óptica real con OpenCV CPU."
+        },
+        de: {
+            title: "PRAXIS // MES 3D",
+            subtitle: "MES Level 3 • 3D Digital Twin • OpenCV",
+            platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
+            desc: "Ausführungs-Gegenstück zu VIGILIA (Viraldi Estamparia): ein geschlossenes MES (ISA-95 / IEC 62443), das Fertigungsaufträge in simulierte Produktion umwandelt. Mit 20-Hz-C#-OT-Engine, PackML-Steuerung derselben Anlagen (cnc_01, conveyor_01, press_01, robot_01), On-Demand-3D-Digital-Twin in Three.js (6-DOF IK) und echter OpenCV-CPU-Inspektion."
+        }
+    },
+    {
+        id: "aether",
+        category: "iot",
+        date: "Dez. 2026",
+        statusKey: "statusComplete",
+        icon: "fa-screwdriver-wrench",
+        tags: ["CMMS", "FMEA / RPN", "MTBF / MTTR", "FastAPI", "SQLite WAL", "Sparkplug B", "Argon2id", "Docker"],
+        github: "https://github.com/mateusdossantoscavalheiro-sudo/AETHER",
+        demo: "",
+        docs: {
+            default: ""
+        },
+        images: [
+            "./assets/aether/miniature_p1.png",
+            "./assets/aether/miniature_p2.png",
+            "./assets/aether/miniature_p3.png",
+            "./assets/aether/miniature_p4.png",
+            "./assets/aether/miniature_p5.png"
+        ],
+        pt: {
+            title: "AETHER // CMMS",
+            subtitle: "CMMS • FMEA Engine • Confiabilidade",
+            platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
+            desc: "Camada de manutenção e confiabilidade do ecossistema Viraldi Estamparia. Escuta anomalias de ML (score ≥ 80), falhas DDATA e quedas DDEATH do VIGILIA via Sparkplug B, abrindo Ordens de Manutenção (MWOs) priorizadas com diagnóstico FMEA/RPN, checklist técnico, controle de estoque crítico e KPIs MTBF, MTTR e Disponibilidade Inerente (Ai)."
+        },
+        en: {
+            title: "AETHER // CMMS",
+            subtitle: "CMMS • FMEA Engine • Reliability",
+            platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
+            desc: "Maintenance and reliability layer for the Viraldi Estamparia ecosystem. Listens to VIGILIA ML anomalies (score ≥ 80), DDATA faults, and DDEATH disconnects over Sparkplug B to auto-open prioritized Maintenance Work Orders (MWOs) with FMEA/RPN diagnostics, technician checklists, spare parts tracking, and live MTBF/MTTR/Ai KPIs."
+        },
+        es: {
+            title: "AETHER // CMMS",
+            subtitle: "CMMS • Motor FMEA • Confiabilidad",
+            platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
+            desc: "Capa de mantenimiento y confiabilidad del ecosistema Viraldi Estamparia. Escucha anomalías ML (score ≥ 80), fallas DDATA y desconexiones DDEATH de VIGILIA vía Sparkplug B, abriendo órdenes de mantenimiento (MWOs) priorizadas con diagnóstico FMEA/RPN, checklist técnico, inventario crítico e indicadores MTBF/MTTR/Ai."
+        },
+        de: {
+            title: "AETHER // CMMS",
+            subtitle: "CMMS • FMEA-Engine • Zuverlässigkeit",
+            platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
+            desc: "Instandhaltungs- und Zuverlässigkeitsschicht für das Viraldi-Estamparia-Ökosystem. Verarbeitet ML-Anomalien (Score ≥ 80), DDATA-Fehler und DDEATH-Abbrüche von VIGILIA über Sparkplug B, öffnet priorisierte Instandhaltungsaufträge (MWOs) mit FMEA/RPN-Diagnose, Checklisten, Ersatzteillager und MTBF/MTTR/Ai-Kennzahlen."
+        }
+    }
+];
+
+const awardsData = [
+    {
+        id: "grand_prix_senai_2026",
+        year: "2026",
+        image: "./assets/awards/grand_prix_senai_2026.jpg",
+        palette: {
+            primary: "#E0533C",
+            secondary: "#394A6D",
+            dark: "#1E283D",
+            cream: "#F2EFE9",
+            cream2: "#E5E0D5"
+        },
+        verticalWord: "CERTIFICADO",
+        partners: ["SENAI", "PETROBRAS", "LHOIST", "SCHNEIDER ELECTRIC", "IVECO GROUP", "VALE"],
+        pt: {
+            pillLabel: "1º Lugar • Grand Prix SENAI",
+            programTag: "SAGA SENAI DE INOVAÇÃO // NACIONAL",
+            rankRibbon: "1º LUGAR NO DESAFIO",
+            titleMain: "GRAND PRIX SENAI",
+            titleAccent: "DE INOVAÇÃO",
+            themeValue: "Robótica Colaborativa e Automação de Processos",
+            desc: "Conquista do 1º lugar no desafio do Grand Prix SENAI de Inovação, desenvolvendo soluções aplicadas em robótica colaborativa e automação industrial sob desafios reais propostos por grandes indústrias.",
+            dateChallenge: "13–14 Abr. 2026",
+            locationIssued: "Brasília • 25 Mai. 2026",
+            signer: "Chancela: Diretoria Geral SENAI"
+        },
+        en: {
+            pillLabel: "1st Place • Grand Prix SENAI",
+            programTag: "SAGA SENAI OF INNOVATION // NATIONAL",
+            rankRibbon: "1ST PLACE WINNER",
+            titleMain: "SENAI GRAND PRIX",
+            titleAccent: "OF INNOVATION",
+            themeValue: "Collaborative Robotics & Process Automation",
+            desc: "1st place winner in the SENAI Innovation Grand Prix challenge, engineering applied solutions in collaborative robotics and industrial process automation backed by major industry partners.",
+            dateChallenge: "Apr 13–14, 2026",
+            locationIssued: "Brasília • May 25, 2026",
+            signer: "Endorsed: SENAI General Directorate"
+        },
+        es: {
+            pillLabel: "1º Lugar • Grand Prix SENAI",
+            programTag: "SAGA SENAI DE INNOVACIÓN // NACIONAL",
+            rankRibbon: "1º LUGAR EN EL DESAFÍO",
+            titleMain: "GRAND PRIX SENAI",
+            titleAccent: "DE INNOVACIÓN",
+            themeValue: "Robótica Colaborativa y Automatización de Procesos",
+            desc: "Ganador del 1º lugar en el desafío Grand Prix SENAI de Innovación, desarrollando soluciones en robótica colaborativa y automatización industrial junto a grandes empresas del sector.",
+            dateChallenge: "13–14 Abr. 2026",
+            locationIssued: "Brasilia • 25 May. 2026",
+            signer: "Aval: Dirección General SENAI"
+        },
+        de: {
+            pillLabel: "1. Platz • Grand Prix SENAI",
+            programTag: "SAGA SENAI INNOVATION // NATIONAL",
+            rankRibbon: "1. PLATZ IM WETTBEWERB",
+            titleMain: "GRAND PRIX SENAI",
+            titleAccent: "FÜR INNOVATION",
+            themeValue: "Kollaborative Robotik & Prozessautomatisierung",
+            desc: "1. Platz beim Grand Prix SENAI für Innovation mit praxisnahen Lösungen für kollaborative Robotik und industrielle Prozessautomatisierung in Zusammenarbeit mit führenden Industrieunternehmen.",
+            dateChallenge: "13.–14. Apr. 2026",
+            locationIssued: "Brasília • 25. Mai 2026",
+            signer: "Direktion SENAI National"
+        }
+    }
+];
+
+const certificatesData = [
+    {
+        id: "cert_gp_senai_2026",
+        issuer: "SENAI NACIONAL",
+        date: "Mai. 2026",
+        icon: "fa-trophy",
+        badgeBg: "rgba(224, 83, 60, 0.16)",
+        badgeColor: "#E0533C",
+        image: "./assets/awards/grand_prix_senai_2026.jpg",
+        url: "",
+        pt: {
+            title: "1º Lugar — Grand Prix SENAI de Inovação",
+            desc: "Certificação oficial pela conquista do 1º lugar na temática Robótica Colaborativa e Automação de Processos.",
+            btn: "VER CERTIFICADO"
+        },
+        en: {
+            title: "1st Place — SENAI Innovation Grand Prix",
+            desc: "Official credential for winning 1st place in Collaborative Robotics & Process Automation.",
+            btn: "VIEW CERTIFICATE"
+        },
+        es: {
+            title: "1º Lugar — Grand Prix SENAI de Innovación",
+            desc: "Certificación oficial por obtener el 1º lugar en Robótica Colaborativa y Automatización de Procesos.",
+            btn: "VER CERTIFICADO"
+        },
+        de: {
+            title: "1. Platz — Grand Prix SENAI für Innovation",
+            desc: "Offizielles Zertifikat für den 1. Platz in Kollaborativer Robotik & Prozessautomatisierung.",
+            btn: "ZERTIFIKAT ANSEHEN"
+        }
+    },
+    {
+        id: "cert_linkedin_hub",
+        issuer: "LINKEDIN CREDENTIALS",
+        date: "Atualizado",
+        icon: "fa-brands fa-linkedin-in",
+        badgeBg: "rgba(10, 102, 194, 0.16)",
+        badgeColor: "#0A66C2",
+        image: "",
+        url: "https://www.linkedin.com/in/mateusdosscavalheiro/details/certifications/",
+        pt: {
+            title: "Catálogo Completo de Licenças & Certificados",
+            desc: "Acesse todas as certificações técnicas, cursos complementares e credenciais verificadas diretamente no meu LinkedIn.",
+            btn: "ABRIR NO LINKEDIN"
+        },
+        en: {
+            title: "Full Licenses & Certifications Catalog",
+            desc: "View all verified technical certifications, courses, and credentials directly on my LinkedIn profile.",
+            btn: "OPEN ON LINKEDIN"
+        },
+        es: {
+            title: "Catálogo Completo de Licencias y Certificados",
+            desc: "Consulta todas las certificaciones técnicas y credenciales verificadas directamente en mi LinkedIn.",
+            btn: "ABRIR EN LINKEDIN"
+        },
+        de: {
+            title: "Vollständiger Zertifikatskatalog",
+            desc: "Alle verifizierten Lizenzen, Kurse und technischen Zertifikate direkt auf meinem LinkedIn-Profil ansehen.",
+            btn: "AUF LINKEDIN ÖFFNEN"
+        }
+    }
+];
+
+const skillsData = [
+    {
+        id: "to",
+        icon: "fa-industry",
+        type: "hard",
+        score: 0.94,
+        shortLabel: "TO / IIoT",
+        names: { pt: "TO & Automação", en: "OT & Automation", es: "TO y Automatización", de: "OT & Automatisierung" },
+        items: {
+            pt: ["IoT Industrial (IIoT)", "Protocolo MQTT", "OPC UA & Sparkplug B", "ISA-95 & Arquitetura UNS", "MES & PackML (ISA-TR88)", "Telemetria em Tempo Real"],
+            en: ["Industrial IoT (IIoT)", "MQTT Protocol", "OPC UA & Sparkplug B", "ISA-95 & UNS Architecture", "MES & PackML (ISA-TR88)", "Real-Time Telemetry"],
+            es: ["IoT Industrial (IIoT)", "Protocolo MQTT", "OPC UA y Sparkplug B", "ISA-95 y Arquitectura UNS", "MES y PackML (ISA-TR88)", "Telemetría en Tiempo Real"],
+            de: ["Industrielles IoT (IIoT)", "MQTT-Protokoll", "OPC UA & Sparkplug B", "ISA-95 & UNS-Architektur", "MES & PackML (ISA-TR88)", "Echtzeit-Telemetrie"]
+        }
+    },
+    {
+        id: "ti",
+        icon: "fa-code",
+        type: "hard",
+        score: 0.95,
+        shortLabel: "TI / DEV",
+        names: { pt: "TI & Software", en: "IT & Software", es: "TI y Software", de: "IT & Software" },
+        items: {
+            pt: ["Python & FastAPI", "C# / .NET 8", "Three.js & WebGL", "OpenCV / Visão Computacional", "Machine Learning (MLP / Z-Score)", "Java & C++", "SQLite & PostgreSQL", "HTML5, CSS3 & JS", "Git & GitHub"],
+            en: ["Python & FastAPI", "C# / .NET 8", "Three.js & WebGL", "OpenCV / Computer Vision", "Machine Learning (MLP / Z-Score)", "Java & C++", "SQLite & PostgreSQL", "HTML5, CSS3 & JS", "Git & GitHub"],
+            es: ["Python y FastAPI", "C# / .NET 8", "Three.js y WebGL", "OpenCV / Visión Computacional", "Machine Learning (MLP / Z-Score)", "Java y C++", "SQLite y PostgreSQL", "HTML5, CSS3 y JS", "Git y GitHub"],
+            de: ["Python & FastAPI", "C# / .NET 8", "Three.js & WebGL", "OpenCV / Computer Vision", "Machine Learning (MLP / Z-Score)", "Java & C++", "SQLite & PostgreSQL", "HTML5, CSS3 & JS", "Git & GitHub"]
+        }
+    },
+    {
+        id: "eletrica",
+        icon: "fa-bolt",
+        type: "hard",
+        score: 0.89,
+        shortLabel: "ELÉTRICA",
+        names: { pt: "Elétrica & Embarcados", en: "Electrical & Embedded", es: "Eléctrica y Embebidos", de: "Elektrotechnik & Embedded" },
+        items: {
+            pt: ["ESP32 & Microcontroladores", "Sensores Industriais", "Motores Elétricos", "Prototipagem (Wokwi)", "Leitura de Esquemas", "Robótica 6-DOF & IK"],
+            en: ["ESP32 & Microcontrollers", "Industrial Sensors", "Electric Motors", "Prototyping (Wokwi)", "Schematic Reading", "6-DOF Robotics & IK"],
+            es: ["ESP32 y Microcontroladores", "Sensores Industriales", "Motores Eléctricos", "Prototipado (Wokwi)", "Lectura de Esquemas", "Robótica 6-DOF e IK"],
+            de: ["ESP32 & Mikrocontroller", "Industriesensoren", "Elektromotoren", "Prototyping (Wokwi)", "Schaltplanlesen", "6-DOF-Robotik & IK"]
+        }
+    },
+    {
+        id: "gestao",
+        icon: "fa-diagram-project",
+        type: "hard",
+        score: 0.88,
+        shortLabel: "GESTÃO",
+        names: { pt: "Gestão & Produto", en: "Management & Product", es: "Gestión y Producto", de: "Management & Produkt" },
+        items: {
+            pt: ["Documentação Técnica", "Arquitetura de Sistemas", "OEE & Análise de Paradas", "CMMS, FMEA & RPN", "MTBF, MTTR & Confiabilidade", "Planejamento de Projetos", "Resolução de Problemas", "Visão de Produto"],
+            en: ["Technical Documentation", "Systems Architecture", "OEE & Downtime Analysis", "CMMS, FMEA & RPN", "MTBF, MTTR & Reliability", "Project Planning", "Problem Solving", "Product Vision"],
+            es: ["Documentación Técnica", "Arquitectura de Sistemas", "OEE y Análisis de Paradas", "CMMS, FMEA y RPN", "MTBF, MTTR y Confiabilidad", "Planificación de Proyectos", "Resolución de Problemas", "Visión de Producto"],
+            de: ["Technische Dokumentation", "Systemarchitektur", "OEE- & Stillstandsanalyse", "CMMS, FMEA & RPN", "MTBF, MTTR & Zuverlässigkeit", "Projektplanung", "Problemlösung", "Produktvision"]
+        }
+    },
+    {
+        id: "softskills",
+        icon: "fa-comments",
+        type: "soft",
+        score: 0.92,
+        shortLabel: "SOFT",
+        names: { pt: "Soft Skills", en: "Soft Skills", es: "Habilidades Blandas", de: "Soft Skills" },
+        items: {
+            pt: ["Gestão de Tempo", "Criatividade", "Pensamento Analítico", "Aprendizado Contínuo", "Proatividade", "Adaptabilidade", "Comunicação Clara", "Trabalho em Equipe"],
+            en: ["Time Management", "Creativity", "Analytical Thinking", "Continuous Learning", "Proactivity", "Adaptability", "Clear Communication", "Teamwork"],
+            es: ["Gestión del Tiempo", "Creatividad", "Pensamiento Analítico", "Aprendizaje Continuo", "Proactividad", "Adaptabilidad", "Comunicación Clara", "Trabajo en Equipo"],
+            de: ["Zeitmanagement", "Kreativität", "Analytisches Denken", "Kontinuierliches Lernen", "Proaktivität", "Anpassungsfähigkeit", "Klare Kommunikation", "Teamarbeit"]
+        }
+    }
+];
+
