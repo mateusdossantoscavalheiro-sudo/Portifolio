@@ -131,6 +131,50 @@ const projectsData = [
             platform: "ISA-95 • Edge Gateway • OPC UA & MQTT SpB",
             desc: "Industrielle OT/IT-Konvergenzplattform auf Basis eines Unified Namespace (viraldi_stamping). Verbindet OPC-UA-Server (IEC 62541) über ein DIN-Rail-Edge-Gateway mit Sparkplug B v3.0 (Protobuf/LWT), Live-OEE, multivariater Z-Score-Anomalieerkennung, Digital Twin und Authentifizierung."
         }
+    },
+    {
+        id: "praxis",
+        category: "iot",
+        date: "Dez. 2026",
+        statusKey: "statusComplete",
+        icon: "fa-robot",
+        tags: ["MES Level 3", "C# / .NET 8", "Three.js / WebGL", "OpenCV", "FastAPI", "SQLite", "PackML", "Sparkplug B"],
+        github: "https://github.com/mateusdossantoscavalheiro-sudo/PRAXIS",
+        demo: "",
+        docs: {
+            default: ""
+        },
+        images: [
+            "./assets/praxis/miniature_p1.jpg",
+            "./assets/praxis/miniature_p2.png",
+            "./assets/praxis/miniature_p3.jpg",
+            "./assets/praxis/miniature_p4.jpg",
+            "./assets/praxis/miniature_p5.jpg"
+        ],
+        pt: {
+            title: "PRAXIS // MES 3D",
+            subtitle: "MES Level 3 • Digital Twin 3D • OpenCV",
+            platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
+            desc: "Contraparte de execução do VIGILIA (Viraldi Estamparia): um MES em malha fechada (ISA-95 / IEC 62443) que transforma ordens de produção em manufatura simulada. Integra OT Engine em C# a 20 Hz, supervisão PackML sobre os mesmos ativos industriais (cnc_01, conveyor_01, press_01, robot_01), Gêmeo Digital 3D sob demanda em Three.js (6-DOF IK) e inspeção óptica real via OpenCV CPU."
+        },
+        en: {
+            title: "PRAXIS // MES 3D",
+            subtitle: "MES Level 3 • 3D Digital Twin • OpenCV",
+            platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
+            desc: "Execution counterpart to VIGILIA (Viraldi Estamparia): a closed-loop MES (ISA-95 / IEC 62443) that turns production orders into simulated manufacturing. Integrates a 20 Hz C# OT Engine, PackML supervision over the same industrial assets (cnc_01, conveyor_01, press_01, robot_01), an on-demand Three.js 3D Digital Twin (6-DOF IK), and real OpenCV CPU optical inspection."
+        },
+        es: {
+            title: "PRAXIS // MES 3D",
+            subtitle: "MES Level 3 • Gemelo Digital 3D • OpenCV",
+            platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
+            desc: "Contraparte de ejecución de VIGILIA (Viraldi Estamparia): un MES en lazo cerrado (ISA-95 / IEC 62443) que convierte órdenes de producción en manufactura simulada. Integra motor OT en C# a 20 Hz, supervisión PackML sobre los mismos activos (cnc_01, conveyor_01, press_01, robot_01), Gemelo Digital 3D en Three.js (6-DOF IK) e inspección óptica real con OpenCV CPU."
+        },
+        de: {
+            title: "PRAXIS // MES 3D",
+            subtitle: "MES Level 3 • 3D Digital Twin • OpenCV",
+            platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
+            desc: "Ausführungs-Gegenstück zu VIGILIA (Viraldi Estamparia): ein geschlossenes MES (ISA-95 / IEC 62443), das Fertigungsaufträge in simulierte Produktion umwandelt. Mit 20-Hz-C#-OT-Engine, PackML-Steuerung derselben Anlagen (cnc_01, conveyor_01, press_01, robot_01), On-Demand-3D-Digital-Twin in Three.js (6-DOF IK) und echter OpenCV-CPU-Inspektion."
+        }
     }
 ];
 
@@ -267,70 +311,70 @@ const skillsData = [
         id: "to",
         icon: "fa-industry",
         type: "hard",
-        score: 0.92,
+        score: 0.94,
         shortLabel: "TO / IIoT",
         names: { pt: "TO & Automação", en: "OT & Automation", es: "TO y Automatización", de: "OT & Automatisierung" },
         items: {
-            pt: ["IoT Industrial (IIoT)", "Protocolo MQTT", "Telemetria em Tempo Real", "Integração Hardware & Software", "Monitoramento de Máquinas", "Indústria 4.0"],
-            en: ["Industrial IoT (IIoT)", "MQTT Protocol", "Real-Time Telemetry", "Hardware & Software Integration", "Machine Monitoring", "Industry 4.0"],
-            es: ["IoT Industrial (IIoT)", "Protocolo MQTT", "Telemetría en Tiempo Real", "Integración Hardware y Software", "Monitoreo de Máquinas", "Industria 4.0"],
-            de: ["Industrielles IoT (IIoT)", "MQTT-Protokoll", "Echtzeit-Telemetrie", "Hardware- & Software-Integration", "Maschinenüberwachung", "Industrie 4.0"]
+            pt: ["IoT Industrial (IIoT)", "Protocolo MQTT", "OPC UA & Sparkplug B", "ISA-95 & Arquitetura UNS", "MES & PackML (ISA-TR88)", "Telemetria em Tempo Real"],
+            en: ["Industrial IoT (IIoT)", "MQTT Protocol", "OPC UA & Sparkplug B", "ISA-95 & UNS Architecture", "MES & PackML (ISA-TR88)", "Real-Time Telemetry"],
+            es: ["IoT Industrial (IIoT)", "Protocolo MQTT", "OPC UA y Sparkplug B", "ISA-95 y Arquitectura UNS", "MES y PackML (ISA-TR88)", "Telemetría en Tiempo Real"],
+            de: ["Industrielles IoT (IIoT)", "MQTT-Protokoll", "OPC UA & Sparkplug B", "ISA-95 & UNS-Architektur", "MES & PackML (ISA-TR88)", "Echtzeit-Telemetrie"]
         }
     },
     {
         id: "ti",
         icon: "fa-code",
         type: "hard",
-        score: 0.94,
+        score: 0.95,
         shortLabel: "TI / DEV",
         names: { pt: "TI & Software", en: "IT & Software", es: "TI y Software", de: "IT & Software" },
         items: {
-            pt: ["Python & Pygame", "Machine Learning (MLP)", "Java", "C / C++", "HTML5, CSS3 & JS", "UI / UX Design", "Git & GitHub"],
-            en: ["Python & Pygame", "Machine Learning (MLP)", "Java", "C / C++", "HTML5, CSS3 & JS", "UI / UX Design", "Git & GitHub"],
-            es: ["Python y Pygame", "Machine Learning (MLP)", "Java", "C / C++", "HTML5, CSS3 y JS", "Diseño UI / UX", "Git y GitHub"],
-            de: ["Python & Pygame", "Machine Learning (MLP)", "Java", "C / C++", "HTML5, CSS3 & JS", "UI / UX Design", "Git & GitHub"]
+            pt: ["Python & FastAPI", "C# / .NET 8", "Three.js & WebGL", "OpenCV / Visão Computacional", "Machine Learning (MLP / Z-Score)", "Java & C++", "SQLite & PostgreSQL", "HTML5, CSS3 & JS", "Git & GitHub"],
+            en: ["Python & FastAPI", "C# / .NET 8", "Three.js & WebGL", "OpenCV / Computer Vision", "Machine Learning (MLP / Z-Score)", "Java & C++", "SQLite & PostgreSQL", "HTML5, CSS3 & JS", "Git & GitHub"],
+            es: ["Python y FastAPI", "C# / .NET 8", "Three.js y WebGL", "OpenCV / Visión Computacional", "Machine Learning (MLP / Z-Score)", "Java y C++", "SQLite y PostgreSQL", "HTML5, CSS3 y JS", "Git y GitHub"],
+            de: ["Python & FastAPI", "C# / .NET 8", "Three.js & WebGL", "OpenCV / Computer Vision", "Machine Learning (MLP / Z-Score)", "Java & C++", "SQLite & PostgreSQL", "HTML5, CSS3 & JS", "Git & GitHub"]
         }
     },
     {
         id: "eletrica",
         icon: "fa-bolt",
         type: "hard",
-        score: 0.88,
+        score: 0.89,
         shortLabel: "ELÉTRICA",
         names: { pt: "Elétrica & Embarcados", en: "Electrical & Embedded", es: "Eléctrica y Embebidos", de: "Elektrotechnik & Embedded" },
         items: {
-            pt: ["ESP32 & Microcontroladores", "Sensores Industriais", "Motores Elétricos", "Prototipagem (Wokwi)", "Leitura de Esquemas", "Sistemas Embarcados"],
-            en: ["ESP32 & Microcontrollers", "Industrial Sensors", "Electric Motors", "Prototyping (Wokwi)", "Schematic Reading", "Embedded Systems"],
-            es: ["ESP32 y Microcontroladores", "Sensores Industriales", "Motores Eléctricos", "Prototipado (Wokwi)", "Lectura de Esquemas", "Sistemas Embebidos"],
-            de: ["ESP32 & Mikrocontroller", "Industriesensoren", "Elektromotoren", "Prototyping (Wokwi)", "Schaltplanlesen", "Eingebettete Systeme"]
+            pt: ["ESP32 & Microcontroladores", "Sensores Industriais", "Motores Elétricos", "Prototipagem (Wokwi)", "Leitura de Esquemas", "Robótica 6-DOF & IK"],
+            en: ["ESP32 & Microcontrollers", "Industrial Sensors", "Electric Motors", "Prototyping (Wokwi)", "Schematic Reading", "6-DOF Robotics & IK"],
+            es: ["ESP32 y Microcontroladores", "Sensores Industriales", "Motores Eléctricos", "Prototipado (Wokwi)", "Lectura de Esquemas", "Robótica 6-DOF e IK"],
+            de: ["ESP32 & Mikrocontroller", "Industriesensoren", "Elektromotoren", "Prototyping (Wokwi)", "Schaltplanlesen", "6-DOF-Robotik & IK"]
         }
     },
     {
         id: "gestao",
         icon: "fa-diagram-project",
         type: "hard",
-        score: 0.84,
+        score: 0.88,
         shortLabel: "GESTÃO",
         names: { pt: "Gestão & Produto", en: "Management & Product", es: "Gestión y Producto", de: "Management & Produkt" },
         items: {
-            pt: ["Documentação Técnica", "Arquitetura de Sistemas", "Planejamento de Projetos", "Resolução de Problemas", "Visão de Produto"],
-            en: ["Technical Documentation", "Systems Architecture", "Project Planning", "Problem Solving", "Product Vision"],
-            es: ["Documentación Técnica", "Arquitectura de Sistemas", "Planificación de Proyectos", "Resolución de Problemas", "Visión de Producto"],
-            de: ["Technische Dokumentation", "Systemarchitektur", "Projektplanung", "Problemlösung", "Produktvision"]
+            pt: ["Documentação Técnica", "Arquitetura de Sistemas", "OEE & Análise de Paradas", "Planejamento de Projetos", "Resolução de Problemas", "Visão de Produto"],
+            en: ["Technical Documentation", "Systems Architecture", "OEE & Downtime Analysis", "Project Planning", "Problem Solving", "Product Vision"],
+            es: ["Documentación Técnica", "Arquitectura de Sistemas", "OEE y Análisis de Paradas", "Planificación de Proyectos", "Resolución de Problemas", "Visión de Producto"],
+            de: ["Technische Dokumentation", "Systemarchitektur", "OEE- & Stillstandsanalyse", "Projektplanung", "Problemlösung", "Produktvision"]
         }
     },
     {
         id: "softskills",
         icon: "fa-comments",
         type: "soft",
-        score: 0.90,
+        score: 0.92,
         shortLabel: "SOFT",
         names: { pt: "Soft Skills", en: "Soft Skills", es: "Habilidades Blandas", de: "Soft Skills" },
         items: {
-            pt: ["Comunicação Clara", "Trabalho em Equipe", "Aprendizado Contínuo", "Proatividade", "Adaptabilidade", "Pensamento Analítico"],
-            en: ["Clear Communication", "Teamwork", "Continuous Learning", "Proactivity", "Adaptability", "Analytical Thinking"],
-            es: ["Comunicación Clara", "Trabajo en Equipo", "Aprendizaje Continuo", "Proactividad", "Adaptabilidad", "Pensamento Analítico"],
-            de: ["Klare Kommunikation", "Teamarbeit", "Kontinuierliches Lernen", "Proaktivität", "Anpassungsfähigkeit", "Analytisches Denken"]
+            pt: ["Gestão de Tempo", "Criatividade", "Pensamento Analítico", "Aprendizado Contínuo", "Proatividade", "Adaptabilidade", "Comunicação Clara", "Trabalho em Equipe"],
+            en: ["Time Management", "Creativity", "Analytical Thinking", "Continuous Learning", "Proactivity", "Adaptability", "Clear Communication", "Teamwork"],
+            es: ["Gestión del Tiempo", "Creatividad", "Pensamiento Analítico", "Aprendizaje Continuo", "Proactividad", "Adaptabilidad", "Comunicación Clara", "Trabajo en Equipo"],
+            de: ["Zeitmanagement", "Kreativität", "Analytisches Denken", "Kontinuierliches Lernen", "Proaktivität", "Anpassungsfähigkeit", "Klare Kommunikation", "Teamarbeit"]
         }
     }
 ];
@@ -392,6 +436,15 @@ const uiStrings = {
         labAiTab: "Preditor Neural PRAESCIO",
         labVigiliaTab: "Fluxo UNS VIGILIA",
         labVigiliaNext: "Avançar Pacote",
+        labPraxisTab: "MES & Célula PRAXIS",
+        praxisRecipeLbl: "Receita de Fabricação",
+        praxisBatchLbl: "Tamanho do Lote (Peças)",
+        praxisFaultLbl: "Injeção de Falha Simulada (%)",
+        praxisDispatchBtn: "Despachar Ordem de Produção",
+        praxisResetBtn: "Resetar",
+        praxisBridgeBtn: "Ver Ativo no VIGILIA",
+        praxisStepLbl: "CICLO ATUAL",
+        praxisCompleteMsg: "ORDEM COMPLETADA — Aguardando nova ordem de produção",
         labRpm: "Rotação do Motor (RPM)",
         labLoad: "Carga Mecânica (%)",
         labCooling: "Cooler Ativo",
@@ -480,6 +533,15 @@ const uiStrings = {
         labAiTab: "PRAESCIO Neural Predictor",
         labVigiliaTab: "VIGILIA UNS Flow",
         labVigiliaNext: "Next Hop",
+        labPraxisTab: "PRAXIS MES Cell",
+        praxisRecipeLbl: "Manufacturing Recipe",
+        praxisBatchLbl: "Batch Size (Parts)",
+        praxisFaultLbl: "Simulated Fault Injection (%)",
+        praxisDispatchBtn: "Dispatch Work Order",
+        praxisResetBtn: "Reset",
+        praxisBridgeBtn: "View Asset in VIGILIA",
+        praxisStepLbl: "CURRENT STEP",
+        praxisCompleteMsg: "ORDER COMPLETED — Awaiting new work order",
         labRpm: "Motor Speed (RPM)",
         labLoad: "Mechanical Load (%)",
         labCooling: "Active Cooling",
@@ -568,6 +630,15 @@ const uiStrings = {
         labAiTab: "Predictor Neural PRAESCIO",
         labVigiliaTab: "Flujo UNS VIGILIA",
         labVigiliaNext: "Avanzar Paquete",
+        labPraxisTab: "MES y Celda PRAXIS",
+        praxisRecipeLbl: "Receta de Fabricación",
+        praxisBatchLbl: "Tamaño del Lote (Piezas)",
+        praxisFaultLbl: "Inyección de Falla Simulada (%)",
+        praxisDispatchBtn: "Despachar Orden de Producción",
+        praxisResetBtn: "Reiniciar",
+        praxisBridgeBtn: "Ver Activo en VIGILIA",
+        praxisStepLbl: "CICLO ACTUAL",
+        praxisCompleteMsg: "ORDEN COMPLETADA — Esperando nueva orden de producción",
         labRpm: "Rotación del Motor (RPM)",
         labLoad: "Carga Mecánica (%)",
         labCooling: "Cooler Activo",
@@ -656,6 +727,15 @@ const uiStrings = {
         labAiTab: "PRAESCIO Neural-Prädiktor",
         labVigiliaTab: "VIGILIA UNS-Fluss",
         labVigiliaNext: "Nächster Schritt",
+        labPraxisTab: "PRAXIS MES-Zelle",
+        praxisRecipeLbl: "Fertigungsrezept",
+        praxisBatchLbl: "Losgröße (Teile)",
+        praxisFaultLbl: "Simulierte Fehlerquote (%)",
+        praxisDispatchBtn: "Fertigungsauftrag Starten",
+        praxisResetBtn: "Zurücksetzen",
+        praxisBridgeBtn: "Anlage in VIGILIA ansehen",
+        praxisStepLbl: "AKTUELLER SCHRITT",
+        praxisCompleteMsg: "AUFTRAG ABGESCHLOSSEN — Warte auf neuen Auftrag",
         labRpm: "Motordrehzahl (RPM)",
         labLoad: "Mechanische Last (%)",
         labCooling: "Kühlung Aktiv",
@@ -803,6 +883,7 @@ function loadState() {
     initMotorLab();
     initAiLab();
     initVigiliaLab();
+    initPraxisLab();
     startWelcomeAutoCycle();
 
     // Safety removal of entrance curtain right after <=0.68s CSS animation finishes
@@ -1234,6 +1315,7 @@ function getSearchableDestinations() {
         { icon: "fa-bolt", label: `03 · ${ui.btnSkills}`, tag: "SECTION", keywords: "habilidades skills radar competencias", run: () => scrollToSection("sec-skills") },
         { icon: "fa-wave-square", label: `04 · ${ui.navLab}`, tag: "SANDBOX", keywords: "lab simulador mqtt neural sandbox", run: () => scrollToSection("sec-lab") },
         { icon: "fa-paper-plane", label: `05 · ${ui.btnContact}`, tag: "SECTION", keywords: "contato whatsapp linkedin email github", run: () => scrollToSection("sec-contact") },
+        { icon: "fa-robot", label: "PRAXIS // MES 3D — Digital Twin & OpenCV", tag: "PROJECT", keywords: "praxis mes digital twin 3d three.js webgl opencv c# .net packml fastapi sqlite", run: () => openProject("praxis") },
         { icon: "fa-network-wired", label: "VIGILIA // UNS — OPC UA & Sparkplug B", tag: "PROJECT", keywords: "vigilia uns opc ua sparkplug protobuf isa-95 oee digital twin scada", run: () => openProject("vigilia") },
         { icon: "fa-brain", label: "PRAESCIO — Telemetria & Machine Learning", tag: "PROJECT", keywords: "praescio python pygame ml ia jogo", run: () => openProject("praescio") },
         { icon: "fa-microchip", label: "Monitoramento de Motor — ESP32 & MQTT", tag: "PROJECT", keywords: "motor esp32 java c++ mqtt iot", run: () => openProject("engine_monitoring") },
@@ -1945,27 +2027,66 @@ function inspectSkillConnection(skillText) {
     const caption = document.getElementById("radar-caption");
     const norm = skillText.toLowerCase();
 
-    const matched = projectsData.filter(p => {
-        const hay = [
-            ...(p.tags || []),
-            p.pt.title, p.pt.desc, p.pt.platform,
-            p.en.title, p.en.desc
-        ].join(" ").toLowerCase();
+    // Explicit, accurate mapping across ALL Hard & Soft Skills
+    const matchIds = new Set();
 
-        if (norm.includes("opc") || norm.includes("sparkplug") || norm.includes("uns") || norm.includes("scada") || norm.includes("isa")) {
-            return p.id === "vigilia";
-        }
-        if (norm.includes("mqtt") || norm.includes("esp32") || norm.includes("java") || norm.includes("c++") || norm.includes("motor") || norm.includes("iiot") || norm.includes("wokwi") || norm.includes("sensor")) {
-            return p.id === "engine_monitoring" || p.id === "vigilia";
-        }
-        if (norm.includes("python") || norm.includes("pygame") || norm.includes("machine") || norm.includes("mlp")) {
-            return p.id === "praescio" || p.id === "vigilia";
-        }
-        if (norm.includes("telemetr")) {
-            return true;
-        }
-        return hay.includes(norm);
-    });
+    // TO & Industrial
+    if (norm.includes("iiot") || norm.includes("iot")) ["engine_monitoring", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("mqtt")) ["engine_monitoring", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("opc") || norm.includes("sparkplug") || norm.includes("uns") || norm.includes("isa-95")) ["vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("mes") || norm.includes("packml")) matchIds.add("praxis");
+    if (norm.includes("telemetr")) ["engine_monitoring", "praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+
+    // TI & Software
+    if (norm.includes("python") || norm.includes("fastapi")) ["praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("c#") || norm.includes(".net")) matchIds.add("praxis");
+    if (norm.includes("three") || norm.includes("webgl")) matchIds.add("praxis");
+    if (norm.includes("opencv") || norm.includes("visão") || norm.includes("vision") || norm.includes("visión")) matchIds.add("praxis");
+    if (norm.includes("machine") || norm.includes("mlp") || norm.includes("z-score")) ["praescio", "vigilia"].forEach(id => matchIds.add(id));
+    if (norm.includes("java") || norm.includes("c++")) matchIds.add("engine_monitoring");
+    if (norm.includes("sqlite") || norm.includes("postgresql")) ["vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("html") || norm.includes("css") || norm.includes("git")) ["engine_monitoring", "praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+
+    // Electrical & Embedded
+    if (norm.includes("esp32") || norm.includes("microcontrol") || norm.includes("mikrocontroller") || norm.includes("wokwi") || norm.includes("motor") || norm.includes("esquema") || norm.includes("schaltplan") || norm.includes("schematic")) matchIds.add("engine_monitoring");
+    if (norm.includes("sensor")) ["engine_monitoring", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("6-dof") || norm.includes("robótica") || norm.includes("robotics") || norm.includes("robotik")) matchIds.add("praxis");
+
+    // Management & Product
+    if (norm.includes("document")) ["engine_monitoring", "praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("arquitet") || norm.includes("architect") || norm.includes("architektur")) ["vigilia", "praxis", "praescio"].forEach(id => matchIds.add(id));
+    if (norm.includes("oee") || norm.includes("parada") || norm.includes("downtime") || norm.includes("stillstand")) ["vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("planej") || norm.includes("plan") || norm.includes("resolu") || norm.includes("problem") || norm.includes("visão de produto") || norm.includes("product vision") || norm.includes("visión de producto") || norm.includes("produktvision")) {
+        ["engine_monitoring", "praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    }
+
+    // Soft Skills (mapped to the projects where each was actively exercised)
+    if (norm.includes("gestão de tempo") || norm.includes("time management") || norm.includes("gestión del tiempo") || norm.includes("zeitmanagement")) {
+        ["praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    }
+    if (norm.includes("criatividade") || norm.includes("creativity") || norm.includes("creatividad") || norm.includes("kreativität")) {
+        ["praescio", "praxis"].forEach(id => matchIds.add(id));
+    }
+    if (norm.includes("analític") || norm.includes("analytic") || norm.includes("analytisch")) {
+        ["engine_monitoring", "praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    }
+    if (norm.includes("aprendiz") || norm.includes("learning") || norm.includes("lernen")) {
+        ["engine_monitoring", "praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    }
+    if (norm.includes("proativ") || norm.includes("proactiv")) {
+        ["vigilia", "praxis", "praescio"].forEach(id => matchIds.add(id));
+    }
+    if (norm.includes("adaptab") || norm.includes("anpassung")) {
+        ["praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    }
+    if (norm.includes("comunica") || norm.includes("communic") || norm.includes("kommunik")) {
+        ["engine_monitoring", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    }
+    if (norm.includes("equipe") || norm.includes("team")) {
+        ["engine_monitoring", "praxis"].forEach(id => matchIds.add(id));
+    }
+
+    const matched = projectsData.filter(p => matchIds.has(p.id));
 
     renderSkillsModal();
 
@@ -2148,10 +2269,15 @@ function switchLabMode(mode) {
     document.getElementById("lab-tab-ai").classList.toggle("active", mode === "ai");
     const vTab = document.getElementById("lab-tab-vigilia");
     if (vTab) vTab.classList.toggle("active", mode === "vigilia");
+    const pTab = document.getElementById("lab-tab-praxis");
+    if (pTab) pTab.classList.toggle("active", mode === "praxis");
     document.getElementById("lab-panel-motor").hidden = mode !== "motor";
     document.getElementById("lab-panel-ai").hidden = mode !== "ai";
     const vPanel = document.getElementById("lab-panel-vigilia");
     if (vPanel) vPanel.hidden = mode !== "vigilia";
+    const pPanel = document.getElementById("lab-panel-praxis");
+    if (pPanel) pPanel.hidden = mode !== "praxis";
+    if (mode === "praxis") drawPraxisCellFrame();
 }
 
 function updateMotorLab() {
@@ -2549,6 +2675,414 @@ function renderVigiliaLab() {
     setText("v-frame-title", frameTitle);
     setText("v-frame-size", frameSize);
     setText("vigilia-json-box", JSON.stringify(payload, null, 2));
+}
+
+/* Mode D: PRAXIS MES & Robotic Cell Sandbox */
+const praxisRecipes = {
+    "REC-FUR-01": { name: "FURAÇÃO CNC", asset: "cnc_01", machine: "CNC VTX-450MT" },
+    "REC-USI-01": { name: "USINAGEM CNC", asset: "cnc_01", machine: "CNC VTX-450MT" },
+    "REC-EST-01": { name: "ESTAMPAGEM",   asset: "press_01", machine: "PRESS HP-450H" }
+};
+
+let praxisRecipeId = "REC-FUR-01";
+let praxisTargetQty = 5;
+let praxisFaultPct = 15;
+let praxisOpSeq = 31;
+let praxisRunning = false;
+let praxisProduced = 0;
+let praxisOk = 0;
+let praxisNok = 0;
+let praxisStep = "IDLE"; // IDLE | LOAD | PROCESS | UNLOAD | CONVEY | COMPLETE
+let praxisPhaseT = 0;
+let praxisCurrentIsNok = false;
+let praxisSensorFlash = 0;
+let praxisSensorColor = "#22c55e";
+let praxisBeltOffset = 0;
+let praxisPartX = 278;
+let praxisPartVisible = false;
+let praxisPartCounted = false;
+let praxisRafStarted = false;
+
+function initPraxisLab() {
+    updatePraxisHud();
+    pushPraxisLog("MES_READY // Aguardando despacho de ordem (DCMD)");
+    drawPraxisCellFrame();
+
+    if (!praxisRafStarted) {
+        praxisRafStarted = true;
+        let lastTime = performance.now();
+        const tick = now => {
+            const dt = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
+            if (labVisible && labMode === "praxis") {
+                stepPraxisSimulation(dt);
+                drawPraxisCellFrame();
+            }
+            requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    }
+}
+
+function selectPraxisRecipe(recipeId) {
+    if (!praxisRecipes[recipeId]) return;
+    praxisRecipeId = recipeId;
+    document.querySelectorAll("#praxis-recipe-bar .v-ev-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-precipe") === recipeId);
+    });
+    updatePraxisHud();
+    drawPraxisCellFrame();
+}
+
+function selectPraxisBatch(qty) {
+    praxisTargetQty = Number(qty) || 5;
+    document.querySelectorAll("#praxis-batch-bar .v-ev-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-pbatch")) === praxisTargetQty);
+    });
+    if (!praxisRunning) {
+        praxisProduced = 0;
+        praxisOk = 0;
+        praxisNok = 0;
+        updatePraxisHud();
+    }
+}
+
+function updatePraxisFaultRate() {
+    const el = document.getElementById("praxis-fault-slider");
+    if (!el) return;
+    praxisFaultPct = Number(el.value);
+    const lbl = document.getElementById("praxis-fault-val");
+    if (lbl) lbl.textContent = `${praxisFaultPct}%`;
+}
+
+function dispatchPraxisOrder() {
+    if (praxisRunning) return;
+    praxisRunning = true;
+    praxisProduced = 0;
+    praxisOk = 0;
+    praxisNok = 0;
+    praxisStep = "LOAD";
+    praxisPhaseT = 0;
+    praxisPartVisible = false;
+    praxisPartCounted = false;
+    praxisCurrentIsNok = Math.random() * 100 < praxisFaultPct;
+
+    const banner = document.getElementById("praxis-complete-banner");
+    if (banner) banner.hidden = true;
+    const btn = document.getElementById("praxis-dispatch-btn");
+    if (btn) btn.disabled = true;
+
+    const opCode = `OP-${String(praxisOpSeq).padStart(4, "0")}`;
+    pushPraxisLog(`DCMD_DISPATCH ${opCode} | ${praxisRecipeId} | Lote: ${praxisTargetQty} pçs`);
+    updatePraxisHud();
+}
+
+function resetPraxisLab() {
+    praxisRunning = false;
+    praxisProduced = 0;
+    praxisOk = 0;
+    praxisNok = 0;
+    praxisStep = "IDLE";
+    praxisPhaseT = 0;
+    praxisPartVisible = false;
+    praxisPartCounted = false;
+    praxisSensorFlash = 0;
+    const banner = document.getElementById("praxis-complete-banner");
+    if (banner) banner.hidden = true;
+    const btn = document.getElementById("praxis-dispatch-btn");
+    if (btn) btn.disabled = false;
+    updatePraxisHud();
+    pushPraxisLog("CELL_RESET // PackML -> IDLE");
+    drawPraxisCellFrame();
+}
+
+function jumpPraxisToVigilia() {
+    const rec = praxisRecipes[praxisRecipeId];
+    switchLabMode("vigilia");
+    if (rec && rec.asset) {
+        selectVigiliaAsset(rec.asset);
+        setVigiliaEvent(praxisRunning ? "RUN" : "RUN");
+        inspectVigiliaNode("spb");
+    }
+    showToast(`Sincronizado com ${rec ? rec.asset : "cnc_01"} no VIGILIA`);
+}
+
+function stepPraxisSimulation(dt) {
+    if (praxisSensorFlash > 0) {
+        praxisSensorFlash = Math.max(0, praxisSensorFlash - dt * 2.5);
+    }
+    if (!praxisRunning) return;
+
+    praxisBeltOffset = (praxisBeltOffset + dt * 52) % 24;
+    praxisPhaseT += dt;
+
+    if (praxisStep === "LOAD") {
+        if (praxisPhaseT >= 0.75) {
+            praxisStep = "PROCESS";
+            praxisPhaseT = 0;
+            updatePraxisHud();
+        }
+    } else if (praxisStep === "PROCESS") {
+        if (praxisPhaseT >= 0.85) {
+            praxisStep = "UNLOAD";
+            praxisPhaseT = 0;
+            updatePraxisHud();
+        }
+    } else if (praxisStep === "UNLOAD") {
+        if (praxisPhaseT >= 0.75) {
+            praxisStep = "CONVEY";
+            praxisPhaseT = 0;
+            praxisPartVisible = true;
+            praxisPartCounted = false;
+            praxisPartX = 278;
+            updatePraxisHud();
+        }
+    } else if (praxisStep === "CONVEY") {
+        praxisPartX += dt * 155;
+        // Optical Sensor Cam 4 trigger at x = 428
+        if (!praxisPartCounted && praxisPartX >= 428) {
+            praxisPartCounted = true;
+            praxisProduced++;
+            if (praxisCurrentIsNok) {
+                praxisNok++;
+                praxisSensorColor = "#ef4444";
+            } else {
+                praxisOk++;
+                praxisSensorColor = "#22c55e";
+            }
+            praxisSensorFlash = 1.0;
+
+            const opCode = `OP-${String(praxisOpSeq).padStart(4, "0")}`;
+            const verdict = praxisCurrentIsNok ? "NOK" : "OK";
+            pushPraxisLog(`CAM4_${verdict} ${opCode} -> ${praxisProduced}/${praxisTargetQty} pçs`);
+            updatePraxisHud();
+        }
+
+        if (praxisPartX >= 522) {
+            praxisPartVisible = false;
+            if (praxisProduced >= praxisTargetQty) {
+                // Order completed!
+                praxisRunning = false;
+                praxisStep = "IDLE";
+                const opCode = `OP-${String(praxisOpSeq).padStart(4, "0")}`;
+                praxisOpSeq++;
+                const banner = document.getElementById("praxis-complete-banner");
+                const completeTxt = document.getElementById("praxis-complete-text");
+                const ui = uiStrings[currentLang];
+                if (completeTxt) completeTxt.textContent = `${opCode} · ${ui.praxisCompleteMsg}`;
+                if (banner) banner.hidden = false;
+                const btn = document.getElementById("praxis-dispatch-btn");
+                if (btn) btn.disabled = false;
+                pushPraxisLog(`ORDER_COMPLETED ${opCode} (${praxisOk} OK / ${praxisNok} NOK)`);
+                showToast(`${opCode} completada!`);
+                updatePraxisHud();
+            } else {
+                praxisStep = "LOAD";
+                praxisPhaseT = 0;
+                praxisCurrentIsNok = Math.random() * 100 < praxisFaultPct;
+                updatePraxisHud();
+            }
+        }
+    }
+}
+
+function updatePraxisHud() {
+    const opCode = `OP-${String(praxisOpSeq).padStart(4, "0")}`;
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setText("praxis-op-label", `${opCode} • LOTE`);
+    setText("praxis-count-val", `${praxisProduced} / ${praxisTargetQty}`);
+    setText("praxis-step-val", praxisRunning ? praxisStep : "IDLE");
+    setText("praxis-quality-val", `${praxisOk} OK · ${praxisNok} NOK`);
+
+    const badge = document.getElementById("praxis-status-badge");
+    if (badge) {
+        badge.textContent = praxisRunning ? "EXECUTE" : "IDLE";
+        badge.className = "lab-status-badge " + (praxisRunning ? "warning" : "nominal");
+    }
+
+    const fill = document.getElementById("praxis-progress-fill");
+    if (fill) {
+        const ratio = praxisTargetQty > 0 ? Math.min(1, praxisProduced / praxisTargetQty) : 0;
+        fill.style.transform = `scaleX(${ratio.toFixed(3)})`;
+    }
+}
+
+function pushPraxisLog(text) {
+    const stream = document.getElementById("praxis-log-stream");
+    if (!stream) return;
+    const line = document.createElement("div");
+    line.className = "mqtt-line";
+    line.innerHTML = `<span class="mqtt-topic">[PRAXIS]</span> ${text}`;
+    stream.prepend(line);
+    while (stream.children.length > 8) stream.removeChild(stream.lastChild);
+}
+
+function drawPraxisCellFrame() {
+    const canvas = document.getElementById("praxis-cell-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    const accent = cachedAccentColor || "#c8ff00";
+    const rec = praxisRecipes[praxisRecipeId];
+
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle floor grid
+    ctx.strokeStyle = "rgba(255,255,255,0.045)";
+    ctx.lineWidth = 1;
+    for (let gx = 0; gx < w; gx += 28) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.beginPath(); ctx.moveTo(16, 152); ctx.lineTo(w - 16, 152); ctx.stroke();
+
+    // 1. Machine (CNC / Press)
+    const isProcessing = praxisStep === "PROCESS";
+    ctx.fillStyle = "#161b26";
+    ctx.strokeStyle = isProcessing ? accent : "rgba(255,255,255,0.22)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(28, 52, 102, 100, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    // Machine window
+    ctx.fillStyle = isProcessing ? "rgba(200,255,0,0.12)" : "#0b0f17";
+    ctx.fillRect(42, 74, 74, 46);
+    ctx.fillStyle = isProcessing ? accent : "#64748b";
+    ctx.font = "700 9px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(rec ? rec.machine : "CNC", 79, 66);
+    ctx.fillText(isProcessing ? "MACHINING" : "READY", 79, 101);
+
+    // 2. Conveyor Belt (x: 266 -> 514)
+    ctx.fillStyle = "#1c2331";
+    ctx.fillRect(266, 126, 248, 16);
+    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.strokeRect(266, 126, 248, 16);
+    // Belt cleats
+    ctx.strokeStyle = "rgba(255,255,255,0.28)";
+    for (let bx = 266 + praxisBeltOffset; bx < 514; bx += 24) {
+        ctx.beginPath(); ctx.moveTo(bx, 126); ctx.lineTo(bx, 142); ctx.stroke();
+    }
+    // Conveyor legs
+    ctx.strokeStyle = "#475569";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(290, 142); ctx.lineTo(290, 152);
+    ctx.moveTo(490, 142); ctx.lineTo(490, 152);
+    ctx.stroke();
+
+    // 3. Outfeed Crate (Gitterbox)
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(514, 122, 32, 30);
+
+    // 4. Optical Sensor Cam 4 Gantry at x = 428
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(428, 52); ctx.lineTo(428, 126);
+    ctx.stroke();
+    // Camera head
+    ctx.fillStyle = "#0f172a";
+    ctx.strokeStyle = praxisSensorFlash > 0.1 ? praxisSensorColor : accent;
+    ctx.lineWidth = 2;
+    ctx.fillRect(412, 42, 32, 16);
+    ctx.strokeRect(412, 42, 32, 16);
+    // Laser beam
+    ctx.strokeStyle = praxisSensorFlash > 0.1 ? praxisSensorColor : "rgba(0,229,255,0.35)";
+    ctx.lineWidth = praxisSensorFlash > 0.1 ? 3 : 1.5;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(428, 58); ctx.lineTo(428, 126); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "700 9px 'JetBrains Mono', monospace";
+    ctx.fillText("CAM 4", 428, 34);
+
+    // 5. Moving Workpiece on Belt
+    if (praxisPartVisible) {
+        const py = praxisPartX > 504 ? 124 : 112;
+        ctx.fillStyle = praxisPartCounted ? praxisSensorColor : accent;
+        ctx.fillRect(praxisPartX - 9, py, 18, 14);
+        ctx.strokeStyle = "#06080c";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(praxisPartX - 9, py, 18, 14);
+    }
+
+    // 6. Articulated 6-Axis Robot Arm (Base at x=196, y=152)
+    let j1 = -0.55; // radians from vertical up
+    let j2 = 1.05;
+    let holding = false;
+
+    if (praxisStep === "LOAD") {
+        const p = Math.min(1, praxisPhaseT / 0.75);
+        j1 = -0.3 - p * 0.65;
+        j2 = 0.8 + p * 0.35;
+        holding = true;
+    } else if (praxisStep === "PROCESS") {
+        j1 = -0.15;
+        j2 = 0.65;
+    } else if (praxisStep === "UNLOAD") {
+        const p = Math.min(1, praxisPhaseT / 0.75);
+        j1 = -0.95 + p * 1.65;
+        j2 = 1.15 - p * 0.18;
+        holding = true;
+    } else if (praxisStep === "CONVEY") {
+        j1 = 0.15;
+        j2 = 0.8;
+    }
+
+    const bx = 196;
+    const by = 144;
+    const L1 = 54;
+    const L2 = 48;
+    const ex = bx + Math.sin(j1) * L1;
+    const ey = by - Math.cos(j1) * L1;
+    const hx = ex + Math.sin(j1 + j2) * L2;
+    const hy = ey - Math.cos(j1 + j2) * L2;
+
+    // Robot pedestal
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(bx - 16, 138, 32, 14);
+
+    // Arm segments (industrial orange like PRAXIS!)
+    ctx.strokeStyle = "#f97316";
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.lineTo(ex, ey);
+    ctx.stroke();
+
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(hx, hy);
+    ctx.stroke();
+
+    // Joints
+    ctx.fillStyle = "#0f172a";
+    ctx.strokeStyle = "#f8fafc";
+    ctx.lineWidth = 2;
+    [ [bx, by], [ex, ey], [hx, hy] ].forEach(([jx, jy]) => {
+        ctx.beginPath(); ctx.arc(jx, jy, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+
+    // Held part in gripper
+    if (holding) {
+        ctx.fillStyle = accent;
+        ctx.fillRect(hx - 8, hy + 2, 16, 12);
+    }
+
+    // Labels
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "700 9px 'JetBrains Mono', monospace";
+    ctx.fillText("ROBOT_01", bx, 168);
+    ctx.fillText("CONVEYOR_01", 390, 168);
+    ctx.fillText(rec ? rec.asset.toUpperCase() : "CNC_01", 79, 168);
 }
 
 /* ================= COPY EMAIL & MODALS ================= */

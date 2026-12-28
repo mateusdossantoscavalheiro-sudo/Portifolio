@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
 
-    <link rel="stylesheet" href="style.css?v=4.1">
+    <link rel="stylesheet" href="style.css?v=4.3">
 </head>
 <body class="dark-mode" data-accent="volt">
 
@@ -222,7 +222,7 @@
 
                         <div class="pass-stats">
                             <div class="pass-stat" onclick="scrollToSection('sec-projects')">
-                                <span class="stat-val" id="stat-projects">03</span>
+                                <span class="stat-val" id="stat-projects">04</span>
                                 <span class="stat-lbl" data-i18n="statProjects">Projetos</span>
                             </div>
                             <div class="pass-stat" onclick="scrollToSection('sec-awards')">
@@ -318,6 +318,16 @@
                             <span class="showcase-kicker">UNS • OPC UA • Sparkplug B</span>
                             <h3 class="showcase-title">VIGILIA // UNS</h3>
                             <p class="showcase-desc">Plataforma industrial de telemetria e convergência OT/IT com OPC UA, MQTT Sparkplug B (Protobuf), OEE, ML e Digital Twin.</p>
+                        </div>
+                    </article>
+                    <article class="showcase-card spotlight-card">
+                        <div class="showcase-cover">
+                            <img src="./assets/praxis/miniature_p1.jpg" alt="PRAXIS // MES 3D" loading="lazy" decoding="async">
+                        </div>
+                        <div class="showcase-body">
+                            <span class="showcase-kicker">MES Level 3 • Digital Twin 3D • OpenCV</span>
+                            <h3 class="showcase-title">PRAXIS // MES 3D</h3>
+                            <p class="showcase-desc">Contraparte de execução do VIGILIA: MES em malha fechada com OT Engine em C#, Gêmeo Digital 3D (Three.js) e inspeção por Visão Computacional.</p>
                         </div>
                     </article>
                 </div>
@@ -483,6 +493,9 @@
                         </button>
                         <button class="filter-pill" id="lab-tab-vigilia" onclick="switchLabMode('vigilia')">
                             <i class="fa-solid fa-diagram-project"></i> <span data-i18n="labVigiliaTab">Fluxo UNS VIGILIA</span>
+                        </button>
+                        <button class="filter-pill" id="lab-tab-praxis" onclick="switchLabMode('praxis')">
+                            <i class="fa-solid fa-robot"></i> <span data-i18n="labPraxisTab">MES &amp; Célula PRAXIS</span>
                         </button>
                     </div>
                 </div>
@@ -704,6 +717,93 @@
                             </div>
                             <pre class="vigilia-json" id="vigilia-json-box"></pre>
                         </div>
+                    </div>
+                </div>
+
+                <!-- MODO D: MES & CÉLULA ROBÓTICA PRAXIS (ORDENS -> ROBÔ -> CNC -> ESTEIRA -> SENSOR) -->
+                <div class="lab-console praxis-lab-console spotlight-card" id="lab-panel-praxis" hidden>
+                    <div class="lab-controls">
+                        <div class="lab-control-head">
+                            <span class="mono-tag">PRAXIS // MES_LEVEL_3 • DCMD</span>
+                            <span class="lab-status-badge nominal" id="praxis-status-badge">IDLE</span>
+                        </div>
+
+                        <div class="praxis-field-group">
+                            <span class="praxis-field-lbl" data-i18n="praxisRecipeLbl">Receita de Fabricação</span>
+                            <div class="praxis-recipe-row" id="praxis-recipe-bar">
+                                <button type="button" class="v-ev-btn active" data-precipe="REC-FUR-01" onclick="selectPraxisRecipe('REC-FUR-01')">REC-FUR-01 · CNC</button>
+                                <button type="button" class="v-ev-btn" data-precipe="REC-USI-01" onclick="selectPraxisRecipe('REC-USI-01')">REC-USI-01 · CNC</button>
+                                <button type="button" class="v-ev-btn" data-precipe="REC-EST-01" onclick="selectPraxisRecipe('REC-EST-01')">REC-EST-01 · PRENSA</button>
+                            </div>
+                        </div>
+
+                        <div class="praxis-field-group">
+                            <span class="praxis-field-lbl" data-i18n="praxisBatchLbl">Tamanho do Lote (Peças)</span>
+                            <div class="praxis-batch-row" id="praxis-batch-bar">
+                                <button type="button" class="v-ev-btn" data-pbatch="3" onclick="selectPraxisBatch(3)">3</button>
+                                <button type="button" class="v-ev-btn active" data-pbatch="5" onclick="selectPraxisBatch(5)">5</button>
+                                <button type="button" class="v-ev-btn" data-pbatch="8" onclick="selectPraxisBatch(8)">8</button>
+                                <button type="button" class="v-ev-btn" data-pbatch="10" onclick="selectPraxisBatch(10)">10</button>
+                            </div>
+                        </div>
+
+                        <label class="slider-group">
+                            <div class="slider-label-row">
+                                <span data-i18n="praxisFaultLbl">Injeção de Falha Simulada (%)</span>
+                                <strong id="praxis-fault-val">15%</strong>
+                            </div>
+                            <input type="range" id="praxis-fault-slider" min="0" max="40" value="15" step="5" oninput="updatePraxisFaultRate()">
+                        </label>
+
+                        <div class="lab-btn-row">
+                            <button type="button" class="praxis-dispatch-btn" id="praxis-dispatch-btn" onclick="dispatchPraxisOrder()">
+                                <i class="fa-solid fa-play"></i> <span data-i18n="praxisDispatchBtn">Despachar Ordem de Produção</span>
+                            </button>
+                        </div>
+
+                        <div class="lab-btn-row">
+                            <button type="button" class="lab-toggle-btn" onclick="resetPraxisLab()">
+                                <i class="fa-solid fa-rotate-left"></i> <span data-i18n="praxisResetBtn">Resetar</span>
+                            </button>
+                            <button type="button" class="lab-toggle-btn" onclick="jumpPraxisToVigilia()">
+                                <i class="fa-solid fa-diagram-project"></i> <span data-i18n="praxisBridgeBtn">Ver Ativo no VIGILIA</span>
+                            </button>
+                            <button type="button" class="lab-toggle-btn" onclick="openProject('praxis')">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="labSeeProject">Ver Projeto</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lab-monitor praxis-monitor">
+                        <div class="lab-gauges praxis-gauges">
+                            <div class="gauge-box">
+                                <span class="gauge-lbl" id="praxis-op-label">OP-0031 • LOTE</span>
+                                <strong class="gauge-num accent-txt" id="praxis-count-val">0 / 5</strong>
+                            </div>
+                            <div class="gauge-box">
+                                <span class="gauge-lbl" data-i18n="praxisStepLbl">CICLO ATUAL</span>
+                                <strong class="gauge-num" id="praxis-step-val">IDLE</strong>
+                            </div>
+                            <div class="gauge-box">
+                                <span class="gauge-lbl">CAM 4 (OK / NOK)</span>
+                                <strong class="gauge-num" id="praxis-quality-val">0 OK · 0 NOK</strong>
+                            </div>
+                        </div>
+
+                        <div class="praxis-progress-track">
+                            <div class="praxis-progress-fill" id="praxis-progress-fill"></div>
+                        </div>
+
+                        <div class="praxis-complete-banner" id="praxis-complete-banner" hidden>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span id="praxis-complete-text">ORDEM COMPLETADA — Aguardando nova ordem de produção</span>
+                        </div>
+
+                        <div class="praxis-canvas-wrap">
+                            <canvas id="praxis-cell-canvas" width="560" height="190"></canvas>
+                        </div>
+
+                        <div class="mqtt-stream" id="praxis-log-stream"></div>
                     </div>
                 </div>
             </div>
@@ -1013,6 +1113,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=4.2"></script>
+    <script src="script.js?v=4.3"></script>
 </body>
 </html>

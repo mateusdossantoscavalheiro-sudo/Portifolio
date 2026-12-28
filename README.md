@@ -23,6 +23,7 @@ Este repositório hospeda meu portfólio pessoal, projetado como uma interface c
   - *Simulador Motor MQTT*: Controle ao vivo de RPM, carga mecânica e resfriamento com osciloscópio em tempo real e stream de pacotes JSON MQTT.
   - *Preditor Neural PRAESCIO*: Simulação interativa de pesos de Rede Neural (MLP) reagindo aos hábitos do jogador.
   - *Fluxo UNS VIGILIA*: Pipeline interativo `OPC UA → Edge Gateway → MQTT Sparkplug B (Protobuf) → OEE & ML` com seleção de ativos (`cnc_01`, `conveyor_01`, `press_01`, `robot_01`), simulação de eventos (`RUN`, `MICROSTOP`, `Z-SPIKE`, `DDEATH`) e inspeção de payloads em tempo real.
+  - *MES & Célula PRAXIS*: Painel de despacho de ordens de produção (`REC-FUR-01`, `REC-USI-01`, `REC-EST-01`) com braço robótico articulado, CNC/Prensa, esteira com sensor óptico **Cam 4** (`OK`/`NOK`), contador de lote, status de conclusão e ponte rápida para inspecionar o mesmo ativo no simulador **VIGILIA**.
 - **Personalização Completa**: Tema Escuro (Carbon) / Claro (Editorial), **4 frequências de cor de destaque** (*Volt*, *Cyan*, *Amber*, *Blue*) e suporte nativo a **4 idiomas** (`PT-BR`, `EN`, `ES`, `DE`) persistidos via `localStorage`.
 
 ---
@@ -34,6 +35,7 @@ Este repositório hospeda meu portfólio pessoal, projetado como uma interface c
 | **Monitoramento de Motor** | IoT & Integração Industrial | `ESP32` `C++` `Java` `MQTT` `HiveMQ` | ✅ Completo |
 | **PRAESCIO** | Telemetria & Machine Learning | `Python` `Pygame` `MLP Neural Net` | 🛠️ Em Desenvolvimento |
 | **VIGILIA // UNS** | Convergência OT/IT & UNS | `OPC UA` `Sparkplug B` `Protobuf` `OEE & ML` `Digital Twin` | ✅ Completo |
+| **PRAXIS // MES 3D** | MES Level 3 & Digital Twin 3D | `FastAPI` `C# / .NET 8` `Three.js` `OpenCV` `PackML` | ✅ Completo |
 
 ---
 
@@ -46,7 +48,8 @@ Portifolio/
 │   ├── logo/                  # Identidade visual e favicon
 │   ├── engine_monitoring/     # Miniaturas e documentação PDF do projeto IoT
 │   ├── praescio/              # Capturas de tela do projeto PRAESCIO
-│   └── vigilia/               # Capturas de tela do projeto VIGILIA // UNS
+│   ├── vigilia/               # Capturas de tela do projeto VIGILIA // UNS
+│   └── praxis/                # Capturas de tela do projeto PRAXIS // MES 3D
 ├── locales/                   # Arquivos de referência de localização (PT, EN, ES, DE)
 ├── index.html                 # Estrutura semântica, seções interativas e modais
 ├── style.css                  # Tokens de tema/cores, layout responsivo e animações GPU
