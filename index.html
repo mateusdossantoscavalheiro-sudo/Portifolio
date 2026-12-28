@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
 
-    <link rel="stylesheet" href="style.css?v=4.4">
+    <link rel="stylesheet" href="style.css?v=4.7">
 </head>
 <body class="dark-mode" data-accent="volt">
 
@@ -227,7 +227,7 @@
 
                         <div class="pass-stats">
                             <div class="pass-stat" onclick="scrollToSection('sec-projects')">
-                                <span class="stat-val" id="stat-projects">04</span>
+                                <span class="stat-val" id="stat-projects">05</span>
                                 <span class="stat-lbl" data-i18n="statProjects">Projetos</span>
                             </div>
                             <div class="pass-stat" onclick="scrollToSection('sec-awards')">
@@ -333,6 +333,16 @@
                             <span class="showcase-kicker">MES Level 3 • Digital Twin 3D • OpenCV</span>
                             <h3 class="showcase-title">PRAXIS // MES 3D</h3>
                             <p class="showcase-desc">Contraparte de execução do VIGILIA: MES em malha fechada com OT Engine em C#, Gêmeo Digital 3D (Three.js) e inspeção por Visão Computacional.</p>
+                        </div>
+                    </article>
+                    <article class="showcase-card spotlight-card">
+                        <div class="showcase-cover">
+                            <img src="./assets/aether/miniature_p2.png" alt="AETHER // CMMS" loading="lazy" decoding="async">
+                        </div>
+                        <div class="showcase-body">
+                            <span class="showcase-kicker">CMMS • FMEA • Confiabilidade</span>
+                            <h3 class="showcase-title">AETHER // CMMS</h3>
+                            <p class="showcase-desc">Sistema CMMS de manutenção e confiabilidade integrado ao VIGILIA via MQTT Sparkplug B com triagem automática de MWOs, diagnóstico FMEA/RPN e KPIs MTBF/MTTR.</p>
                         </div>
                     </article>
                 </div>
@@ -501,6 +511,10 @@
                         </button>
                         <button class="filter-pill" id="lab-tab-praxis" onclick="switchLabMode('praxis')">
                             <i class="fa-solid fa-robot"></i> <span data-i18n="labPraxisTab">MES &amp; Célula PRAXIS</span>
+                        </button>
+                        <button class="filter-pill" id="lab-tab-aether" onclick="switchLabMode('aether')">
+                            <i class="fa-solid fa-screwdriver-wrench"></i> <span data-i18n="labAetherTab">CMMS &amp; FMEA AETHER</span>
+                            <span class="tab-alert-badge" id="aether-open-badge" hidden>0</span>
                         </button>
                     </div>
                 </div>
@@ -709,6 +723,9 @@
                                 <button type="button" class="lab-toggle-btn" onclick="cycleVigiliaStep()">
                                     <i class="fa-solid fa-forward-step"></i> <span data-i18n="labVigiliaNext">Avançar Pacote</span>
                                 </button>
+                                <button type="button" class="lab-toggle-btn" id="v-aether-bridge-btn" onclick="switchLabMode('aether')">
+                                    <i class="fa-solid fa-screwdriver-wrench"></i> <span data-i18n="vigiliaToAetherBtn">Ver MWO no AETHER</span>
+                                </button>
                                 <button type="button" class="lab-toggle-btn" onclick="openProject('vigilia')">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="labSeeProject">Ver Projeto</span>
                                 </button>
@@ -809,6 +826,72 @@
                         </div>
 
                         <div class="mqtt-stream" id="praxis-log-stream"></div>
+                    </div>
+                </div>
+
+                <!-- MODO E: AETHER CMMS & FMEA (INTEGRADO AO VIGILIA) -->
+                <div class="lab-console aether-lab-console spotlight-card" id="lab-panel-aether" hidden>
+                    <div class="aether-kpi-row">
+                        <div class="v-kpi">
+                            <span data-i18n="aetherOpenLbl">MWOs ABERTAS</span>
+                            <strong id="aether-kpi-open">0</strong>
+                        </div>
+                        <div class="v-kpi">
+                            <span data-i18n="aetherAvailLbl">DISPONIBILIDADE MÉDIA (Ai)</span>
+                            <strong id="aether-kpi-avail">99.0%</strong>
+                        </div>
+                        <div class="v-kpi">
+                            <span data-i18n="aetherStockLbl">ALERTAS ESTOQUE BAIXO</span>
+                            <strong id="aether-kpi-stock">2</strong>
+                        </div>
+                        <div class="aether-top-actions">
+                            <button type="button" class="lab-toggle-btn" onclick="simulateFaultFromVigiliaBridge()">
+                                <i class="fa-solid fa-bolt"></i> <span data-i18n="aetherSimFaultBtn">Simular Falha via VIGILIA</span>
+                            </button>
+                            <button type="button" class="lab-toggle-btn" onclick="openProject('aether')">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="labSeeProject">Ver Projeto</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="aether-main-grid">
+                        <div class="aether-left-col">
+                            <div class="aether-kanban" id="aether-kanban">
+                                <div class="aether-col">
+                                    <div class="aether-col-head"><span>OPEN</span><strong id="aether-cnt-open">0</strong></div>
+                                    <div class="aether-col-list" id="aether-list-open"></div>
+                                </div>
+                                <div class="aether-col">
+                                    <div class="aether-col-head"><span>IN_PROGRESS</span><strong id="aether-cnt-prog">0</strong></div>
+                                    <div class="aether-col-list" id="aether-list-prog"></div>
+                                </div>
+                                <div class="aether-col">
+                                    <div class="aether-col-head"><span>CLOSED</span><strong id="aether-cnt-closed">0</strong></div>
+                                    <div class="aether-col-list" id="aether-list-closed"></div>
+                                </div>
+                            </div>
+
+                            <div class="aether-parts-box">
+                                <div class="lab-control-head">
+                                    <span class="mono-tag">SPARE PARTS INVENTORY</span>
+                                    <span class="mono-tag">WAL · SQLITE</span>
+                                </div>
+                                <div class="aether-parts-list" id="aether-parts-list"></div>
+                            </div>
+                        </div>
+
+                        <div class="lab-monitor aether-fmea-panel" id="aether-fmea-panel">
+                            <div class="lab-control-head">
+                                <span class="mono-tag">FMEA DIAGNOSTIC DRAWER</span>
+                                <span class="lab-status-badge nominal" id="aether-rpn-badge">STANDBY</span>
+                            </div>
+                            <div id="aether-fmea-body" class="aether-fmea-body">
+                                <p class="lab-hint" style="color:#94a3b8;">
+                                    Dispare um evento <strong>MICROSTOP</strong>, <strong>Z-SPIKE</strong> ou <strong>DDEATH</strong> no simulador <strong>VIGILIA</strong> (ou clique em <strong>Simular Falha via VIGILIA</strong>) para abrir uma MWO automaticamente.
+                                </p>
+                            </div>
+                            <div class="mqtt-stream" id="aether-log-stream"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1118,6 +1201,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=4.6"></script>
+    <script src="script.js?v=4.7"></script>
 </body>
 </html>

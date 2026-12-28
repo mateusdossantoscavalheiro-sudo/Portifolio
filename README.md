@@ -24,6 +24,7 @@ Este repositório hospeda meu portfólio pessoal, projetado como uma interface c
   - *Preditor Neural PRAESCIO*: Simulação interativa de pesos de Rede Neural (MLP) reagindo aos hábitos do jogador.
   - *Fluxo UNS VIGILIA*: Pipeline interativo `OPC UA → Edge Gateway → MQTT Sparkplug B (Protobuf) → OEE & ML` com seleção de ativos (`cnc_01`, `conveyor_01`, `press_01`, `robot_01`), simulação de eventos (`RUN`, `MICROSTOP`, `Z-SPIKE`, `DDEATH`) e inspeção de payloads em tempo real.
   - *MES & Célula PRAXIS*: Painel de despacho de ordens de produção (`REC-FUR-01`, `REC-USI-01`, `REC-EST-01`) com braço robótico articulado, CNC/Prensa, esteira com sensor óptico **Cam 4** (`OK`/`NOK`), contador de lote, status de conclusão e ponte rápida para inspecionar o mesmo ativo no simulador **VIGILIA**.
+  - *CMMS & FMEA AETHER (integrado ao VIGILIA)*: Escuta em tempo real os eventos `MICROSTOP`, `Z-SPIKE` e `DDEATH` disparados no simulador **VIGILIA**, abre automaticamente **MWOs** no Kanban (`OPEN → IN_PROGRESS → CLOSED`), exibe diagnóstico **FMEA/RPN** com checklist técnico e controla estoque crítico de peças com `Restock +2`.
 - **Personalização Completa**: Tema Escuro (Carbon) / Claro (Editorial), **4 frequências de cor de destaque** (*Volt*, *Cyan*, *Amber*, *Blue*) e suporte nativo a **4 idiomas** (`PT-BR`, `EN`, `ES`, `DE`) persistidos via `localStorage`.
 
 ---
@@ -36,6 +37,7 @@ Este repositório hospeda meu portfólio pessoal, projetado como uma interface c
 | **PRAESCIO** | Telemetria & Machine Learning | `Python` `Pygame` `MLP Neural Net` | 🛠️ Em Desenvolvimento |
 | **VIGILIA // UNS** | Convergência OT/IT & UNS | `OPC UA` `Sparkplug B` `Protobuf` `OEE & ML` `Digital Twin` | ✅ Completo |
 | **PRAXIS // MES 3D** | MES Level 3 & Digital Twin 3D | `FastAPI` `C# / .NET 8` `Three.js` `OpenCV` `PackML` | ✅ Completo |
+| **AETHER // CMMS** | CMMS, FMEA & Confiabilidade | `FastAPI` `SQLite WAL` `Sparkplug B` `FMEA / RPN` `Argon2id` | ✅ Completo |
 
 ---
 
@@ -49,7 +51,8 @@ Portifolio/
 │   ├── engine_monitoring/     # Miniaturas e documentação PDF do projeto IoT
 │   ├── praescio/              # Capturas de tela do projeto PRAESCIO
 │   ├── vigilia/               # Capturas de tela do projeto VIGILIA // UNS
-│   └── praxis/                # Capturas de tela do projeto PRAXIS // MES 3D
+│   ├── praxis/                # Capturas de tela do projeto PRAXIS // MES 3D
+│   └── aether/                # Capturas de tela do projeto AETHER // CMMS
 ├── locales/                   # Arquivos de referência de localização (PT, EN, ES, DE)
 ├── index.html                 # Estrutura semântica, seções interativas e modais
 ├── style.css                  # Tokens de tema/cores, layout responsivo e animações GPU

@@ -175,6 +175,50 @@ const projectsData = [
             platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
             desc: "Ausführungs-Gegenstück zu VIGILIA (Viraldi Estamparia): ein geschlossenes MES (ISA-95 / IEC 62443), das Fertigungsaufträge in simulierte Produktion umwandelt. Mit 20-Hz-C#-OT-Engine, PackML-Steuerung derselben Anlagen (cnc_01, conveyor_01, press_01, robot_01), On-Demand-3D-Digital-Twin in Three.js (6-DOF IK) und echter OpenCV-CPU-Inspektion."
         }
+    },
+    {
+        id: "aether",
+        category: "iot",
+        date: "Dez. 2026",
+        statusKey: "statusComplete",
+        icon: "fa-screwdriver-wrench",
+        tags: ["CMMS", "FMEA / RPN", "MTBF / MTTR", "FastAPI", "SQLite WAL", "Sparkplug B", "Argon2id", "Docker"],
+        github: "https://github.com/mateusdossantoscavalheiro-sudo/AETHER",
+        demo: "",
+        docs: {
+            default: ""
+        },
+        images: [
+            "./assets/aether/miniature_p1.png",
+            "./assets/aether/miniature_p2.png",
+            "./assets/aether/miniature_p3.png",
+            "./assets/aether/miniature_p4.png",
+            "./assets/aether/miniature_p5.png"
+        ],
+        pt: {
+            title: "AETHER // CMMS",
+            subtitle: "CMMS • FMEA Engine • Confiabilidade",
+            platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
+            desc: "Camada de manutenção e confiabilidade do ecossistema Viraldi Estamparia. Escuta anomalias de ML (score ≥ 80), falhas DDATA e quedas DDEATH do VIGILIA via Sparkplug B, abrindo Ordens de Manutenção (MWOs) priorizadas com diagnóstico FMEA/RPN, checklist técnico, controle de estoque crítico e KPIs MTBF, MTTR e Disponibilidade Inerente (Ai)."
+        },
+        en: {
+            title: "AETHER // CMMS",
+            subtitle: "CMMS • FMEA Engine • Reliability",
+            platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
+            desc: "Maintenance and reliability layer for the Viraldi Estamparia ecosystem. Listens to VIGILIA ML anomalies (score ≥ 80), DDATA faults, and DDEATH disconnects over Sparkplug B to auto-open prioritized Maintenance Work Orders (MWOs) with FMEA/RPN diagnostics, technician checklists, spare parts tracking, and live MTBF/MTTR/Ai KPIs."
+        },
+        es: {
+            title: "AETHER // CMMS",
+            subtitle: "CMMS • Motor FMEA • Confiabilidad",
+            platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
+            desc: "Capa de mantenimiento y confiabilidad del ecosistema Viraldi Estamparia. Escucha anomalías ML (score ≥ 80), fallas DDATA y desconexiones DDEATH de VIGILIA vía Sparkplug B, abriendo órdenes de mantenimiento (MWOs) priorizadas con diagnóstico FMEA/RPN, checklist técnico, inventario crítico e indicadores MTBF/MTTR/Ai."
+        },
+        de: {
+            title: "AETHER // CMMS",
+            subtitle: "CMMS • FMEA-Engine • Zuverlässigkeit",
+            platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
+            desc: "Instandhaltungs- und Zuverlässigkeitsschicht für das Viraldi-Estamparia-Ökosystem. Verarbeitet ML-Anomalien (Score ≥ 80), DDATA-Fehler und DDEATH-Abbrüche von VIGILIA über Sparkplug B, öffnet priorisierte Instandhaltungsaufträge (MWOs) mit FMEA/RPN-Diagnose, Checklisten, Ersatzteillager und MTBF/MTTR/Ai-Kennzahlen."
+        }
     }
 ];
 
@@ -357,10 +401,10 @@ const skillsData = [
         shortLabel: "GESTÃO",
         names: { pt: "Gestão & Produto", en: "Management & Product", es: "Gestión y Producto", de: "Management & Produkt" },
         items: {
-            pt: ["Documentação Técnica", "Arquitetura de Sistemas", "OEE & Análise de Paradas", "Planejamento de Projetos", "Resolução de Problemas", "Visão de Produto"],
-            en: ["Technical Documentation", "Systems Architecture", "OEE & Downtime Analysis", "Project Planning", "Problem Solving", "Product Vision"],
-            es: ["Documentación Técnica", "Arquitectura de Sistemas", "OEE y Análisis de Paradas", "Planificación de Proyectos", "Resolución de Problemas", "Visión de Producto"],
-            de: ["Technische Dokumentation", "Systemarchitektur", "OEE- & Stillstandsanalyse", "Projektplanung", "Problemlösung", "Produktvision"]
+            pt: ["Documentação Técnica", "Arquitetura de Sistemas", "OEE & Análise de Paradas", "CMMS, FMEA & RPN", "MTBF, MTTR & Confiabilidade", "Planejamento de Projetos", "Resolução de Problemas", "Visão de Produto"],
+            en: ["Technical Documentation", "Systems Architecture", "OEE & Downtime Analysis", "CMMS, FMEA & RPN", "MTBF, MTTR & Reliability", "Project Planning", "Problem Solving", "Product Vision"],
+            es: ["Documentación Técnica", "Arquitectura de Sistemas", "OEE y Análisis de Paradas", "CMMS, FMEA y RPN", "MTBF, MTTR y Confiabilidad", "Planificación de Proyectos", "Resolución de Problemas", "Visión de Producto"],
+            de: ["Technische Dokumentation", "Systemarchitektur", "OEE- & Stillstandsanalyse", "CMMS, FMEA & RPN", "MTBF, MTTR & Zuverlässigkeit", "Projektplanung", "Problemlösung", "Produktvision"]
         }
     },
     {
@@ -436,7 +480,13 @@ const uiStrings = {
         labAiTab: "Preditor Neural PRAESCIO",
         labVigiliaTab: "Fluxo UNS VIGILIA",
         labVigiliaNext: "Avançar Pacote",
+        vigiliaToAetherBtn: "Ver MWO no AETHER",
         labPraxisTab: "MES & Célula PRAXIS",
+        labAetherTab: "CMMS & FMEA AETHER",
+        aetherOpenLbl: "MWOs ABERTAS",
+        aetherAvailLbl: "DISPONIBILIDADE MÉDIA (Ai)",
+        aetherStockLbl: "ALERTAS ESTOQUE BAIXO",
+        aetherSimFaultBtn: "Simular Falha via VIGILIA",
         praxisRecipeLbl: "Receita de Fabricação",
         praxisBatchLbl: "Tamanho do Lote (Peças)",
         praxisFaultLbl: "Injeção de Falha Simulada (%)",
@@ -533,7 +583,13 @@ const uiStrings = {
         labAiTab: "PRAESCIO Neural Predictor",
         labVigiliaTab: "VIGILIA UNS Flow",
         labVigiliaNext: "Next Hop",
+        vigiliaToAetherBtn: "View MWO in AETHER",
         labPraxisTab: "PRAXIS MES Cell",
+        labAetherTab: "AETHER CMMS & FMEA",
+        aetherOpenLbl: "OPEN MWOs",
+        aetherAvailLbl: "AVG AVAILABILITY (Ai)",
+        aetherStockLbl: "LOW STOCK ALERTS",
+        aetherSimFaultBtn: "Simulate Fault via VIGILIA",
         praxisRecipeLbl: "Manufacturing Recipe",
         praxisBatchLbl: "Batch Size (Parts)",
         praxisFaultLbl: "Simulated Fault Injection (%)",
@@ -630,7 +686,13 @@ const uiStrings = {
         labAiTab: "Predictor Neural PRAESCIO",
         labVigiliaTab: "Flujo UNS VIGILIA",
         labVigiliaNext: "Avanzar Paquete",
+        vigiliaToAetherBtn: "Ver MWO en AETHER",
         labPraxisTab: "MES y Celda PRAXIS",
+        labAetherTab: "CMMS & FMEA AETHER",
+        aetherOpenLbl: "MWOs ABIERTAS",
+        aetherAvailLbl: "DISPONIBILIDAD MEDIA (Ai)",
+        aetherStockLbl: "ALERTAS STOCK BAJO",
+        aetherSimFaultBtn: "Simular Falla vía VIGILIA",
         praxisRecipeLbl: "Receta de Fabricación",
         praxisBatchLbl: "Tamaño del Lote (Piezas)",
         praxisFaultLbl: "Inyección de Falla Simulada (%)",
@@ -727,7 +789,13 @@ const uiStrings = {
         labAiTab: "PRAESCIO Neural-Prädiktor",
         labVigiliaTab: "VIGILIA UNS-Fluss",
         labVigiliaNext: "Nächster Schritt",
+        vigiliaToAetherBtn: "MWO in AETHER ansehen",
         labPraxisTab: "PRAXIS MES-Zelle",
+        labAetherTab: "AETHER CMMS & FMEA",
+        aetherOpenLbl: "OFFENE MWOs",
+        aetherAvailLbl: "Ø VERFÜGBARKEIT (Ai)",
+        aetherStockLbl: "NIEDRIGER BESTAND",
+        aetherSimFaultBtn: "Fehler über VIGILIA",
         praxisRecipeLbl: "Fertigungsrezept",
         praxisBatchLbl: "Losgröße (Teile)",
         praxisFaultLbl: "Simulierte Fehlerquote (%)",
@@ -940,10 +1008,15 @@ function playSfx(kind, param = null) {
             playTone(300, 0.09, "sawtooth", 0.018, 0, 220, 1000);
             playTone(260, 0.11, "sawtooth", 0.018, 0.11, 170, 1000);
             break;
+        case "praxisComplete":
         case "complete": // Order completed
             playTone(523.25, 0.13, "triangle", 0.03, 0);
             playTone(659.25, 0.15, "triangle", 0.03, 0.08);
             playTone(783.99, 0.24, "sine", 0.032, 0.16);
+            break;
+        case "mwoOpen": // AETHER auto-triaged MWO from VIGILIA
+            playTone(587.33, 0.075, "square", 0.015, 0, 440, 1500);
+            playTone(783.99, 0.095, "triangle", 0.024, 0.075);
             break;
         case "fanfare": // Grand Prix SENAI celebration
             playTone(440, 0.16, "triangle", 0.028, 0);
@@ -1184,6 +1257,7 @@ function loadState() {
     initAiLab();
     initVigiliaLab();
     initPraxisLab();
+    initAetherLab();
     syncAudioButton();
     startWelcomeAutoCycle();
 
@@ -1625,6 +1699,7 @@ function getSearchableDestinations() {
         { icon: "fa-bolt", label: `03 · ${ui.btnSkills}`, tag: "SECTION", keywords: "habilidades skills radar competencias", run: () => scrollToSection("sec-skills") },
         { icon: "fa-wave-square", label: `04 · ${ui.navLab}`, tag: "SANDBOX", keywords: "lab simulador mqtt neural sandbox", run: () => scrollToSection("sec-lab") },
         { icon: "fa-paper-plane", label: `05 · ${ui.btnContact}`, tag: "SECTION", keywords: "contato whatsapp linkedin email github", run: () => scrollToSection("sec-contact") },
+        { icon: "fa-screwdriver-wrench", label: "AETHER // CMMS — FMEA, MTBF & Confiabilidade", tag: "PROJECT", keywords: "aether cmms fmea rpn mtbf mttr manutencao estoque docker argon2id", run: () => openProject("aether") },
         { icon: "fa-robot", label: "PRAXIS // MES 3D — Digital Twin & OpenCV", tag: "PROJECT", keywords: "praxis mes digital twin 3d three.js webgl opencv c# .net packml fastapi sqlite", run: () => openProject("praxis") },
         { icon: "fa-network-wired", label: "VIGILIA // UNS — OPC UA & Sparkplug B", tag: "PROJECT", keywords: "vigilia uns opc ua sparkplug protobuf isa-95 oee digital twin scada", run: () => openProject("vigilia") },
         { icon: "fa-brain", label: "PRAESCIO — Telemetria & Machine Learning", tag: "PROJECT", keywords: "praescio python pygame ml ia jogo", run: () => openProject("praescio") },
@@ -2355,33 +2430,34 @@ function inspectSkillConnection(skillText) {
     const matchIds = new Set();
 
     // TO & Industrial
-    if (norm.includes("iiot") || norm.includes("iot")) ["engine_monitoring", "vigilia", "praxis"].forEach(id => matchIds.add(id));
-    if (norm.includes("mqtt")) ["engine_monitoring", "vigilia", "praxis"].forEach(id => matchIds.add(id));
-    if (norm.includes("opc") || norm.includes("sparkplug") || norm.includes("uns") || norm.includes("isa-95")) ["vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("iiot") || norm.includes("iot")) ["engine_monitoring", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("mqtt")) ["engine_monitoring", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("opc") || norm.includes("sparkplug") || norm.includes("uns") || norm.includes("isa-95")) ["vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
     if (norm.includes("mes") || norm.includes("packml")) matchIds.add("praxis");
-    if (norm.includes("telemetr")) ["engine_monitoring", "praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("telemetr")) ["engine_monitoring", "praescio", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
 
     // TI & Software
-    if (norm.includes("python") || norm.includes("fastapi")) ["praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("python") || norm.includes("fastapi")) ["praescio", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
     if (norm.includes("c#") || norm.includes(".net")) matchIds.add("praxis");
     if (norm.includes("three") || norm.includes("webgl")) matchIds.add("praxis");
     if (norm.includes("opencv") || norm.includes("visão") || norm.includes("vision") || norm.includes("visión")) matchIds.add("praxis");
     if (norm.includes("machine") || norm.includes("mlp") || norm.includes("z-score")) ["praescio", "vigilia"].forEach(id => matchIds.add(id));
     if (norm.includes("java") || norm.includes("c++")) matchIds.add("engine_monitoring");
-    if (norm.includes("sqlite") || norm.includes("postgresql")) ["vigilia", "praxis"].forEach(id => matchIds.add(id));
-    if (norm.includes("html") || norm.includes("css") || norm.includes("git")) ["engine_monitoring", "praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("sqlite") || norm.includes("postgresql")) ["vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("html") || norm.includes("css") || norm.includes("git")) ["engine_monitoring", "praescio", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
 
     // Electrical & Embedded
     if (norm.includes("esp32") || norm.includes("microcontrol") || norm.includes("mikrocontroller") || norm.includes("wokwi") || norm.includes("motor") || norm.includes("esquema") || norm.includes("schaltplan") || norm.includes("schematic")) matchIds.add("engine_monitoring");
-    if (norm.includes("sensor")) ["engine_monitoring", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("sensor")) ["engine_monitoring", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
     if (norm.includes("6-dof") || norm.includes("robótica") || norm.includes("robotics") || norm.includes("robotik")) matchIds.add("praxis");
 
     // Management & Product
-    if (norm.includes("document")) ["engine_monitoring", "praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
-    if (norm.includes("arquitet") || norm.includes("architect") || norm.includes("architektur")) ["vigilia", "praxis", "praescio"].forEach(id => matchIds.add(id));
-    if (norm.includes("oee") || norm.includes("parada") || norm.includes("downtime") || norm.includes("stillstand")) ["vigilia", "praxis"].forEach(id => matchIds.add(id));
+    if (norm.includes("document")) ["engine_monitoring", "praescio", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("arquitet") || norm.includes("architect") || norm.includes("architektur")) ["vigilia", "praxis", "aether", "praescio"].forEach(id => matchIds.add(id));
+    if (norm.includes("oee") || norm.includes("parada") || norm.includes("downtime") || norm.includes("stillstand")) ["vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("cmms") || norm.includes("fmea") || norm.includes("mtbf") || norm.includes("confiab") || norm.includes("reliab") || norm.includes("zuverl")) matchIds.add("aether");
     if (norm.includes("planej") || norm.includes("plan") || norm.includes("resolu") || norm.includes("problem") || norm.includes("visão de produto") || norm.includes("product vision") || norm.includes("visión de producto") || norm.includes("produktvision")) {
-        ["engine_monitoring", "praescio", "vigilia", "praxis"].forEach(id => matchIds.add(id));
+        ["engine_monitoring", "praescio", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
     }
 
     // Soft Skills (mapped to the projects where each was actively exercised)
@@ -2595,13 +2671,18 @@ function switchLabMode(mode) {
     if (vTab) vTab.classList.toggle("active", mode === "vigilia");
     const pTab = document.getElementById("lab-tab-praxis");
     if (pTab) pTab.classList.toggle("active", mode === "praxis");
+    const aTab = document.getElementById("lab-tab-aether");
+    if (aTab) aTab.classList.toggle("active", mode === "aether");
     document.getElementById("lab-panel-motor").hidden = mode !== "motor";
     document.getElementById("lab-panel-ai").hidden = mode !== "ai";
     const vPanel = document.getElementById("lab-panel-vigilia");
     if (vPanel) vPanel.hidden = mode !== "vigilia";
     const pPanel = document.getElementById("lab-panel-praxis");
     if (pPanel) pPanel.hidden = mode !== "praxis";
+    const aPanel = document.getElementById("lab-panel-aether");
+    if (aPanel) aPanel.hidden = mode !== "aether";
     if (mode === "praxis") drawPraxisCellFrame();
+    if (mode === "aether") renderAetherLab();
     playSfx("filter");
 }
 
@@ -2856,7 +2937,11 @@ function setVigiliaEvent(ev) {
         btn.classList.toggle("active", btn.getAttribute("data-vevent") === ev);
     });
     renderVigiliaLab();
-    playSfx(ev === "DDEATH" || ev === "ANOMALY" ? "alert" : "vigiliaHop");
+    if (ev === "DDEATH" || ev === "ANOMALY" || ev === "MICROSTOP") {
+        triggerAetherFromVigilia(vigiliaAssetId, ev);
+    } else {
+        playSfx("vigiliaHop");
+    }
 }
 
 function inspectVigiliaNode(nodeId) {
@@ -3421,6 +3506,316 @@ function drawPraxisCellFrame() {
     ctx.fillText("ROBOT_01", bx, 168);
     ctx.fillText("CONVEYOR_01", 390, 168);
     ctx.fillText(rec ? rec.asset.toUpperCase() : "CNC_01", 79, 168);
+}
+
+/* Mode E: AETHER CMMS, FMEA & Real VIGILIA -> AETHER Auto-Triage Integration */
+const aetherFmeaRules = {
+    HIGH_VIB_HIGH_TEMP: {
+        ruleId: "FMEA-BRG-01",
+        mode: "Severe bearing wear / lubrication loss",
+        cause: "Degraded bearing grease, excessive radial load, or thermal expansion.",
+        rpn: 252,
+        priority: "CRITICAL",
+        checklist: [
+            "Isolate equipment energy sources (LOTO).",
+            "Measure bearing housing temperature with IR gun.",
+            "Inspect grease condition and replace 6205-2RS bearing.",
+            "Re-verify RMS vibration under nominal RPM."
+        ]
+    },
+    HIGH_VIB_NORMAL_TEMP: {
+        ruleId: "FMEA-MNT-02",
+        mode: "Mechanical looseness or shaft misalignment",
+        cause: "Loose anchor bolts, worn coupling elastomer, or unbalanced rotor.",
+        rpn: 140,
+        priority: "CRITICAL",
+        checklist: [
+            "Isolate equipment energy sources (LOTO).",
+            "Torque-check baseplate and motor mounting bolts.",
+            "Inspect flexible coupling insert for wear or cracking.",
+            "Verify laser shaft alignment within OEM tolerance."
+        ]
+    },
+    NETWORK_LOSS: {
+        ruleId: "FMEA-NET-03",
+        mode: "Sparkplug B edge disconnect (DDEATH)",
+        cause: "ETH1/IT drop, broker timeout, or edge PLC power interruption.",
+        rpn: 72,
+        priority: "CRITICAL",
+        checklist: [
+            "Verify 24VDC supply on DIN-rail edge gateway.",
+            "Inspect ETH0/ETH1 link LEDs and switch port.",
+            "Confirm Mosquitto ACL & LWT recovery (DBIRTH)."
+        ]
+    },
+    CYCLE_DRIFT: {
+        ruleId: "FMEA-CYC-04",
+        mode: "Micro-stoppage / cycle-time drift",
+        cause: "Sensor debounce delay, pneumatic pressure dip, or minor sheet jam.",
+        rpn: 96,
+        priority: "HIGH",
+        checklist: [
+            "Check inductive proximity sensor (SNS-IND-M12) alignment.",
+            "Inspect pneumatic solenoid valve (VLV-SOL-24V) actuation.",
+            "Confirm nominal cycle time returns inside ±5% band."
+        ]
+    }
+};
+
+let aetherMwoSeq = 9;
+let aetherOrders = [];
+let aetherSelectedId = null;
+let aetherParts = [
+    { sku: "BLT-DRV-HTD", name: "HTD Timing Drive Belt 8M-720", qty: 1, min: 2 },
+    { sku: "BRG-6205-2RS", name: "Deep Groove Ball Bearing 6205-2RS", qty: 2, min: 2 },
+    { sku: "SNS-IND-M12", name: "Inductive Proximity Sensor M12 PNP", qty: 4, min: 3 },
+    { sku: "VLV-SOL-24V", name: "Pneumatic Solenoid Valve 24VDC 5/2", qty: 4, min: 2 }
+];
+
+function initAetherLab() {
+    // Seed 1 historical closed MWO matching real validation screenshot
+    aetherOrders = [
+        {
+            id: "MWO-2026-0007",
+            assetId: "press_01",
+            source: "VIGILIA_FAULT",
+            status: "CLOSED",
+            signature: "HIGH_VIB_NORMAL_TEMP",
+            priority: "CRITICAL",
+            rpn: 140,
+            score: 82.4,
+            checks: [true, true, true, true],
+            openedAt: "20:11:44Z"
+        }
+    ];
+    aetherSelectedId = "MWO-2026-0007";
+    pushAetherLog("MQTT_SUB spBv1.0/viraldi_stamping/{DDATA,DDEATH}/+/+ ARMED");
+    renderAetherLab();
+}
+
+function triggerAetherFromVigilia(assetId, vigiliaEv) {
+    let sig = "CYCLE_DRIFT";
+    let src = "VIGILIA_FAULT";
+    let score = 64.5;
+
+    if (vigiliaEv === "DDEATH") {
+        sig = "NETWORK_LOSS";
+        src = "VIGILIA_DDEATH";
+        score = 95.0;
+    } else if (vigiliaEv === "ANOMALY") {
+        sig = "HIGH_VIB_HIGH_TEMP";
+        src = "VIGILIA_ML";
+        score = 88.6;
+    } else if (vigiliaEv === "MICROSTOP") {
+        sig = "CYCLE_DRIFT";
+        src = "VIGILIA_FAULT";
+        score = 71.2;
+    }
+
+    const rule = aetherFmeaRules[sig] || aetherFmeaRules.CYCLE_DRIFT;
+    const mwoId = `MWO-2026-${String(aetherMwoSeq++).padStart(4, "0")}`;
+    const nowUtc = new Date().toISOString().slice(11, 19) + "Z";
+
+    const newOrder = {
+        id: mwoId,
+        assetId,
+        source: src,
+        status: "OPEN",
+        signature: sig,
+        priority: rule.priority,
+        rpn: rule.rpn,
+        score,
+        checks: rule.checklist.map(() => false),
+        openedAt: nowUtc
+    };
+
+    aetherOrders.unshift(newOrder);
+    aetherSelectedId = mwoId;
+
+    pushAetherLog(`AUTO_TRIAGE ${src}(${assetId}) -> ${mwoId} [${sig} · RPN ${rule.rpn}]`);
+    playSfx("mwoOpen");
+    showToast(`AETHER capturou ${vigiliaEv} em ${assetId} → ${mwoId}`);
+    renderAetherLab();
+}
+
+function simulateFaultFromVigiliaBridge() {
+    const assets = ["press_01", "cnc_01", "conveyor_01", "robot_01"];
+    const events = ["ANOMALY", "DDEATH", "MICROSTOP"];
+    const asset = assets[Math.floor(Math.random() * assets.length)];
+    const ev = events[Math.floor(Math.random() * events.length)];
+    vigiliaAssetId = asset;
+    vigiliaEvent = ev;
+    document.querySelectorAll(".v-asset-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-vasset") === asset));
+    document.querySelectorAll(".v-ev-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-vevent") === ev));
+    renderVigiliaLab();
+    triggerAetherFromVigilia(asset, ev);
+}
+
+function selectAetherMwo(mwoId) {
+    aetherSelectedId = mwoId;
+    playSfx("vigiliaHop");
+    renderAetherLab();
+}
+
+function toggleAetherCheck(mwoId, idx) {
+    const ord = aetherOrders.find(o => o.id === mwoId);
+    if (!ord) return;
+    ord.checks[idx] = !ord.checks[idx];
+    playSfx("thumbSwap");
+    renderAetherLab();
+}
+
+function transitionAetherMwo(mwoId, nextStatus) {
+    const ord = aetherOrders.find(o => o.id === mwoId);
+    if (!ord) return;
+
+    const partSel = document.getElementById("aether-part-select");
+    const chosenSku = partSel ? partSel.value : "";
+    if (nextStatus === "CLOSED" && chosenSku) {
+        const part = aetherParts.find(p => p.sku === chosenSku);
+        if (part && part.qty > 0) {
+            part.qty -= 1;
+            pushAetherLog(`PART_DEDUCT ${chosenSku} on ${mwoId} (qty=${part.qty})`);
+            if (part.qty <= part.min) {
+                pushAetherLog(`LOW_STOCK_ALERT ${part.sku} (${part.qty}/${part.min})`);
+            }
+        }
+    }
+
+    ord.status = nextStatus;
+    pushAetherLog(`TRANSITION ${mwoId} -> ${nextStatus}`);
+    playSfx(nextStatus === "CLOSED" ? "complete" : "praxisDispatch");
+    renderAetherLab();
+}
+
+function restockAetherPart(sku) {
+    const part = aetherParts.find(p => p.sku === sku);
+    if (!part) return;
+    part.qty += 2;
+    pushAetherLog(`RESTOCK +2 ${sku} (on_hand=${part.qty})`);
+    playSfx("ok");
+    renderAetherLab();
+}
+
+function pushAetherLog(text) {
+    const stream = document.getElementById("aether-log-stream");
+    if (!stream) return;
+    const line = document.createElement("div");
+    line.className = "mqtt-line";
+    line.innerHTML = `<span class="mqtt-topic">[AETHER]</span> ${text}`;
+    stream.prepend(line);
+    while (stream.children.length > 8) stream.removeChild(stream.lastChild);
+}
+
+function renderAetherLab() {
+    const openList = aetherOrders.filter(o => o.status === "OPEN");
+    const progList = aetherOrders.filter(o => o.status === "IN_PROGRESS");
+    const closedList = aetherOrders.filter(o => o.status === "CLOSED");
+    const lowStockCount = aetherParts.filter(p => p.qty <= p.min).length;
+    const availPct = Math.max(72.0, 99.0 - (openList.length * 4.8 + progList.length * 2.2));
+
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setText("aether-kpi-open", String(openList.length + progList.length));
+    setText("aether-kpi-avail", `${availPct.toFixed(1)}%`);
+    setText("aether-kpi-stock", String(lowStockCount));
+    setText("aether-cnt-open", String(openList.length));
+    setText("aether-cnt-prog", String(progList.length));
+    setText("aether-cnt-closed", String(closedList.length));
+
+    const badge = document.getElementById("aether-open-badge");
+    const activeTotal = openList.length + progList.length;
+    if (badge) {
+        badge.textContent = String(activeTotal);
+        badge.hidden = activeTotal === 0;
+    }
+
+    const renderCards = arr => {
+        if (arr.length === 0) return `<div class="aether-empty">—</div>`;
+        return arr.map(o => {
+            const pCls = o.priority === "CRITICAL" ? "crit" : "high";
+            const selCls = o.id === aetherSelectedId ? "active" : "";
+            return `
+                <button type="button" class="mwo-card ${pCls} ${selCls}" onclick="selectAetherMwo('${o.id}')">
+                    <div class="mwo-card-top"><span>${o.id}</span><span>RPN ${o.rpn}</span></div>
+                    <strong>${o.assetId}</strong>
+                    <small>${o.signature}</small>
+                </button>
+            `;
+        }).join("");
+    };
+
+    const elOpen = document.getElementById("aether-list-open");
+    const elProg = document.getElementById("aether-list-prog");
+    const elClosed = document.getElementById("aether-list-closed");
+    if (elOpen) elOpen.innerHTML = renderCards(openList);
+    if (elProg) elProg.innerHTML = renderCards(progList);
+    if (elClosed) elClosed.innerHTML = renderCards(closedList);
+
+    // Spare parts inventory
+    const partsEl = document.getElementById("aether-parts-list");
+    if (partsEl) {
+        partsEl.innerHTML = aetherParts.map(p => {
+            const isLow = p.qty <= p.min;
+            return `
+                <div class="aether-part-row ${isLow ? "low" : ""}">
+                    <div class="aether-part-info">
+                        <strong>${p.sku}</strong>
+                        <small>${p.qty} / min ${p.min} ${isLow ? "• LOW" : "• OK"}</small>
+                    </div>
+                    <button type="button" class="aether-restock-btn" onclick="restockAetherPart('${p.sku}')">+2</button>
+                </div>
+            `;
+        }).join("");
+    }
+
+    // FMEA Diagnostic Drawer
+    const fmeaBody = document.getElementById("aether-fmea-body");
+    const rpnBadge = document.getElementById("aether-rpn-badge");
+    const sel = aetherOrders.find(o => o.id === aetherSelectedId);
+    if (!fmeaBody || !rpnBadge) return;
+
+    if (!sel) {
+        rpnBadge.className = "lab-status-badge nominal";
+        rpnBadge.textContent = "STANDBY";
+        return;
+    }
+
+    const rule = aetherFmeaRules[sel.signature] || aetherFmeaRules.CYCLE_DRIFT;
+    rpnBadge.className = "lab-status-badge " + (sel.status === "CLOSED" ? "nominal" : "critical");
+    rpnBadge.textContent = `${rule.ruleId} · RPN ${rule.rpn}`;
+
+    const checklistHtml = rule.checklist.map((step, i) => `
+        <label class="fmea-check-item">
+            <input type="checkbox" ${sel.checks[i] ? "checked" : ""} onchange="toggleAetherCheck('${sel.id}', ${i})">
+            <span>${step}</span>
+        </label>
+    `).join("");
+
+    let actionHtml = "";
+    if (sel.status === "OPEN") {
+        actionHtml = `<div class="fmea-actions-row"><button type="button" class="fmea-btn" onclick="transitionAetherMwo('${sel.id}', 'IN_PROGRESS')">INICIAR ATENDIMENTO →</button></div>`;
+    } else if (sel.status === "IN_PROGRESS") {
+        const opts = aetherParts.map(p => `<option value="${p.sku}">${p.sku} (${p.qty})</option>`).join("");
+        actionHtml = `
+            <div class="fmea-actions-row">
+                <select id="aether-part-select" class="fmea-select">
+                    <option value="">Sem consumo de peça</option>
+                    ${opts}
+                </select>
+                <button type="button" class="fmea-btn" onclick="transitionAetherMwo('${sel.id}', 'CLOSED')">FECHAR MWO ✓</button>
+            </div>
+        `;
+    } else {
+        actionHtml = `<div class="mono-tag" style="color:#4ade80; margin-top:auto;">✓ CLOSED · ${sel.source} · ${sel.openedAt}</div>`;
+    }
+
+    fmeaBody.innerHTML = `
+        <div class="fmea-title">${sel.id} · ${sel.assetId} (${sel.status})</div>
+        <div style="font-size:0.76rem; color:#cbd5e1;"><strong>Failure Mode:</strong> ${rule.mode}</div>
+        <div style="font-size:0.74rem; color:#94a3b8;"><strong>Probable Cause:</strong> ${rule.cause}</div>
+        <div class="fmea-checklist">${checklistHtml}</div>
+        ${actionHtml}
+    `;
 }
 
 /* ================= COPY EMAIL & MODALS ================= */

@@ -3087,10 +3087,293 @@ input[type="range"] {
     height: 190px;
 }
 
+.tab-alert-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.tab-alert-badge[hidden] {
+    display: none !important;
+}
+
 #praxis-cell-canvas {
     width: 100%;
     height: 100%;
     display: block;
+}
+
+/* Mode E: AETHER CMMS & FMEA Sandbox */
+.aether-lab-console {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.aether-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(120px, 1fr)) auto;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.aether-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.aether-main-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.aether-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.aether-kanban {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.aether-col {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 10px;
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.aether-col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.aether-col-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mwo-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 9px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.mwo-card.crit { border-left-color: #ef4444; }
+.mwo-card.high { border-left-color: #f59e0b; }
+.mwo-card.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.mwo-card:hover {
+    transform: translate3d(0, -1px, 0);
+}
+
+.mwo-card-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    color: var(--text-muted);
+}
+
+.mwo-card strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+}
+
+.mwo-card small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    color: var(--accent-text);
+}
+
+.aether-empty {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 18px 4px;
+}
+
+.aether-parts-box {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.aether-parts-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+}
+
+.aether-part-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+}
+
+.aether-part-row.low {
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+.aether-part-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.aether-part-info strong {
+    color: var(--text-primary);
+    font-size: 0.68rem;
+}
+
+.aether-part-info small {
+    color: var(--text-muted);
+    font-size: 0.62rem;
+}
+
+.aether-restock-btn {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    border-radius: 7px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.aether-restock-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
+}
+
+.aether-fmea-panel {
+    gap: 12px;
+}
+
+.aether-fmea-body {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 195px;
+    font-size: 0.8rem;
+    color: #e2e8f0;
+}
+
+.fmea-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--accent);
+}
+
+.fmea-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fmea-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.74rem;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.fmea-check-item input {
+    accent-color: var(--accent);
+    margin-top: 2px;
+}
+
+.fmea-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.fmea-select {
+    flex: 1;
+    min-width: 140px;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f1f5f9;
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+}
+
+.fmea-btn {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
 }
 
 /* ================= 05. CONTACT & FOOTER ================= */
@@ -3941,8 +4224,13 @@ input[type="range"] {
     .skills-matrix-layout,
     .lab-console,
     .award-stage-inner,
-    .vigilia-bottom-grid {
+    .vigilia-bottom-grid,
+    .aether-main-grid {
         grid-template-columns: 1fr;
+    }
+
+    .aether-kpi-row {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .vigilia-flow-stage {
@@ -4009,7 +4297,9 @@ input[type="range"] {
 
     .sector-pad,
     .lab-gauges,
-    .v-kpi-strip {
+    .v-kpi-strip,
+    .aether-kanban,
+    .aether-parts-list {
         grid-template-columns: 1fr;
     }
 }
