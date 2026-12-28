@@ -1,0 +1,207 @@
+/* ================= KEYFRAMES ================= */
+@keyframes slatReveal {
+    0% { transform: translate3d(0, 0, 0) skewY(-2deg); }
+    100% { transform: translate3d(0, -108%, 0) skewY(-2deg); }
+}
+
+@keyframes preloaderHudOut {
+    0% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(-50%, -62%, 0) scale(0.95); }
+}
+
+@keyframes marqueeScroll {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+@keyframes fabricWave {
+    from { transform: rotateX(8deg) rotateY(-10deg) skewY(-2deg); }
+    to { transform: rotateX(-5deg) rotateY(10deg) skewY(2deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalUp {
+    from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.82); }
+}
+
+@keyframes starPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
+    50% { transform: scale(1.22) rotate(18deg); opacity: 0.65; }
+}
+
+@keyframes checkerWave {
+    0%, 100% { transform: skewX(-16deg) translate3d(0, 0, 0); }
+    50% { transform: skewX(-16deg) translate3d(0, -3px, 0); }
+}
+
+@keyframes wedgeFloat {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, 7px, 0); }
+}
+
+@keyframes tickPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.35; transform: scaleY(0.6); }
+}
+
+@keyframes eqBounce {
+    0% { transform: scaleY(0.28); }
+    100% { transform: scaleY(1); }
+}
+
+/* ================= ACCESSIBILITY: REDUCED MOTION ================= */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .preloader {
+        display: none !important;
+    }
+
+    html.js-ready .reveal-heading .reveal-inner {
+        transform: none !important;
+        opacity: 1 !important;
+        clip-path: none !important;
+        transition: none !important;
+    }
+
+    .marquee-track,
+    .emblem-ring,
+    .pulse-dot,
+    .live-dot,
+    .gp-star,
+    .gp-checker-tile,
+    .gp-top-wedge,
+    .gp-pill-tick,
+    .v-pulse,
+    .audio-eq i,
+    .big-flag {
+        animation: none !important;
+    }
+
+    .outline-ticker-row {
+        transform: none !important;
+        will-change: auto !important;
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 980px) {
+    .topbar-sector-pill,
+    .cmd-kbd-hint {
+        display: none;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .capsule-actions,
+    .capsule-actions-5 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skills-matrix-layout,
+    .lab-console,
+    .award-stage-inner,
+    .vigilia-bottom-grid,
+    .aether-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .aether-kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .vigilia-flow-stage {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .v-link {
+        width: 2px;
+        height: 18px;
+        margin: 0 auto;
+    }
+
+    .award-stage-inner {
+        padding: 32px 24px 28px 24px;
+    }
+
+    .gp-geo-left,
+    .gp-vertical-word,
+    .gp-top-wedge {
+        display: none;
+    }
+
+    .radar-panel {
+        position: static;
+    }
+
+    .track-row {
+        grid-template-columns: 44px 1fr auto;
+    }
+
+    .track-sub,
+    .track-plat,
+    .track-date {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .topbar {
+        padding: 0 14px;
+    }
+
+    .container {
+        padding: 0 18px;
+    }
+
+    .projects-showcase-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        flex-direction: column;
+    }
+
+    .project-divider {
+        width: 100%;
+        height: 1px;
+    }
+
+    .contact-hero-box {
+        padding: 26px 20px;
+    }
+
+    .sector-pad,
+    .lab-gauges,
+    .v-kpi-strip,
+    .aether-kanban,
+    .aether-parts-list {
+        grid-template-columns: 1fr;
+    }
+}
+

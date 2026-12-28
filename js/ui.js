@@ -18,7 +18,11 @@ function setAccent(accent, persist = true) {
 function toggleColorFan(e) {
     if (e) e.stopPropagation();
     const fan = document.getElementById("color-fan-popover");
-    if (fan) fan.classList.toggle("open");
+    if (fan) {
+        const willOpen = !fan.classList.contains("open");
+        fan.classList.toggle("open", willOpen);
+        playSfx("colorFan", willOpen);
+    }
 }
 
 function closeColorFan() {
@@ -154,11 +158,16 @@ function changeLanguage(lang) {
     updateUI(true);
     renderProjectsShowcase();
     renderProjectsGallery();
+    renderEcosystemSection();
+    if (typeof renderBuildLog === "function") renderBuildLog();
     renderAwardsSection();
     renderSkillsModal();
     renderAiBars();
+    if (typeof renderVigiliaLab === "function") renderVigiliaLab();
+    if (typeof renderAetherLab === "function") renderAetherLab();
+    if (typeof renderGithubTelemetry === "function") renderGithubTelemetry(window._lastGhData || ghFallbackData);
     updateViewportMetrics();
-    playSfx("lang");
+    playSfx("lang", lang);
     saveState();
     closeAllModals(true);
 }
@@ -252,6 +261,8 @@ function initUnifiedEvents() {
         heroRectDirty = true;
 
         const scrollY = window.scrollY || window.pageYOffset || 0;
+        const topbar = document.getElementById("topbar");
+        if (topbar) topbar.classList.toggle("is-scrolled", scrollY > 14);
         if (progressBar) {
             const ratio = Math.min(1, Math.max(0, scrollY / maxScrollHeight));
             progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
@@ -325,6 +336,39 @@ function initScrollRevealsAndKinetic() {
     dividers.forEach(div => kineticObs.observe(div));
 }
 
+/* Active Section Spy for Topbar HUD Sector Pill (localized) */
+function initSectionSpy() {
+    const labelEl = document.getElementById("topbar-sector-label");
+    if (!labelEl || !("IntersectionObserver" in window)) return;
+
+    const map = [
+        { id: "hero",          key: "spyHero" },
+        { id: "sec-projects",  key: "spyProjects" },
+        { id: "sec-ecosystem", key: "spyEco" },
+        { id: "sec-buildlog",  key: "spyBuild" },
+        { id: "sec-awards",    key: "spyAwards" },
+        { id: "sec-skills",    key: "spySkills" },
+        { id: "sec-lab",       key: "spyLab" },
+        { id: "sec-github",    key: "spyGh" },
+        { id: "sec-contact",   key: "spyContact" }
+    ];
+
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const hit = map.find(m => m.id === entry.target.id);
+                const ui = uiStrings[currentLang] || uiStrings.pt;
+                if (hit && ui[hit.key]) labelEl.textContent = ui[hit.key];
+            }
+        });
+    }, { rootMargin: "-40% 0px -45% 0px", threshold: 0.01 });
+
+    map.forEach(m => {
+        const el = document.getElementById(m.id);
+        if (el) obs.observe(el);
+    });
+}
+
 /* ================= HERO TELEMETRY CANVAS & WAVE ================= */
 function initHeroCanvas() {
     const canvas = document.getElementById("telemetry-canvas");
@@ -347,63 +391,80 @@ function initHeroCanvas() {
     };
     heroCanvasResizeFn();
 
+    let rafId = null;
+    const step = () => {
+        rafId = null;
+        if (!heroVisible) return;
+
+        if (heroRectDirty) {
+            const rect = hero.getBoundingClientRect();
+            heroRectLeft = rect.left;
+            heroRectTop = rect.top;
+            heroRectDirty = false;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        const baseDot = cachedIsDark ? "rgba(255,255,255,0.11)" : "rgba(11,13,18,0.13)";
+        const localX = mouseX - heroRectLeft;
+        const localY = mouseY - heroRectTop;
+        const spacing = 68;
+        const hitDots = [];
+
+        // Batch ALL idle dots into a single GPU path fill (massive perf win!)
+        ctx.fillStyle = baseDot;
+        ctx.beginPath();
+        for (let x = 34; x < width; x += spacing) {
+            for (let y = 34; y < height; y += spacing) {
+                const dx = x - localX;
+                const dy = y - localY;
+                const distSq = dx * dx + dy * dy;
+                if (canHoverSpotlight && distSq < 21025) { // 145^2
+                    hitDots.push(x, y, dx, dy, distSq);
+                } else {
+                    ctx.rect(x, y, 2, 2);
+                }
+            }
+        }
+        ctx.fill();
+
+        // Draw only nearby highlighted dots
+        if (hitDots.length > 0) {
+            ctx.fillStyle = cachedAccentColor;
+            ctx.beginPath();
+            for (let i = 0; i < hitDots.length; i += 5) {
+                const x = hitDots[i], y = hitDots[i + 1], dx = hitDots[i + 2], dy = hitDots[i + 3], distSq = hitDots[i + 4];
+                const dist = Math.sqrt(distSq);
+                const force = (145 - dist) / 145;
+                const ox = x + (dx / (dist || 1)) * force * 8;
+                const oy = y + (dy / (dist || 1)) * force * 8;
+                const r = 1.6 + force * 1.5;
+                ctx.moveTo(ox + r, oy);
+                ctx.arc(ox, oy, r, 0, Math.PI * 2);
+            }
+            ctx.fill();
+        }
+
+        // Animate SVG wave inside 3D card
+        if (!prefersReducedMotion && wavePath) {
+            phase += 0.06;
+            const pts = [];
+            for (let x = 0; x <= 280; x += 20) {
+                const y = 24 + Math.sin(x * 0.05 + phase) * 11 + Math.cos(x * 0.09 - phase * 1.4) * 5;
+                pts.push(`${x === 0 ? "M" : "L"}${x},${y.toFixed(1)}`);
+            }
+            wavePath.setAttribute("d", pts.join(" "));
+        }
+        rafId = requestAnimationFrame(step);
+    };
+
     if ("IntersectionObserver" in window) {
         const obs = new IntersectionObserver(entries => {
             heroVisible = entries[0].isIntersecting;
-        }, { threshold: 0.05 });
+            if (heroVisible && !rafId) rafId = requestAnimationFrame(step);
+        }, { threshold: 0.02 });
         obs.observe(hero);
     }
-
-    const step = () => {
-        if (heroVisible) {
-            if (heroRectDirty) {
-                const rect = hero.getBoundingClientRect();
-                heroRectLeft = rect.left;
-                heroRectTop = rect.top;
-                heroRectDirty = false;
-            }
-
-            ctx.clearRect(0, 0, width, height);
-            const baseDot = cachedIsDark ? "rgba(255,255,255,0.10)" : "rgba(11,13,18,0.12)";
-            const localX = mouseX - heroRectLeft;
-            const localY = mouseY - heroRectTop;
-            const spacing = 56;
-
-            for (let x = 28; x < width; x += spacing) {
-                for (let y = 28; y < height; y += spacing) {
-                    const dx = x - localX;
-                    const dy = y - localY;
-                    const distSq = dx * dx + dy * dy;
-                    if (canHoverSpotlight && distSq < 22500) { // 150^2
-                        const dist = Math.sqrt(distSq);
-                        const force = (150 - dist) / 150;
-                        const ox = x + (dx / (dist || 1)) * force * 9;
-                        const oy = y + (dy / (dist || 1)) * force * 9;
-                        ctx.fillStyle = cachedAccentColor;
-                        ctx.beginPath();
-                        ctx.arc(ox, oy, 1.6 + force * 1.6, 0, Math.PI * 2);
-                        ctx.fill();
-                    } else {
-                        ctx.fillStyle = baseDot;
-                        ctx.fillRect(x, y, 2, 2);
-                    }
-                }
-            }
-
-            // Animate SVG wave inside 3D card
-            if (!prefersReducedMotion && wavePath) {
-                phase += 0.07;
-                const pts = [];
-                for (let x = 0; x <= 280; x += 14) {
-                    const y = 24 + Math.sin(x * 0.05 + phase) * 11 + Math.cos(x * 0.09 - phase * 1.4) * 5;
-                    pts.push(`${x === 0 ? "M" : "L"}${x},${y.toFixed(1)}`);
-                }
-                wavePath.setAttribute("d", pts.join(" "));
-            }
-        }
-        requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    rafId = requestAnimationFrame(step);
 }
 
 /* ================= UNIFIED HERO SEARCH & RETRACTABLE FAB ================= */
@@ -411,10 +472,13 @@ function getSearchableDestinations() {
     const ui = uiStrings[currentLang];
     return [
         { icon: "fa-layer-group", label: `01 · ${ui.btnProjects}`, tag: "SECTION", keywords: "projetos projects vitrine", run: () => scrollToSection("sec-projects") },
-        { icon: "fa-trophy", label: `02 · ${ui.navAwards} — 1º Lugar Grand Prix SENAI`, tag: "AWARD", keywords: "premiacoes premios certificados senai grand prix 1 lugar", run: () => { scrollToSection("sec-awards"); setTimeout(celebrateAward, 380); } },
-        { icon: "fa-bolt", label: `03 · ${ui.btnSkills}`, tag: "SECTION", keywords: "habilidades skills radar competencias", run: () => scrollToSection("sec-skills") },
-        { icon: "fa-wave-square", label: `04 · ${ui.navLab}`, tag: "SANDBOX", keywords: "lab simulador mqtt neural sandbox", run: () => scrollToSection("sec-lab") },
-        { icon: "fa-paper-plane", label: `05 · ${ui.btnContact}`, tag: "SECTION", keywords: "contato whatsapp linkedin email github", run: () => scrollToSection("sec-contact") },
+        { icon: "fa-circle-nodes", label: `02 · ${ui.navEcosystem} — Trinca ISA-95`, tag: "BLUEPRINT", keywords: "ecossistema ecosystem isa-95 trinca arquitetura loop", run: () => scrollToSection("sec-ecosystem") },
+        { icon: "fa-timeline", label: `03 · ${ui.navBuildLog} — Evolução Passo a Passo`, tag: "TIMELINE", keywords: "build log evolucao passo historia trajetoria senai centroweg", run: () => scrollToSection("sec-buildlog") },
+        { icon: "fa-trophy", label: `04 · ${ui.navAwards} — 1º Lugar Grand Prix SENAI`, tag: "AWARD", keywords: "premiacoes premios certificados senai grand prix 1 lugar", run: () => { scrollToSection("sec-awards"); setTimeout(celebrateAward, 380); } },
+        { icon: "fa-bolt", label: `05 · ${ui.btnSkills}`, tag: "SECTION", keywords: "habilidades skills radar competencias", run: () => scrollToSection("sec-skills") },
+        { icon: "fa-wave-square", label: `06 · ${ui.navLab}`, tag: "SANDBOX", keywords: "lab simulador mqtt neural sandbox 3d webgl", run: () => scrollToSection("sec-lab") },
+        { icon: "fa-brands fa-github", label: `07 · ${ui.navGithub} — Repositórios & Commits`, tag: "LIVE API", keywords: "github repos commits codigo api", run: () => scrollToSection("sec-github") },
+        { icon: "fa-paper-plane", label: `08 · ${ui.btnContact}`, tag: "SECTION", keywords: "contato whatsapp linkedin email github", run: () => scrollToSection("sec-contact") },
         { icon: "fa-screwdriver-wrench", label: "AETHER // CMMS — FMEA, MTBF & Confiabilidade", tag: "PROJECT", keywords: "aether cmms fmea rpn mtbf mttr manutencao estoque docker argon2id", run: () => openProject("aether") },
         { icon: "fa-robot", label: "PRAXIS // MES 3D — Digital Twin & OpenCV", tag: "PROJECT", keywords: "praxis mes digital twin 3d three.js webgl opencv c# .net packml fastapi sqlite", run: () => openProject("praxis") },
         { icon: "fa-network-wired", label: "VIGILIA // UNS — OPC UA & Sparkplug B", tag: "PROJECT", keywords: "vigilia uns opc ua sparkplug protobuf isa-95 oee digital twin scada", run: () => openProject("vigilia") },
@@ -458,6 +522,7 @@ function filterHeroSuggestions(query) {
             const input = document.getElementById("hero-cmd-input");
             if (input) input.value = "";
             closeHeroSuggestions();
+            playSfx("searchSelect");
             item.run();
         };
         box.appendChild(btn);
@@ -510,11 +575,13 @@ function handleHeroCommand(e) {
     if (match) {
         output.hidden = true;
         input.value = "";
+        playSfx("searchSelect");
         match.run();
     } else {
         output.hidden = false;
         output.textContent = `> '${raw}' não encontrado. Clique na barra para ver as opções disponíveis.`;
         input.value = "";
+        playSfx("searchError");
     }
 }
 

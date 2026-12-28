@@ -1,0 +1,195 @@
+/* ================= THEME & ACCENT TOKENS ================= */
+:root {
+    /* Light Mode (High-Contrast Architectural Slate) */
+    --bg-body: #dfe4ee;
+    --bg-alt: #cfd6e4;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #eaeff7;
+    --bg-terminal: #111520;
+    --text-primary: #090d16;
+    --text-secondary: #283244;
+    --text-muted: #4a5569;
+    --border-subtle: rgba(15, 23, 42, 0.22);
+    --border-strong: rgba(15, 23, 42, 0.40);
+    --topo-opacity: 0.07;
+    --outline-stroke: rgba(15, 23, 42, 0.11);
+    --overlay-bg: rgba(8, 12, 20, 0.78);
+    --shadow-card: 0 12px 28px -8px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+    --shadow-modal: 0 30px 70px -15px rgba(15, 23, 42, 0.34);
+
+    /* Default Accent: Volt (Light Mode) */
+    --accent: #6ea300;
+    --accent-rgb: 110, 163, 0;
+    --accent-text: #3d5c00;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(110, 163, 0, 0.18);
+    --accent-border: rgba(77, 115, 0, 0.65);
+}
+
+body.dark-mode {
+    /* Dark Mode (Motorsport Carbon — Default) */
+    --bg-body: #07080b;
+    --bg-alt: #0b0d12;
+    --bg-surface: #11141c;
+    --bg-surface-2: #171b26;
+    --bg-terminal: #0a0c11;
+    --text-primary: #f5f7fa;
+    --text-secondary: #9aa3b2;
+    --text-muted: #646e80;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.22);
+    --topo-opacity: 0.055;
+    --outline-stroke: rgba(255, 255, 255, 0.085);
+    --overlay-bg: rgba(3, 4, 7, 0.86);
+    --shadow-card: 0 22px 50px -18px rgba(0, 0, 0, 0.75);
+    --shadow-modal: 0 36px 80px -16px rgba(0, 0, 0, 0.9);
+
+    --accent: #c8ff00;
+    --accent-rgb: 200, 255, 0;
+    --accent-text: #c8ff00;
+    --accent-ink: #07080b;
+    --accent-soft: rgba(200, 255, 0, 0.12);
+    --accent-border: rgba(200, 255, 0, 0.45);
+}
+
+/* 8 Accent Variants (Light + Dark pairs with RGB channels for GPU Spotlight) */
+/* 2. Cyan */
+body[data-accent="cyan"], html[data-init-accent="cyan"] body {
+    --accent: #0284c7;
+    --accent-rgb: 2, 132, 199;
+    --accent-text: #0369a1;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(2, 132, 199, 0.18);
+    --accent-border: rgba(3, 105, 161, 0.62);
+}
+body.dark-mode[data-accent="cyan"], html[data-init-accent="cyan"] body.dark-mode {
+    --accent: #00e5ff;
+    --accent-rgb: 0, 229, 255;
+    --accent-text: #00e5ff;
+    --accent-ink: #06090e;
+    --accent-soft: rgba(0, 229, 255, 0.13);
+    --accent-border: rgba(0, 229, 255, 0.45);
+}
+
+/* 3. Amber */
+body[data-accent="amber"], html[data-init-accent="amber"] body {
+    --accent: #d94e00;
+    --accent-rgb: 217, 78, 0;
+    --accent-text: #9a3412;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(217, 78, 0, 0.18);
+    --accent-border: rgba(180, 65, 0, 0.62);
+}
+body.dark-mode[data-accent="amber"], html[data-init-accent="amber"] body.dark-mode {
+    --accent: #ff7714;
+    --accent-rgb: 255, 119, 20;
+    --accent-text: #ff7714;
+    --accent-ink: #090807;
+    --accent-soft: rgba(255, 107, 0, 0.14);
+    --accent-border: rgba(255, 107, 0, 0.45);
+}
+
+/* 4. Blue */
+body[data-accent="blue"], html[data-init-accent="blue"] body {
+    --accent: #1d4ed8;
+    --accent-rgb: 29, 78, 216;
+    --accent-text: #1e3a8a;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(29, 78, 216, 0.17);
+    --accent-border: rgba(29, 78, 216, 0.6);
+}
+body.dark-mode[data-accent="blue"], html[data-init-accent="blue"] body.dark-mode {
+    --accent: #3b82f6;
+    --accent-rgb: 59, 130, 246;
+    --accent-text: #60a5fa;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(59, 130, 246, 0.15);
+    --accent-border: rgba(59, 130, 246, 0.48);
+}
+
+/* 5. Crimson */
+body[data-accent="crimson"], html[data-init-accent="crimson"] body {
+    --accent: #be123c;
+    --accent-rgb: 190, 18, 60;
+    --accent-text: #9f1239;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(190, 18, 60, 0.17);
+    --accent-border: rgba(190, 18, 60, 0.6);
+}
+body.dark-mode[data-accent="crimson"], html[data-init-accent="crimson"] body.dark-mode {
+    --accent: #ff2a54;
+    --accent-rgb: 255, 42, 84;
+    --accent-text: #ff4d6d;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(255, 42, 84, 0.14);
+    --accent-border: rgba(255, 42, 84, 0.48);
+}
+
+/* 6. Emerald */
+body[data-accent="emerald"], html[data-init-accent="emerald"] body {
+    --accent: #047857;
+    --accent-rgb: 4, 120, 87;
+    --accent-text: #065f46;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(4, 120, 87, 0.18);
+    --accent-border: rgba(4, 120, 87, 0.6);
+}
+body.dark-mode[data-accent="emerald"], html[data-init-accent="emerald"] body.dark-mode {
+    --accent: #00e676;
+    --accent-rgb: 0, 230, 118;
+    --accent-text: #00e676;
+    --accent-ink: #050b08;
+    --accent-soft: rgba(0, 230, 118, 0.13);
+    --accent-border: rgba(0, 230, 118, 0.45);
+}
+
+/* 7. Violet */
+body[data-accent="violet"], html[data-init-accent="violet"] body {
+    --accent: #6d28d9;
+    --accent-rgb: 109, 40, 217;
+    --accent-text: #5b21b6;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(109, 40, 217, 0.17);
+    --accent-border: rgba(109, 40, 217, 0.6);
+}
+body.dark-mode[data-accent="violet"], html[data-init-accent="violet"] body.dark-mode {
+    --accent: #a855f7;
+    --accent-rgb: 168, 85, 247;
+    --accent-text: #c084fc;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(168, 85, 247, 0.15);
+    --accent-border: rgba(168, 85, 247, 0.48);
+}
+
+/* 8. Gold */
+body[data-accent="gold"], html[data-init-accent="gold"] body {
+    --accent: #b45309;
+    --accent-rgb: 180, 83, 9;
+    --accent-text: #92400e;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(180, 83, 9, 0.18);
+    --accent-border: rgba(180, 83, 9, 0.62);
+}
+body.dark-mode[data-accent="gold"], html[data-init-accent="gold"] body.dark-mode {
+    --accent: #facc15;
+    --accent-rgb: 250, 204, 21;
+    --accent-text: #facc15;
+    --accent-ink: #090806;
+    --accent-soft: rgba(250, 204, 21, 0.13);
+    --accent-border: rgba(250, 204, 21, 0.46);
+}
+
+/* Extra Light-Mode Surface & Selection Separation */
+body:not(.dark-mode) .topbar {
+    background: var(--bg-surface);
+    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.08);
+}
+
+body:not(.dark-mode) .skill-pill.selected,
+body:not(.dark-mode) .lang-btn.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    font-weight: 700;
+}
+

@@ -16,11 +16,24 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
 
-    <link rel="stylesheet" href="style.css?v=5.1">
+    <!-- Módulos CSS especializados (ordem de cascata preservada) -->
+    <link rel="stylesheet" href="css/tokens.css?v=10.0">
+    <link rel="stylesheet" href="css/base.css?v=10.0">
+    <link rel="stylesheet" href="css/layout.css?v=10.0">
+    <link rel="stylesheet" href="css/projects.css?v=10.0">
+    <link rel="stylesheet" href="css/ecosystem.css?v=10.0">
+    <link rel="stylesheet" href="css/buildlog.css?v=10.0">
+    <link rel="stylesheet" href="css/awards.css?v=10.0">
+    <link rel="stylesheet" href="css/skills.css?v=10.0">
+    <link rel="stylesheet" href="css/labs.css?v=10.0">
+    <link rel="stylesheet" href="css/github.css?v=10.0">
+    <link rel="stylesheet" href="css/contact.css?v=10.0">
+    <link rel="stylesheet" href="css/modals.css?v=10.0">
+    <link rel="stylesheet" href="css/responsive.css?v=10.0">
 </head>
 <body class="dark-mode" data-accent="volt">
 
@@ -38,6 +51,10 @@
 
     <!-- Barra de progresso de leitura/scroll acelerada por GPU (scaleX) -->
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Trilhos verticais de telemetria (desktops largos >= 1420px) -->
+    <div class="edge-rail left" aria-hidden="true">MATEUS CAVALHEIRO // PORTFOLIO 2026</div>
+    <div class="edge-rail right" aria-hidden="true">ISA-95 · IIOT · AI · DESIGN</div>
 
     <!-- Preview flutuante para o modo Lista dos projetos -->
     <div class="hover-preview" id="hover-preview" aria-hidden="true">
@@ -75,7 +92,7 @@
 
     <!-- HUD TOPBAR -->
     <header class="topbar" id="topbar">
-        <div class="brand" onclick="scrollToSection('hero')">
+        <div class="brand" onclick="playSfx('brandClick'); scrollToSection('hero')">
             <div class="logo-wrapper">
                 <img src="./assets/logo/logo_pi.png" id="main-logo" alt="Logo Mateus" decoding="async">
             </div>
@@ -83,6 +100,11 @@
                 <span class="brand-name" data-i18n="headerTitle">MATEUS</span>
                 <span class="hud-clock" id="hud-clock">BR // 00:00:00</span>
             </div>
+        </div>
+
+        <div class="topbar-sector-pill" aria-hidden="true">
+            <span class="topbar-sector-dot"></span>
+            <span id="topbar-sector-label">00 // TELEMETRY</span>
         </div>
 
         <div class="topbar-actions">
@@ -108,9 +130,10 @@
             <button class="audio-pill-btn" id="audio-btn" onclick="cycleAudioMode()" aria-label="Alternar áudio" title="Áudio: OFF / SFX / FULL">
                 <i id="audio-icon" class="fa-solid fa-volume-xmark"></i>
                 <span id="audio-label">OFF</span>
+                <span class="audio-eq" aria-hidden="true"><i></i><i></i><i></i></span>
             </button>
 
-            <button class="pill-btn" onclick="openModal('lang-modal')" aria-label="Selecionar idioma">
+            <button class="pill-btn" onclick="playSfx('langOpen'); openModal('lang-modal')" aria-label="Selecionar idioma">
                 <span id="current-lang-flag" class="fi fi-br"></span>
                 <span id="current-lang-code">PT</span>
                 <i class="fa-solid fa-chevron-down chevron-sm"></i>
@@ -155,10 +178,11 @@
                                 class="hero-cmd-input"
                                 autocomplete="off"
                                 spellcheck="false"
-                                onfocus="openHeroSuggestions()"
+                                onfocus="playSfx('searchFocus'); openHeroSuggestions()"
                                 oninput="filterHeroSuggestions(this.value)"
                                 placeholder="Pesquise ou selecione: projetos, grand prix, praescio, motor, lab..."
                             >
+                            <span class="cmd-kbd-hint">Ctrl+K</span>
                             <button type="submit" class="cmd-run-btn" aria-label="Ir">
                                 <i class="fa-solid fa-arrow-right"></i>
                             </button>
@@ -197,6 +221,7 @@
                 <!-- Cartão 3D Interativo de Telemetria -->
                 <div class="hero-right">
                     <div class="telemetry-pass spotlight-card" id="hero-card-3d" data-tilt="14">
+                        <div class="pass-sheen" aria-hidden="true"></div>
                         <div class="pass-corner tl"></div>
                         <div class="pass-corner tr"></div>
                         <div class="pass-corner bl"></div>
@@ -239,6 +264,11 @@
                                 <span class="stat-lbl" data-i18n="statDomains">Áreas</span>
                             </div>
                         </div>
+
+                        <div class="pass-telemetry-foot">
+                            <span>OT · IT · ML · DESIGN</span>
+                            <span class="accent-txt">60 FPS GPU</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -274,10 +304,12 @@
                             <h2 class="section-title" data-i18n="projectsGalleryTitle">Meus Projetos</h2>
                         </div>
                     </div>
+                    <span class="section-watermark" aria-hidden="true">01</span>
 
                     <div class="section-controls">
                         <div class="filter-pills" id="project-cat-filters">
                             <button class="filter-pill active" data-cat="all" onclick="setProjectCategory('all')" data-i18n="skillsAll">Todas</button>
+                            <button class="filter-pill" data-cat="isa95" onclick="setProjectCategory('isa95')" data-i18n="filterIsa95">Ecossistema ISA-95</button>
                             <button class="filter-pill" data-cat="iot" onclick="setProjectCategory('iot')">IoT &amp; Hardware</button>
                             <button class="filter-pill" data-cat="ai" onclick="setProjectCategory('ai')">AI &amp; Game Dev</button>
                         </div>
@@ -359,16 +391,166 @@
             </div>
         </div>
 
-        <!-- ================= 02. PREMIAÇÕES & CERTIFICADOS ================= -->
-        <section class="section-block section-alt" id="sec-awards">
+        <!-- ================= 02. ECOSSISTEMA INTEGRADO ISA-95 (TRINCA VIRALDI) ================= -->
+        <section class="section-block" id="sec-ecosystem">
             <div class="container">
                 <div class="section-head">
                     <div class="section-title-group reveal-heading" data-reveal>
                         <div class="reveal-inner">
-                            <span class="section-index">02 // <span data-i18n="awardsKicker">CONQUISTAS &amp; CREDENCIAIS</span></span>
+                            <span class="section-index">02 // <span data-i18n="ecoKicker">ARQUITETURA INTEGRADA // ISA-95</span></span>
+                            <h2 class="section-title"><span data-i18n="ecoTitlePre">Trinca</span> <span class="editorial-italic" data-i18n="ecoTitleItalic">Viraldi</span> <span data-i18n="ecoTitlePost">Estamparia</span></h2>
+                        </div>
+                    </div>
+                    <span class="section-watermark" aria-hidden="true">02</span>
+
+                    <button type="button" class="eco-run-btn" id="eco-run-btn" onclick="runEcosystemCycle()">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span data-i18n="ecoRunBtn">Simular Ciclo Completo</span>
+                    </button>
+                </div>
+
+                <div class="eco-blueprint spotlight-card">
+                    <div class="eco-nodes-grid">
+                        <button type="button" class="eco-node" data-eco-node="praxis" onclick="selectEcoNode('praxis')">
+                            <div class="eco-node-head">
+                                <span class="eco-level-badge">L3 // MES</span>
+                                <span class="eco-node-icon"><i class="fa-solid fa-robot"></i></span>
+                            </div>
+                            <strong class="eco-node-title">PRAXIS</strong>
+                            <span class="eco-node-role" data-i18n="ecoRolePraxis">Ordens de produção, PackML, Gêmeo 3D e inspeção óptica OpenCV.</span>
+                            <div class="eco-node-proto">
+                                <span>C# 20 Hz · Three.js</span>
+                                <i class="fa-solid fa-arrow-right accent-txt"></i>
+                            </div>
+                        </button>
+
+                        <div class="eco-bridge" id="eco-bridge-1" aria-hidden="true">
+                            <span class="eco-bridge-lbl">OPC UA</span>
+                            <span class="eco-bridge-dot"></span>
+                        </div>
+
+                        <button type="button" class="eco-node active" data-eco-node="vigilia" onclick="selectEcoNode('vigilia')">
+                            <div class="eco-node-head">
+                                <span class="eco-level-badge">L2 // UNS</span>
+                                <span class="eco-node-icon"><i class="fa-solid fa-network-wired"></i></span>
+                            </div>
+                            <strong class="eco-node-title">VIGILIA</strong>
+                            <span class="eco-node-role" data-i18n="ecoRoleVigilia">Edge Gateway OT/IT, Sparkplug B Protobuf, OEE e anomalias Z-Score.</span>
+                            <div class="eco-node-proto">
+                                <span>~182 B · LWT / DDEATH</span>
+                                <i class="fa-solid fa-arrow-right accent-txt"></i>
+                            </div>
+                        </button>
+
+                        <div class="eco-bridge" id="eco-bridge-2" aria-hidden="true">
+                            <span class="eco-bridge-lbl">SPARKPLUG B</span>
+                            <span class="eco-bridge-dot"></span>
+                        </div>
+
+                        <button type="button" class="eco-node" data-eco-node="aether" onclick="selectEcoNode('aether')">
+                            <div class="eco-node-head">
+                                <span class="eco-level-badge">L4 // CMMS</span>
+                                <span class="eco-node-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                            </div>
+                            <strong class="eco-node-title">AETHER</strong>
+                            <span class="eco-node-role" data-i18n="ecoRoleAether">Triagem automática de MWOs, diagnóstico FMEA/RPN, estoque e MTBF/MTTR.</span>
+                            <div class="eco-node-proto">
+                                <span>SQLite WAL · Ai KPI</span>
+                                <i class="fa-solid fa-arrow-right accent-txt"></i>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="eco-return-loop" id="eco-return-loop">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span data-i18n="ecoLoopText">Ciclo fechado ISA-95: PRAXIS executa · VIGILIA monitora · AETHER mantém</span>
+                    </div>
+
+                    <div class="eco-cycle-log" id="eco-cycle-log" hidden></div>
+
+                    <div class="eco-detail-panel" id="eco-detail-panel"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 03. BUILD LOG — PROGRESSÃO PASSO A PASSO ================= -->
+        <section class="section-block section-alt" id="sec-buildlog">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-title-group reveal-heading" data-reveal>
+                        <div class="reveal-inner">
+                            <span class="section-index">03 // BUILD LOG</span>
+                            <h2 class="section-title"><span data-i18n="blTitlePre">Como foi</span> <span class="editorial-italic" data-i18n="blTitleItalic">construído</span></h2>
+                        </div>
+                    </div>
+                    <span class="section-watermark" aria-hidden="true">03</span>
+
+                    <div class="bl-playback">
+                        <button type="button" class="bl-ctrl-btn" onclick="stepBuildLog(-1)" aria-label="Passo anterior">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button type="button" class="bl-play-btn" id="bl-play-btn" onclick="toggleBuildPlay()">
+                            <i class="fa-solid fa-play"></i> <span>Evoluir</span>
+                        </button>
+                        <button type="button" class="bl-ctrl-btn" onclick="stepBuildLog(1)" aria-label="Próximo passo">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="buildlog-shell spotlight-card">
+                    <div class="buildlog-top">
+                        <div class="buildlog-project-tabs" id="bl-project-tabs"></div>
+                    </div>
+
+                    <div class="bl-rail-wrap">
+                        <div class="bl-rail-track">
+                            <div class="bl-rail-fill" id="bl-rail-fill"></div>
+                        </div>
+                        <div class="bl-steps-row" id="bl-steps-row"></div>
+                    </div>
+
+                    <div class="bl-stage-grid" id="bl-stage-grid"></div>
+                </div>
+
+                <!-- Trajetória & Formação -->
+                <div class="career-strip">
+                    <article class="career-card spotlight-card">
+                        <span class="career-icon"><i class="fa-solid fa-bolt"></i></span>
+                        <div>
+                            <strong data-i18n="career1Title">Eletricista Industrial</strong>
+                            <small data-i18n="career1Sub">SENAI · Base sólida em comandos, motores e infraestrutura elétrica</small>
+                        </div>
+                    </article>
+                    <article class="career-card spotlight-card">
+                        <span class="career-icon"><i class="fa-solid fa-microchip"></i></span>
+                        <div>
+                            <strong data-i18n="career2Title">Cibersistemas para Automação</strong>
+                            <small data-i18n="career2Sub">CentroWEG · Convergência OT/IT, IIoT, SCADA, MES &amp; software</small>
+                        </div>
+                    </article>
+                    <article class="career-card spotlight-card">
+                        <span class="career-icon"><i class="fa-solid fa-trophy"></i></span>
+                        <div>
+                            <strong data-i18n="career3Title">1º Lugar • Grand Prix SENAI 2026</strong>
+                            <small data-i18n="career3Sub">Nacional · Robótica Colaborativa e Automação de Processos</small>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 04. PREMIAÇÕES & CERTIFICADOS ================= -->
+        <section class="section-block" id="sec-awards">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-title-group reveal-heading" data-reveal>
+                        <div class="reveal-inner">
+                            <span class="section-index">04 // <span data-i18n="awardsKicker">CONQUISTAS &amp; CREDENCIAIS</span></span>
                             <h2 class="section-title" data-i18n="awardsTitle">Premiações &amp; Certificados</h2>
                         </div>
                     </div>
+                    <span class="section-watermark" aria-hidden="true">04</span>
 
                     <!-- Seletor Interativo de Premiações -->
                     <div id="awards-selector" class="awards-selector" role="tablist" aria-label="Selecionar premiação">
@@ -426,16 +608,17 @@
             </div>
         </div>
 
-        <!-- ================= 03. MATRIZ & RADAR DE HABILIDADES ================= -->
-        <section class="section-block" id="sec-skills">
+        <!-- ================= 05. MATRIZ & RADAR DE HABILIDADES ================= -->
+        <section class="section-block section-alt" id="sec-skills">
             <div class="container">
                 <div class="section-head">
                     <div class="section-title-group reveal-heading" data-reveal>
                         <div class="reveal-inner">
-                            <span class="section-index">03 // <span data-i18n="skillsKicker">COMPETÊNCIAS</span></span>
+                            <span class="section-index">05 // <span data-i18n="skillsKicker">COMPETÊNCIAS</span></span>
                             <h2 class="section-title" data-i18n="skillsTitle">Habilidades &amp; Áreas</h2>
                         </div>
                     </div>
+                    <span class="section-watermark" aria-hidden="true">05</span>
 
                     <div class="skill-search-box">
                         <i class="fa-solid fa-magnifying-glass"></i>
@@ -488,16 +671,17 @@
             </div>
         </div>
 
-        <!-- ================= 04. LABORATÓRIO INTERATIVO DE TELEMETRIA ================= -->
-        <section class="section-block section-alt" id="sec-lab">
+        <!-- ================= 06. LABORATÓRIO INTERATIVO DE TELEMETRIA ================= -->
+        <section class="section-block" id="sec-lab">
             <div class="container">
                 <div class="section-head">
                     <div class="section-title-group reveal-heading" data-reveal>
                         <div class="reveal-inner">
-                            <span class="section-index">04 // SANDBOX</span>
+                            <span class="section-index">06 // SANDBOX</span>
                             <h2 class="section-title" data-i18n="labTitle">Laboratório de Telemetria Ao Vivo</h2>
                         </div>
                     </div>
+                    <span class="section-watermark" aria-hidden="true">06</span>
 
                     <div class="lab-mode-switch">
                         <button class="filter-pill active" id="lab-tab-motor" onclick="switchLabMode('motor')">
@@ -532,7 +716,7 @@
                                 <span data-i18n="labRpm">Rotação do Motor (RPM)</span>
                                 <strong id="rpm-val">1750 RPM</strong>
                             </div>
-                            <input type="range" id="rpm-slider" min="0" max="3600" value="1750" step="50" oninput="updateMotorLab()">
+                            <input type="range" id="rpm-slider" min="0" max="3600" value="1750" step="50" oninput="updateMotorLab(true)">
                         </label>
 
                         <label class="slider-group">
@@ -540,7 +724,7 @@
                                 <span data-i18n="labLoad">Carga Mecânica (%)</span>
                                 <strong id="load-val">45%</strong>
                             </div>
-                            <input type="range" id="load-slider" min="0" max="100" value="45" step="5" oninput="updateMotorLab()">
+                            <input type="range" id="load-slider" min="0" max="100" value="45" step="5" oninput="updateMotorLab(true)">
                         </label>
 
                         <div class="lab-btn-row">
@@ -572,8 +756,27 @@
                             </div>
                         </div>
 
-                        <div class="oscilloscope-wrap">
-                            <canvas id="lab-oscilloscope" width="520" height="130"></canvas>
+                        <div class="praxis-view-switch">
+                            <span class="mono-tag" data-i18n="labMotorStageLbl">MOTOR INTERATIVO</span>
+                            <div class="praxis-view-btns">
+                                <button type="button" class="v-ev-btn active" id="motor-view-iso" onclick="setMotorViewMode('iso')">2D / ISO</button>
+                                <button type="button" class="v-ev-btn" id="motor-view-3d" onclick="setMotorViewMode('3d')"><i class="fa-solid fa-cube"></i> 3D WEBGL</button>
+                            </div>
+                        </div>
+
+                        <div class="motor-stage-grid">
+                            <div class="motor-visual-box" id="motor-iso-wrap">
+                                <canvas id="motor-iso-canvas" width="380" height="196"></canvas>
+                            </div>
+                            <div class="praxis-3d-wrap" id="motor-3d-wrap" hidden style="height:196px;">
+                                <div class="praxis-3d-status" id="motor-3d-status" hidden>CARREGANDO MOTOR 3D...</div>
+                                <div class="praxis-3d-mount" id="motor-3d-mount"></div>
+                                <div class="praxis-3d-hud"><span data-i18n="labDragHint">ARRASTE PARA GIRAR</span></div>
+                            </div>
+                            <div class="motor-osc-mini">
+                                <span class="mono-tag" style="font-size:0.6rem;" data-i18n="labOscLbl">OSCILOSCÓPIO</span>
+                                <canvas id="lab-oscilloscope" width="210" height="145"></canvas>
+                            </div>
                         </div>
 
                         <div class="mqtt-stream" id="mqtt-stream"></div>
@@ -626,6 +829,10 @@
                             <strong class="ai-decision-text" id="ai-decision-text">VASCULHAR COMPLEXO</strong>
                         </div>
 
+                        <div class="praescio-scene-wrap">
+                            <canvas id="praescio-scene-canvas" width="540" height="225"></canvas>
+                        </div>
+
                         <div class="ai-bars" id="ai-bars"></div>
 
                         <div class="mqtt-stream" id="ai-log-stream"></div>
@@ -656,6 +863,10 @@
                             <button type="button" class="v-ev-btn" data-vevent="ANOMALY" onclick="setVigiliaEvent('ANOMALY')">Z-SPIKE</button>
                             <button type="button" class="v-ev-btn danger" data-vevent="DDEATH" onclick="setVigiliaEvent('DDEATH')">DDEATH</button>
                         </div>
+                    </div>
+
+                    <div class="vigilia-pipeline-wrap">
+                        <canvas id="vigilia-pipeline-canvas" width="820" height="205"></canvas>
                     </div>
 
                     <div class="vigilia-flow-stage" id="vigilia-flow-stage">
@@ -821,8 +1032,29 @@
                             <span id="praxis-complete-text">ORDEM COMPLETADA — Aguardando nova ordem de produção</span>
                         </div>
 
-                        <div class="praxis-canvas-wrap">
+                        <div class="praxis-view-switch">
+                            <span class="mono-tag">DIGITAL TWIN VIEWPORT</span>
+                            <div class="praxis-view-btns">
+                                <button type="button" class="v-ev-btn active" id="praxis-view-2d" onclick="setPraxisViewMode('2d')">2D CANVAS</button>
+                                <button type="button" class="v-ev-btn" id="praxis-view-3d" onclick="setPraxisViewMode('3d')"><i class="fa-solid fa-cube"></i> 3D WEBGL</button>
+                            </div>
+                        </div>
+
+                        <div class="praxis-canvas-wrap" id="praxis-2d-wrap">
                             <canvas id="praxis-cell-canvas" width="560" height="190"></canvas>
+                        </div>
+
+                        <div class="praxis-3d-wrap" id="praxis-3d-wrap" hidden>
+                            <div class="praxis-3d-status" id="praxis-3d-status">CARREGANDO THREE.JS...</div>
+                            <div class="praxis-3d-mount" id="praxis-3d-mount"></div>
+                            <div class="praxis-3d-hud">
+                                <span data-i18n="labDragZoomHint">ARRASTE PARA GIRAR • SCROLL ZOOM</span>
+                                <div class="praxis-cam-btns">
+                                    <button type="button" class="praxis-cam-btn active" data-pcam="orbit" onclick="setPraxisCameraPreset('orbit')">ORBIT</button>
+                                    <button type="button" class="praxis-cam-btn" data-pcam="top" onclick="setPraxisCameraPreset('top')">TOP</button>
+                                    <button type="button" class="praxis-cam-btn" data-pcam="cam4" onclick="setPraxisCameraPreset('cam4')">CAM 4</button>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="mqtt-stream" id="praxis-log-stream"></div>
@@ -882,12 +1114,15 @@
 
                         <div class="lab-monitor aether-fmea-panel" id="aether-fmea-panel">
                             <div class="lab-control-head">
-                                <span class="mono-tag">FMEA DIAGNOSTIC DRAWER</span>
+                                <span class="mono-tag" data-i18n="aetherStageTitle">ATIVO EM DIAGNÓSTICO &amp; FMEA</span>
                                 <span class="lab-status-badge nominal" id="aether-rpn-badge">STANDBY</span>
                             </div>
+                            <div class="aether-asset-wrap">
+                                <canvas id="aether-asset-canvas" width="490" height="146"></canvas>
+                            </div>
                             <div id="aether-fmea-body" class="aether-fmea-body">
-                                <p class="lab-hint" style="color:#94a3b8;">
-                                    Dispare um evento <strong>MICROSTOP</strong>, <strong>Z-SPIKE</strong> ou <strong>DDEATH</strong> no simulador <strong>VIGILIA</strong> (ou clique em <strong>Simular Falha via VIGILIA</strong>) para abrir uma MWO automaticamente.
+                                <p class="lab-hint" style="color:#94a3b8;" data-i18n="aetherHintEmpty">
+                                    Dispare um evento MICROSTOP, Z-SPIKE ou DDEATH no simulador VIGILIA (ou clique em Simular Falha via VIGILIA) para abrir uma MWO automaticamente.
                                 </p>
                             </div>
                             <div class="mqtt-stream" id="aether-log-stream"></div>
@@ -897,13 +1132,66 @@
             </div>
         </section>
 
-        <!-- ================= 05. CONTATO & FOOTER EDITORIAL ================= -->
+        <!-- ================= 07. GITHUB LIVE TELEMETRY FEED ================= -->
+        <section class="section-block section-alt" id="sec-github">
+            <div class="container">
+                <div class="section-head">
+                    <div class="section-title-group reveal-heading" data-reveal>
+                        <div class="reveal-inner">
+                            <span class="section-index">07 // OPEN SOURCE</span>
+                            <h2 class="section-title">GitHub <span class="editorial-italic">Live</span> Telemetry</h2>
+                        </div>
+                    </div>
+                    <span class="section-watermark" aria-hidden="true">07</span>
+                </div>
+
+                <div class="gh-bento-shell spotlight-card">
+                    <div class="gh-head-bar">
+                        <div class="gh-identity">
+                            <div id="gh-avatar-wrap" class="gh-avatar"><i class="fa-brands fa-github"></i></div>
+                            <div>
+                                <strong>@mateusdossantoscavalheiro-sudo</strong>
+                                <small data-i18n="ghSub">Repositórios públicos, linguagens e commits recentes</small>
+                            </div>
+                        </div>
+                        <div class="gh-head-actions">
+                            <span class="gh-status-pill"><span class="pulse-dot"></span> <span id="gh-status-text">LIVE API</span></span>
+                            <button type="button" class="gh-refresh-btn" id="gh-refresh-btn" onclick="fetchGithubTelemetry(true)">
+                                <i class="fa-solid fa-arrows-rotate"></i> <span data-i18n="ghRefresh">Atualizar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="gh-kpi-grid">
+                        <div class="gh-kpi-card"><span data-i18n="ghReposLbl">REPOSITÓRIOS</span><strong id="gh-kpi-repos">06</strong></div>
+                        <div class="gh-kpi-card"><span data-i18n="ghStarsLbl">STARS</span><strong id="gh-kpi-stars">00</strong></div>
+                        <div class="gh-kpi-card"><span data-i18n="ghFollowersLbl">SEGUIDORES</span><strong id="gh-kpi-followers">00</strong></div>
+                        <div class="gh-kpi-card"><span data-i18n="ghLangsLbl">LINGUAGENS</span><strong id="gh-kpi-langs">02</strong></div>
+                    </div>
+
+                    <div class="gh-lang-bar-wrap">
+                        <div class="gh-lang-bar" id="gh-lang-bar"></div>
+                        <div class="gh-lang-legend" id="gh-lang-legend"></div>
+                    </div>
+
+                    <div class="gh-main-grid">
+                        <div class="gh-repos-grid" id="gh-repos-grid"></div>
+                        <div class="gh-events-box">
+                            <span class="mono-tag" style="color:var(--accent);" data-i18n="ghFeedTitle">ATIVIDADE RECENTE</span>
+                            <div class="gh-events-list" id="gh-events-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 08. CONTATO & FOOTER EDITORIAL ================= -->
         <section class="section-block section-contact" id="sec-contact">
             <div class="container">
                 <div class="contact-hero-box spotlight-card">
                     <div class="reveal-heading" data-reveal>
                         <div class="reveal-inner">
-                            <span class="section-index">05 // <span data-i18n="btnContact">CONTATO</span></span>
+                            <span class="section-index">08 // <span data-i18n="btnContact">CONTATO</span></span>
                             <h2 class="contact-big-title" data-i18n="contactTitle">Vamos conversar?</h2>
                         </div>
                     </div>
@@ -919,7 +1207,7 @@
                     </div>
 
                     <div class="contact-bento-grid">
-                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mateusdossantoscavalheiro@gmail.com" target="_blank" rel="noopener noreferrer" class="list-item spotlight-card contact-gmail">
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mateusdossantoscavalheiro@gmail.com" target="_blank" rel="noopener noreferrer" onclick="playSfx('contactClick', 'gmail')" class="list-item spotlight-card contact-gmail">
                             <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
                             <span class="contact-info">
                                 <strong>Gmail</strong>
@@ -928,7 +1216,7 @@
                             <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
                         </a>
 
-                        <a href="https://wa.me/5547991814413" target="_blank" rel="noopener noreferrer" class="list-item spotlight-card contact-whatsapp">
+                        <a href="https://wa.me/5547991814413" target="_blank" rel="noopener noreferrer" onclick="playSfx('contactClick', 'whatsapp')" class="list-item spotlight-card contact-whatsapp">
                             <span class="contact-icon"><i class="fa-brands fa-whatsapp"></i></span>
                             <span class="contact-info">
                                 <strong>WhatsApp</strong>
@@ -937,7 +1225,7 @@
                             <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
                         </a>
 
-                        <a href="https://www.linkedin.com/in/mateusdosscavalheiro/" target="_blank" rel="noopener noreferrer" class="list-item spotlight-card contact-linkedin">
+                        <a href="https://www.linkedin.com/in/mateusdosscavalheiro/" target="_blank" rel="noopener noreferrer" onclick="playSfx('contactClick', 'linkedin')" class="list-item spotlight-card contact-linkedin">
                             <span class="contact-icon"><i class="fa-brands fa-linkedin"></i></span>
                             <span class="contact-info">
                                 <strong>LinkedIn</strong>
@@ -946,7 +1234,7 @@
                             <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
                         </a>
 
-                        <a href="https://www.instagram.com/mattz_cavalheiro/" target="_blank" rel="noopener noreferrer" class="list-item spotlight-card contact-instagram">
+                        <a href="https://www.instagram.com/mattz_cavalheiro/" target="_blank" rel="noopener noreferrer" onclick="playSfx('contactClick', 'instagram')" class="list-item spotlight-card contact-instagram">
                             <span class="contact-icon"><i class="fa-brands fa-instagram"></i></span>
                             <span class="contact-info">
                                 <strong>Instagram</strong>
@@ -955,7 +1243,7 @@
                             <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
                         </a>
 
-                        <a href="https://github.com/mateusdossantoscavalheiro-sudo" target="_blank" rel="noopener noreferrer" class="list-item spotlight-card contact-github">
+                        <a href="https://github.com/mateusdossantoscavalheiro-sudo" target="_blank" rel="noopener noreferrer" onclick="playSfx('contactClick', 'github')" class="list-item spotlight-card contact-github">
                             <span class="contact-icon"><i class="fa-brands fa-github"></i></span>
                             <span class="contact-info">
                                 <strong>GitHub</strong>
@@ -968,7 +1256,7 @@
 
                 <footer class="site-footer">
                     <span>© 2026 MATEUS CAVALHEIRO</span>
-                    <span class="mono-tag">TELEMETRY UI // V4.0</span>
+                    <span class="mono-tag">TELEMETRY UI // V10.0</span>
                 </footer>
             </div>
         </section>
@@ -983,6 +1271,12 @@
             <button type="button" class="fab-item" onclick="fabGo('sec-projects')">
                 <i class="fa-solid fa-layer-group"></i> <span data-i18n="btnProjects">Projetos</span>
             </button>
+            <button type="button" class="fab-item" onclick="fabGo('sec-ecosystem')">
+                <i class="fa-solid fa-circle-nodes"></i> <span data-i18n="navEcosystem">Ecossistema</span>
+            </button>
+            <button type="button" class="fab-item" onclick="fabGo('sec-buildlog')">
+                <i class="fa-solid fa-timeline"></i> <span data-i18n="navBuildLog">Build Log</span>
+            </button>
             <button type="button" class="fab-item" onclick="fabGo('sec-awards')">
                 <i class="fa-solid fa-trophy"></i> <span data-i18n="navAwards">Premiações</span>
             </button>
@@ -991,6 +1285,9 @@
             </button>
             <button type="button" class="fab-item" onclick="fabGo('sec-lab')">
                 <i class="fa-solid fa-wave-square"></i> <span data-i18n="navLab">Lab Ao Vivo</span>
+            </button>
+            <button type="button" class="fab-item" onclick="fabGo('sec-github')">
+                <i class="fa-brands fa-github"></i> <span data-i18n="navGithub">GitHub Live</span>
             </button>
             <button type="button" class="fab-item" onclick="fabGo('sec-contact')">
                 <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btnContact">Contato</span>
@@ -1051,6 +1348,11 @@
                             <i class="fa-solid fa-chevron-right"></i>
                         </button>
                         <div class="carousel-dots" id="carousel-dots"></div>
+                        <div class="carousel-thumb-strip" id="carousel-thumb-strip"></div>
+                        <div class="carousel-meta-bar">
+                            <span>16:9 HD // COVER + GALLERY</span>
+                            <span data-i18n="carouselHint">← / → para navegar</span>
+                        </div>
                     </div>
 
                     <div class="project-meta">
@@ -1084,16 +1386,16 @@
                     <div class="project-actions-block">
                         <p id="label-action" class="actions-label"></p>
                         <div class="project-action-buttons">
-                            <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="opt-btn">
+                            <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" onclick="playSfx('externalLink')" class="opt-btn">
                                 <i class="fa-brands fa-github"></i> GITHUB
                             </a>
-                            <a id="modal-pdf" href="#" target="_blank" rel="noopener noreferrer" class="opt-btn">
+                            <a id="modal-pdf" href="#" target="_blank" rel="noopener noreferrer" onclick="playSfx('externalLink')" class="opt-btn">
                                 <i class="fa-solid fa-file-pdf"></i> PDF
                             </a>
-                            <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="opt-btn opt-btn-accent">
+                            <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" onclick="playSfx('externalLink')" class="opt-btn opt-btn-accent">
                                 <i class="fa-solid fa-play"></i> <span id="label-demo">TESTAR</span>
                             </a>
-                            <a id="modal-install" href="#" target="_blank" rel="noopener noreferrer" class="opt-btn opt-btn-accent" style="display: none;">
+                            <a id="modal-install" href="#" target="_blank" rel="noopener noreferrer" onclick="playSfx('externalLink')" class="opt-btn opt-btn-accent" style="display: none;">
                                 <i class="fa-solid fa-download"></i> <span id="label-install">INSTALAR</span>
                             </a>
                         </div>
@@ -1202,18 +1504,22 @@
     </div>
 
     <!-- Módulos JavaScript especializados (compatível com GitHub Pages e file:// local) -->
-    <script src="js/data.js?v=5.5"></script>
-    <script src="js/i18n.js?v=5.0"></script>
-    <script src="js/state.js?v=5.0"></script>
-    <script src="js/audio.js?v=5.0"></script>
-    <script src="js/ui.js?v=5.0"></script>
-    <script src="js/projects.js?v=5.0"></script>
-    <script src="js/awards.js?v=5.0"></script>
-    <script src="js/lab-motor.js?v=5.0"></script>
-    <script src="js/lab-praescio.js?v=5.0"></script>
-    <script src="js/lab-vigilia.js?v=5.0"></script>
-    <script src="js/lab-praxis.js?v=5.0"></script>
-    <script src="js/lab-aether.js?v=5.0"></script>
-    <script src="js/main.js?v=5.0"></script>
+    <script src="js/data.js?v=10.0"></script>
+    <script src="js/i18n.js?v=10.0"></script>
+    <script src="js/state.js?v=10.0"></script>
+    <script src="js/audio.js?v=10.0"></script>
+    <script src="js/ui.js?v=10.0"></script>
+    <script src="js/projects.js?v=10.0"></script>
+    <script src="js/ecosystem.js?v=10.0"></script>
+    <script src="js/buildlog.js?v=10.0"></script>
+    <script src="js/awards.js?v=10.0"></script>
+    <script src="js/lab-motor.js?v=10.0"></script>
+    <script src="js/lab-praescio.js?v=10.0"></script>
+    <script src="js/lab-vigilia.js?v=10.0"></script>
+    <script src="js/lab-praxis.js?v=10.0"></script>
+    <script src="js/lab-praxis-3d.js?v=10.0"></script>
+    <script src="js/lab-aether.js?v=10.0"></script>
+    <script src="js/github.js?v=10.0"></script>
+    <script src="js/main.js?v=10.0"></script>
 </body>
 </html>

@@ -1,0 +1,370 @@
+/* ================= 02. ECOSYSTEM ISA-95 CLOSED-LOOP BLUEPRINT ================= */
+.eco-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.eco-blueprint {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 26px;
+    padding: 28px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.eco-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.eco-run-btn {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.eco-run-btn:hover:not(:disabled) {
+    transform: translate3d(0, -2px, 0);
+}
+
+.eco-run-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.eco-nodes-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+}
+
+.eco-node {
+    position: relative;
+    background: var(--bg-surface-2);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--text-primary);
+    font-family: inherit;
+    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.eco-node:hover {
+    border-color: var(--accent-border);
+    transform: translate3d(0, -3px, 0);
+}
+
+.eco-node.active {
+    border-color: var(--accent);
+    background: var(--bg-surface);
+}
+
+.eco-node.is-pulsing {
+    border-color: var(--accent);
+    transform: translate3d(0, -4px, 0) scale(1.015);
+}
+
+.eco-node-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.eco-level-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    text-transform: uppercase;
+}
+
+.eco-node-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-text);
+    font-size: 0.92rem;
+}
+
+.eco-node-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.eco-node-role {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.eco-node-proto {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-subtle);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Animated Signal Bridge between Trilogy Nodes */
+.eco-bridge {
+    position: relative;
+    width: 58px;
+    height: 2px;
+    background: var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.eco-bridge-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translate3d(-24px, 0, 0);
+    opacity: 0.55;
+    animation: ecoSignalMove 2.2s linear infinite;
+    will-change: transform, opacity;
+}
+
+.eco-bridge.is-fast .eco-bridge-dot {
+    animation-duration: 0.65s;
+    opacity: 1;
+}
+
+.eco-bridge-lbl {
+    position: absolute;
+    top: -18px;
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+/* Closed-loop return bar */
+.eco-return-loop {
+    margin-top: 18px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: var(--bg-surface-2);
+    border: 1px dashed var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.eco-return-loop i {
+    color: var(--accent-text);
+}
+
+.eco-return-loop.is-active {
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+/* Live Focus Detail Panel */
+.eco-detail-panel {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr;
+    gap: 24px;
+    align-items: center;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.eco-preview-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #050608;
+    border: 1px solid var(--border-subtle);
+    cursor: pointer;
+}
+
+.eco-preview-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease, opacity 0.22s ease;
+}
+
+.eco-preview-frame:hover img {
+    transform: scale(1.03);
+}
+
+.eco-preview-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: rgba(7, 8, 11, 0.88);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.eco-detail-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.eco-detail-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 800;
+}
+
+.eco-detail-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.eco-detail-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.eco-metric-box {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+.eco-metric-box span {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+}
+
+.eco-metric-box strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.eco-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.eco-cycle-log {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent-text);
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+}
+
+@keyframes ecoSignalMove {
+    0% { transform: translate3d(-24px, 0, 0); opacity: 0.25; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate3d(24px, 0, 0); opacity: 0.25; }
+}
+
+@media (max-width: 980px) {
+    .eco-nodes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .eco-bridge {
+        width: 2px;
+        height: 28px;
+        margin: 0 auto;
+    }
+
+    .eco-bridge-dot {
+        animation: none;
+        transform: none;
+    }
+
+    .eco-bridge-lbl {
+        top: 50%;
+        left: 14px;
+        transform: translateY(-50%);
+    }
+
+    .eco-detail-panel {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .eco-blueprint {
+        padding: 18px;
+    }
+
+    .eco-detail-metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eco-bridge-dot {
+        animation: none !important;
+        transform: none !important;
+    }
+}

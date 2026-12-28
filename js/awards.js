@@ -2,6 +2,7 @@
 function selectAward(awardId) {
     if (!awardsData.some(a => a.id === awardId)) return;
     activeAwardId = awardId;
+    playSfx("awardSelect");
     renderAwardsSection();
     setTimeout(() => celebrateAward(), 120);
 }
@@ -122,8 +123,8 @@ function renderAwardsSection() {
     certsGrid.innerHTML = certificatesData.map(c => {
         const cLoc = c[currentLang] || c.pt;
         const actionHtml = c.image
-            ? `<button type="button" class="cert-view-btn" onclick="openImageLightbox('${c.image}')"><i class="fa-solid fa-eye"></i> ${cLoc.btn}</button>`
-            : `<a href="${c.url}" target="_blank" rel="noopener noreferrer" class="cert-view-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${cLoc.btn}</a>`;
+            ? `<button type="button" class="cert-view-btn" onclick="playSfx('certOpen'); openImageLightbox('${c.image}')"><i class="fa-solid fa-eye"></i> ${cLoc.btn}</button>`
+            : `<a href="${c.url}" target="_blank" rel="noopener noreferrer" class="cert-view-btn" onclick="playSfx('externalLink')"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${cLoc.btn}</a>`;
         const iconClass = c.icon.includes("fa-brands") ? c.icon : `fa-solid ${c.icon}`;
 
         return `

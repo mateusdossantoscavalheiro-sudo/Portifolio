@@ -47,6 +47,8 @@ function loadState() {
     updateUI(false);
     renderProjectsShowcase();
     renderProjectsGallery();
+    renderEcosystemSection();
+    renderBuildLog();
     renderAwardsSection();
     renderSkillsModal();
 
@@ -54,12 +56,14 @@ function loadState() {
     initHudClock();
     initUnifiedEvents();
     initScrollRevealsAndKinetic();
+    initSectionSpy();
     initHeroCanvas();
     initMotorLab();
     initAiLab();
     initVigiliaLab();
     initPraxisLab();
     initAetherLab();
+    initGithubFeed();
     syncAudioButton();
     startWelcomeAutoCycle();
 
@@ -103,9 +107,20 @@ function switchLabMode(mode) {
     if (pPanel) pPanel.hidden = mode !== "praxis";
     const aPanel = document.getElementById("lab-panel-aether");
     if (aPanel) aPanel.hidden = mode !== "aether";
-    if (mode === "praxis") drawPraxisCellFrame();
+    if (mode !== "motor" && typeof disposeMotor3D === "function") disposeMotor3D();
+    if (mode !== "praxis" && typeof disposePraxis3D === "function") disposePraxis3D();
+    if (mode === "motor" && typeof motorViewMode !== "undefined" && motorViewMode === "3d" && typeof bootMotor3D === "function") {
+        bootMotor3D();
+    }
+    if (mode === "praxis") {
+        if (typeof praxisViewMode !== "undefined" && praxisViewMode === "3d" && typeof bootPraxis3D === "function") {
+            bootPraxis3D();
+        } else {
+            drawPraxisCellFrame();
+        }
+    }
     if (mode === "aether") renderAetherLab();
-    playSfx("filter");
+    playSfx("labTab", mode);
 }
 
 

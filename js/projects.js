@@ -4,7 +4,7 @@ function setProjectCategory(cat) {
     document.querySelectorAll("#project-cat-filters .filter-pill").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-cat") === cat);
     });
-    playSfx("filter");
+    playSfx("filter", cat);
     renderProjectsShowcase();
 }
 
@@ -13,7 +13,7 @@ function setProjectView(mode) {
     document.getElementById("view-grid-btn").classList.toggle("active", mode === "grid");
     document.getElementById("view-list-btn").classList.toggle("active", mode === "list");
     hideHoverPreview();
-    playSfx("viewToggle");
+    playSfx("viewToggle", mode);
     renderProjectsShowcase();
 }
 
@@ -66,7 +66,9 @@ function renderProjectsShowcase() {
 
     const list = activeProjectCat === "all"
         ? projectsData
-        : projectsData.filter(p => p.category === activeProjectCat);
+        : activeProjectCat === "isa95"
+            ? projectsData.filter(p => ["vigilia", "praxis", "aether"].includes(p.id))
+            : projectsData.filter(p => p.category === activeProjectCat);
 
     if (activeProjectView === "list") {
         box.className = "projects-showcase-list";
@@ -116,13 +118,14 @@ function renderProjectsShowcase() {
         const tagsHtml = (p.tags || []).map(t => `<span class="tech-tag">${t}</span>`).join("");
 
         return `
-            <article class="showcase-card spotlight-card" id="showcase-card-${p.id}">
+            <article class="showcase-card spotlight-card ${i === 0 && list.length > 2 ? "is-featured" : ""}" id="showcase-card-${p.id}">
                 <div class="showcase-cover" onclick="openProject('${p.id}')">
                     <img id="cover-img-${p.id}" src="${coverSrc}" alt="${data.title}" loading="lazy" decoding="async">
                     <div class="showcase-top-badges">
                         <span class="idx-badge">0${i + 1} // <i class="fa-solid ${p.icon}"></i></span>
                         <span class="state-badge">${statusTxt}</span>
                     </div>
+                    <span class="showcase-cover-cta">${ui.btnInspect} <i class="fa-solid fa-arrow-right"></i></span>
                 </div>
                 ${thumbsHtml}
                 <div class="showcase-body">
@@ -180,7 +183,8 @@ function openProjectsGallery() {
 }
 
 function backToProjectsGallery() {
-    closeAllModals();
+    playSfx("backGallery");
+    closeAllModals(true);
     openModal("projects-gallery-modal");
 }
 
@@ -271,7 +275,7 @@ function setupCarousel(p) {
         renderCarouselDots();
 
         if (showControls && !prefersReducedMotion) {
-            carouselInterval = setInterval(() => stepCarousel(1), 4800);
+            carouselInterval = setInterval(() => stepCarousel(1, true), 4800);
         }
     } else {
         prevBtn.style.display = "none";
@@ -283,13 +287,25 @@ function setupCarousel(p) {
 
 function renderCarouselDots() {
     const dotsBox = document.getElementById("carousel-dots");
+    const thumbStrip = document.getElementById("carousel-thumb-strip");
+    if (thumbStrip) {
+        if (currentCarouselImages.length > 1) {
+            thumbStrip.innerHTML = currentCarouselImages.map((src, idx) => `
+                <button type="button" class="carousel-thumb-btn ${idx === currentCarouselIndex ? "active" : ""}" onclick="playSfx('carouselDot', ${idx}); goToSlide(${idx})" aria-label="Slide ${idx + 1}">
+                    <img src="${src}" alt="" decoding="async">
+                </button>
+            `).join("");
+        } else {
+            thumbStrip.innerHTML = "";
+        }
+    }
     if (!dotsBox) return;
     if (currentCarouselImages.length <= 1) {
         dotsBox.innerHTML = "";
         return;
     }
     dotsBox.innerHTML = currentCarouselImages
-        .map((_, idx) => `<button class="carousel-dot ${idx === currentCarouselIndex ? "active" : ""}" onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}"></button>`)
+        .map((_, idx) => `<button class="carousel-dot ${idx === currentCarouselIndex ? "active" : ""}" onclick="playSfx('carouselDot', ${idx}); goToSlide(${idx})" aria-label="Slide ${idx + 1}"></button>`)
         .join("");
 }
 
@@ -309,12 +325,12 @@ function goToSlide(index) {
 
     if (currentCarouselImages.length > 1 && !prefersReducedMotion) {
         clearInterval(carouselInterval);
-        carouselInterval = setInterval(() => stepCarousel(1), 4800);
+        carouselInterval = setInterval(() => stepCarousel(1, true), 4800);
     }
 }
 
-function stepCarousel(delta) {
-    playSfx("thumbSwap");
+function stepCarousel(delta, silent = false) {
+    if (!silent) playSfx("carouselStep", delta);
     goToSlide(currentCarouselIndex + delta);
 }
 
@@ -338,7 +354,7 @@ function closeLightbox() {
     const modal = document.getElementById("lightbox-modal");
     if (modal) {
         modal.style.display = "none";
-        playSfx("closeModal");
+        playSfx("zoomClose");
     }
 }
 
@@ -346,7 +362,7 @@ function closeLightbox() {
 /* ================= 03. SKILLS RADAR & MATRIX ================= */
 function setSkillFilter(filterId) {
     activeSkillFilter = filterId;
-    playSfx("filter");
+    playSfx("skillTab", filterId);
     renderSkillsModal();
 }
 

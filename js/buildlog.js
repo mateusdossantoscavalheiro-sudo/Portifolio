@@ -1,0 +1,331 @@
+/* ================= 03. INTERACTIVE PROJECT BUILD LOG (FULL PT/EN/ES/DE I18N) ================= */
+const buildLogData = {
+    aether: {
+        label: "AETHER // CMMS",
+        icon: "fa-screwdriver-wrench",
+        steps: [
+            {
+                img: "./assets/aether/cover.jpg",
+                pt: { tag: "01 // ESCOPO", short: "Escopo", title: "Definindo a camada de manutenção da trinca", desc: "Após VIGILIA (monitoramento) e PRAXIS (execução), surgiu a lacuna da confiabilidade: transformar alertas e paradas em Ordens de Manutenção (MWOs) rastreáveis.", deliverable: "Arquitetura ISA-95 Nível 4 + SQLite WAL" },
+                en: { tag: "01 // SCOPE", short: "Scope", title: "Defining the maintenance layer of the trilogy", desc: "After VIGILIA (monitoring) and PRAXIS (execution), the reliability gap emerged: turning fault alerts and downtime into traceable Maintenance Work Orders (MWOs).", deliverable: "ISA-95 Level 4 Architecture + SQLite WAL" },
+                es: { tag: "01 // ALCANCE", short: "Alcance", title: "Definiendo la capa de mantenimiento", desc: "Tras VIGILIA (monitoreo) y PRAXIS (ejecución), surgió la brecha de confiabilidad: convertir alertas en Órdenes de Mantenimiento (MWOs) trazables.", deliverable: "Arquitectura ISA-95 Nivel 4 + SQLite WAL" },
+                de: { tag: "01 // KONZEPT", short: "Konzept", title: "Instandhaltungsschicht der Trilogie definiert", desc: "Nach VIGILIA (Monitoring) und PRAXIS (Ausführung) entstand die Zuverlässigkeitsebene: Alarme und Stillstände in nachverfolgbare MWOs umwandeln.", deliverable: "ISA-95 Level-4-Architektur + SQLite WAL" }
+            },
+            {
+                img: "./assets/aether/miniature_p3.png",
+                pt: { tag: "02 // INGESTÃO", short: "Sparkplug B", title: "Assinando eventos reais do VIGILIA via MQTT", desc: "O backend FastAPI escuta tópicos DDATA, DDEATH e scores de ML (≥ 80) do VIGILIA em Sparkplug B, realizando triagem automática.", deliverable: "Subscriber MQTT SpB + Deduplicação de falhas" },
+                en: { tag: "02 // INGESTION", short: "Sparkplug B", title: "Subscribing to live VIGILIA events over MQTT", desc: "The FastAPI backend listens to VIGILIA DDATA, DDEATH, and ML anomaly scores (≥ 80) over Sparkplug B for instant automated triage.", deliverable: "MQTT SpB Subscriber + Fault deduplication" },
+                es: { tag: "02 // INGESTA", short: "Sparkplug B", title: "Suscripción a eventos reales de VIGILIA vía MQTT", desc: "El backend FastAPI escucha tópicos DDATA, DDEATH y scores ML (≥ 80) de VIGILIA en Sparkplug B con triaje automático.", deliverable: "Suscriptor MQTT SpB + Deduplicación" },
+                de: { tag: "02 // INGESTION", short: "Sparkplug B", title: "Echtzeit-VIGILIA-Events über MQTT abonnieren", desc: "Das FastAPI-Backend empfängt DDATA, DDEATH und ML-Scores (≥ 80) von VIGILIA über Sparkplug B zur automatischen Triage.", deliverable: "MQTT-SpB-Subscriber + Fehler-Deduplizierung" }
+            },
+            {
+                img: "./assets/aether/miniature_p5.png",
+                pt: { tag: "03 // FMEA ENGINE", short: "FMEA / RPN", title: "Diagnóstico guiado com checklist técnico", desc: "Cada assinatura de falha aciona uma regra FMEA com modo de falha, causa provável, índice RPN e checklist passo a passo.", deliverable: "FMEA Drawer + Priorização CRITICAL / HIGH" },
+                en: { tag: "03 // FMEA ENGINE", short: "FMEA / RPN", title: "Guided diagnostics with technician checklists", desc: "Each fault signature triggers an FMEA rule with failure mode, probable cause, RPN score, and a step-by-step repair checklist.", deliverable: "FMEA Drawer + CRITICAL / HIGH prioritization" },
+                es: { tag: "03 // MOTOR FMEA", short: "FMEA / RPN", title: "Diagnóstico guiado con checklist técnico", desc: "Cada firma de falla activa una regla FMEA con modo de falla, causa probable, índice RPN y checklist paso a paso.", deliverable: "Panel FMEA + Priorización CRITICAL / HIGH" },
+                de: { tag: "03 // FMEA-ENGINE", short: "FMEA / RPN", title: "Geführte Diagnose mit Techniker-Checkliste", desc: "Jede Fehlersignatur löst eine FMEA-Regel mit Fehlerart, Ursache, RPN-Score und Schritt-für-Schritt-Checkliste aus.", deliverable: "FMEA-Drawer + CRITICAL / HIGH-Priorisierung" }
+            },
+            {
+                img: "./assets/aether/miniature_p4.png",
+                pt: { tag: "04 // ESTOQUE", short: "Peças", title: "Baixa automática de sobressalentes críticos", desc: "Ao encerrar uma MWO no Kanban, o sistema abate a peça consumida (rolamento 6205-2RS, sensor M12, correia) e alerta estoque baixo.", deliverable: "Controle de SKU + KPIs MTBF / MTTR / Ai" },
+                en: { tag: "04 // INVENTORY", short: "Parts", title: "Automatic deduction of critical spare parts", desc: "Closing an MWO on the Kanban deducts the consumed part (6205-2RS bearing, M12 sensor, drive belt) and flags low stock alerts.", deliverable: "SKU Tracking + MTBF / MTTR / Ai KPIs" },
+                es: { tag: "04 // STOCK", short: "Repuestos", title: "Baja automática de repuestos críticos", desc: "Al cerrar una MWO en el Kanban, el sistema descuenta la pieza consumida (rodamiento 6205-2RS, sensor M12) y alerta bajo stock.", deliverable: "Control SKU + KPIs MTBF / MTTR / Ai" },
+                de: { tag: "04 // LAGER", short: "Ersatzteile", title: "Automatische Abbuchung kritischer Ersatzteile", desc: "Beim Schließen einer MWO im Kanban wird das verbrauchte Teil (Lager 6205-2RS, Sensor M12) abgebucht und Bestand gewarnt.", deliverable: "SKU-Bestand + MTBF / MTTR / Ai-KPIs" }
+            },
+            {
+                img: "./assets/aether/miniature_p2.png",
+                pt: { tag: "05 // VALIDAÇÃO", short: "Docker & Live", title: "Fechando o ciclo lado a lado com o VIGILIA", desc: "Validação ponta a ponta com painel em tempo real, Argon2id, empacotamento Docker e sandbox interativo com limite de 5 cards por coluna.", deliverable: "Scorecard 99% Ai + Demo integrada" },
+                en: { tag: "05 // VALIDATION", short: "Docker & Live", title: "Closing the loop side-by-side with VIGILIA", desc: "End-to-end validation with live reliability scorecards, Argon2id auth, Docker packaging, and interactive Kanban sandbox.", deliverable: "99% Ai Scorecard + Integrated Demo" },
+                es: { tag: "05 // VALIDACIÓN", short: "Docker & Live", title: "Cerrando el ciclo junto a VIGILIA", desc: "Validación extremo a extremo con indicadores en tiempo real, Argon2id, Docker y sandbox interactivo.", deliverable: "Scorecard 99% Ai + Demo integrada" },
+                de: { tag: "05 // VALIDIERUNG", short: "Docker & Live", title: "Kreislauf Seite an Seite mit VIGILIA geschlossen", desc: "Ende-zu-Ende-Test mit Echtzeit-Scorecards, Argon2id-Auth, Docker-Setup und interaktivem Kanban-Sandbox-Labor.", deliverable: "99% Ai-Scorecard + Integrierte Demo" }
+            }
+        ]
+    },
+    praxis: {
+        label: "PRAXIS // MES 3D",
+        icon: "fa-robot",
+        steps: [
+            {
+                img: "./assets/praxis/cover.jpg",
+                pt: { tag: "01 // CONCEITO", short: "MES L3", title: "Comandando os mesmos ativos do VIGILIA", desc: "Planejamento de um MES em malha fechada capaz de receber ordens de produção (OP) e acionar exatamente cnc_01, press_01, robot_01 e conveyor_01.", deliverable: "Receitas REC-FUR-01, REC-USI-01 e REC-EST-01" },
+                en: { tag: "01 // CONCEPT", short: "MES L3", title: "Commanding the exact same assets as VIGILIA", desc: "Designing a closed-loop MES that receives production orders and drives cnc_01, press_01, robot_01, and conveyor_01.", deliverable: "Recipes REC-FUR-01, REC-USI-01 & REC-EST-01" },
+                es: { tag: "01 // CONCEPTO", short: "MES L3", title: "Comandando los mismos activos de VIGILIA", desc: "Diseño de un MES en lazo cerrado que recibe órdenes y acciona exactamente cnc_01, press_01, robot_01 y conveyor_01.", deliverable: "Recetas REC-FUR-01, REC-USI-01 y REC-EST-01" },
+                de: { tag: "01 // KONZEPT", short: "MES L3", title: "Steuerung derselben Anlagen wie VIGILIA", desc: "Planung eines geschlossenen MES, das Fertigungsaufträge an cnc_01, press_01, robot_01 und conveyor_01 ausführt.", deliverable: "Rezepte REC-FUR-01, REC-USI-01 & REC-EST-01" }
+            },
+            {
+                img: "./assets/praxis/miniature_p3.jpg",
+                pt: { tag: "02 // OT ENGINE", short: "C# 20 Hz", title: "Motor determinístico em C# (.NET 8)", desc: "Física operacional a 20 Hz com estados PackML (IDLE, EXECUTE, HOLD, ABORT) e transmissão contínua via WebSocket.", deliverable: "PackML ISA-TR88.00.02 + Broker UNS" },
+                en: { tag: "02 // OT ENGINE", short: "C# 20 Hz", title: "Deterministic C# (.NET 8) OT Engine", desc: "20 Hz operational physics with PackML states (IDLE, EXECUTE, HOLD, ABORT) streamed continuously over WebSocket.", deliverable: "PackML ISA-TR88.00.02 + UNS Broker" },
+                es: { tag: "02 // MOTOR OT", short: "C# 20 Hz", title: "Motor determinista en C# (.NET 8)", desc: "Física operativa a 20 Hz con estados PackML (IDLE, EXECUTE, HOLD, ABORT) transmitidos vía WebSocket.", deliverable: "PackML ISA-TR88.00.02 + Broker UNS" },
+                de: { tag: "02 // OT-ENGINE", short: "C# 20 Hz", title: "Deterministische C# (.NET 8) OT-Engine", desc: "20-Hz-Anlagenphysik mit PackML-Zuständen (IDLE, EXECUTE, HOLD, ABORT) und Live-WebSocket-Stream.", deliverable: "PackML ISA-TR88.00.02 + UNS-Broker" }
+            },
+            {
+                img: "./assets/praxis/miniature_p4.jpg",
+                pt: { tag: "03 // GÊMEO 3D", short: "Three.js", title: "Célula robótica 3D sob demanda com WebGL único", desc: "Modelagem em Three.js com braço 6-DOF (IK), câmeras Orbit / Robot POV e dispose() ao sair para liberar 100% da GPU.", deliverable: "Single-WebGL Selector + 3 células ativas" },
+                en: { tag: "03 // 3D TWIN", short: "Three.js", title: "On-demand 3D robotic cell (Single-WebGL)", desc: "Three.js cell featuring a 6-DOF IK robot arm, Orbit / Robot POV cameras, and clean dispose() to free 100% of GPU memory.", deliverable: "Single-WebGL Selector + 3 active cells" },
+                es: { tag: "03 // GEMELO 3D", short: "Three.js", title: "Celda robótica 3D bajo demanda (Single-WebGL)", desc: "Escena Three.js con brazo 6-DOF (IK), cámaras Orbit / Robot POV y dispose() para liberar 100% de la GPU.", deliverable: "Selector Single-WebGL + 3 celdas activas" },
+                de: { tag: "03 // 3D-TWIN", short: "Three.js", title: "On-Demand-3D-Roboterzelle (Single-WebGL)", desc: "Three.js-Zelle mit 6-DOF-IK-Roboterarm, Orbit / Robot POV-Kameras und dispose() zur vollständigen GPU-Freigabe.", deliverable: "Single-WebGL-Selector + 3 aktive Zellen" }
+            },
+            {
+                img: "./assets/praxis/miniature_p1.jpg",
+                pt: { tag: "04 // VISÃO", short: "OpenCV", title: "Inspeção óptica Cam 4 em tempo real", desc: "Cada peça passa sob o scanner óptico onde OpenCV avalia conformidade (OK / NOK), alimentando a taxa de qualidade do OEE.", deliverable: "Robot POV + Optical Scanner HoughCircles" },
+                en: { tag: "04 // VISION", short: "OpenCV", title: "Real-time Cam 4 optical inspection", desc: "Every part rides under the optical scanner where OpenCV checks quality (OK / NOK), feeding live OEE metrics.", deliverable: "Robot POV + HoughCircles Optical Scanner" },
+                es: { tag: "04 // VISIÓN", short: "OpenCV", title: "Inspección óptica Cam 4 en tiempo real", desc: "Cada pieza pasa bajo el escáner óptico donde OpenCV evalúa conformidad (OK / NOK) para el OEE.", deliverable: "Robot POV + Escáner óptico HoughCircles" },
+                de: { tag: "04 // VISION", short: "OpenCV", title: "Optische Echtzeit-Prüfung mit Cam 4", desc: "Jedes Teil läuft unter dem Scanner durch, wo OpenCV die Qualität (OK / NOK) für den Live-OEE bewertet.", deliverable: "Robot POV + HoughCircles-Scanner" }
+            },
+            {
+                img: "./assets/praxis/miniature_p2.png",
+                pt: { tag: "05 // RASTREIO", short: "Histórico", title: "Fila de lotes, métricas e encerramento", desc: "Tabela consolidada de ordens com progresso em tempo real, inspeção OK/NOK, taxa de defeitos e short-close.", deliverable: "Work Order Queue & History em SQLite" },
+                en: { tag: "05 // TRACKING", short: "History", title: "Batch queue, quality rates & completion", desc: "Consolidated work-order table with real-time progress bars, OK/NOK counts, fault rate, and short-close reasons.", deliverable: "SQLite Work Order Queue & History" },
+                es: { tag: "05 // TRAZABILIDAD", short: "Historial", title: "Cola de lotes, métricas y cierre", desc: "Tabla consolidada de órdenes con progreso en tiempo real, conteo OK/NOK y tasa de defectos.", deliverable: "Cola e historial de órdenes en SQLite" },
+                de: { tag: "05 // HISTORIE", short: "Historie", title: "Auftragswarteschlange & Qualitätsrate", desc: "Konsolidierte Auftragstabelle mit Echtzeit-Fortschritt, OK/NOK-Zählung, Fehlerquote und Abschlussstatus.", deliverable: "SQLite-Auftragsqueue & Historie" }
+            }
+        ]
+    },
+    vigilia: {
+        label: "VIGILIA // UNS",
+        icon: "fa-network-wired",
+        steps: [
+            {
+                img: "./assets/vigilia/cover.jpg",
+                pt: { tag: "01 // OT_NET", short: "OPC UA", title: "Expondo 4 máquinas via servidores OPC UA", desc: "Nós IEC 62541 isolados (portas 4840–4843) expondo temperatura, vibração, ciclo, peças boas e refugo de cada ativo.", deliverable: "Namespace urn:viraldi:stamping:*" },
+                en: { tag: "01 // OT_NET", short: "OPC UA", title: "Exposing 4 assets via OPC UA servers", desc: "Isolated IEC 62541 servers (ports 4840–4843) exposing temperature, vibration, cycle time, good parts, and scrap.", deliverable: "Namespace urn:viraldi:stamping:*" },
+                es: { tag: "01 // OT_NET", short: "OPC UA", title: "Exponiendo 4 activos vía servidores OPC UA", desc: "Servidores IEC 62541 aislados (puertos 4840–4843) con temperatura, vibración, ciclo y piezas.", deliverable: "Namespace urn:viraldi:stamping:*" },
+                de: { tag: "01 // OT_NET", short: "OPC UA", title: "4 Anlagen über OPC-UA-Server bereitstellen", desc: "Isolierte IEC-62541-Server (Ports 4840–4843) mit Temperatur, Vibration, Zykluszeit und Stückzahlen.", deliverable: "Namespace urn:viraldi:stamping:*" }
+            },
+            {
+                img: "./assets/vigilia/miniature_p1.jpg",
+                pt: { tag: "02 // GATEWAY", short: "Edge PLC", title: "Ponte de convergência OT/IT em trilho DIN", desc: "Gateway lê ETH0 (OPC UA), normaliza as tags e protege a rede OT com ACLs e publicação segura em ETH1.", deliverable: "line_01_gw / line_02_gw • LWT armado" },
+                en: { tag: "02 // GATEWAY", short: "Edge PLC", title: "DIN-rail OT/IT convergence bridge", desc: "Intermediate gateway reads ETH0 (OPC UA), normalizes tags, and protects the OT network with ACLs and ETH1 uplink.", deliverable: "line_01_gw / line_02_gw • LWT armed" },
+                es: { tag: "02 // GATEWAY", short: "Edge PLC", title: "Puente de convergencia OT/IT en riel DIN", desc: "El gateway lee ETH0 (OPC UA), normaliza etiquetas y protege la red OT con ACLs hacia ETH1.", deliverable: "line_01_gw / line_02_gw • LWT activo" },
+                de: { tag: "02 // GATEWAY", short: "Edge PLC", title: "DIN-Rail-Konvergenzbrücke OT/IT", desc: "Das Gateway liest ETH0 (OPC UA), normalisiert Tags und schützt das OT-Netz per ACL auf ETH1.", deliverable: "line_01_gw / line_02_gw • LWT aktiv" }
+            },
+            {
+                img: "./assets/vigilia/miniature_p2.png",
+                pt: { tag: "03 // PROTOCOLO", short: "Sparkplug B", title: "Payload binário Protobuf leve no fio", desc: "Sparkplug B v3.0 (~182 B por frame) com certificados DBIRTH, DDATA e queda instantânea via DDEATH/NDEATH.", deliverable: "Tópicos spBv1.0/viraldi_stamping/#" },
+                en: { tag: "03 // PROTOCOL", short: "Sparkplug B", title: "Lightweight binary Protobuf wire payload", desc: "Sparkplug B v3.0 (~182 B/frame) featuring DBIRTH, DDATA, and instant drop detection via DDEATH/NDEATH.", deliverable: "Topics spBv1.0/viraldi_stamping/#" },
+                es: { tag: "03 // PROTOCOLO", short: "Sparkplug B", title: "Carga binaria Protobuf ligera", desc: "Sparkplug B v3.0 (~182 B por trama) con certificados DBIRTH, DDATA y detección DDEATH/NDEATH.", deliverable: "Tópicos spBv1.0/viraldi_stamping/#" },
+                de: { tag: "03 // PROTOKOLL", short: "Sparkplug B", title: "Schlanke binäre Protobuf-Nutzlast", desc: "Sparkplug B v3.0 (~182 B/Frame) mit DBIRTH, DDATA und sofortiger Ausfallerkennung per DDEATH/NDEATH.", deliverable: "Topics spBv1.0/viraldi_stamping/#" }
+            },
+            {
+                img: "./assets/vigilia/miniature_p3.jpg",
+                pt: { tag: "04 // ANALYTICS", short: "OEE & ML", title: "Detecção multivariada Z-Score e paradas", desc: "Cálculo ao vivo de OEE (Disponibilidade × Performance × Qualidade) e desvios antes que virem falha crítica.", deliverable: "Score Z-Score + Override de auditoria" },
+                en: { tag: "04 // ANALYTICS", short: "OEE & ML", title: "Multivariate Z-Score drift & downtime", desc: "Live OEE calculation (Availability × Performance × Quality) catching anomalies before critical breakdown.", deliverable: "Z-Score Model + Audit override" },
+                es: { tag: "04 // ANALÍTICA", short: "OEE & ML", title: "Detección multivariada Z-Score y paradas", desc: "Cálculo OEE en tiempo real detectando anomalías antes de una falla crítica.", deliverable: "Modelo Z-Score + Auditoría" },
+                de: { tag: "04 // ANALYSE", short: "OEE & ML", title: "Multivariate Z-Score-Erkennung & Stillstände", desc: "Live-OEE-Berechnung (Verfügbarkeit × Leistung × Qualität) zur Früherkennung vor Totalausfall.", deliverable: "Z-Score-Modell + Audit-Override" }
+            },
+            {
+                img: "./assets/vigilia/miniature_p4.jpg",
+                pt: { tag: "05 // IHM WEB", short: "Dashboard", title: "Painel multi-idioma com 4 abas operacionais", desc: "Interface unificada de Telemetria, OEE & ML, Digital Twin e Gateway HMI com controle de sessão.", deliverable: "Plataforma completa PT/EN/ES/DE" },
+                en: { tag: "05 // WEB HMI", short: "Dashboard", title: "Multi-language 4-tab operational HMI", desc: "Unified Telemetry, OEE & ML, Digital Twin, and Gateway HMI interface with session auth.", deliverable: "Full PT/EN/ES/DE platform" },
+                es: { tag: "05 // HMI WEB", short: "Dashboard", title: "Panel multi-idioma con 4 pestañas", desc: "Interfaz unificada de Telemetría, OEE & ML, Gemelo Digital y Gateway HMI.", deliverable: "Plataforma completa PT/EN/ES/DE" },
+                de: { tag: "05 // WEB-HMI", short: "Dashboard", title: "Mehrsprachige 4-Tab-HMI-Oberfläche", desc: "Einheitliches Dashboard für Telemetrie, OEE & ML, Digital Twin und Gateway-HMI.", deliverable: "Plattform in PT/EN/ES/DE" }
+            }
+        ]
+    },
+    praescio: {
+        label: "PRAESCIO",
+        icon: "fa-brain",
+        steps: [
+            {
+                img: "./assets/praescio/cover.jpg",
+                pt: { tag: "01 // CONCEITO", short: "Ideia", title: "Survival horror industrial com IA adaptativa", desc: "Jogo 2D top-down onde o inimigo coleta hábitos reais do jogador para antecipar rotas e emboscadas.", deliverable: "GDD + Base Python & Pygame" },
+                en: { tag: "01 // CONCEPT", short: "Idea", title: "Industrial survival horror with adaptive AI", desc: "2D top-down game where the hunter learns actual player habits to anticipate routes and ambushes.", deliverable: "GDD + Python & Pygame core" },
+                es: { tag: "01 // CONCEPTO", short: "Idea", title: "Survival horror industrial con IA adaptativa", desc: "Juego 2D top-down donde el enemigo aprende tus hábitos reales para anticipar rutas.", deliverable: "GDD + Base Python & Pygame" },
+                de: { tag: "01 // KONZEPT", short: "Idee", title: "Industrie-Survival-Horror mit adaptiver KI", desc: "2D-Top-Down-Spiel, bei dem der Gegner echte Gewohnheiten lernt, um Routen vorherzusehen.", deliverable: "GDD + Python & Pygame-Basis" }
+            },
+            {
+                img: "./assets/praescio/miniature_p1.jpg",
+                pt: { tag: "02 // MAPA & LUZ", short: "Cenário", title: "Setores críticos e iluminação dinâmica", desc: "Complexo industrial com gerador G1, câmeras CFTV, dutos de ventilação e feixe de lanterna com tensão visual.", deliverable: "Mapa 2D top-down + HUD imersivo" },
+                en: { tag: "02 // MAP & LIGHT", short: "World", title: "Critical sectors & dynamic lighting", desc: "Industrial facility featuring Generator G1, CCTV room, air vents, and dynamic flashlight cone.", deliverable: "2D top-down map + Immersive HUD" },
+                es: { tag: "02 // MAPA Y LUZ", short: "Escenario", title: "Sectores críticos e iluminación dinámica", desc: "Complejo industrial con generador G1, cámaras CCTV, ductos y linterna dinámica.", deliverable: "Mapa 2D + HUD inmersivo" },
+                de: { tag: "02 // KARTE & LICHT", short: "Szenario", title: "Kritische Sektoren & dynamisches Licht", desc: "Industrieanlage mit Generator G1, CCTV-Raum, Lüftungsschächten und Taschenlampenkegel.", deliverable: "2D-Top-Down-Karte + HUD" }
+            },
+            {
+                img: "./assets/praescio/miniature_p2.jpg",
+                pt: { tag: "03 // TELEMETRIA", short: "Sensores", title: "Captura comportamental em tempo real", desc: "Instrumentação das decisões do jogador formando vetores contínuos de telemetria comportamental.", deliverable: "Buffer de eventos em memória volátil" },
+                en: { tag: "03 // TELEMETRY", short: "Sensors", title: "Real-time behavioral capture", desc: "Instrumenting player choices (flashlight, generator, vents, CCTV) into continuous telemetry vectors.", deliverable: "Volatile memory event buffer" },
+                es: { tag: "03 // TELEMETRÍA", short: "Sensores", title: "Captura conductual en tiempo real", desc: "Instrumentación de decisiones del jugador formando vectores continuos de telemetría.", deliverable: "Buffer de eventos volátil" },
+                de: { tag: "03 // TELEMETRIE", short: "Sensoren", title: "Echtzeit-Verhaltenserfassung", desc: "Erfassung aller Spieleraktionen als kontinuierliche Telemetrievektoren.", deliverable: "Flüchtiger Event-Speicherpuffer" }
+            },
+            {
+                img: "./assets/praescio/miniature_p3.jpg",
+                pt: { tag: "04 // DUAL-AI", short: "MLP", title: "Rede Neural recalculando contra-ataques", desc: "O preditor ajusta pesos a cada ação, elevando a probabilidade de emboscadas nos setores mais frequentados.", deliverable: "Simulador interativo no Sandbox" },
+                en: { tag: "04 // DUAL-AI", short: "MLP", title: "Neural Net recalculating counter-moves", desc: "The predictor shifts weights after each action, increasing ambush odds in overused sectors.", deliverable: "Interactive Sandbox Simulator" },
+                es: { tag: "04 // DUAL-AI", short: "MLP", title: "Red Neuronal recalculando emboscadas", desc: "El predictor ajusta pesos tras cada acción, aumentando la amenaza en sectores repetidos.", deliverable: "Simulador interactivo en Sandbox" },
+                de: { tag: "04 // DUAL-AI", short: "MLP", title: "Neuronales Netz berechnet Gegenmaßnahmen", desc: "Der Prädiktor passt Gewichte nach jeder Aktion an und erhöht Hinterhalt-Chancen.", deliverable: "Interaktiver Sandbox-Simulator" }
+            },
+            {
+                img: "./assets/praescio/miniature_p4.jpg",
+                pt: { tag: "05 // RELEASE", short: "Build", title: "Publicação contínua no GitHub Releases", desc: "Versão jogável com botão direto de instalação no portfólio enquanto novas mecânicas evoluem.", deliverable: "Builds públicas no GitHub Releases" },
+                en: { tag: "05 // RELEASE", short: "Build", title: "Continuous builds on GitHub Releases", desc: "Playable release linked directly to the Install button while new mechanics keep evolving.", deliverable: "Public GitHub Releases builds" },
+                es: { tag: "05 // RELEASE", short: "Build", title: "Publicación continua en GitHub Releases", desc: "Versión jugable con botón de instalación directa mientras siguen las mejoras.", deliverable: "Builds públicas en GitHub Releases" },
+                de: { tag: "05 // RELEASE", short: "Build", title: "Laufende Builds auf GitHub Releases", desc: "Spielbare Version direkt über den Install-Button verlinkt.", deliverable: "Öffentliche GitHub-Releases" }
+            }
+        ]
+    },
+    engine_monitoring: {
+        label: "Motor MQTT",
+        icon: "fa-microchip",
+        steps: [
+            {
+                img: "./assets/engine_monitoring/cover.jpg",
+                pt: { tag: "01 // ESCOPO", short: "Problema", title: "Supervisão de motor industrial no CentroWEG", desc: "Monitorar temperatura e vibração em bancada para identificar sobrecarga antes da falha.", deliverable: "Documentação técnica + Arquitetura IoT" },
+                en: { tag: "01 // SCOPE", short: "Problem", title: "Industrial motor supervision at CentroWEG", desc: "Monitoring temperature and vibration on a test bench to catch overload before failure.", deliverable: "Technical docs + IoT Architecture" },
+                es: { tag: "01 // ALCANCE", short: "Problema", title: "Supervisión de motor en CentroWEG", desc: "Monitoreo de temperatura y vibración para detectar sobrecargas antes de la falla.", deliverable: "Documentación técnica + Arquitectura IoT" },
+                de: { tag: "01 // KONZEPT", short: "Problem", title: "Industriemotor-Überwachung am CentroWEG", desc: "Erfassung von Temperatur und Vibration zur Früherkennung von Überlast.", deliverable: "Technische Doku + IoT-Architektur" }
+            },
+            {
+                img: "./assets/engine_monitoring/miniature_p2.png",
+                pt: { tag: "02 // HARDWARE", short: "ESP32", title: "Prototipagem eletrônica no Wokwi", desc: "Sensores, display LCD, alertas e firmware C++ no ESP32 validados em simulação.", deliverable: "Esquemático funcional + Firmware C++" },
+                en: { tag: "02 // HARDWARE", short: "ESP32", title: "Electronic prototyping in Wokwi", desc: "Sensors, LCD display, alerts, and embedded C++ firmware validated in simulation.", deliverable: "Working schematic + C++ Firmware" },
+                es: { tag: "02 // HARDWARE", short: "ESP32", title: "Prototipado electrónico en Wokwi", desc: "Sensores, LCD, alertas y firmware C++ en ESP32 validados en simulación.", deliverable: "Esquema funcional + Firmware C++" },
+                de: { tag: "02 // HARDWARE", short: "ESP32", title: "Elektronik-Prototyping in Wokwi", desc: "Sensoren, LCD-Display, Warnungen und C++-Firmware auf ESP32 simuliert.", deliverable: "Schaltplan + C++-Firmware" }
+            },
+            {
+                img: "./assets/engine_monitoring/miniature_p1.png",
+                pt: { tag: "03 // PROTOCOLO", short: "MQTT", title: "Telemetria via broker HiveMQ", desc: "Tópicos JSON leves publicando RPM, temperatura e vibração em tempo real.", deliverable: "Tópico factory/motor01 • QoS" },
+                en: { tag: "03 // PROTOCOL", short: "MQTT", title: "Telemetry over HiveMQ broker", desc: "Lightweight JSON topics streaming RPM, temperature, and vibration in real time.", deliverable: "Topic factory/motor01 • QoS" },
+                es: { tag: "03 // PROTOCOLO", short: "MQTT", title: "Telemetría vía broker HiveMQ", desc: "Tópicos JSON ligeros publicando RPM, temperatura y vibración en vivo.", deliverable: "Tópico factory/motor01 • QoS" },
+                de: { tag: "03 // PROTOKOLL", short: "MQTT", title: "Telemetrie über HiveMQ-Broker", desc: "Schlanke JSON-Topics für RPM, Temperatur und Vibration in Echtzeit.", deliverable: "Topic factory/motor01 • QoS" }
+            },
+            {
+                img: "./assets/engine_monitoring/miniature_p3.png",
+                pt: { tag: "04 // BACKEND", short: "Java", title: "Recepção e lógica em Java", desc: "Aplicação consumidora tratando pacotes MQTT, sinalizando estados nominais/críticos e histórico.", deliverable: "Cliente Java integrado ao broker" },
+                en: { tag: "04 // BACKEND", short: "Java", title: "MQTT consumer & alert logic in Java", desc: "Backend app parsing broker packets, flagging nominal/critical states, and logging history.", deliverable: "Java broker consumer client" },
+                es: { tag: "04 // BACKEND", short: "Java", title: "Consumo y lógica en Java", desc: "Aplicación consumidora tratando paquetes MQTT y estados nominal/crítico.", deliverable: "Cliente Java integrado al broker" },
+                de: { tag: "04 // BACKEND", short: "Java", title: "MQTT-Verarbeitung & Alarmlogik in Java", desc: "Backend-Anwendung wertet Pakete aus und erkennt Nominal-/Kritisch-Zustände.", deliverable: "Java-MQTT-Client" }
+            },
+            {
+                img: "./assets/engine_monitoring/miniature_p4.png",
+                pt: { tag: "05 // ENTREGA", short: "Documentado", title: "Relatório técnico e simulador web", desc: "Finalizado com PDF técnico de sala de aula e reproduzido no portfólio com motor interativo ao vivo.", deliverable: "PDF no card + Lab Motor 2D/3D" },
+                en: { tag: "05 // DELIVERY", short: "Documented", title: "Technical report & live web simulator", desc: "Delivered with classroom technical PDF and recreated in the portfolio with a live 2D/3D motor.", deliverable: "PDF on card + Live 2D/3D Lab" },
+                es: { tag: "05 // ENTREGA", short: "Documentado", title: "Informe técnico y simulador web", desc: "Entregado con PDF técnico y recreado en el portafolio con motor interactivo.", deliverable: "PDF en tarjeta + Lab 2D/3D" },
+                de: { tag: "05 // ABGABE", short: "Dokumentiert", title: "Technischer Bericht & Web-Simulator", desc: "Mit technischem PDF abgeschlossen und im Portfolio als Live-2D/3D-Motor umgesetzt.", deliverable: "PDF in Karte + Live-2D/3D-Labor" }
+            }
+        ]
+    }
+};
+
+let activeBuildProj = "aether";
+let activeBuildStep = 0;
+let buildPlayTimer = null;
+
+function selectBuildProject(projId) {
+    if (!buildLogData[projId]) return;
+    stopBuildPlay();
+    activeBuildProj = projId;
+    activeBuildStep = 0;
+    playSfx("buildProject", projId);
+    renderBuildLog();
+}
+
+function selectBuildStep(idx, userClick = true) {
+    const proj = buildLogData[activeBuildProj];
+    if (!proj) return;
+    activeBuildStep = Math.max(0, Math.min(proj.steps.length - 1, idx));
+    if (userClick) {
+        stopBuildPlay();
+        playSfx("buildStep", activeBuildStep);
+    }
+    renderBuildLog();
+}
+
+function stepBuildLog(delta) {
+    const proj = buildLogData[activeBuildProj];
+    if (!proj) return;
+    selectBuildStep((activeBuildStep + delta + proj.steps.length) % proj.steps.length, true);
+}
+
+function stopBuildPlay() {
+    if (buildPlayTimer) { clearInterval(buildPlayTimer); buildPlayTimer = null; }
+    const ui = uiStrings[currentLang] || uiStrings.pt;
+    const playBtn = document.getElementById("bl-play-btn");
+    if (playBtn) playBtn.innerHTML = `<i class="fa-solid fa-play"></i> <span>${ui.blPlay || "Evoluir"}</span>`;
+}
+
+function toggleBuildPlay() {
+    const ui = uiStrings[currentLang] || uiStrings.pt;
+    if (buildPlayTimer) { stopBuildPlay(); playSfx("closeModal"); return; }
+    const proj = buildLogData[activeBuildProj];
+    if (!proj) return;
+    playSfx("buildPlay");
+    if (activeBuildStep >= proj.steps.length - 1) activeBuildStep = 0;
+    renderBuildLog();
+
+    const playBtn = document.getElementById("bl-play-btn");
+    if (playBtn) playBtn.innerHTML = `<i class="fa-solid fa-pause"></i> <span>${ui.blPause || "Pausar"}</span>`;
+
+    buildPlayTimer = setInterval(() => {
+        if (activeBuildStep < proj.steps.length - 1) {
+            activeBuildStep++;
+            playSfx("buildStep", activeBuildStep);
+            renderBuildLog();
+        } else {
+            stopBuildPlay();
+            playSfx("buildDone");
+        }
+    }, 1750);
+}
+
+function renderBuildLog() {
+    const tabsEl = document.getElementById("bl-project-tabs");
+    const stepsEl = document.getElementById("bl-steps-row");
+    const railFill = document.getElementById("bl-rail-fill");
+    const stageEl = document.getElementById("bl-stage-grid");
+    if (!tabsEl || !stepsEl || !railFill || !stageEl) return;
+
+    const ui = uiStrings[currentLang] || uiStrings.pt;
+    const proj = buildLogData[activeBuildProj] || buildLogData.aether;
+    const rawStep = proj.steps[activeBuildStep] || proj.steps[0];
+    const step = rawStep[currentLang] || rawStep.pt;
+
+    const playBtn = document.getElementById("bl-play-btn");
+    if (playBtn && !buildPlayTimer) {
+        playBtn.innerHTML = `<i class="fa-solid fa-play"></i> <span>${ui.blPlay || "Evoluir"}</span>`;
+    }
+
+    tabsEl.innerHTML = Object.keys(buildLogData).map(id => {
+        const item = buildLogData[id];
+        return `
+            <button type="button" class="bl-proj-btn ${id === activeBuildProj ? "active" : ""}" onclick="selectBuildProject('${id}')">
+                <i class="fa-solid ${item.icon}"></i> ${item.label}
+            </button>
+        `;
+    }).join("");
+
+    const ratio = proj.steps.length > 1 ? activeBuildStep / (proj.steps.length - 1) : 1;
+    railFill.style.transform = `scaleX(${ratio.toFixed(3)})`;
+
+    stepsEl.innerHTML = proj.steps.map((sRaw, idx) => {
+        const s = sRaw[currentLang] || sRaw.pt;
+        const cls = idx === activeBuildStep ? "active" : idx < activeBuildStep ? "done" : "";
+        return `
+            <button type="button" class="bl-step-node ${cls}" onclick="selectBuildStep(${idx})">
+                <span class="bl-step-dot">${idx + 1}</span>
+                <span class="bl-step-lbl">${s.short}</span>
+            </button>
+        `;
+    }).join("");
+
+    stageEl.innerHTML = `
+        <div class="bl-stage-media" onclick="openImageLightbox('${rawStep.img}')">
+            <img src="${rawStep.img}" alt="${step.title}" loading="lazy" decoding="async">
+            <span class="bl-stage-badge">${step.tag}</span>
+        </div>
+        <div class="bl-stage-copy">
+            <span class="bl-phase-kicker">${proj.label} // ${ui.blStepOf || "PASSO"} 0${activeBuildStep + 1} ${ui.blOf || "DE"} 0${proj.steps.length}</span>
+            <h3 class="bl-phase-title">${step.title}</h3>
+            <p class="bl-phase-desc">${step.desc}</p>
+            <div class="bl-deliverable-box">
+                <i class="fa-solid fa-cube"></i>
+                <span>${step.deliverable}</span>
+            </div>
+            <div class="bl-stage-actions">
+                <button type="button" class="open-card-btn" onclick="openProject('${activeBuildProj}')">
+                    ${ui.btnInspect} <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    `;
+}

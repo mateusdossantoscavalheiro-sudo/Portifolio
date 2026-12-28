@@ -51,6 +51,7 @@ function selectPraxisRecipe(recipeId) {
     document.querySelectorAll("#praxis-recipe-bar .v-ev-btn").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-precipe") === recipeId);
     });
+    playSfx("praxisRecipe", recipeId);
     updatePraxisHud();
     drawPraxisCellFrame();
 }
@@ -60,6 +61,7 @@ function selectPraxisBatch(qty) {
     document.querySelectorAll("#praxis-batch-bar .v-ev-btn").forEach(btn => {
         btn.classList.toggle("active", Number(btn.getAttribute("data-pbatch")) === praxisTargetQty);
     });
+    playSfx("praxisBatch", praxisTargetQty);
     if (!praxisRunning) {
         praxisProduced = 0;
         praxisOk = 0;
@@ -72,6 +74,7 @@ function updatePraxisFaultRate() {
     const el = document.getElementById("praxis-fault-slider");
     if (!el) return;
     praxisFaultPct = Number(el.value);
+    playSfx("motorSlider", praxisFaultPct / 40);
     const lbl = document.getElementById("praxis-fault-val");
     if (lbl) lbl.textContent = `${praxisFaultPct}%`;
 }
@@ -115,6 +118,7 @@ function resetPraxisLab() {
     if (btn) btn.disabled = false;
     updatePraxisHud();
     pushPraxisLog("CELL_RESET // PackML -> IDLE");
+    playSfx("praxisReset");
     drawPraxisCellFrame();
 }
 
@@ -142,12 +146,14 @@ function stepPraxisSimulation(dt) {
         if (praxisPhaseT >= 0.75) {
             praxisStep = "PROCESS";
             praxisPhaseT = 0;
+            playSfx("praxisStage", "PROCESS");
             updatePraxisHud();
         }
     } else if (praxisStep === "PROCESS") {
         if (praxisPhaseT >= 0.85) {
             praxisStep = "UNLOAD";
             praxisPhaseT = 0;
+            playSfx("praxisStage", "UNLOAD");
             updatePraxisHud();
         }
     } else if (praxisStep === "UNLOAD") {
