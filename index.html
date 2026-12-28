@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
 
-    <link rel="stylesheet" href="style.css?v=4.3">
+    <link rel="stylesheet" href="style.css?v=4.4">
 </head>
 <body class="dark-mode" data-accent="volt">
 
@@ -104,6 +104,11 @@
                     <button type="button" class="fan-swatch" data-accent-btn="gold" onclick="selectAccentFromFan('gold')" title="Championship Gold"></button>
                 </div>
             </div>
+
+            <button class="audio-pill-btn" id="audio-btn" onclick="cycleAudioMode()" aria-label="Alternar áudio" title="Áudio: OFF / SFX / FULL">
+                <i id="audio-icon" class="fa-solid fa-volume-xmark"></i>
+                <span id="audio-label">OFF</span>
+            </button>
 
             <button class="pill-btn" onclick="openModal('lang-modal')" aria-label="Selecionar idioma">
                 <span id="current-lang-flag" class="fi fi-br"></span>
@@ -1113,6 +1118,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=4.3"></script>
+    <script src="script.js?v=4.6"></script>
 </body>
 </html>

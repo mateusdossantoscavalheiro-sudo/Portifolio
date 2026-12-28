@@ -683,7 +683,8 @@ body:not(.dark-mode) #main-logo {
 }
 
 .pill-btn,
-.icon-pill-btn {
+.icon-pill-btn,
+.audio-pill-btn {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     color: var(--text-primary);
@@ -697,14 +698,36 @@ body:not(.dark-mode) #main-logo {
     font-family: inherit;
     font-size: 0.82rem;
     font-weight: 600;
-    transition: border-color 0.18s ease, transform 0.18s ease;
+    transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.audio-pill-btn {
+    padding: 0 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+.audio-pill-btn.is-active {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+}
+
+.audio-pill-btn.is-full {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
 }
 
 .pill-btn { padding: 0 13px; }
 .icon-pill-btn { width: 38px; }
 
 .pill-btn:hover,
-.icon-pill-btn:hover {
+.icon-pill-btn:hover,
+.audio-pill-btn:hover {
     border-color: var(--accent);
     transform: translate3d(0, -1px, 0);
 }
