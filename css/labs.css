@@ -675,52 +675,78 @@ input[type="range"] {
 .aether-lab-console {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
+    min-width: 0;
+    overflow: hidden;
 }
 
 .aether-kpi-row {
     display: grid;
-    grid-template-columns: repeat(3, minmax(120px, 1fr)) auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
     align-items: stretch;
 }
 
 .aether-top-actions {
+    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
 }
 
+.aether-top-actions .lab-toggle-btn {
+    flex: 0 1 auto;
+}
+
 .aether-main-grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 14px;
     align-items: start;
+    min-width: 0;
 }
 
 .aether-left-col {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     min-width: 0;
 }
 
 .aether-kanban {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
 }
 
 .aether-col {
     background: var(--bg-surface-2);
     border: 1px solid var(--border-subtle);
     border-radius: 14px;
-    padding: 10px;
-    min-height: 170px;
+    padding: 8px;
+    min-width: 0;
+    min-height: 155px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
+}
+
+@media (max-width: 1260px) {
+    .aether-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 680px) {
+    .aether-kpi-row {
+        grid-template-columns: 1fr;
+    }
+    .aether-kanban {
+        grid-template-columns: 1fr;
+    }
 }
 
 .aether-col-head {
@@ -780,13 +806,15 @@ input[type="range"] {
 
 .mwo-card strong {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
+    overflow-wrap: anywhere;
 }
 
 .mwo-card small {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.64rem;
+    font-size: 0.6rem;
     color: var(--accent-text);
+    overflow-wrap: anywhere;
 }
 
 .aether-empty {
@@ -865,7 +893,23 @@ input[type="range"] {
 }
 
 .aether-fmea-panel {
-    gap: 12px;
+    gap: 10px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.aether-asset-wrap {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #080b10;
+}
+
+#aether-asset-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
 }
 
 .aether-fmea-body {

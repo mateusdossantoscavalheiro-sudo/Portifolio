@@ -69,8 +69,12 @@ function loadState() {
     syncLabDockStatuses();
     startWelcomeAutoCycle();
 
-    // Safety removal of entrance curtain right after <=0.68s CSS animation finishes
-    setTimeout(dismissPreloader, prefersReducedMotion ? 50 : 700);
+    // Act 1 Ignition show (<=1.2s, skippable, full on first visit of session); falls back cleanly
+    if (window.ShowAct1 && typeof window.ShowAct1.init === "function") {
+        window.ShowAct1.init();
+    } else {
+        setTimeout(dismissPreloader, prefersReducedMotion ? 50 : 700);
+    }
 }
 
 function scrollToSection(id) {
