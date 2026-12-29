@@ -137,7 +137,7 @@ function renderGithubTelemetry(data) {
         }).join("");
     }
 
-    reposGrid.innerHTML = repos.slice(0, 4).map(r => {
+    reposGrid.innerHTML = repos.slice(0, 6).map(r => {
         const col = ghLangColors[r.language] || "var(--accent)";
         const desc = r.description || ui.ghFallbackDesc || "Public repository.";
         return `
@@ -157,7 +157,7 @@ function renderGithubTelemetry(data) {
     }).join("");
 
     const evs = Array.isArray(data.events) ? data.events : [];
-    eventsList.innerHTML = evs.slice(0, 4).map(ev => {
+    eventsList.innerHTML = evs.slice(0, 6).map(ev => {
         const shortRepo = (ev.repo || "").split("/").pop() || ev.repo;
         return `
             <div class="gh-event-row">
@@ -223,12 +223,16 @@ async function fetchGithubTelemetry(forceRefresh = false) {
         writeGhCache(payload);
         renderGithubTelemetry(payload);
         if (forceRefresh) {
+            const ui = uiStrings[currentLang] || uiStrings.en;
             playSfx("ok");
-            showToast("GitHub Live sincronizado!");
+            showToast(ui.ghSyncedToast || "GitHub Live synced!");
         }
     } catch (e) {
         renderGithubTelemetry(ghFallbackData);
-        if (forceRefresh) showToast("Sem acesso à API agora — exibindo snapshot local.");
+        if (forceRefresh) {
+            const ui = uiStrings[currentLang] || uiStrings.en;
+            showToast(ui.ghOfflineToast || "API unavailable — showing local snapshot.");
+        }
     } finally {
         if (btn) btn.classList.remove("is-loading");
     }

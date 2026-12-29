@@ -476,6 +476,23 @@ function inspectSkillConnection(skillText) {
     }
 }
 
+let expandedSkillCats = new Set();
+
+function toggleSkillCat(catId) {
+    if (expandedSkillCats.has(catId)) expandedSkillCats.delete(catId);
+    else expandedSkillCats.add(catId);
+    playSfx("skillTab", catId);
+    renderSkillsModal();
+}
+
+function toggleAllSkills() {
+    const allOpen = skillsData.every(c => expandedSkillCats.has(c.id));
+    if (allOpen) expandedSkillCats.clear();
+    else skillsData.forEach(c => expandedSkillCats.add(c.id));
+    playSfx("viewToggle", allOpen ? "list" : "grid");
+    renderSkillsModal();
+}
+
 function renderSkillsModal() {
     const tabsEl = document.getElementById("skills-tabs");
     const contentEl = document.getElementById("skills-content");
@@ -488,6 +505,7 @@ function renderSkillsModal() {
     skillsData.forEach(c => { totalSkills += (c.items[currentLang] || c.items.pt).length; });
     if (countEl) countEl.textContent = `${totalSkills} SKILLS`;
 
+    const allOpen = skillsData.every(c => expandedSkillCats.has(c.id));
     let tabsHtml = `
         <button class="skill-tab-btn ${activeSkillFilter === "all" ? "active" : ""}" onclick="setSkillFilter('all')">
             <i class="fa-solid fa-border-all"></i> ${ui.skillsAll}
@@ -502,6 +520,11 @@ function renderSkillsModal() {
             </button>
         `;
     });
+    tabsHtml += `
+        <button type="button" class="skill-toggle-all-btn" onclick="toggleAllSkills()">
+            <i class="fa-solid ${allOpen ? "fa-compress" : "fa-expand"}"></i> ${allOpen ? (ui.skillsCollapseAll || "Collapse All") : (ui.skillsExpandAll || "Expand All")}
+        </button>
+    `;
     tabsEl.innerHTML = tabsHtml;
 
     const filteredCats = activeSkillFilter === "all"
@@ -517,14 +540,17 @@ function renderSkillsModal() {
 
         if (items.length === 0) return "";
         const tag = cat.type === "soft" ? ui.softTag : ui.hardTag;
+        const isExpanded = Boolean(skillSearchQuery) || activeSkillFilter !== "all" || expandedSkillCats.has(cat.id);
 
         return `
-            <section class="skill-category-card spotlight-card">
-                <div class="skill-cat-header">
+            <section class="skill-category-card spotlight-card ${isExpanded ? "" : "is-collapsed"}">
+                <button type="button" class="skill-cat-header" onclick="toggleSkillCat('${cat.id}')" aria-expanded="${isExpanded}">
                     <span class="skill-cat-icon"><i class="fa-solid ${cat.icon}"></i></span>
                     <h3 class="skill-cat-title">${title}</h3>
+                    <span class="skill-cat-count">${items.length}</span>
                     <span class="skill-cat-tag">${tag}</span>
-                </div>
+                    <i class="fa-solid fa-chevron-down skill-cat-chevron"></i>
+                </button>
                 <div class="skill-pills">
                     ${items.map(skill => {
                         const escaped = skill.replace(/'/g, "\\'");

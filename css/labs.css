@@ -1540,3 +1540,182 @@ body.dark-mode .dock-fault-btn {
         white-space: nowrap;
     }
 }
+
+/* ================= V14.0 COMPACT PRAESCIO, COMPACT VIGILIA & NEXUS LAB ================= */
+/* PRAESCIO compact so 100% fits in 1 desktop screen */
+#lab-panel-ai {
+    gap: 12px;
+    padding: 14px;
+}
+#lab-panel-ai .praescio-scene-wrap {
+    max-height: 158px;
+    overflow: hidden;
+}
+#lab-panel-ai #praescio-scene-canvas {
+    width: 100%;
+    height: 158px;
+    object-fit: contain;
+    display: block;
+}
+#lab-panel-ai .ai-bars {
+    gap: 5px;
+}
+#lab-panel-ai .mqtt-stream {
+    max-height: 68px;
+}
+#lab-panel-ai .sector-pad {
+    gap: 6px;
+}
+#lab-panel-ai .sector-btn {
+    padding: 8px 10px;
+    font-size: 0.74rem;
+}
+
+/* VIGILIA compact so 100% fits in 1 desktop screen */
+#lab-panel-vigilia {
+    gap: 8px;
+    padding: 14px;
+}
+#lab-panel-vigilia .vigilia-pipeline-wrap {
+    max-height: 128px;
+    overflow: hidden;
+}
+#lab-panel-vigilia #vigilia-pipeline-canvas {
+    width: 100%;
+    height: 128px;
+    object-fit: contain;
+    display: block;
+}
+#lab-panel-vigilia .vigilia-flow-stage {
+    gap: 6px;
+}
+#lab-panel-vigilia .v-node {
+    padding: 8px 10px;
+    gap: 2px;
+}
+#lab-panel-vigilia .vigilia-bottom-grid {
+    gap: 10px;
+}
+#lab-panel-vigilia .vigilia-detail-card,
+#lab-panel-vigilia .vigilia-monitor {
+    padding: 10px 12px;
+    gap: 7px;
+}
+#lab-panel-vigilia .vigilia-json {
+    max-height: 108px;
+    font-size: 0.66rem;
+    overflow-y: auto;
+}
+#lab-panel-vigilia .v-kpi-strip {
+    gap: 6px;
+}
+#lab-panel-vigilia .v-kpi {
+    padding: 6px 8px;
+}
+
+/* NEXUS // APS Interactive Sandbox */
+.nexus-lab-console {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.nexus-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.nexus-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 12px;
+    align-items: stretch;
+}
+.nexus-contract-card {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+.nexus-raw-txt {
+    margin: 0;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--bg-terminal);
+    color: #fcd34d;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.69rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    flex: 1;
+}
+.nexus-ops-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-height: 120px;
+}
+.nx-op-row {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.nx-op-row.is-rework {
+    border-color: rgba(245, 158, 11, 0.65);
+    background: rgba(245, 158, 11, 0.1);
+}
+.nx-op-top,
+.nx-op-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+}
+.nx-op-tag {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.56rem;
+    font-weight: 700;
+}
+.nx-op-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+.nx-op-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+    transform-origin: left center;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nx-op-row.is-rework .nx-op-fill {
+    background: #f59e0b;
+}
+.nexus-receipt-bar {
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    color: #4ade80;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+@media (max-width: 980px) {
+    .nexus-grid {
+        grid-template-columns: 1fr;
+    }
+}

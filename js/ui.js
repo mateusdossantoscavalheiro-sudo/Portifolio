@@ -345,15 +345,12 @@ function initScrollRevealsAndKinetic() {
         return;
     }
 
-    // One-shot Section Title Reveal with unobserve
+    // Bidirectional Section Title Reveal (appears approaching, resets leaving — matches Hero card & flags!)
     const revealObs = new IntersectionObserver(entries => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("is-revealed");
-                revealObs.unobserve(entry.target);
-            }
+            entry.target.classList.toggle("is-revealed", entry.isIntersecting);
         });
-    }, { threshold: 0.16, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
 
     revealEls.forEach(el => revealObs.observe(el));
 
@@ -377,8 +374,10 @@ function initSectionSpy() {
         { id: "hero",          key: "spyHero" },
         { id: "sec-projects",  key: "spyProjects" },
         { id: "sec-ecosystem", key: "spyEco" },
+        { id: "sec-evidence",  key: "spyEvidence" },
         { id: "sec-buildlog",  key: "spyBuild" },
         { id: "sec-awards",    key: "spyAwards" },
+        { id: "sec-certs",     key: "spyCerts" },
         { id: "sec-skills",    key: "spySkills" },
         { id: "sec-lab",       key: "spyLab" },
         { id: "sec-github",    key: "spyGh" },
@@ -424,64 +423,77 @@ function initHeroCanvas() {
     heroCanvasResizeFn();
 
     let rafId = null;
-    const step = () => {
+    let lastDrawMs = 0;
+    let lastMouseX = -999;
+    let lastMouseY = -999;
+    let lastWaveMs = 0;
+
+    const step = now => {
         rafId = null;
-        if (!heroVisible) return;
+        if (!heroVisible || document.hidden) return;
 
-        if (heroRectDirty) {
-            const rect = hero.getBoundingClientRect();
-            heroRectLeft = rect.left;
-            heroRectTop = rect.top;
-            heroRectDirty = false;
-        }
+        // Throttle Hero canvas to ~30 fps and only repaint dots when cursor moves or first boot
+        if (now - lastDrawMs >= 32) {
+            lastDrawMs = now;
+            if (heroRectDirty) {
+                const rect = hero.getBoundingClientRect();
+                heroRectLeft = rect.left;
+                heroRectTop = rect.top;
+                heroRectDirty = false;
+                lastMouseX = -999; // force 1 redraw after resize/scroll settle
+            }
 
-        ctx.clearRect(0, 0, width, height);
-        const baseDot = cachedIsDark ? "rgba(255,255,255,0.11)" : "rgba(11,13,18,0.13)";
-        const localX = mouseX - heroRectLeft;
-        const localY = mouseY - heroRectTop;
-        const spacing = 68;
-        const hitDots = [];
+            if (mouseX !== lastMouseX || mouseY !== lastMouseY) {
+                lastMouseX = mouseX;
+                lastMouseY = mouseY;
+                ctx.clearRect(0, 0, width, height);
+                const baseDot = cachedIsDark ? "rgba(255,255,255,0.11)" : "rgba(11,13,18,0.13)";
+                const localX = mouseX - heroRectLeft;
+                const localY = mouseY - heroRectTop;
+                const spacing = 74;
+                const hitDots = [];
 
-        // Batch ALL idle dots into a single GPU path fill (massive perf win!)
-        ctx.fillStyle = baseDot;
-        ctx.beginPath();
-        for (let x = 34; x < width; x += spacing) {
-            for (let y = 34; y < height; y += spacing) {
-                const dx = x - localX;
-                const dy = y - localY;
-                const distSq = dx * dx + dy * dy;
-                if (canHoverSpotlight && distSq < 21025) { // 145^2
-                    hitDots.push(x, y, dx, dy, distSq);
-                } else {
-                    ctx.rect(x, y, 2, 2);
+                ctx.fillStyle = baseDot;
+                ctx.beginPath();
+                for (let x = 37; x < width; x += spacing) {
+                    for (let y = 37; y < height; y += spacing) {
+                        const dx = x - localX;
+                        const dy = y - localY;
+                        const distSq = dx * dx + dy * dy;
+                        if (canHoverSpotlight && distSq < 19600) {
+                            hitDots.push(x, y, dx, dy, distSq);
+                        } else {
+                            ctx.rect(x, y, 2, 2);
+                        }
+                    }
+                }
+                ctx.fill();
+
+                if (hitDots.length > 0) {
+                    ctx.fillStyle = cachedAccentColor;
+                    ctx.beginPath();
+                    for (let i = 0; i < hitDots.length; i += 5) {
+                        const x = hitDots[i], y = hitDots[i + 1], dx = hitDots[i + 2], dy = hitDots[i + 3], distSq = hitDots[i + 4];
+                        const dist = Math.sqrt(distSq);
+                        const force = (140 - dist) / 140;
+                        const ox = x + (dx / (dist || 1)) * force * 7;
+                        const oy = y + (dy / (dist || 1)) * force * 7;
+                        const r = 1.6 + force * 1.4;
+                        ctx.moveTo(ox + r, oy);
+                        ctx.arc(ox, oy, r, 0, Math.PI * 2);
+                    }
+                    ctx.fill();
                 }
             }
         }
-        ctx.fill();
 
-        // Draw only nearby highlighted dots
-        if (hitDots.length > 0) {
-            ctx.fillStyle = cachedAccentColor;
-            ctx.beginPath();
-            for (let i = 0; i < hitDots.length; i += 5) {
-                const x = hitDots[i], y = hitDots[i + 1], dx = hitDots[i + 2], dy = hitDots[i + 3], distSq = hitDots[i + 4];
-                const dist = Math.sqrt(distSq);
-                const force = (145 - dist) / 145;
-                const ox = x + (dx / (dist || 1)) * force * 8;
-                const oy = y + (dy / (dist || 1)) * force * 8;
-                const r = 1.6 + force * 1.5;
-                ctx.moveTo(ox + r, oy);
-                ctx.arc(ox, oy, r, 0, Math.PI * 2);
-            }
-            ctx.fill();
-        }
-
-        // Animate SVG wave inside 3D card (accelerates smoothly with scroll velocity!)
-        if (!prefersReducedMotion && wavePath) {
-            phase += 0.06 + (window._showScrollBoost || 0) * 0.16;
+        // Throttle SVG wave path update to ~20 fps (prevents constant SVG paint inside tilted card!)
+        if (!prefersReducedMotion && wavePath && now - lastWaveMs >= 50) {
+            lastWaveMs = now;
+            phase += 0.14 + (window._showScrollBoost || 0) * 0.25;
             const pts = [];
-            for (let x = 0; x <= 280; x += 20) {
-                const y = 24 + Math.sin(x * 0.05 + phase) * 11 + Math.cos(x * 0.09 - phase * 1.4) * 5;
+            for (let x = 0; x <= 280; x += 28) {
+                const y = 24 + Math.sin(x * 0.05 + phase) * 10 + Math.cos(x * 0.09 - phase * 1.3) * 4.5;
                 pts.push(`${x === 0 ? "M" : "L"}${x},${y.toFixed(1)}`);
             }
             wavePath.setAttribute("d", pts.join(" "));

@@ -601,9 +601,8 @@ body:not(.dark-mode) #main-logo {
     background: var(--bg-surface);
     border: 1px solid var(--border-strong);
     border-radius: 26px;
-    padding: 26px;
+    padding: 24px;
     box-shadow: var(--shadow-card);
-    transform-style: preserve-3d;
     overflow: hidden;
     transition: transform 0.14s ease-out, border-color 0.2s ease;
 }

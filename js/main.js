@@ -64,6 +64,7 @@ function loadState() {
     initPraxisLab();
     initAetherLab();
     if (typeof initVectisLab === "function") initVectisLab();
+    if (typeof initNexusLab === "function") initNexusLab();
     initGithubFeed();
     syncAudioButton();
     syncLabDockStatuses();
@@ -120,6 +121,11 @@ function switchLabMode(mode) {
     const vecPanel = document.getElementById("lab-panel-vectis");
     if (vecPanel) vecPanel.hidden = mode !== "vectis";
     if (mode === "vectis" && typeof drawVectisCharts === "function") drawVectisCharts();
+    const nxTab = document.getElementById("lab-tab-nexus");
+    if (nxTab) nxTab.classList.toggle("active", mode === "nexus");
+    const nxPanel = document.getElementById("lab-panel-nexus");
+    if (nxPanel) nxPanel.hidden = mode !== "nexus";
+    if (mode === "nexus" && typeof renderNexusLab === "function") renderNexusLab();
     if (mode === "motor" && typeof motorViewMode !== "undefined" && motorViewMode === "3d" && typeof bootMotor3D === "function") {
         bootMotor3D();
     }
@@ -177,6 +183,11 @@ function syncLabDockStatuses() {
     if (prxText) {
         const t = (prxText.textContent || "IDLE").trim().toUpperCase().slice(0, 6);
         setPill("dock-stat-praxis", t, t.includes("RUN") || t.includes("EXEC") ? "" : t.includes("HOLD") || t.includes("WARN") ? "is-warn" : "");
+    }
+
+    if (typeof nexusState !== "undefined") {
+        const nt = nexusState === "ABORTED" ? "is-alert" : nexusState === "REWORKING" ? "is-warn" : "";
+        setPill("dock-stat-nexus", nexusState === "COMPLETED" ? "OK" : nexusState === "REWORKING" ? "RWK" : nexusState.slice(0, 5), nt);
     }
 }
 

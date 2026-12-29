@@ -112,19 +112,80 @@
 
 .skills-content {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+    align-items: start;
+}
+
+.skill-cat-header {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: inherit;
+    cursor: pointer;
+    padding: 2px 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+}
+
+.skill-cat-chevron {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+}
+
+.skill-category-card:not(.is-collapsed) .skill-cat-chevron {
+    transform: rotate(180deg);
+    color: var(--accent-text);
+}
+
+.skill-category-card.is-collapsed .skill-pills {
+    display: none;
+}
+
+.skill-category-card .skill-pills {
+    margin-top: 10px;
 }
 
 .skill-category-card {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    border-radius: 20px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    transition: border-color 0.18s ease, transform 0.18s ease;
+    border-radius: 14px;
+    padding: 11px 13px;
+}
+
+.skill-cat-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent-text);
+}
+
+.skill-toggle-all-btn {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 700;
+    transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.skill-toggle-all-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
 }
 
 .skill-category-card:hover {

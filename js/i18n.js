@@ -1091,3 +1091,45 @@ Object.assign(uiStrings.de, {
     dockBridgeHint: "VIGILIA → AETHER Brücke bleibt minimiert aktiv.",
     dockFaultBtn: "Fehler → AETHER"
 });
+
+/* ================= V14.0 POLISH, STANDALONE SECTIONS, NEXUS LAB & GITHUB I18N ================= */
+Object.assign(uiStrings.en, {
+    spyEvidence: "03 // EVIDENCE",
+    spyCerts: "06 // CERTS",
+    ghSyncedToast: "GitHub Live synced!",
+    ghOfflineToast: "GitHub API unavailable — showing local snapshot.",
+    skillsExpandAll: "Expand All",
+    skillsCollapseAll: "Collapse All",
+    ecoProofSectionTitle: "Validated Integrations",
+    ecoProofSectionSub: "Live side-by-side proofs from both Viraldi trios running together."
+});
+Object.assign(uiStrings.pt, {
+    spyEvidence: "03 // EVIDÊNCIAS",
+    spyCerts: "06 // CERTIFICADOS",
+    ghSyncedToast: "GitHub Live sincronizado!",
+    ghOfflineToast: "API do GitHub indisponível — exibindo snapshot local.",
+    skillsExpandAll: "Expandir Todas",
+    skillsCollapseAll: "Recolher Todas",
+    ecoProofSectionTitle: "Integrações Validadas",
+    ecoProofSectionSub: "Provas reais lado a lado das integrações Viraldi rodando ao vivo."
+});
+Object.assign(uiStrings.es, {
+    spyEvidence: "03 // EVIDENCIAS",
+    spyCerts: "06 // CERTIFICADOS",
+    ghSyncedToast: "¡GitHub Live sincronizado!",
+    ghOfflineToast: "API de GitHub no disponible — mostrando snapshot local.",
+    skillsExpandAll: "Expandir Todas",
+    skillsCollapseAll: "Contraer Todas",
+    ecoProofSectionTitle: "Integraciones Validadas",
+    ecoProofSectionSub: "Pruebas reales lado a lado de las integraciones Viraldi en vivo."
+});
+Object.assign(uiStrings.de, {
+    spyEvidence: "03 // NACHWEISE",
+    spyCerts: "06 // ZERTIFIKATE",
+    ghSyncedToast: "GitHub Live synchronisiert!",
+    ghOfflineToast: "GitHub-API nicht erreichbar — lokaler Snapshot aktiv.",
+    skillsExpandAll: "Alle Öffnen",
+    skillsCollapseAll: "Alle Schließen",
+    ecoProofSectionTitle: "Validierte Integrationen",
+    ecoProofSectionSub: "Live-Nachweise der Viraldi-Integrationen im Parallelbetrieb."
+});

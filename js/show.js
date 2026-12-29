@@ -817,10 +817,10 @@
 
         setTimeout(() => {
             if (typeof celebrateAward === "function") celebrateAward();
-        }, 200);
+        }, 320);
         setTimeout(() => {
             if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
-        }, 1150);
+        }, 2350);
     }
 
     function initAct5Journey() {
@@ -834,7 +834,7 @@
                 const visible = entries[0].isIntersecting;
                 if (visible && !awardsVisibleState) {
                     const now = performance.now();
-                    if (now - awardsLastPlayAt > 1800) {
+                    if (now - awardsLastPlayAt > 3000) {
                         awardsLastPlayAt = now;
                         playAwardsFinishLine(awardsSec);
                     }
@@ -878,7 +878,8 @@
             vigilia: "lab-panel-vigilia",
             praxis: "lab-panel-praxis",
             aether: "lab-panel-aether",
-            vectis: "lab-panel-vectis"
+            vectis: "lab-panel-vectis",
+            nexus: "lab-panel-nexus"
         };
         const panel = document.getElementById(panelMap[mode] || "");
         if (!panel || panel.hidden) return;
@@ -969,12 +970,8 @@
         const contactTitle = contactSec ? contactSec.querySelector(".contact-big-title") : null;
         if (contactSec && contactTitle && "IntersectionObserver" in window) {
             const cObs = new IntersectionObserver(entries => {
-                if (entries[0].isIntersecting && !contactLanded) {
-                    contactLanded = true;
-                    contactTitle.classList.add("is-contact-landed");
-                    cObs.disconnect();
-                }
-            }, { threshold: 0.22 });
+                contactTitle.classList.toggle("is-contact-landed", entries[0].isIntersecting);
+            }, { threshold: 0.2 });
             cObs.observe(contactSec);
         }
 
