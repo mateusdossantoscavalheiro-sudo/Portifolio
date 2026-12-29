@@ -67,7 +67,7 @@ function renderProjectsShowcase() {
     const list = activeProjectCat === "all"
         ? projectsData
         : activeProjectCat === "isa95"
-            ? projectsData.filter(p => ["vigilia", "vectis", "aether"].includes(p.id))
+            ? projectsData.filter(p => ["vigilia", "praxis", "aether", "vectis"].includes(p.id))
             : projectsData.filter(p => p.category === activeProjectCat);
 
     if (activeProjectView === "list") {
