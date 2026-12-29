@@ -523,6 +523,11 @@ function runEcosystemCycle() {
         renderEcosystemSection(cur.edges);
         setEcoTicker(cur.text, (i + 1) / seq.length, sc.labelKey);
 
+        const isFaultStep = /FAULT|ABORT|NOK|HIGH risk|RISCO ALTO|RIESGO ALTO|HIGH RISK|DDEATH/i.test(cur.text);
+        if (window.ShowEngine && window.ShowEngine.playCometBurst) {
+            window.ShowEngine.playCometBurst(cur.edges, cur.node, isFaultStep);
+        }
+
         document.querySelectorAll(".eco-p-node, .eco-tl-node").forEach(el => {
             el.classList.toggle("is-pulsing", el.getAttribute("data-eco-node") === cur.node);
         });

@@ -271,8 +271,10 @@ function initUnifiedEvents() {
             progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
         }
 
-        if (!prefersReducedMotion && visibleKineticDividers.size > 0) {
-            const drift = window._showOutlineBoost || 0;
+        // Hand off kinetic outline & Act 2/4 scroll animations cleanly to ShowEngine (single owner, zero fighting!)
+        if (window.ShowEngine && window.ShowEngine.onScroll) {
+            window.ShowEngine.onScroll(scrollY);
+        } else if (!prefersReducedMotion && visibleKineticDividers.size > 0) {
             visibleKineticDividers.forEach(divider => {
                 const cachedCenter = typeof divider._cachedCenterY === "number"
                     ? divider._cachedCenterY
@@ -282,12 +284,10 @@ function initUnifiedEvents() {
                 for (let i = 0; i < rows.length; i++) {
                     const row = rows[i];
                     const dir = Number(row.getAttribute("data-kinetic-dir")) || 1;
-                    const shift = centerDelta * dir * -150 + drift * dir;
-                    row.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+                    row.style.transform = `translate3d(${(centerDelta * dir * -150).toFixed(1)}px, 0, 0)`;
                 }
             });
         }
-        if (window.ShowEngine && window.ShowEngine.onScroll) window.ShowEngine.onScroll(scrollY);
     };
 
     window.addEventListener("scroll", () => {

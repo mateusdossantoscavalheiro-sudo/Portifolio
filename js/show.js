@@ -36,8 +36,20 @@
     let lastOpenedProjectId = null;
     let activeVtRunning = false;
 
-    window._showScrollBoost = 0;
-    window._showOutlineBoost = 0;
+    // 1. Add missing DOM hooks & smoother unified scroll lerp (fixes outline text jitter!)
+    let outlineCurrentMap = new WeakMap();
+    let outlineTargetMap = new WeakMap();
+    let marqueeRateCurrent = 1.0;
+
+    /* ── Act 4: ISA-95 Pinned Scroll Tour, Assembly & Comet Trails ── */
+    let ecoSectionEl = null;
+    let ecoRunwayEl = null;
+    let ecoAssembled = false;
+    let ecoTourSkipped = false;
+    let ecoLastPinStep = -1;
+    let ecoRunwayTop = 0;
+    let ecoRunwayRange = 1;
+    let ecoPinActive = false;
 
     function removeShowElement(id) {
         const el = document.getElementById(id);
@@ -243,9 +255,49 @@
         }
     }
 
+    function cacheDividerPositions() {
+        const sy = window.scrollY || 0;
+        document.querySelectorAll(".kinetic-divider").forEach(div => {
+            const rect = div.getBoundingClientRect();
+            div._cachedCenterY = rect.top + sy + rect.height * 0.5;
+            div._rows = Array.from(div.querySelectorAll(".outline-ticker-row"));
+        });
+        cacheEcoRunwayMetrics();
+    }
+
+    function cacheEcoRunwayMetrics() {
+        ecoSectionEl = document.getElementById("sec-ecosystem");
+        ecoRunwayEl = document.getElementById("eco-pin-runway");
+        if (!ecoRunwayEl) return;
+        const rect = ecoRunwayEl.getBoundingClientRect();
+        const sy = window.scrollY || 0;
+        ecoRunwayTop = rect.top + sy;
+        const vh = window.innerHeight || 800;
+        ecoRunwayRange = Math.max(1, ecoRunwayEl.offsetHeight - vh);
+    }
+
+    function updateKineticTargets(scrollY) {
+        if (typeof visibleKineticDividers === "undefined" || visibleKineticDividers.size === 0) return;
+        const vh = window.innerHeight || 800;
+        visibleKineticDividers.forEach(divider => {
+            const cachedCenter = typeof divider._cachedCenterY === "number"
+                ? divider._cachedCenterY
+                : (divider.getBoundingClientRect().top + scrollY + divider.offsetHeight * 0.5);
+            const centerDelta = (cachedCenter - scrollY - vh * 0.5) / vh;
+            const rows = divider._rows || (divider._rows = Array.from(divider.querySelectorAll(".outline-ticker-row")));
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const dir = Number(row.getAttribute("data-kinetic-dir")) || 1;
+                outlineTargetMap.set(row, centerDelta * dir * -140);
+            }
+        });
+    }
+
     function applyVelocityEffects() {
         window._showScrollBoost = scrollBoost;
-        window._showOutlineBoost = outlineDrift;
+        const targetRate = 1 + scrollBoost * 1.9;
+        marqueeRateCurrent += (targetRate - marqueeRateCurrent) * 0.08;
+        if (Math.abs(marqueeRateCurrent - 1) < 0.01) marqueeRateCurrent = 1;
 
         if (marqueeTrackEl && marqueeVisible) {
             if (!marqueeAnim && typeof marqueeTrackEl.getAnimations === "function") {
@@ -253,7 +305,7 @@
                 marqueeAnim = anims.length ? anims[0] : null;
             }
             if (marqueeAnim) {
-                marqueeAnim.playbackRate = Number((1 + scrollBoost * 4.2).toFixed(2));
+                marqueeAnim.playbackRate = marqueeRateCurrent;
             }
         }
     }
@@ -262,36 +314,37 @@
         showRafId = null;
         if (document.hidden || reducedMotion) return;
 
-        // Exponential ease toward target velocity and smooth decay back to 0
-        const targetBoost = Math.min(1, Math.abs(rawVelocity) / 2.2);
-        rawVelocity *= 0.86;
-        scrollBoost += (targetBoost - scrollBoost) * 0.16;
-        outlineDrift += (rawVelocity * 28 - outlineDrift) * 0.14;
-
+        // Smoothly damp scroll boost (silky ease-in/ease-out, zero wheel-tick spikes!)
+        const targetBoost = Math.min(1, Math.abs(rawVelocity) / 2.8);
+        rawVelocity *= 0.88;
+        scrollBoost += (targetBoost - scrollBoost) * 0.11;
         if (scrollBoost < 0.004) scrollBoost = 0;
-        if (Math.abs(outlineDrift) < 0.25) outlineDrift = 0;
-
         applyVelocityEffects();
 
-        // Keep kinetic dividers visibly gliding while outlineDrift decays
-        if (typeof visibleKineticDividers !== "undefined" && visibleKineticDividers.size > 0 && Math.abs(outlineDrift) > 0) {
-            const vh = window.innerHeight || 800;
+        // Single silky owner of .outline-ticker-row transforms via lerp
+        let outlineMoving = false;
+        if (typeof visibleKineticDividers !== "undefined" && visibleKineticDividers.size > 0) {
             visibleKineticDividers.forEach(divider => {
-                const cachedCenter = divider._cachedCenterY;
-                if (typeof cachedCenter !== "number") return;
-                const centerDelta = (cachedCenter - (window.scrollY || 0) - vh * 0.5) / vh;
-                const rows = divider._rows || (divider._rows = Array.from(divider.querySelectorAll(".outline-ticker-row")));
+                const rows = divider._rows || [];
                 for (let i = 0; i < rows.length; i++) {
                     const row = rows[i];
-                    const dir = Number(row.getAttribute("data-kinetic-dir")) || 1;
-                    const shift = centerDelta * dir * -150 + outlineDrift * dir;
-                    row.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+                    const target = outlineTargetMap.get(row) || 0;
+                    const cur = outlineCurrentMap.has(row) ? outlineCurrentMap.get(row) : target;
+                    const next = cur + (target - cur) * 0.14;
+                    if (Math.abs(target - next) > 0.15) {
+                        outlineCurrentMap.set(row, next);
+                        row.style.transform = `translate3d(${next.toFixed(2)}px, 0, 0)`;
+                        outlineMoving = true;
+                    } else if (cur !== target) {
+                        outlineCurrentMap.set(row, target);
+                        row.style.transform = `translate3d(${target.toFixed(2)}px, 0, 0)`;
+                    }
                 }
             });
         }
 
-        // Self-stop loop once velocities settle at rest (zero idle CPU!)
-        if (scrollBoost > 0 || Math.abs(outlineDrift) > 0 || Math.abs(rawVelocity) > 0.02) {
+        // Self-stop loop once velocities and outline lerp completely settle
+        if (scrollBoost > 0 || outlineMoving || Math.abs(marqueeRateCurrent - 1) > 0.015 || Math.abs(rawVelocity) > 0.01) {
             showRafId = requestAnimationFrame(stepShowRaf);
         }
     }
@@ -302,30 +355,47 @@
         }
     }
 
+    function updateEcoPinnedTour(scrollY) {
+        if (reducedMotion || ecoTourSkipped || !ecoRunwayEl || !ecoSectionEl) return;
+        if (window.innerWidth <= 980) {
+            ecoSectionEl.classList.remove("is-tour-active");
+            return;
+        }
+        if (typeof ecoCycleRunning !== "undefined" && ecoCycleRunning) return;
+
+        const progress = (scrollY - (ecoRunwayTop - 66)) / ecoRunwayRange;
+        if (progress < -0.04 || progress > 1.04) {
+            if (ecoPinActive) {
+                ecoPinActive = false;
+                ecoSectionEl.classList.remove("is-tour-active");
+            }
+            return;
+        }
+        ecoPinActive = true;
+        ecoSectionEl.classList.add("is-tour-active");
+        const clamped = Math.max(0, Math.min(0.999, progress));
+        const stepIdx = Math.floor(clamped * 6);
+        if (stepIdx !== ecoLastPinStep && typeof ecosystemTourOrder !== "undefined" && typeof selectEcoNode === "function") {
+            ecoLastPinStep = stepIdx;
+            selectEcoNode(ecosystemTourOrder[stepIdx], false);
+        }
+    }
+
     function onScroll(scrollY) {
         if (reducedMotion) return;
         const now = performance.now();
-        const dt = Math.max(8, now - (lastScrollTime || now));
+        const dt = Math.max(12, now - (lastScrollTime || now));
         const dy = scrollY - lastScrollY;
         lastScrollY = scrollY;
         lastScrollTime = now;
 
-        // Track scroll velocity (px / ms), clamped against jump scrolls
-        const instVel = Math.max(-3.2, Math.min(3.2, dy / dt));
-        if (Math.abs(instVel) > Math.abs(rawVelocity) * 0.5) {
-            rawVelocity = instVel;
-        }
+        const instVel = Math.max(-2.6, Math.min(2.6, dy / dt));
+        rawVelocity = rawVelocity * 0.65 + instVel * 0.35;
 
         applyHeroTakeoff(scrollY);
+        updateKineticTargets(scrollY);
+        updateEcoPinnedTour(scrollY);
         ensureShowRaf();
-    }
-
-    function cacheDividerPositions() {
-        const sy = window.scrollY || 0;
-        document.querySelectorAll(".kinetic-divider").forEach(div => {
-            const rect = div.getBoundingClientRect();
-            div._cachedCenterY = rect.top + sy + rect.height * 0.5;
-        });
     }
 
     function onResize() {
@@ -358,6 +428,7 @@
         cacheDividerPositions();
         initAct2Observers();
         initAct3CoverReveal();
+        initAct4EcosystemShow();
 
         lastScrollY = window.scrollY || 0;
         lastScrollTime = performance.now();
@@ -531,6 +602,7 @@
 
         activeVtRunning = true;
         clearVtNames();
+        document.documentElement.classList.add("vt-project-morph");
         srcImg.style.viewTransitionName = "show-project-cover";
 
         const vt = document.startViewTransition(() => {
@@ -542,6 +614,7 @@
 
         vt.finished.finally(() => {
             clearVtNames();
+            document.documentElement.classList.remove("vt-project-morph");
             activeVtRunning = false;
         });
     }
@@ -560,6 +633,7 @@
 
         activeVtRunning = true;
         clearVtNames();
+        document.documentElement.classList.add("vt-project-morph");
         curImg.style.viewTransitionName = "show-project-cover";
 
         const vt = document.startViewTransition(() => {
@@ -570,8 +644,136 @@
 
         vt.finished.finally(() => {
             clearVtNames();
+            document.documentElement.classList.remove("vt-project-morph");
             activeVtRunning = false;
         });
+    }
+
+    /* ── Act 4: Bottom-to-Top Assembly, Pinned Scroll Tour, Comet Trails & Fault Wave ── */
+    function initAct4EcosystemShow() {
+        ecoSectionEl = document.getElementById("sec-ecosystem");
+        ecoRunwayEl = document.getElementById("eco-pin-runway");
+        if (!ecoSectionEl) return;
+
+        if (reducedMotion) {
+            document.querySelectorAll("#sec-ecosystem .eco-p-node").forEach(n => n.classList.add("is-assembled"));
+            return;
+        }
+
+        document.documentElement.classList.add("show-act4-ready", "show-act4-pin");
+        cacheEcoRunwayMetrics();
+
+        // One-shot bottom-to-top assembly + edge draw on first viewport entry
+        if ("IntersectionObserver" in window) {
+            const assembleObs = new IntersectionObserver(entries => {
+                if (entries[0].isIntersecting && !ecoAssembled) {
+                    ecoAssembled = true;
+                    assemblePyramid();
+                    assembleObs.disconnect();
+                }
+            }, { threshold: 0.14 });
+            assembleObs.observe(ecoSectionEl);
+
+            // Mobile vertical timeline scroll-light (no pinning on <= 980px!)
+            const tlItems = document.querySelectorAll("#eco-mobile-timeline .eco-tl-node, #eco-mobile-timeline .eco-tl-connector");
+            const tlObs = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    entry.target.classList.toggle("is-tl-lit", entry.isIntersecting);
+                });
+            }, { rootMargin: "-15% 0px -20% 0px", threshold: 0.25 });
+            tlItems.forEach(el => tlObs.observe(el));
+        } else {
+            assemblePyramid();
+        }
+    }
+
+    function assemblePyramid() {
+        const order = ["dromos", "vectis", "vigilia", "praxis", "aether", "nexus"];
+        const delays = { dromos: 0, vectis: 90, vigilia: 180, praxis: 270, aether: 270, nexus: 370 };
+        order.forEach(id => {
+            const el = document.querySelector(`.eco-p-node[data-eco-node="${id}"]`);
+            if (!el) return;
+            setTimeout(() => el.classList.add("is-assembled"), delays[id] || 0);
+        });
+
+        // Draw edges briefly with stroke-dashoffset then restore native dashed styles
+        const edgePaths = document.querySelectorAll("#eco-pyramid-stage .eco-edge-path");
+        edgePaths.forEach((p, idx) => {
+            p.setAttribute("pathLength", "100");
+            p.style.animationDelay = `${180 + idx * 75}ms`;
+            p.classList.add("is-drawing");
+        });
+        setTimeout(() => {
+            edgePaths.forEach(p => {
+                p.classList.remove("is-drawing");
+                p.style.animationDelay = "";
+                p.removeAttribute("pathLength");
+            });
+        }, 1450);
+    }
+
+    function skipEcoTour() {
+        ecoTourSkipped = true;
+        ecoPinActive = false;
+        if (ecoRunwayEl) ecoRunwayEl.classList.add("is-skipped");
+        if (ecoSectionEl) ecoSectionEl.classList.remove("is-tour-active");
+        if (typeof playSfx === "function") playSfx("ecoNav", 1);
+        const proofEl = document.querySelector("#sec-ecosystem .eco-proof-block");
+        const target = proofEl || document.getElementById("sec-buildlog");
+        if (target) {
+            const y = target.getBoundingClientRect().top + window.scrollY - 68;
+            window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
+        cacheDividerPositions();
+        if (typeof updateViewportMetrics === "function") updateViewportMetrics();
+    }
+
+    function playCometBurst(edgeIds, targetNodeId, isFault = false) {
+        if (reducedMotion) return;
+        const svg = document.querySelector("#eco-pyramid-stage .eco-pyramid-svg");
+        const stage = document.getElementById("eco-pyramid-stage");
+        const ns = "http://www.w3.org/2000/svg";
+
+        // Spawn comet head + 2 fading tail dots along each active real edge
+        if (svg && Array.isArray(edgeIds)) {
+            const layer = document.createElementNS(ns, "g");
+            edgeIds.forEach(id => {
+                const pathEl = svg.querySelector(`#${id} .eco-edge-path`);
+                if (!pathEl) return;
+                const d = pathEl.getAttribute("d");
+                if (!d) return;
+                [0, 0.045, 0.09].forEach((delay, ti) => {
+                    const dot = document.createElementNS(ns, "circle");
+                    dot.setAttribute("r", ti === 0 ? "4.6" : ti === 1 ? "3.2" : "2.1");
+                    dot.setAttribute("class", (ti === 0 ? "eco-comet-head" : ti === 1 ? "eco-comet-tail" : "eco-comet-tail is-fade") + (isFault ? " is-fault" : ""));
+                    const anim = document.createElementNS(ns, "animateMotion");
+                    anim.setAttribute("dur", "0.78s");
+                    anim.setAttribute("begin", "indefinite");
+                    anim.setAttribute("fill", "freeze");
+                    anim.setAttribute("path", d);
+                    dot.appendChild(anim);
+                    layer.appendChild(dot);
+                    setTimeout(() => {
+                        try { anim.beginElement(); } catch (e) {}
+                    }, Math.round(delay * 1000));
+                });
+            });
+            svg.appendChild(layer);
+            setTimeout(() => { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 980);
+        }
+
+        // Pulse receiving node (or red alert shockwave on fault/abort/NOK)
+        const targetNode = document.querySelector(`.eco-p-node[data-eco-node="${targetNodeId}"]`);
+        if (targetNode) {
+            targetNode.classList.remove("is-receiving", "is-fault-wave");
+            void targetNode.offsetWidth; // single click-triggered restart
+            targetNode.classList.add(isFault ? "is-fault-wave" : "is-receiving");
+            setTimeout(() => targetNode.classList.remove("is-receiving", "is-fault-wave"), 920);
+        }
+        if (stage && isFault) {
+            stage.classList.add("is-fault-flash");
+            setTimeout(() => stage.classList.remove("is-fault-flash"), 650);
+        }
     }
 
     window.ShowAct1 = {
@@ -587,6 +789,8 @@
         observeProjectCovers,
         runProjectsFlip,
         openProjectWithVT,
-        closeProjectWithVT
+        closeProjectWithVT,
+        skipEcoTour,
+        playCometBurst
     };
 })();

@@ -288,17 +288,33 @@ html.show-act3-ready #projects-showcase .showcase-cover.is-cover-revealed::befor
     animation: showChamferSweep 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* View Transitions API morph for Project Card Cover <-> Modal Hero */
+/* View Transitions API morph for Project Card Cover <-> Modal Hero (zero jitter!) */
+html.vt-project-morph .modal-content,
+html.vt-project-morph .showcase-card,
+html.vt-project-morph .showcase-cover > img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+
 ::view-transition-group(show-project-cover) {
-    animation-duration: 0.42s;
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-duration: 0.34s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::view-transition-old(show-project-cover),
 ::view-transition-new(show-project-cover) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     border-radius: 14px;
     overflow: hidden;
-    object-fit: cover;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.24s;
 }
 
 /* FLIP glide class for newly entering cards on filter / view toggle */
@@ -328,5 +344,192 @@ html.show-act3-ready #projects-showcase .showcase-cover.is-cover-revealed::befor
     }
     .show-flip-enter {
         animation: none !important;
+    }
+}
+
+/* ================= SHOW ENGINE — ATO 4: ECOSSISTEMA ISA-95 (SCROLL PIN, COMET TRAILS, FAULT WAVE) ================= */
+/* Desktop pinned scroll runway (sticky inside non-overflow container!) */
+.eco-pin-runway {
+    position: relative;
+}
+
+@media (min-width: 981px) {
+    html.show-act4-pin .eco-pin-runway:not(.is-skipped) {
+        height: 270vh;
+    }
+
+    html.show-act4-pin .eco-pin-runway:not(.is-skipped) > .eco-pin-sticky {
+        position: sticky;
+        top: 66px;
+        z-index: 5;
+    }
+}
+
+.eco-skip-tour-btn {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.eco-skip-tour-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
+}
+
+/* Bottom-to-top pyramid assembly on first viewport entry */
+html.show-act4-ready #sec-ecosystem .eco-p-node:not(.is-assembled) {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.95);
+}
+
+html.show-act4-ready #sec-ecosystem .eco-p-node {
+    transition:
+        opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+html.show-act4-ready #sec-ecosystem .eco-p-node.is-assembled {
+    opacity: 1;
+}
+
+/* Active node emphasis during pinned tour & scenario cinema */
+#sec-ecosystem.is-tour-active .eco-p-node.is-assembled:not(.active) {
+    opacity: 0.44;
+    transform: scale(0.965);
+}
+
+#sec-ecosystem.is-tour-active .eco-p-node.is-assembled.active {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.045);
+    z-index: 6;
+}
+
+/* Edge draw-in animation on first entry */
+html.show-act4-ready .eco-edge-path.is-drawing {
+    stroke-dasharray: 100 !important;
+    stroke-dashoffset: 100;
+    animation: showEdgeDraw 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes showEdgeDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* Receiving node pulse & Fault alert shockwave */
+.eco-p-node::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    border: 2px solid var(--accent);
+    transform: scale(0.96);
+}
+
+.eco-p-node.is-receiving::after {
+    animation: showNodePulse 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.eco-p-node.is-fault-wave::after {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25);
+    animation: showFaultWave 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.eco-pyramid-stage.is-fault-flash {
+    box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.55);
+}
+
+@keyframes showNodePulse {
+    0% { opacity: 0.9; transform: scale(0.96); }
+    100% { opacity: 0; transform: scale(1.16); }
+}
+
+@keyframes showFaultWave {
+    0% { opacity: 1; transform: scale(0.96); }
+    50% { opacity: 0.85; transform: scale(1.10); }
+    100% { opacity: 0; transform: scale(1.24); }
+}
+
+/* Comet trail packet overlay circles inside SVG */
+.eco-comet-head {
+    fill: var(--accent);
+}
+.eco-comet-head.is-fault {
+    fill: #ef4444;
+}
+.eco-comet-tail {
+    fill: var(--accent);
+    opacity: 0.45;
+}
+.eco-comet-tail.is-fault {
+    fill: #ef4444;
+    opacity: 0.45;
+}
+.eco-comet-tail.is-fade {
+    opacity: 0.2;
+}
+
+/* Mobile vertical timeline scroll-light */
+@media (max-width: 980px) {
+    #sec-ecosystem .eco-tl-node {
+        transition: border-color 0.28s ease, opacity 0.28s ease, transform 0.28s ease;
+        opacity: 0.62;
+    }
+    #sec-ecosystem .eco-tl-node.is-tl-lit,
+    #sec-ecosystem .eco-tl-node.active {
+        opacity: 1;
+        border-color: var(--node-color, var(--accent));
+    }
+    #sec-ecosystem .eco-tl-connector {
+        transition: border-color 0.28s ease;
+    }
+    #sec-ecosystem .eco-tl-connector.is-tl-lit {
+        border-left-style: solid;
+        border-left-color: var(--accent);
+    }
+    .eco-skip-tour-btn {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eco-pin-runway {
+        height: auto !important;
+    }
+    .eco-pin-sticky {
+        position: static !important;
+    }
+    html.show-act4-ready #sec-ecosystem .eco-p-node:not(.is-assembled) {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    html.show-act4-ready .eco-edge-path.is-drawing {
+        stroke-dasharray: none !important;
+        stroke-dashoffset: 0 !important;
+        animation: none !important;
+    }
+    .eco-p-node.is-receiving::after,
+    .eco-p-node.is-fault-wave::after {
+        animation: none !important;
+        opacity: 0 !important;
+    }
+    .eco-skip-tour-btn {
+        display: none !important;
     }
 }

@@ -1050,6 +1050,7 @@ Object.assign(uiStrings.en, {
     ecoScFault: "Fault → Shed → MWO",
     ecoClickRunHint: "Click Simulate or pick a scenario above.",
     ecoRunBtn: "Run Scenario",
+    ecoSkipTour: "Skip Tour",
     dockTitle: "SIMULATORS (1 ACTIVE)",
     dockBridgeHint: "VIGILIA → AETHER live link stays active while minimized.",
     dockFaultBtn: "Trigger Fault → AETHER"
@@ -1061,6 +1062,7 @@ Object.assign(uiStrings.pt, {
     ecoScFault: "Falha → Shed → MWO",
     ecoClickRunHint: "Clique em Simular ou escolha um cenário acima.",
     ecoRunBtn: "Rodar Cenário",
+    ecoSkipTour: "Pular Tour",
     dockTitle: "SIMULADORES (1 ATIVO)",
     dockBridgeHint: "Ponte VIGILIA → AETHER continua ativa mesmo minimizado.",
     dockFaultBtn: "Disparar Falha → AETHER"
@@ -1072,6 +1074,7 @@ Object.assign(uiStrings.es, {
     ecoScFault: "Falla → Shed → MWO",
     ecoClickRunHint: "Pulsa Simular o elige un escenario arriba.",
     ecoRunBtn: "Ejecutar Escenario",
+    ecoSkipTour: "Saltar Tour",
     dockTitle: "SIMULADORES (1 ACTIVO)",
     dockBridgeHint: "El puente VIGILIA → AETHER sigue activo minimizado.",
     dockFaultBtn: "Disparar Falla → AETHER"
@@ -1083,6 +1086,7 @@ Object.assign(uiStrings.de, {
     ecoScFault: "Fehler → Shed → MWO",
     ecoClickRunHint: "Starte Simulation oder wähle ein Szenario oben.",
     ecoRunBtn: "Szenario Starten",
+    ecoSkipTour: "Tour Überspringen",
     dockTitle: "SIMULATOREN (1 AKTIV)",
     dockBridgeHint: "VIGILIA → AETHER Brücke bleibt minimiert aktiv.",
     dockFaultBtn: "Fehler → AETHER"
