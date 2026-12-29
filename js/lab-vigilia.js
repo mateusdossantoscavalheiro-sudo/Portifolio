@@ -47,6 +47,7 @@ function setVigiliaEvent(ev) {
     } else {
         playSfx("vigiliaEvent", ev);
     }
+    if (typeof syncLabDockStatuses === "function") syncLabDockStatuses();
 }
 
 function inspectVigiliaNode(nodeId) {

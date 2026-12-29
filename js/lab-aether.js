@@ -333,6 +333,7 @@ function renderAetherLab() {
     const badge = document.getElementById("aether-open-badge");
     const activeTotal = openList.length + progList.length;
     if (badge) { badge.textContent = String(activeTotal); badge.hidden = activeTotal === 0; }
+    if (typeof syncLabDockStatuses === "function") syncLabDockStatuses();
 
     const renderCards = arr => {
         if (arr.length === 0) return `<div class="aether-empty">—</div>`;

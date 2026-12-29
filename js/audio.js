@@ -248,12 +248,15 @@ function playSfx(kind, param = null) {
             playTone(784, 0.05, "sine", 0.018, 0, 1174.66, null, 0.2);
             break;
 
-        /* ── Ecosystem Closed-Loop Blueprint (NEW) ── */
+        /* ── Ecosystem 6-System ISA-95 Pyramid Tour ── */
         case "ecoNode": {
             const nodes = {
+                nexus:   { f1: 329.63, f2: 493.88, pan: -0.2 },
                 praxis:  { f1: 392.00, f2: 523.25, pan: -0.35 },
                 vigilia: { f1: 493.88, f2: 659.25, pan: 0.0 },
-                aether:  { f1: 587.33, f2: 880.00, pan: 0.35 }
+                aether:  { f1: 587.33, f2: 880.00, pan: 0.35 },
+                vectis:  { f1: 440.00, f2: 659.25, pan: 0.15 },
+                dromos:  { f1: 293.66, f2: 392.00, pan: -0.25 }
             };
             const n = nodes[param] || nodes.vigilia;
             playNoise(0.028, 2100, 2.8, 0.011, 0, n.pan);
@@ -261,11 +264,20 @@ function playSfx(kind, param = null) {
             playTone(n.f2, 0.16, "sine", 0.018, 0.045, null, null, n.pan);
             break;
         }
+        case "ecoNav":
+            playNoise(0.018, 2900, 3.6, 0.010, 0, (Number(param) || 0) * 0.2);
+            playTone(param > 0 ? 587.33 : 493.88, 0.055, "triangle", 0.018, 0, param > 0 ? 659.25 : 440, 2100);
+            break;
+        case "proofTab": {
+            const pFreq = { all: 523.25, execution: 659.25, energy: 783.99 };
+            playTone(pFreq[param] || 587.33, 0.055, "sine", 0.018, 0, null, 2200);
+            break;
+        }
         case "ecoStep": {
             const step = Number(param) || 0;
-            const freqs = [440, 587.33, 739.99, 880];
-            const pans = [-0.4, -0.1, 0.2, 0.4];
-            playTone(freqs[step % 4], 0.11, "triangle", 0.024, 0, freqs[step % 4] * 1.12, 2400, pans[step % 4]);
+            const freqs = [392, 440, 523.25, 587.33, 659.25, 783.99];
+            const pans = [-0.4, -0.2, 0.0, 0.15, 0.3, 0.4];
+            playTone(freqs[step % 6], 0.11, "triangle", 0.024, 0, freqs[step % 6] * 1.12, 2400, pans[step % 6]);
             break;
         }
         case "ecoDone":

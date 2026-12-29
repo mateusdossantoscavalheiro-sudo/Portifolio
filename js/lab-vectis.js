@@ -178,6 +178,7 @@ function renderVectisControls() {
             </button>
         `;
     }).join("");
+    if (typeof syncLabDockStatuses === "function") syncLabDockStatuses();
 }
 
 function updateVectisKpis(tot) {

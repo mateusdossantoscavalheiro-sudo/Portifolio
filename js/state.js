@@ -1,7 +1,7 @@
 const flagMap = { pt: "br", en: "us", es: "es", de: "de" };
 const accentsOrder = ["volt", "cyan", "amber", "blue", "crimson", "emerald", "violet", "gold"];
 
-let currentLang = "pt";
+let currentLang = "en";
 let currentAccent = "volt";
 let welcomeIndex = 0;
 let scrambleTimer = null;

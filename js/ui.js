@@ -472,13 +472,14 @@ function getSearchableDestinations() {
     const ui = uiStrings[currentLang];
     return [
         { icon: "fa-layer-group", label: `01 · ${ui.btnProjects}`, tag: "SECTION", keywords: "projetos projects vitrine", run: () => scrollToSection("sec-projects") },
-        { icon: "fa-circle-nodes", label: `02 · ${ui.navEcosystem} — Trinca ISA-95`, tag: "BLUEPRINT", keywords: "ecossistema ecosystem isa-95 trinca arquitetura loop", run: () => scrollToSection("sec-ecosystem") },
+        { icon: "fa-circle-nodes", label: `02 · ${ui.navEcosystem} — ISA-95 (6 Systems)`, tag: "BLUEPRINT", keywords: "ecossistema ecosystem isa-95 piramide pyramid dromos viraldi arquitetura", run: () => scrollToSection("sec-ecosystem") },
         { icon: "fa-timeline", label: `03 · ${ui.navBuildLog} — Evolução Passo a Passo`, tag: "TIMELINE", keywords: "build log evolucao passo historia trajetoria senai centroweg", run: () => scrollToSection("sec-buildlog") },
         { icon: "fa-trophy", label: `04 · ${ui.navAwards} — 1º Lugar Grand Prix SENAI`, tag: "AWARD", keywords: "premiacoes premios certificados senai grand prix 1 lugar", run: () => { scrollToSection("sec-awards"); setTimeout(celebrateAward, 380); } },
         { icon: "fa-bolt", label: `05 · ${ui.btnSkills}`, tag: "SECTION", keywords: "habilidades skills radar competencias", run: () => scrollToSection("sec-skills") },
         { icon: "fa-wave-square", label: `06 · ${ui.navLab}`, tag: "SANDBOX", keywords: "lab simulador mqtt neural sandbox 3d webgl", run: () => scrollToSection("sec-lab") },
         { icon: "fa-brands fa-github", label: `07 · ${ui.navGithub} — Repositórios & Commits`, tag: "LIVE API", keywords: "github repos commits codigo api", run: () => scrollToSection("sec-github") },
         { icon: "fa-paper-plane", label: `08 · ${ui.btnContact}`, tag: "SECTION", keywords: "contato whatsapp linkedin email github", run: () => scrollToSection("sec-contact") },
+        { icon: "fa-layer-group", label: "NEXUS // APS — ISA-95 L4 Order Orchestrator (:8050)", tag: "PROJECT", keywords: "nexus aps erp l4 isa-95 iec 62264 iatf 16949 orders txt rework packml abort parallel", run: () => openProject("nexus") },
         { icon: "fa-screwdriver-wrench", label: "AETHER // CMMS — FMEA, MTBF & Confiabilidade", tag: "PROJECT", keywords: "aether cmms fmea rpn mtbf mttr manutencao estoque docker argon2id", run: () => openProject("aether") },
         { icon: "fa-bolt", label: "VECTIS // EMS — ISO 50001, ANEEL & Power Quality", tag: "PROJECT", keywords: "vectis ems energia iso 50001 aneel demanda capacitor kvar fp fator potencia load shed", run: () => openProject("vectis") },
         { icon: "fa-robot", label: "PRAXIS // MES 3D — Digital Twin & OpenCV", tag: "PROJECT", keywords: "praxis mes digital twin 3d three.js webgl opencv c# .net packml fastapi sqlite", run: () => openProject("praxis") },

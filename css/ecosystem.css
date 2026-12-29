@@ -1,47 +1,71 @@
-/* ================= 02. ECOSYSTEM ISA-95 CLOSED-LOOP BLUEPRINT ================= */
-.eco-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.eco-blueprint {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 26px;
-    padding: 28px;
-    box-shadow: var(--shadow-card);
-    overflow: hidden;
-}
-
-.eco-top-bar {
+/* ================= 02. VIRALDI ISA-95 COMPACT MISSION CONTROL DECK (6 SYSTEMS) ================= */
+.eco-tour-controls {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 24px;
+    gap: 8px;
+}
+
+.eco-step-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 3px;
+}
+
+.eco-nav-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background: var(--bg-surface-2);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    transition: border-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+.eco-nav-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
+}
+
+.eco-tour-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent-text);
+    min-width: 52px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
 }
 
 .eco-run-btn {
     background: var(--accent);
     color: var(--accent-ink);
     border: none;
-    padding: 10px 18px;
+    height: 34px;
+    padding: 0 15px;
     border-radius: 999px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    transition: transform 0.16s ease, opacity 0.16s ease;
+    gap: 7px;
+    transition: transform 0.14s ease, opacity 0.14s ease;
 }
 
 .eco-run-btn:hover:not(:disabled) {
-    transform: translate3d(0, -2px, 0);
+    transform: translate3d(0, -1px, 0);
 }
 
 .eco-run-btn:disabled {
@@ -49,448 +73,741 @@
     cursor: default;
 }
 
-.eco-nodes-grid {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr auto 1fr;
-    gap: 16px;
-    align-items: center;
+/* Main Mission Control Shell — tuned to fit cleanly in 1 laptop viewport! */
+.eco-blueprint {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.eco-node {
-    position: relative;
+/* Top Scenario Switcher + Legend merged cleanly into 1 tight strip */
+.eco-deck-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 8px 11px;
+    border-radius: 12px;
     background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+}
+
+.eco-scenario-pills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.eco-sc-btn {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.63rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.eco-sc-btn:hover {
+    border-color: var(--accent-border);
+    color: var(--text-primary);
+}
+
+.eco-sc-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+}
+
+.eco-legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+}
+
+.eco-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.eco-leg-swatch {
+    width: 18px;
+    height: 0;
+    border-top-width: 2.5px;
+    display: inline-block;
+}
+
+.eco-leg-swatch.is-cmd { border-top-style: solid; border-top-color: var(--accent); }
+.eco-leg-swatch.is-ro { border-top-style: dotted; border-top-color: #d97706; }
+body.dark-mode .eco-leg-swatch.is-ro { border-top-color: #f59e0b; }
+.eco-leg-swatch.is-tel { border-top-style: solid; border-top-color: #0284c7; }
+body.dark-mode .eco-leg-swatch.is-tel { border-top-color: #00e5ff; }
+.eco-leg-swatch.is-roadmap { border-top-style: dashed; border-top-color: var(--text-muted); }
+
+/* Desktop 2-Column Cockpit: Pyramid + Embedded Ticker (left) | Compact Inspector (right) */
+.eco-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+    gap: 14px;
+    align-items: stretch;
+}
+
+.eco-left-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Compact Layered ISA-95 Pyramid Stage (fits above the fold!) */
+.eco-pyramid-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 640 / 420;
+    max-height: 415px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.eco-pyramid-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: block;
+}
+
+.eco-tier-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    fill: var(--text-muted);
+    opacity: 0.65;
+}
+
+.eco-tier-line {
+    stroke: var(--border-subtle);
+    stroke-width: 0.8;
+    stroke-dasharray: 2 5;
+}
+
+/* Edge styles matching the 7 strictly real connections */
+.eco-edge {
+    transition: opacity 0.18s ease;
+}
+
+.eco-edge.is-dim { opacity: 0.22; }
+.eco-edge.is-active { opacity: 1; }
+
+.eco-edge-path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.eco-edge-cmd .eco-edge-path { stroke: var(--accent); stroke-width: 2.5; }
+.eco-edge-ro .eco-edge-path { stroke: #d97706; stroke-width: 2.2; stroke-dasharray: 4 5; }
+body.dark-mode .eco-edge-ro .eco-edge-path { stroke: #f59e0b; }
+.eco-edge-tel .eco-edge-path { stroke: #0284c7; stroke-width: 2.3; }
+body.dark-mode .eco-edge-tel .eco-edge-path { stroke: #00e5ff; }
+.eco-edge-roadmap .eco-edge-path { stroke: var(--text-muted); stroke-width: 1.9; stroke-dasharray: 6 5; }
+
+.eco-edge-label-bg {
+    fill: var(--bg-surface);
+    stroke: var(--border-subtle);
+    stroke-width: 0.9;
+}
+
+.eco-edge-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.2px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    fill: var(--text-primary);
+}
+
+.eco-pulse-dot {
+    fill: #0284c7;
+    opacity: 0.95;
+}
+body.dark-mode .eco-pulse-dot { fill: #00e5ff; }
+.eco-pulse-dot.is-cmd { fill: var(--accent); }
+.eco-pulse-dot.is-ro { fill: #f59e0b; }
+
+.eco-pyramid-stage.is-simulating .eco-edge.is-active .eco-edge-path {
+    stroke-width: 3.4;
+}
+
+/* Compact Pyramid Nodes */
+.eco-p-node {
+    position: absolute;
+    background: var(--bg-surface);
     border: 1.5px solid var(--border-subtle);
-    border-radius: 20px;
-    padding: 18px 18px 16px;
+    border-radius: 11px;
+    padding: 6px 9px;
     text-align: left;
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    justify-content: center;
+    gap: 2px;
     color: var(--text-primary);
     font-family: inherit;
-    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    overflow: hidden;
 }
 
-.eco-node:hover {
-    border-color: var(--accent-border);
-    transform: translate3d(0, -3px, 0);
+.eco-p-node:hover {
+    border-color: var(--node-color, var(--accent));
+    transform: translate3d(0, -1px, 0);
 }
 
-.eco-node.active {
-    border-color: var(--accent);
-    background: var(--bg-surface);
+.eco-p-node.active {
+    border-color: var(--node-color, var(--accent));
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--node-color, var(--accent)) 30%, transparent), 0 10px 22px -10px rgba(0, 0, 0, 0.45);
 }
 
-.eco-node.is-pulsing {
-    border-color: var(--accent);
-    transform: translate3d(0, -4px, 0) scale(1.015);
+.eco-p-node.is-pulsing {
+    transform: translate3d(0, -2px, 0) scale(1.03);
 }
 
-.eco-node-head {
+.eco-p-node.is-horizontal {
+    flex-direction: row;
+    align-items: center;
+    padding: 5px 12px;
+    gap: 10px;
+}
+
+.eco-p-node.is-roadmap {
+    border-style: dashed;
+    border-color: var(--border-strong);
+    background: var(--bg-surface-2);
+}
+
+.eco-p-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 5px;
 }
 
-.eco-level-badge {
+.eco-p-badge {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.66rem;
+    font-size: 0.52rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    text-transform: uppercase;
-}
-
-.eco-node-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--accent-text);
-    font-size: 0.92rem;
-}
-
-.eco-node-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-}
-
-.eco-node-role {
-    font-size: 0.82rem;
-    line-height: 1.45;
+    letter-spacing: 0.05em;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--bg-surface-2);
     color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    white-space: nowrap;
 }
 
-.eco-node-proto {
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px dashed var(--border-subtle);
+.eco-p-node.active .eco-p-badge {
+    color: var(--text-primary);
+    border-color: var(--node-color, var(--accent));
+}
+
+.eco-p-port {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
+    font-size: 0.53rem;
+    font-weight: 700;
     color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    white-space: nowrap;
 }
 
-/* Animated Signal Bridge between Trilogy Nodes */
-.eco-bridge {
-    position: relative;
-    width: 58px;
-    height: 2px;
-    background: var(--border-strong);
+.eco-p-title-row {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 5px;
 }
 
-.eco-bridge-dot {
-    width: 9px;
-    height: 9px;
+.eco-p-title-row i {
+    font-size: 0.72rem;
+    color: var(--node-color, var(--accent-text));
+}
+
+.eco-p-title-row strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.eco-node-led {
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: var(--accent);
-    transform: translate3d(-24px, 0, 0);
-    opacity: 0.55;
-    animation: ecoSignalMove 2.2s linear infinite;
-    will-change: transform, opacity;
+    background: var(--node-color, #22c55e);
+    margin-left: auto;
+    opacity: 0.5;
+    flex-shrink: 0;
 }
 
-.eco-bridge.is-fast .eco-bridge-dot {
-    animation-duration: 0.65s;
+.eco-p-node.active .eco-node-led,
+.eco-p-node.is-pulsing .eco-node-led {
     opacity: 1;
 }
 
-.eco-bridge-lbl {
-    position: absolute;
-    top: -18px;
-    white-space: nowrap;
-    font-family: 'JetBrains Mono', monospace;
+.eco-p-short {
     font-size: 0.58rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
+    line-height: 1.2;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* Closed-loop return bar */
-.eco-return-loop {
-    margin-top: 18px;
-    padding: 10px 16px;
+.eco-p-horiz-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.eco-p-horiz-meta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+/* Embedded Live Mission-Control Ticker right under the Pyramid (NO scrolling needed!) */
+.eco-ticker-box {
+    background: var(--bg-terminal);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
-    background: var(--bg-surface-2);
-    border: 1px dashed var(--border-strong);
+    padding: 8px 12px;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.eco-ticker-top {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 10px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--text-secondary);
-    transition: border-color 0.2s ease, color 0.2s ease;
+    font-size: 0.62rem;
+    font-weight: 700;
 }
 
-.eco-return-loop i {
-    color: var(--accent-text);
-}
-
-.eco-return-loop.is-active {
-    border-color: var(--accent);
-    color: var(--text-primary);
-}
-
-/* Live Focus Detail Panel */
-.eco-detail-panel {
-    margin-top: 22px;
-    display: grid;
-    grid-template-columns: 1.05fr 1.15fr;
-    gap: 24px;
+.eco-ticker-scenario {
+    color: var(--accent);
+    display: inline-flex;
     align-items: center;
-    padding-top: 22px;
-    border-top: 1px solid var(--border-subtle);
+    gap: 6px;
+}
+
+.eco-ticker-progress {
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.eco-ticker-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+}
+
+.eco-cycle-log {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    line-height: 1.38;
+    color: #f1f5f9;
+    min-height: 1.38em;
+}
+
+/* Mobile Vertical Connected Timeline (hidden on desktop) */
+.eco-mobile-timeline {
+    display: none;
+    flex-direction: column;
+}
+
+.eco-tl-node {
+    width: 100%;
+    text-align: left;
+    background: var(--bg-surface-2);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    font-family: inherit;
+}
+
+.eco-tl-node.active { border-color: var(--node-color, var(--accent)); background: var(--bg-surface); }
+.eco-tl-node.is-roadmap { border-style: dashed; border-color: var(--border-strong); }
+.eco-tl-node.is-pulsing { transform: translate3d(3px, 0, 0); }
+
+.eco-tl-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--node-color, var(--accent-text));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+}
+
+.eco-tl-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.eco-tl-copy strong { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 800; }
+.eco-tl-copy small { font-size: 0.7rem; color: var(--text-secondary); line-height: 1.25; }
+.eco-tl-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+
+.eco-tl-connector {
+    margin-left: 27px;
+    padding: 4px 0 4px 12px;
+    border-left: 2px dashed var(--border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.eco-tl-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.56rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+}
+.eco-tl-pill.is-cmd { border-color: var(--accent-border); color: var(--accent-text); }
+.eco-tl-pill.is-ro { border-color: rgba(245, 158, 11, 0.55); color: #b45309; }
+body.dark-mode .eco-tl-pill.is-ro { color: #fbbf24; }
+.eco-tl-pill.is-tel { border-color: rgba(2, 132, 199, 0.5); color: #0369a1; }
+body.dark-mode .eco-tl-pill.is-tel { color: #38bdf8; }
+.eco-tl-pill.is-note { border-style: dashed; color: var(--text-muted); }
+
+/* Compact Synchronized Inspector Panel (horizontal thumb header — fits 1 screen!) */
+.eco-detail-panel {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 15px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.eco-insp-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
 }
 
 .eco-preview-frame {
     position: relative;
+    width: 118px;
     aspect-ratio: 16 / 9;
-    border-radius: 16px;
+    border-radius: 10px;
     overflow: hidden;
-    background: #050608;
+    background: #06070a;
     border: 1px solid var(--border-subtle);
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 .eco-preview-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.35s ease, opacity 0.22s ease;
+    display: block;
 }
 
-.eco-preview-frame:hover img {
-    transform: scale(1.03);
+.eco-preview-frame.is-roadmap-frame {
+    cursor: default;
+    border-style: dashed;
+    border-color: var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 1.4rem;
 }
 
-.eco-preview-tag {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    padding: 4px 10px;
-    border-radius: 7px;
-    background: rgba(7, 8, 11, 0.88);
-    border: 1px solid var(--accent-border);
-    color: var(--accent);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    font-weight: 700;
-}
-
-.eco-detail-copy {
+.eco-insp-head-meta {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 4px;
+}
+
+.eco-detail-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.eco-layer-chip,
+.eco-port-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+}
+
+.eco-layer-chip {
+    background: color-mix(in srgb, var(--node-accent, var(--accent)) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--node-accent, var(--accent)) 55%, transparent);
+    color: var(--text-primary);
+}
+
+.eco-port-chip {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
 }
 
 .eco-detail-title {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-size: clamp(1rem, 1.45vw, 1.18rem);
     font-weight: 800;
+    line-height: 1.15;
+}
+
+.eco-sub-lbl {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+}
+
+.eco-industry-box {
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: var(--bg-surface);
+    border-left: 3px solid var(--node-accent, var(--accent));
+}
+
+.eco-industry-box p {
+    font-size: 0.74rem;
+    line-height: 1.38;
+    color: var(--text-primary);
+    font-weight: 500;
 }
 
 .eco-detail-desc {
-    font-size: 0.92rem;
-    line-height: 1.6;
+    font-size: 0.73rem;
+    line-height: 1.4;
     color: var(--text-secondary);
 }
 
 .eco-detail-metrics {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 6px;
 }
 
 .eco-metric-box {
-    background: var(--bg-surface-2);
+    background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    padding: 10px 12px;
+    border-radius: 8px;
+    padding: 6px 8px;
 }
 
 .eco-metric-box span {
     display: block;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.62rem;
+    font-size: 0.51rem;
     color: var(--text-muted);
-    margin-bottom: 3px;
 }
 
 .eco-metric-box strong {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.86rem;
+    font-size: 0.67rem;
     font-weight: 700;
     color: var(--text-primary);
     font-variant-numeric: tabular-nums;
 }
 
-.eco-detail-actions {
+.eco-conns-list {
+    list-style: none;
     display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+}
+
+.eco-conn-item {
+    display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 4px;
-}
-
-.eco-cycle-log {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--accent-text);
-    padding: 8px 12px;
-    border-radius: 10px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-}
-
-@keyframes ecoSignalMove {
-    0% { transform: translate3d(-24px, 0, 0); opacity: 0.25; }
-    20% { opacity: 1; }
-    80% { opacity: 1; }
-    100% { transform: translate3d(24px, 0, 0); opacity: 0.25; }
-}
-
-@media (max-width: 980px) {
-    .eco-nodes-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .eco-bridge {
-        width: 2px;
-        height: 28px;
-        margin: 0 auto;
-    }
-
-    .eco-bridge-dot {
-        animation: none;
-        transform: none;
-    }
-
-    .eco-bridge-lbl {
-        top: 50%;
-        left: 14px;
-        transform: translateY(-50%);
-    }
-
-    .eco-detail-panel {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 640px) {
-    .eco-blueprint {
-        padding: 18px;
-    }
-
-    .eco-detail-metrics {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .eco-bridge-dot {
-        animation: none !important;
-        transform: none !important;
-    }
-}
-
-/* Companion Strip: Visão vs. Ação na Fábrica (VIGILIA × PRAXIS) */
-.eco-versus-card {
-    margin-top: 22px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 22px;
-    padding: 20px 24px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 18px;
-    align-items: center;
-    box-shadow: var(--shadow-card);
-}
-
-.eco-vs-side {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: var(--bg-surface-2);
-    border: 1px solid var(--border-subtle);
-    border-radius: 16px;
-    padding: 14px;
-    cursor: pointer;
-    transition: border-color 0.16s ease, transform 0.16s ease;
-}
-
-.eco-vs-side:hover {
-    border-color: var(--accent);
-    transform: translate3d(0, -2px, 0);
-}
-
-.eco-vs-thumb {
-    width: 112px;
-    aspect-ratio: 16 / 9;
-    border-radius: 10px;
-    object-fit: cover;
-    flex-shrink: 0;
-    background: #050608;
-}
-
-.eco-vs-copy strong {
-    display: block;
-    font-family: 'Syne', sans-serif;
-    font-size: 1rem;
-    font-weight: 800;
-    margin-bottom: 3px;
-}
-
-.eco-vs-copy small {
-    font-size: 0.78rem;
-    line-height: 1.4;
+    gap: 5px;
+    font-size: 0.69rem;
     color: var(--text-secondary);
+    line-height: 1.28;
 }
 
-.eco-vs-badge {
+.eco-conn-pill {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
+    font-size: 0.5rem;
     font-weight: 700;
-    padding: 7px 12px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    color: var(--accent-text);
-    text-align: center;
+    padding: 1.5px 5px;
+    border-radius: 4px;
     white-space: nowrap;
 }
 
-@media (max-width: 980px) {
-    .eco-versus-card {
-        grid-template-columns: 1fr;
-    }
+.eco-conn-pill.is-cmd { background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-text); }
+.eco-conn-pill.is-ro { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(217, 119, 6, 0.55); color: #92400e; }
+body.dark-mode .eco-conn-pill.is-ro { color: #fbbf24; }
+.eco-conn-pill.is-tel { background: rgba(2, 132, 199, 0.14); border: 1px solid rgba(2, 132, 199, 0.5); color: #0369a1; }
+body.dark-mode .eco-conn-pill.is-tel { color: #38bdf8; }
+.eco-conn-pill.is-roadmap { background: rgba(148, 163, 184, 0.14); border: 1px dashed rgba(148, 163, 184, 0.7); color: var(--text-secondary); }
 
-    .eco-vs-badge {
-        justify-self: center;
-    }
-}
-
-@media (max-width: 640px) {
-    .eco-vs-side {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .eco-vs-thumb {
-        width: 100%;
-    }
-}
-
-/* Live Triple-System Integration Proof Gallery */
-.eco-proof-block {
-    margin-top: 22px;
+.eco-std-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.eco-std-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.56rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 5px;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    border-radius: 22px;
-    padding: 20px 24px;
+    color: var(--text-primary);
+}
+
+.eco-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 2px;
+}
+
+.eco-detail-actions .open-card-btn,
+.eco-detail-actions .lab-toggle-btn {
+    padding: 7px 12px;
+    font-size: 0.7rem;
+    min-width: 0;
+}
+
+.eco-roadmap-action-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px dashed var(--border-strong);
+    background: var(--bg-surface);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.63rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+/* Compact Collapsible Live Evidence Strip (3-to-5 col tight cards) */
+.eco-proof-block {
+    margin-top: 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 13px 16px;
     box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 11px;
 }
+
+.eco-proof-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.eco-proof-head-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.eco-proof-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.eco-proof-tab {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.61rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.eco-proof-tab:hover { border-color: var(--accent-border); color: var(--text-primary); }
+.eco-proof-tab.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
 .eco-proof-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    gap: 10px;
+}
+
+@media (min-width: 1180px) {
+    .eco-proof-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 .eco-proof-card {
     background: var(--bg-surface-2);
     border: 1px solid var(--border-subtle);
-    border-radius: 14px;
+    border-radius: 11px;
     overflow: hidden;
     cursor: zoom-in;
-    transition: border-color 0.16s ease, transform 0.16s ease;
+    transition: border-color 0.14s ease, transform 0.14s ease;
     display: flex;
     flex-direction: column;
 }
 
-.eco-proof-card:hover {
-    border-color: var(--accent);
-    transform: translate3d(0, -2px, 0);
-}
+.eco-proof-card:hover { border-color: var(--accent); transform: translate3d(0, -2px, 0); }
+.eco-proof-media { position: relative; }
 
 .eco-proof-card img {
     width: 100%;
@@ -500,27 +817,46 @@
     background: #050608;
 }
 
-.eco-proof-meta {
-    padding: 11px 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.eco-proof-meta strong {
+.eco-proof-badge {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
-    color: var(--text-primary);
+    font-size: 0.5rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(7, 8, 11, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f8fafc;
 }
+.eco-proof-badge.is-exec { border-color: rgba(245, 158, 11, 0.65); color: #fcd34d; }
+.eco-proof-badge.is-energy { border-color: rgba(0, 229, 255, 0.6); color: #67e8f9; }
 
-.eco-proof-meta small {
-    font-size: 0.72rem;
-    line-height: 1.4;
-    color: var(--text-secondary);
+.eco-proof-meta { padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.eco-proof-meta strong { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--text-primary); }
+.eco-proof-meta small { font-size: 0.63rem; line-height: 1.3; color: var(--text-secondary); }
+
+@media (max-width: 1060px) {
+    .eco-main-grid { grid-template-columns: 1fr; }
+    .eco-pyramid-stage { max-width: 660px; margin: 0 auto; max-height: none; }
 }
 
 @media (max-width: 980px) {
-    .eco-proof-grid {
-        grid-template-columns: 1fr;
-    }
+    .eco-pyramid-stage { display: none; }
+    .eco-mobile-timeline { display: flex; }
+    .eco-proof-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+    .eco-proof-grid { grid-template-columns: 1fr; }
+    .eco-detail-metrics { grid-template-columns: 1fr; }
+    .eco-insp-head { flex-direction: column; align-items: flex-start; }
+    .eco-preview-frame { width: 100%; }
+    .eco-tour-controls { width: 100%; justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eco-pulse-dot { display: none !important; }
+    .eco-edge { transition: none !important; }
 }

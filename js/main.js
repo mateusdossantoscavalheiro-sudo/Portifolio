@@ -66,6 +66,7 @@ function loadState() {
     if (typeof initVectisLab === "function") initVectisLab();
     initGithubFeed();
     syncAudioButton();
+    syncLabDockStatuses();
     startWelcomeAutoCycle();
 
     // Safety removal of entrance curtain right after <=0.68s CSS animation finishes
@@ -126,7 +127,52 @@ function switchLabMode(mode) {
         }
     }
     if (mode === "aether") renderAetherLab();
+    if (typeof syncLabDockStatuses === "function") syncLabDockStatuses();
     playSfx("labTab", mode);
+}
+
+/* Lightweight status pill sync for minimized dock rail bars (zero canvas redraw!) */
+function syncLabDockStatuses() {
+    const setPill = (id, text, tone = "") => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text;
+        el.className = "dock-status-pill" + (tone ? " " + tone : "");
+    };
+
+    if (typeof vigiliaEvent !== "undefined") {
+        const vTone = vigiliaEvent === "DDEATH" || vigiliaEvent === "ANOMALY" ? "is-alert" : vigiliaEvent === "MICROSTOP" ? "is-warn" : "";
+        setPill("dock-stat-vigilia", vigiliaEvent === "ANOMALY" ? "Z-HIGH" : vigiliaEvent, vTone);
+    }
+
+    if (typeof aetherOrders !== "undefined") {
+        const openCnt = aetherOrders.filter(o => o.status === "OPEN" || o.status === "IN_PROGRESS").length;
+        const badge = document.getElementById("aether-open-badge");
+        if (badge) {
+            badge.textContent = String(openCnt);
+            badge.hidden = openCnt === 0;
+        }
+    }
+
+    if (typeof vectisAssets !== "undefined") {
+        const hasShed = Object.values(vectisAssets).some(a => a.state === "SHED");
+        const hasFault = Object.values(vectisAssets).some(a => a.state === "FAULT");
+        setPill("dock-stat-vectis", hasFault ? "FAULT" : hasShed ? "SHED" : "OK", hasFault ? "is-alert" : hasShed ? "is-warn" : "");
+    }
+
+    const motorBadge = document.getElementById("motor-health-badge");
+    if (motorBadge) {
+        const txt = (motorBadge.textContent || "NOM").trim().toUpperCase();
+        const isCrit = txt.includes("CRIT") || txt.includes("OVER");
+        const isWarn = txt.includes("WARN") || txt.includes("ATEN");
+        setPill("dock-stat-motor", isCrit ? "CRIT" : isWarn ? "WARN" : "NOM", isCrit ? "is-alert" : isWarn ? "is-warn" : "");
+    }
+
+    const prxText = document.getElementById("praxis-status-badge");
+    if (prxText) {
+        const t = (prxText.textContent || "IDLE").trim().toUpperCase().slice(0, 6);
+        setPill("dock-stat-praxis", t, t.includes("RUN") || t.includes("EXEC") ? "" : t.includes("HOLD") || t.includes("WARN") ? "is-warn" : "");
+    }
 }
 
 

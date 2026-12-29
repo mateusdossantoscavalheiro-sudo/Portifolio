@@ -1,16 +1,41 @@
 /* ================= 01. PROJECTS SHOWCASE ================= */
 .projects-showcase-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 26px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
 }
 
-/* Editorial Asymmetric Featured Card (spans full width on desktop) */
+/* Editorial Asymmetric Featured Card (spans full row -> 1 + 3 + 3 = 7 balanced cards!) */
 .showcase-card.is-featured {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 1.05fr 1.15fr;
     align-items: stretch;
+    max-height: 295px;
+}
+
+.showcase-card.is-featured .showcase-cover {
+    aspect-ratio: auto;
+    height: 100%;
+    max-height: 295px;
+}
+
+.showcase-card.is-featured .showcase-body {
+    padding: 20px 24px 10px;
+}
+
+.showcase-card.is-featured .thumb-strip {
+    padding: 0 24px 16px;
+}
+
+@media (max-width: 1120px) {
+    .projects-showcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .showcase-card.is-featured {
+        grid-column: 1 / -1;
+        max-height: none;
+    }
 }
 
 .showcase-card.is-featured .showcase-cover {
@@ -65,12 +90,12 @@
 .showcase-card {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    border-radius: 24px;
+    border-radius: 18px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     box-shadow: var(--shadow-card);
-    transition: transform 0.18s ease-out, border-color 0.18s ease;
+    transition: transform 0.16s ease-out, border-color 0.16s ease;
 }
 
 .showcase-card:hover {
@@ -172,14 +197,14 @@
 
 .thumb-strip {
     display: flex;
-    gap: 6px;
-    padding: 10px 18px 0;
+    gap: 5px;
+    padding: 8px 14px 0;
 }
 
 .mini-thumb-btn {
     flex: 1;
-    height: 38px;
-    border-radius: 8px;
+    height: 29px;
+    border-radius: 6px;
     overflow: hidden;
     border: 1.5px solid var(--border-subtle);
     background: var(--bg-surface-2);

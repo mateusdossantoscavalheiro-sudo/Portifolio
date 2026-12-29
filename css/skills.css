@@ -66,18 +66,18 @@
 
 .skills-matrix-layout {
     display: grid;
-    grid-template-columns: 330px 1fr;
-    gap: 24px;
+    grid-template-columns: 290px 1fr;
+    gap: 16px;
     align-items: start;
 }
 
 .radar-panel {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    border-radius: 22px;
-    padding: 20px;
+    border-radius: 18px;
+    padding: 14px;
     position: sticky;
-    top: 90px;
+    top: 76px;
 }
 
 .radar-header {
@@ -112,8 +112,8 @@
 
 .skills-content {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 12px;
 }
 
 .skill-category-card {

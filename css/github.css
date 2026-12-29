@@ -2,12 +2,12 @@
 .gh-bento-shell {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    border-radius: 26px;
-    padding: 28px;
+    border-radius: 20px;
+    padding: 18px;
     box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 14px;
 }
 
 .gh-head-bar {

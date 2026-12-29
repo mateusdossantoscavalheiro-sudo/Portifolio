@@ -45,6 +45,7 @@ function updateMotorLab(fromUser = false) {
             badge.textContent = "NOMINAL";
         }
     }
+    if (typeof syncLabDockStatuses === "function") syncLabDockStatuses();
 }
 
 function toggleMotorCooling() {

@@ -158,25 +158,25 @@ const projectsData = [
         pt: {
             title: "PRAXIS // MES 3D",
             subtitle: "MES Level 3 • Digital Twin 3D • OpenCV",
-            platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
+            platform: "FastAPI (:8003) • C# .NET 8 (WS :5050) • Three.js (:5173) • OpenCV (:8002)",
             desc: "Contraparte de execução do VIGILIA (Viraldi Estamparia): um MES em malha fechada (ISA-95 / IEC 62443) que transforma ordens de produção em manufatura simulada. Integra OT Engine em C# a 20 Hz, supervisão PackML sobre os mesmos ativos industriais (cnc_01, conveyor_01, press_01, robot_01), Gêmeo Digital 3D sob demanda em Three.js (6-DOF IK) e inspeção óptica real via OpenCV CPU."
         },
         en: {
             title: "PRAXIS // MES 3D",
             subtitle: "MES Level 3 • 3D Digital Twin • OpenCV",
-            platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
+            platform: "FastAPI (:8003) • C# .NET 8 (WS :5050) • Three.js (:5173) • OpenCV (:8002)",
             desc: "Execution counterpart to VIGILIA (Viraldi Estamparia): a closed-loop MES (ISA-95 / IEC 62443) that turns production orders into simulated manufacturing. Integrates a 20 Hz C# OT Engine, PackML supervision over the same industrial assets (cnc_01, conveyor_01, press_01, robot_01), an on-demand Three.js 3D Digital Twin (6-DOF IK), and real OpenCV CPU optical inspection."
         },
         es: {
             title: "PRAXIS // MES 3D",
             subtitle: "MES Level 3 • Gemelo Digital 3D • OpenCV",
-            platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
+            platform: "FastAPI (:8003) • C# .NET 8 (WS :5050) • Three.js (:5173) • OpenCV (:8002)",
             desc: "Contraparte de ejecución de VIGILIA (Viraldi Estamparia): un MES en lazo cerrado (ISA-95 / IEC 62443) que convierte órdenes de producción en manufactura simulada. Integra motor OT en C# a 20 Hz, supervisión PackML sobre los mismos activos (cnc_01, conveyor_01, press_01, robot_01), Gemelo Digital 3D en Three.js (6-DOF IK) e inspección óptica real con OpenCV CPU."
         },
         de: {
             title: "PRAXIS // MES 3D",
             subtitle: "MES Level 3 • 3D Digital Twin • OpenCV",
-            platform: "Python (FastAPI) • C# (.NET 8) • Three.js • OpenCV",
+            platform: "FastAPI (:8003) • C# .NET 8 (WS :5050) • Three.js (:5173) • OpenCV (:8002)",
             desc: "Ausführungs-Gegenstück zu VIGILIA (Viraldi Estamparia): ein geschlossenes MES (ISA-95 / IEC 62443), das Fertigungsaufträge in simulierte Produktion umwandelt. Mit 20-Hz-C#-OT-Engine, PackML-Steuerung derselben Anlagen (cnc_01, conveyor_01, press_01, robot_01), On-Demand-3D-Digital-Twin in Three.js (6-DOF IK) und echter OpenCV-CPU-Inspektion."
         }
     },
@@ -268,6 +268,51 @@ const projectsData = [
             subtitle: "ISO 50001 • ANEEL-Bedarf • Netzqualität",
             platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
             desc: "Energiemanagementsystem (EMS) der live integrierten Viraldi-Stanz-Trilogie mit VIGILIA und AETHER. Synchronisiert Anlagenzustände von VIGILIA, prognostiziert 15-Min-Lastfenster (ANEEL REN 1000/2021), simuliert Leistungsdreieck & Kondensatorbank (kVAR), schaltet Lasten per MQTT (SHED/RESTORE) und berechnet IE1→IE5-ROI."
+        }
+    },
+    {
+        id: "nexus",
+        category: "iot",
+        date: "Dez. 2026",
+        statusKey: "statusComplete",
+        icon: "fa-layer-group",
+        tags: ["ISA-95 L4", "IEC 62264", "APS", "IATF 16949", "FastAPI", "SQLite WAL", "PackML ABORT", "Argon2id"],
+        github: "https://github.com/mateusdossantoscavalheiro-sudo/NEXUS",
+        demo: "",
+        docs: {
+            default: ""
+        },
+        cover: "./assets/nexus/cover.jpg",
+        images: [
+            "./assets/nexus/miniature_p1.png",
+            "./assets/nexus/miniature_p2.png",
+            "./assets/nexus/miniature_p3.png",
+            "./assets/nexus/miniature_p4.png",
+            "./assets/nexus/miniature_p5.jpg"
+        ],
+        pt: {
+            title: "NEXUS // APS",
+            subtitle: "ISA-95 L4 • Risk-Aware APS • Order Orchestrator",
+            platform: "FastAPI (:8050) • SQLite WAL • Argon2id • RBAC",
+            desc: "Orquestrador de pedidos Nível 4 (ISA-95 / IEC 62264 / IATF 16949) no topo da pirâmide Viraldi Estamparia. Converte contratos .txt v1/v2 (<= 64 KB) em ordens divididas por risco após leitura read-only do VIGILIA (com fallback gracioso > 1.5s), aciona 3 células 3D simultâneas no PRAXIS (PED-2026-TRIO55: 367.9s -> 189.04s, 1.95x speedup / 48.6% mais rápido), dispara retrabalho direcionado por receita (PED-2026-TRIO67: 39/39 OK, RCP-PED-2026-TRIO67) e propaga cancelamento bilateral via MQTT PackML ABORT."
+        },
+        en: {
+            title: "NEXUS // APS",
+            subtitle: "ISA-95 L4 • Risk-Aware APS • Order Orchestrator",
+            platform: "FastAPI (:8050) • SQLite WAL • Argon2id • RBAC",
+            desc: "Level 4 order orchestrator (ISA-95 / IEC 62264 / IATF 16949) crowning the Viraldi Stamping pyramid. Parses .txt v1/v2 contracts (<= 64 KB) into risk-aware splits using read-only VIGILIA health (graceful > 1.5s fallback), dispatches 3 simultaneous 3D cells in PRAXIS (PED-2026-TRIO55: 367.9s -> 189.04s, 1.95x speedup / 48.6% faster), drives targeted per-recipe rework (PED-2026-TRIO67: 39/39 OK, RCP-PED-2026-TRIO67), and enforces bilateral cancellation via MQTT PackML ABORT."
+        },
+        es: {
+            title: "NEXUS // APS",
+            subtitle: "ISA-95 L4 • APS por Riesgo • Orquestador",
+            platform: "FastAPI (:8050) • SQLite WAL • Argon2id • RBAC",
+            desc: "Orquestador de pedidos Nivel 4 (ISA-95 / IEC 62264 / IATF 16949) en la cima de Viraldi Estamparia. Convierte contratos .txt v1/v2 (<= 64 KB) en lotes divididos por riesgo consultando VIGILIA en modo read-only (fallback > 1.5s), ejecuta 3 celdas 3D simultáneas en PRAXIS (PED-2026-TRIO55: 367.9s -> 189.04s, 1.95x / 48.6% más rápido), lanza retrabajo dirigido por receta (PED-2026-TRIO67: 39/39 OK) y propaga cancelación bilateral vía MQTT PackML ABORT."
+        },
+        de: {
+            title: "NEXUS // APS",
+            subtitle: "ISA-95 L4 • Risiko-APS • Auftragsorchestrierung",
+            platform: "FastAPI (:8050) • SQLite WAL • Argon2id • RBAC",
+            desc: "Level-4-Auftragsorchestrierer (ISA-95 / IEC 62264 / IATF 16949) an der Spitze von Viraldi Stamping. Verarbeitet .txt-Verträge v1/v2 (<= 64 KB) mit risikobasiertem Batch-Split über Read-only-VIGILIA-Status (Fallback > 1.5s), steuert 3 gleichzeitige 3D-Zellen in PRAXIS (PED-2026-TRIO55: 367.9s -> 189.04s, 1.95x / 48.6% schneller), führt gezielte Nacharbeit pro Rezept aus (PED-2026-TRIO67: 39/39 OK) und sendet MQTT PackML ABORT bei Stornos."
         }
     }
 ];
@@ -451,10 +496,10 @@ const skillsData = [
         shortLabel: "GESTÃO",
         names: { pt: "Gestão & Produto", en: "Management & Product", es: "Gestión y Producto", de: "Management & Produkt" },
         items: {
-            pt: ["Documentação Técnica", "Arquitetura de Sistemas", "OEE & Análise de Paradas", "CMMS, FMEA & RPN", "MTBF, MTTR & Confiabilidade", "Planejamento de Projetos", "Resolução de Problemas", "Visão de Produto"],
-            en: ["Technical Documentation", "Systems Architecture", "OEE & Downtime Analysis", "CMMS, FMEA & RPN", "MTBF, MTTR & Reliability", "Project Planning", "Problem Solving", "Product Vision"],
-            es: ["Documentación Técnica", "Arquitectura de Sistemas", "OEE y Análisis de Paradas", "CMMS, FMEA y RPN", "MTBF, MTTR y Confiabilidad", "Planificación de Proyectos", "Resolución de Problemas", "Visión de Producto"],
-            de: ["Technische Dokumentation", "Systemarchitektur", "OEE- & Stillstandsanalyse", "CMMS, FMEA & RPN", "MTBF, MTTR & Zuverlässigkeit", "Projektplanung", "Problemlösung", "Produktvision"]
+            pt: ["Documentação Técnica", "Arquitetura de Sistemas", "APS, IEC 62264 & IATF 16949", "OEE & Análise de Paradas", "CMMS, FMEA & RPN", "MTBF, MTTR & Confiabilidade", "Planejamento de Projetos", "Resolução de Problemas", "Visão de Produto"],
+            en: ["Technical Documentation", "Systems Architecture", "APS, IEC 62264 & IATF 16949", "OEE & Downtime Analysis", "CMMS, FMEA & RPN", "MTBF, MTTR & Reliability", "Project Planning", "Problem Solving", "Product Vision"],
+            es: ["Documentación Técnica", "Arquitectura de Sistemas", "APS, IEC 62264 e IATF 16949", "OEE y Análisis de Paradas", "CMMS, FMEA y RPN", "MTBF, MTTR y Confiabilidad", "Planificación de Proyectos", "Resolución de Problemas", "Visión de Producto"],
+            de: ["Technische Dokumentation", "Systemarchitektur", "APS, IEC 62264 & IATF 16949", "OEE- & Stillstandsanalyse", "CMMS, FMEA & RPN", "MTBF, MTTR & Zuverlässigkeit", "Projektplanung", "Problemlösung", "Produktvision"]
         }
     },
     {

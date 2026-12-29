@@ -1,5 +1,46 @@
 /* ================= 03. INTERACTIVE PROJECT BUILD LOG (FULL PT/EN/ES/DE I18N) ================= */
 const buildLogData = {
+    nexus: {
+        label: "NEXUS // APS",
+        icon: "fa-layer-group",
+        steps: [
+            {
+                img: "./assets/nexus/miniature_p2.png",
+                en: { tag: "01 // CONTRACT", short: ".txt v1/v2", title: "Standardized .txt v1/v2 order intake", desc: "Key-value order contracts (<= 64 KB) with live client preview supporting both single-recipe v1 and multi-process v2 batches.", deliverable: "Strict Parser + Safe Audit Log" },
+                pt: { tag: "01 // CONTRATO", short: ".txt v1/v2", title: "Ingestão padronizada .txt v1 e v2", desc: "Contratos KEY=VALUE (<= 64 KB) com preview ao vivo suportando lotes simples (v1) e multiprocesso simultâneo (v2).", deliverable: "Parser Estrito + Auditoria Segura" },
+                es: { tag: "01 // CONTRATO", short: ".txt v1/v2", title: "Entrada estandarizada .txt v1 y v2", desc: "Contratos KEY=VALUE (<= 64 KB) con vista previa en vivo para pedidos simples (v1) y multiproceso (v2).", deliverable: "Parser Estricto + Auditoría" },
+                de: { tag: "01 // VERTRAG", short: ".txt v1/v2", title: "Standardisierte .txt v1/v2 Auftragserfassung", desc: "KEY=VALUE-Verträge (<= 64 KB) mit Live-Vorschau für Einzelrezepte (v1) und parallele Mehrprozessaufträge (v2).", deliverable: "Strikter Parser + Audit-Log" }
+            },
+            {
+                img: "./assets/nexus/miniature_p4.png",
+                en: { tag: "02 // ADVISOR", short: "RO Risk Split", title: "Read-only VIGILIA advisor & batch splitting", desc: "Consults VIGILIA OEE and anomaly score (graceful > 1.5s fallback). High risk splits PED-2026-0042 (20 pcs) into OP-0035 (10) + OP-0036 (10).", deliverable: "PED-2026-0042 · 20/20 OK" },
+                pt: { tag: "02 // ADVISOR", short: "Split Risco", title: "Leitura read-only do VIGILIA e split por risco", desc: "Consulta OEE e anomalia do VIGILIA (fallback > 1.5s). Sob risco alto, divide PED-2026-0042 (20 pçs) em OP-0035 (10) + OP-0036 (10).", deliverable: "PED-2026-0042 · 20/20 OK" },
+                es: { tag: "02 // ADVISOR", short: "Split Riesgo", title: "Consejero VIGILIA read-only y split por riesgo", desc: "Consulta OEE y anomalía (fallback > 1.5s). Con riesgo alto divide PED-2026-0042 en OP-0035 (10) + OP-0036 (10).", deliverable: "PED-2026-0042 · 20/20 OK" },
+                de: { tag: "02 // ADVISOR", short: "Risiko-Split", title: "Read-only-VIGILIA-Berater & Los-Splitting", desc: "Prüft OEE & Anomalie (Fallback > 1.5s). Bei hohem Risiko wird PED-2026-0042 in OP-0035 (10) + OP-0036 (10) geteilt.", deliverable: "PED-2026-0042 · 20/20 OK" }
+            },
+            {
+                img: "./assets/ecosystem/nexus_trio55_3cells.jpg",
+                en: { tag: "03 // PARALLEL", short: "3× 3D Cells", title: "3 simultaneous 3D cells from 1 v2 order", desc: "PED-2026-TRIO55 launched drilling, machining & stamping concurrently in PRAXIS: 367.9s sequential condensed into 189.04s wall-clock.", deliverable: "1.95× Speedup / 48.6% Faster" },
+                pt: { tag: "03 // PARALELO", short: "3× Células 3D", title: "3 células 3D simultâneas de 1 pedido v2", desc: "PED-2026-TRIO55 disparou furação, usinagem e estampagem ao mesmo tempo no PRAXIS: 367.9s sequencial caiu para 189.04s.", deliverable: "1.95× Speedup / 48.6% mais rápido" },
+                es: { tag: "03 // PARALELO", short: "3× Celdas 3D", title: "3 celdas 3D simultáneas desde 1 pedido v2", desc: "PED-2026-TRIO55 lanzó perforado, mecanizado y estampado en paralelo: 367.9s bajó a 189.04s.", deliverable: "1.95× Speedup / 48.6% más rápido" },
+                de: { tag: "03 // PARALLEL", short: "3× 3D-Zellen", title: "3 gleichzeitige 3D-Zellen aus 1 v2-Auftrag", desc: "PED-2026-TRIO55 startete Bohren, Zerspanen & Stanzen parallel in PRAXIS: 367.9s sanken auf 189.04s.", deliverable: "1.95× Speedup / 48.6% schneller" }
+            },
+            {
+                img: "./assets/ecosystem/nexus_split_live.png",
+                en: { tag: "04 // GOVERNANCE", short: "PackML ABORT", title: "Bilateral cancel with MQTT PackML ABORT", desc: "Pre-dispatch edits and mid-run cancellation propagate mandatory reasons straight to PRAXIS (OP-0053 ABORTED, PRIORITY_CHANGE).", deliverable: "IATF 16949 Audit Trail" },
+                pt: { tag: "04 // GOVERNANÇA", short: "PackML ABORT", title: "Cancelamento bilateral via MQTT PackML ABORT", desc: "Edição pré-despacho e cancelamento em execução propagam motivo obrigatório ao PRAXIS (OP-0053 ABORTED, PRIORITY_CHANGE).", deliverable: "Trilha de Auditoria IATF 16949" },
+                es: { tag: "04 // GOBIERNO", short: "PackML ABORT", title: "Cancelación bilateral vía MQTT PackML ABORT", desc: "Edición y cancelación en ejecución propagan motivo obligatorio a PRAXIS (OP-0053 ABORTED).", deliverable: "Auditoría IATF 16949" },
+                de: { tag: "04 // GOVERNANCE", short: "PackML ABORT", title: "Bilaterales Storno per MQTT PackML ABORT", desc: "Stornierungen im laufenden Betrieb senden den Pflichtgrund an PRAXIS (OP-0053 ABORTED, PRIORITY_CHANGE).", deliverable: "IATF-16949-Audit-Trail" }
+            },
+            {
+                img: "./assets/nexus/miniature_p3.png",
+                en: { tag: "05 // REWORK", short: "39 / 39 OK", title: "Targeted per-recipe closed-loop rework", desc: "On PED-2026-TRIO67, 4 NOK parts triggered only OP-0057 (1 pc) & OP-0058 (3 pcs), completing 39/39 OK with receipt RCP-PED-2026-TRIO67.", deliverable: "Receipt RCP-PED-2026-TRIO67" },
+                pt: { tag: "05 // RETRABALHO", short: "39 / 39 OK", title: "Retrabalho direcionado por receita", desc: "Em PED-2026-TRIO67, 4 NOK dispararam apenas OP-0057 (1 pç) e OP-0058 (3 pçs), fechando 39/39 OK com recibo imutável.", deliverable: "Recibo RCP-PED-2026-TRIO67" },
+                es: { tag: "05 // RETRABAJO", short: "39 / 39 OK", title: "Retrabajo dirigido por receta", desc: "En PED-2026-TRIO67, 4 NOK dispararon solo OP-0057 (1) y OP-0058 (3), cerrando 39/39 OK con certificado.", deliverable: "Recibo RCP-PED-2026-TRIO67" },
+                de: { tag: "05 // NACHARBEIT", short: "39 / 39 OK", title: "Gezielte Nacharbeit pro Rezept", desc: "Bei PED-2026-TRIO67 lösten 4 NOK nur OP-0057 (1) & OP-0058 (3) aus und schlossen mit 39/39 OK ab.", deliverable: "Beleg RCP-PED-2026-TRIO67" }
+            }
+        ]
+    },
     vectis: {
         label: "VECTIS // EMS",
         icon: "fa-bolt",
@@ -248,7 +289,7 @@ const buildLogData = {
     }
 };
 
-let activeBuildProj = "aether";
+let activeBuildProj = "nexus";
 let activeBuildStep = 0;
 let buildPlayTimer = null;
 
