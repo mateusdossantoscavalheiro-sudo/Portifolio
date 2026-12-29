@@ -5,7 +5,11 @@ function setProjectCategory(cat) {
         btn.classList.toggle("active", btn.getAttribute("data-cat") === cat);
     });
     playSfx("filter", cat);
-    renderProjectsShowcase();
+    if (window.ShowEngine && window.ShowEngine.runProjectsFlip) {
+        window.ShowEngine.runProjectsFlip(renderProjectsShowcase);
+    } else {
+        renderProjectsShowcase();
+    }
 }
 
 function setProjectView(mode) {
@@ -14,7 +18,11 @@ function setProjectView(mode) {
     document.getElementById("view-list-btn").classList.toggle("active", mode === "list");
     hideHoverPreview();
     playSfx("viewToggle", mode);
-    renderProjectsShowcase();
+    if (window.ShowEngine && window.ShowEngine.runProjectsFlip) {
+        window.ShowEngine.runProjectsFlip(renderProjectsShowcase);
+    } else {
+        renderProjectsShowcase();
+    }
 }
 
 /* Helper: returns [cover, ...images] when cover exists, otherwise images */
@@ -79,6 +87,7 @@ function renderProjectsShowcase() {
             const statusTxt = ui[p.statusKey] || p.statusKey;
             return `
                 <div class="track-row"
+                     data-project-id="${p.id}"
                      onclick="openProject('${p.id}')"
                      onmouseenter="showHoverPreview('${cover}', '${statusTxt}')"
                      onmouseleave="hideHoverPreview()">
@@ -118,7 +127,7 @@ function renderProjectsShowcase() {
         const tagsHtml = (p.tags || []).map(t => `<span class="tech-tag">${t}</span>`).join("");
 
         return `
-            <article class="showcase-card spotlight-card ${i === 0 && list.length > 2 ? "is-featured" : ""}" id="showcase-card-${p.id}">
+            <article class="showcase-card spotlight-card ${i === 0 && list.length > 2 ? "is-featured" : ""}" id="showcase-card-${p.id}" data-project-id="${p.id}">
                 <div class="showcase-cover" onclick="openProject('${p.id}')">
                     <img id="cover-img-${p.id}" src="${coverSrc}" alt="${data.title}" loading="lazy" decoding="async">
                     <div class="showcase-top-badges">
@@ -144,6 +153,7 @@ function renderProjectsShowcase() {
         `;
     }).join("");
     updateViewportMetrics();
+    if (window.ShowEngine && window.ShowEngine.observeProjectCovers) window.ShowEngine.observeProjectCovers();
 }
 
 function renderProjectsGallery() {
@@ -193,68 +203,76 @@ function openProject(id) {
     if (idx === -1) return;
     const p = projectsData[idx];
 
-    const lang = p[currentLang] || p.pt;
-    const ui = uiStrings[currentLang];
+    const runOpen = () => {
+        const lang = p[currentLang] || p.pt;
+        const ui = uiStrings[currentLang];
 
-    hideHoverPreview();
-    closeAllModals(true);
-    playSfx("openProject");
+        hideHoverPreview();
+        closeAllModals(true);
+        playSfx("openProject");
 
-    const idxTag = document.getElementById("modal-index-tag");
-    if (idxTag) idxTag.textContent = `PRJ // 0${idx + 1}`;
+        const idxTag = document.getElementById("modal-index-tag");
+        if (idxTag) idxTag.textContent = `PRJ // 0${idx + 1}`;
 
-    document.getElementById("modal-subtitle").textContent = lang.subtitle;
-    document.getElementById("modal-title").textContent = lang.title;
-    document.getElementById("modal-desc").textContent = lang.desc;
-    document.getElementById("modal-date").textContent = p.date;
-    document.getElementById("modal-platform").textContent = lang.platform;
-    document.getElementById("modal-status").textContent = ui[p.statusKey] || p.statusKey;
-    document.getElementById("label-date").textContent = ui.dateLabel;
-    document.getElementById("label-status").textContent = ui.statusLabel;
-    document.getElementById("label-platform").textContent = ui.platformLabel;
-    document.getElementById("label-action").textContent = ui.actionLabel;
+        document.getElementById("modal-subtitle").textContent = lang.subtitle;
+        document.getElementById("modal-title").textContent = lang.title;
+        document.getElementById("modal-desc").textContent = lang.desc;
+        document.getElementById("modal-date").textContent = p.date;
+        document.getElementById("modal-platform").textContent = lang.platform;
+        document.getElementById("modal-status").textContent = ui[p.statusKey] || p.statusKey;
+        document.getElementById("label-date").textContent = ui.dateLabel;
+        document.getElementById("label-status").textContent = ui.statusLabel;
+        document.getElementById("label-platform").textContent = ui.platformLabel;
+        document.getElementById("label-action").textContent = ui.actionLabel;
 
-    const tagsEl = document.getElementById("modal-tags");
-    if (tagsEl) {
-        tagsEl.innerHTML = (p.tags || []).map(t => `<span class="tech-tag">${t}</span>`).join("");
-    }
-
-    setupCarousel(p);
-
-    document.getElementById("modal-github").href = p.github || "#";
-    const docUrl = (p.docs && (p.docs[currentLang] || p.docs.default)) || p.pdf || "";
-    const pdfBtn = document.getElementById("modal-pdf");
-    if (docUrl && docUrl !== "#") {
-        pdfBtn.href = docUrl;
-        pdfBtn.style.display = "inline-flex";
-    } else {
-        pdfBtn.style.display = "none";
-    }
-
-    const demoBtn = document.getElementById("modal-demo");
-    const demoLabel = document.getElementById("label-demo");
-    if (demoLabel && ui.btnDemo) demoLabel.textContent = ui.btnDemo;
-
-    if (p.demo) {
-        demoBtn.href = p.demo;
-        demoBtn.style.display = "inline-flex";
-    } else {
-        demoBtn.style.display = "none";
-    }
-
-    const installBtn = document.getElementById("modal-install");
-    const installLabel = document.getElementById("label-install");
-    if (installLabel && ui.btnInstall) installLabel.textContent = ui.btnInstall;
-    if (installBtn) {
-        if (p.install) {
-            installBtn.href = p.install;
-            installBtn.style.display = "inline-flex";
-        } else {
-            installBtn.style.display = "none";
+        const tagsEl = document.getElementById("modal-tags");
+        if (tagsEl) {
+            tagsEl.innerHTML = (p.tags || []).map(t => `<span class="tech-tag">${t}</span>`).join("");
         }
-    }
 
-    openModal("project-modal");
+        setupCarousel(p);
+
+        document.getElementById("modal-github").href = p.github || "#";
+        const docUrl = (p.docs && (p.docs[currentLang] || p.docs.default)) || p.pdf || "";
+        const pdfBtn = document.getElementById("modal-pdf");
+        if (docUrl && docUrl !== "#") {
+            pdfBtn.href = docUrl;
+            pdfBtn.style.display = "inline-flex";
+        } else {
+            pdfBtn.style.display = "none";
+        }
+
+        const demoBtn = document.getElementById("modal-demo");
+        const demoLabel = document.getElementById("label-demo");
+        if (demoLabel && ui.btnDemo) demoLabel.textContent = ui.btnDemo;
+
+        if (p.demo) {
+            demoBtn.href = p.demo;
+            demoBtn.style.display = "inline-flex";
+        } else {
+            demoBtn.style.display = "none";
+        }
+
+        const installBtn = document.getElementById("modal-install");
+        const installLabel = document.getElementById("label-install");
+        if (installLabel && ui.btnInstall) installLabel.textContent = ui.btnInstall;
+        if (installBtn) {
+            if (p.install) {
+                installBtn.href = p.install;
+                installBtn.style.display = "inline-flex";
+            } else {
+                installBtn.style.display = "none";
+            }
+        }
+
+        openModal("project-modal");
+    };
+
+    if (window.ShowEngine && window.ShowEngine.openProjectWithVT) {
+        window.ShowEngine.openProjectWithVT(id, runOpen);
+    } else {
+        runOpen();
+    }
 }
 
 function setupCarousel(p) {

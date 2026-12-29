@@ -204,13 +204,21 @@ function openModal(id) {
 }
 
 function closeAllModals(silent = false) {
-    clearInterval(carouselInterval);
-    let anyOpen = false;
-    document.querySelectorAll(".modal-overlay").forEach(m => {
-        if (m.style.display === "flex") anyOpen = true;
-        m.style.display = "none";
-    });
-    if (!silent && anyOpen) playSfx("closeModal");
+    const performClose = () => {
+        clearInterval(carouselInterval);
+        let anyOpen = false;
+        document.querySelectorAll(".modal-overlay").forEach(m => {
+            if (m.style.display === "flex") anyOpen = true;
+            m.style.display = "none";
+        });
+        if (!silent && anyOpen) playSfx("closeModal");
+    };
+
+    if (!silent && window.ShowEngine && window.ShowEngine.closeProjectWithVT) {
+        window.ShowEngine.closeProjectWithVT(performClose);
+    } else {
+        performClose();
+    }
 }
 
 if (document.readyState === "loading") {

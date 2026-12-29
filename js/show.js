@@ -30,6 +30,12 @@
     let heroVisible = true;
     let heroIsResting = true;
 
+    /* ── Act 3: Project Cover Reveal, FLIP & View Transitions ── */
+    const revealedProjectIds = new Set();
+    let coverRevealObs = null;
+    let lastOpenedProjectId = null;
+    let activeVtRunning = false;
+
     window._showScrollBoost = 0;
     window._showOutlineBoost = 0;
 
@@ -351,6 +357,7 @@
         cacheAct2Metrics();
         cacheDividerPositions();
         initAct2Observers();
+        initAct3CoverReveal();
 
         lastScrollY = window.scrollY || 0;
         lastScrollTime = performance.now();
@@ -401,6 +408,172 @@
         titleLineEls = [];
     }
 
+    /* ── Act 3 Helpers: Chamfer Cover Reveal, FLIP & View Transitions ── */
+    function initAct3CoverReveal() {
+        if (reducedMotion || !("IntersectionObserver" in window)) return;
+        document.documentElement.classList.add("show-act3-ready");
+
+        if (!coverRevealObs) {
+            coverRevealObs = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const cover = entry.target;
+                        cover.classList.add("is-cover-revealed");
+                        const pid = cover.closest("[data-project-id]")?.getAttribute("data-project-id");
+                        if (pid) revealedProjectIds.add(pid);
+                        coverRevealObs.unobserve(cover);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+        }
+        observeProjectCovers();
+    }
+
+    function observeProjectCovers() {
+        const covers = document.querySelectorAll("#projects-showcase .showcase-cover");
+        if (!covers.length) return;
+        if (reducedMotion || !coverRevealObs) {
+            covers.forEach(c => c.classList.add("is-cover-revealed"));
+            return;
+        }
+        covers.forEach((cover, idx) => {
+            const pid = cover.closest("[data-project-id]")?.getAttribute("data-project-id");
+            if (pid && revealedProjectIds.has(pid)) {
+                cover.classList.add("is-cover-revealed");
+                return;
+            }
+            cover.style.transitionDelay = `${Math.min(idx * 45, 220)}ms`;
+            coverRevealObs.observe(cover);
+        });
+    }
+
+    function runProjectsFlip(updateDomFn) {
+        if (reducedMotion) {
+            updateDomFn();
+            observeProjectCovers();
+            return;
+        }
+        const container = document.getElementById("projects-showcase");
+        if (!container) {
+            updateDomFn();
+            return;
+        }
+
+        // First: snapshot rects once on user click (zero per-frame layout reads!)
+        const firstRects = new Map();
+        container.querySelectorAll("[data-project-id]").forEach(el => {
+            firstRects.set(el.getAttribute("data-project-id"), el.getBoundingClientRect());
+        });
+
+        updateDomFn();
+
+        // Mark already-revealed covers visible immediately so FLIP glides cleanly
+        observeProjectCovers();
+
+        const animItems = [];
+        container.querySelectorAll("[data-project-id]").forEach(el => {
+            const pid = el.getAttribute("data-project-id");
+            const first = firstRects.get(pid);
+            if (!first) {
+                el.classList.add("show-flip-enter");
+                setTimeout(() => el.classList.remove("show-flip-enter"), 420);
+                return;
+            }
+            const last = el.getBoundingClientRect();
+            const dx = first.left - last.left;
+            const dy = first.top - last.top;
+            const sx = last.width ? first.width / last.width : 1;
+            const sy = last.height ? first.height / last.height : 1;
+            if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.02 && Math.abs(sy - 1) < 0.02) {
+                return;
+            }
+            el.style.transformOrigin = "top left";
+            el.style.transition = "none";
+            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+            animItems.push(el);
+        });
+
+        if (animItems.length > 0) {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    animItems.forEach(el => {
+                        el.style.transition = "transform 0.42s cubic-bezier(0.16, 1, 0.3, 1)";
+                        el.style.transform = "translate3d(0, 0, 0) scale(1, 1)";
+                    });
+                    setTimeout(() => {
+                        animItems.forEach(el => {
+                            el.style.transition = "";
+                            el.style.transform = "";
+                            el.style.transformOrigin = "";
+                        });
+                    }, 460);
+                });
+            });
+        }
+    }
+
+    function clearVtNames() {
+        document.querySelectorAll('[style*="view-transition-name"]').forEach(el => {
+            el.style.viewTransitionName = "";
+        });
+    }
+
+    function openProjectWithVT(id, renderModalFn) {
+        lastOpenedProjectId = id;
+        const canVT = !reducedMotion && typeof document.startViewTransition === "function" && !activeVtRunning;
+        const srcImg = document.getElementById(`cover-img-${id}`);
+        const srcVisible = srcImg && srcImg.offsetParent !== null;
+
+        if (!canVT || !srcVisible) {
+            renderModalFn();
+            return;
+        }
+
+        activeVtRunning = true;
+        clearVtNames();
+        srcImg.style.viewTransitionName = "show-project-cover";
+
+        const vt = document.startViewTransition(() => {
+            srcImg.style.viewTransitionName = "";
+            renderModalFn();
+            const dstImg = document.getElementById("carousel-img");
+            if (dstImg) dstImg.style.viewTransitionName = "show-project-cover";
+        });
+
+        vt.finished.finally(() => {
+            clearVtNames();
+            activeVtRunning = false;
+        });
+    }
+
+    function closeProjectWithVT(closeDomFn) {
+        const prjModal = document.getElementById("project-modal");
+        const isPrjOpen = prjModal && prjModal.style.display === "flex";
+        const canVT = !reducedMotion && isPrjOpen && lastOpenedProjectId && typeof document.startViewTransition === "function" && !activeVtRunning;
+        const dstImg = lastOpenedProjectId ? document.getElementById(`cover-img-${lastOpenedProjectId}`) : null;
+        const curImg = document.getElementById("carousel-img");
+
+        if (!canVT || !curImg || !dstImg || dstImg.offsetParent === null) {
+            closeDomFn();
+            return;
+        }
+
+        activeVtRunning = true;
+        clearVtNames();
+        curImg.style.viewTransitionName = "show-project-cover";
+
+        const vt = document.startViewTransition(() => {
+            curImg.style.viewTransitionName = "";
+            closeDomFn();
+            dstImg.style.viewTransitionName = "show-project-cover";
+        });
+
+        vt.finished.finally(() => {
+            clearVtNames();
+            activeVtRunning = false;
+        });
+    }
+
     window.ShowAct1 = {
         init: initShow,
         skip: () => finishAct1(true),
@@ -410,6 +583,10 @@
     window.ShowEngine = {
         onScroll,
         onResize,
-        resetTitleSplitCache
+        resetTitleSplitCache,
+        observeProjectCovers,
+        runProjectsFlip,
+        openProjectWithVT,
+        closeProjectWithVT
     };
 })();
