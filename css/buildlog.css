@@ -1,80 +1,215 @@
-/* ================= 03. PROJECT BUILD LOG (STEP-BY-STEP PROGRESSION) ================= */
-.buildlog-shell {
+/* ================= 04. BUILD LOG — STICKY ORBITAL MESH SCROLLYTELLING (7 PROJECTS) ================= */
+.bl-scrolly-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.bl-sticky-stage {
+    position: sticky;
+    top: 76px;
+    align-self: start;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: 20px;
-    padding: 18px;
+    padding: 16px;
     box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 }
 
-.buildlog-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-.buildlog-project-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.bl-proj-btn {
+/* Orbital Mesh + Central 16:9 Preview Viewer */
+.bl-orbital-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10.6;
     background: var(--bg-surface-2);
     border: 1px solid var(--border-subtle);
-    color: var(--text-secondary);
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
-}
-
-.bl-proj-btn:hover {
-    border-color: var(--accent);
-    color: var(--text-primary);
-    transform: translate3d(0, -1px, 0);
-}
-
-.bl-proj-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-}
-
-.bl-playback {
+    border-radius: 16px;
+    overflow: hidden;
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
 }
 
-.bl-ctrl-btn {
-    width: 36px;
-    height: 36px;
+.bl-orbital-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.bl-orbit-ring {
+    fill: none;
+    stroke: var(--border-strong);
+    stroke-width: 1;
+    stroke-dasharray: 4 6;
+    opacity: 0.55;
+}
+
+.bl-orbit-spoke {
+    stroke: var(--border-subtle);
+    stroke-width: 1.2;
+    transition: stroke 0.25s ease, opacity 0.25s ease;
+}
+
+.bl-orbit-spoke.is-active {
+    stroke: var(--accent);
+    stroke-width: 2;
+    opacity: 1;
+}
+
+.bl-orbit-node {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
     border-radius: 50%;
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-surface-2);
-    color: var(--text-primary);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 0.78rem;
-    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    z-index: 4;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.bl-ctrl-btn:hover {
+.bl-orbit-node:hover {
     border-color: var(--accent);
+    color: var(--accent-text);
+    transform: scale(1.12);
+}
+
+.bl-orbit-node.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    transform: scale(1.18);
+    box-shadow: 0 0 0 5px rgba(var(--accent-rgb), 0.2);
+}
+
+/* Central Preview Screen with GPU Step Wipe */
+.bl-center-viewer {
+    position: relative;
+    width: 58%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #06070a;
+    border: 1.5px solid var(--border-strong);
+    z-index: 5;
+    cursor: zoom-in;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+}
+
+.bl-center-viewer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.26s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bl-center-viewer.is-wiping img {
+    opacity: 0.15;
+    transform: translate3d(14px, 0, 0) scale(0.97);
+}
+
+.bl-stage-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(7, 8, 11, 0.88);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.56rem;
+    font-weight: 700;
+}
+
+/* Compact 5 Sub-Step Controls under Orbital Viewer */
+.bl-subcontrols {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bl-sub-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.bl-phase-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--accent-text);
+}
+
+.bl-step-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.bl-step-dot-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface-2);
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.bl-step-dot-btn.done { border-color: var(--accent); color: var(--accent-text); }
+.bl-step-dot-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.bl-active-step-copy {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.bl-active-step-copy strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 800;
+}
+
+.bl-active-step-copy p {
+    font-size: 0.74rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+.bl-deliverable-box {
+    margin-top: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 700;
     color: var(--accent-text);
 }
 
@@ -82,287 +217,107 @@
     background: var(--accent);
     color: var(--accent-ink);
     border: none;
-    height: 36px;
-    padding: 0 16px;
+    height: 30px;
+    padding: 0 13px;
     border-radius: 999px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
+    font-size: 0.66rem;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    transition: transform 0.16s ease, opacity 0.16s ease;
+    gap: 6px;
 }
 
-.bl-play-btn:hover {
-    transform: translate3d(0, -1px, 0);
-}
-
-/* Interactive Progress Rail */
-.bl-rail-wrap {
-    position: relative;
-    padding: 10px 0 4px;
-}
-
-.bl-rail-track {
-    position: relative;
-    height: 3px;
-    background: var(--border-strong);
-    border-radius: 999px;
-    margin: 0 14px;
-}
-
-.bl-rail-fill {
-    position: absolute;
-    inset: 0;
-    background: var(--accent);
-    border-radius: 999px;
-    transform-origin: left center;
-    transform: scaleX(0);
-    transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform;
-}
-
-.bl-steps-row {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    margin-top: -13px;
-}
-
-.bl-step-node {
+/* Right Column: 7 Project Chapters (1 per project) */
+.bl-chapters-track {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 8px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    color: var(--text-muted);
-    font-family: inherit;
-    padding: 0 4px;
+    gap: 16px;
 }
 
-.bl-step-dot {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--bg-surface);
-    border: 2px solid var(--border-strong);
-    display: inline-flex;
-    align-items: center;
+.bl-chapter {
+    min-height: 54vh;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
+    gap: 11px;
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 18px 20px;
+    opacity: 0.4;
+    transform: translate3d(0, 10px, 0);
+    transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
+    box-shadow: var(--shadow-card);
+}
+
+.bl-chapter.is-active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    border-color: var(--accent);
+}
+
+.bl-ch-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.64rem;
     font-weight: 700;
-    color: var(--text-muted);
-    transition: transform 0.22s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-    position: relative;
-    z-index: 2;
-}
-
-.bl-step-node.done .bl-step-dot {
-    border-color: var(--accent);
     color: var(--accent-text);
 }
 
-.bl-step-node.active .bl-step-dot {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-    transform: scale(1.18);
-}
-
-.bl-step-lbl {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    line-height: 1.25;
-}
-
-.bl-step-node.active .bl-step-lbl {
-    color: var(--text-primary);
-}
-
-/* Active Stage Panel */
-.bl-stage-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 1.15fr;
-    gap: 26px;
-    align-items: center;
-    padding-top: 18px;
-    border-top: 1px solid var(--border-subtle);
-}
-
-.bl-stage-media {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    border-radius: 18px;
-    overflow: hidden;
-    background: #050608;
-    border: 1px solid var(--border-subtle);
-    cursor: pointer;
-}
-
-.bl-stage-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: opacity 0.25s ease, transform 0.4s ease;
-}
-
-.bl-stage-media:hover img {
-    transform: scale(1.03);
-}
-
-.bl-stage-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    padding: 4px 10px;
-    border-radius: 7px;
-    background: rgba(7, 8, 11, 0.86);
-    border: 1px solid var(--accent-border);
-    color: var(--accent);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.66rem;
-    font-weight: 700;
-}
-
-.bl-stage-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    animation: blFadeSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.bl-phase-kicker {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--accent-text);
-    text-transform: uppercase;
-}
-
-.bl-phase-title {
+.bl-ch-title {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+    font-size: clamp(1.12rem, 1.7vw, 1.4rem);
     font-weight: 800;
-    line-height: 1.12;
 }
 
-.bl-phase-desc {
-    font-size: 0.94rem;
-    line-height: 1.65;
-    color: var(--text-secondary);
-}
-
-.bl-deliverable-box {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 14px;
-    border-radius: 12px;
-    background: var(--bg-surface-2);
-    border: 1px solid var(--border-subtle);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
-    color: var(--text-primary);
-    width: fit-content;
-}
-
-.bl-deliverable-box i {
-    color: var(--accent-text);
-}
-
-.bl-stage-actions {
+.bl-ch-steps-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 4px;
+    gap: 6px;
 }
 
-/* Career & Formation Mini Strip */
-.career-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 22px;
-}
-
-.career-card {
-    background: var(--bg-surface);
+.bl-ch-step-chip {
+    background: var(--bg-surface-2);
     border: 1px solid var(--border-subtle);
-    border-radius: 18px;
-    padding: 18px 20px;
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    transition: border-color 0.18s ease, transform 0.18s ease;
-}
-
-.career-card:hover {
-    border-color: var(--accent-border);
-    transform: translate3d(0, -2px, 0);
-}
-
-.career-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.95rem;
-    flex-shrink: 0;
-}
-
-.career-card strong {
-    display: block;
-    font-size: 0.92rem;
-    margin-bottom: 3px;
-}
-
-.career-card small {
+    color: var(--text-secondary);
+    padding: 5px 10px;
+    border-radius: 999px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    line-height: 1.4;
+    font-size: 0.61rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
 }
 
-@keyframes blFadeSlide {
-    from { opacity: 0; transform: translate3d(0, 8px, 0); }
-    to { opacity: 1; transform: translate3d(0, 0, 0); }
+.bl-ch-step-chip:hover { border-color: var(--accent-border); color: var(--text-primary); }
+.bl-ch-step-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+
+/* Mobile (<= 980px): disable sticky, compact horizontal tab bar + orbital viewer */
+.bl-mobile-tabs {
+    display: none;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
 }
 
 @media (max-width: 980px) {
-    .bl-stage-grid,
-    .career-strip {
-        grid-template-columns: 1fr;
-    }
-
-    .bl-steps-row {
-        gap: 4px;
-    }
-
-    .bl-step-lbl {
-        font-size: 0.56rem;
-    }
+    .bl-scrolly-grid { grid-template-columns: 1fr; gap: 14px; }
+    .bl-sticky-stage { position: static; }
+    .bl-mobile-tabs { display: flex; }
+    .bl-chapter { min-height: auto; opacity: 1; transform: none; }
 }
 
 @media (max-width: 640px) {
-    .buildlog-shell {
-        padding: 18px;
-    }
+    .bl-center-viewer { width: 66%; }
+    .bl-orbit-node { width: 28px; height: 28px; margin-left: -14px; margin-top: -14px; font-size: 0.68rem; }
+}
 
-    .bl-step-lbl {
-        display: none;
-    }
+@media (prefers-reduced-motion: reduce) {
+    .bl-chapter { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .bl-center-viewer img { transition: none !important; }
 }

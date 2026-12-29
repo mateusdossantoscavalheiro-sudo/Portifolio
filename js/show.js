@@ -412,36 +412,8 @@
         }
     }
 
-    function updateEcoPinnedTour(scrollY) {
-        if (reducedMotion || ecoTourSkipped || !ecoRunwayEl || !ecoSectionEl) return;
-        if (window.innerWidth <= 980) {
-            ecoSectionEl.classList.remove("is-tour-active");
-            return;
-        }
-        if (typeof ecoCycleRunning !== "undefined" && ecoCycleRunning) return;
-
-        // Re-sync cached runway height if images/layout changed post-load (only if invalid)
-        if (ecoRunwayRange < 200) cacheEcoRunwayMetrics();
-
-        const progress = (scrollY - (ecoRunwayTop - 66)) / ecoRunwayRange;
-        if (progress < -0.04 || progress > 1.04) {
-            if (ecoPinActive) {
-                ecoPinActive = false;
-                ecoSectionEl.classList.remove("is-tour-active");
-            }
-            return;
-        }
-        ecoPinActive = true;
-        ecoSectionEl.classList.add("is-tour-active");
-        const clamped = Math.max(0, Math.min(0.999, progress));
-        const fillEl = document.getElementById("eco-ticker-fill");
-        if (fillEl) fillEl.style.transform = `scaleX(${clamped.toFixed(3)})`;
-        const stepIdx = Math.floor(clamped * 6);
-        if (stepIdx !== ecoLastPinStep && typeof ecosystemTourOrder !== "undefined" && typeof selectEcoNode === "function") {
-            ecoLastPinStep = stepIdx;
-            selectEcoNode(ecosystemTourOrder[stepIdx], false);
-            if (fillEl) fillEl.style.transform = `scaleX(${((stepIdx + 1) / 6).toFixed(3)})`;
-        }
+    function updateEcoPinnedTour() {
+        // Replaced by Sticky Split Scrollytelling + IntersectionObserver in js/ecosystem.js
     }
 
     function onScroll(scrollY) {
@@ -484,6 +456,22 @@
         }
     }
 
+    function initSectionEntrances() {
+        if (reducedMotion || !("IntersectionObserver" in window)) return;
+        const sections = document.querySelectorAll(".section-block:not(#hero)");
+        if (!sections.length) return;
+        document.documentElement.classList.add("show-sec-reveal");
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-sec-entered");
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
+        sections.forEach(sec => obs.observe(sec));
+    }
+
     function initShow() {
         reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const root = document.documentElement;
@@ -495,6 +483,7 @@
         initAct4EcosystemShow();
         initAct5Journey();
         initAct7Details();
+        initSectionEntrances();
 
         lastScrollY = window.scrollY || 0;
         lastScrollTime = performance.now();
@@ -676,7 +665,7 @@
             return;
         }
 
-        document.documentElement.classList.add("show-act4-ready", "show-act4-pin");
+        document.documentElement.classList.add("show-act4-ready");
         cacheEcoRunwayMetrics();
         window.addEventListener("load", () => { cacheDividerPositions(); cacheEcoRunwayMetrics(); }, { once: true });
 
@@ -730,19 +719,11 @@
     }
 
     function skipEcoTour() {
-        ecoTourSkipped = true;
-        ecoPinActive = false;
-        if (ecoRunwayEl) ecoRunwayEl.classList.add("is-skipped");
-        if (ecoSectionEl) ecoSectionEl.classList.remove("is-tour-active");
         if (typeof playSfx === "function") playSfx("ecoNav", 1);
-        const proofEl = document.querySelector("#sec-ecosystem .eco-proof-block");
-        const target = proofEl || document.getElementById("sec-buildlog");
+        const target = document.getElementById("sec-evidence") || document.getElementById("sec-buildlog");
         if (target) {
-            const y = target.getBoundingClientRect().top + window.scrollY - 68;
-            window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
         }
-        cacheDividerPositions();
-        if (typeof updateViewportMetrics === "function") updateViewportMetrics();
     }
 
     function playCometBurst(edgeIds, targetNodeId, isFault = false) {

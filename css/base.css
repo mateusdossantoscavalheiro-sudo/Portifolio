@@ -80,40 +80,6 @@ body.dark-mode {
     line-height: 0.9;
 }
 
-/* Vertical Edge Telemetry Rails (Wide Desktop >= 1420px) */
-.edge-rail {
-    position: fixed;
-    top: 50%;
-    z-index: 15;
-    pointer-events: none;
-    user-select: none;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.6rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    opacity: 0.42;
-    writing-mode: vertical-rl;
-    transform: translateY(-50%);
-    display: none;
-}
-
-.edge-rail.left {
-    left: 14px;
-    transform: translateY(-50%) rotate(180deg);
-}
-
-.edge-rail.right {
-    right: 14px;
-}
-
-@media (min-width: 1420px) {
-    .edge-rail {
-        display: block;
-    }
-}
-
 /* Giant Watermark Section Index */
 .section-head {
     position: relative;

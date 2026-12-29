@@ -30,8 +30,8 @@
     <link rel="stylesheet" href="css/base.css?v=14.1">
     <link rel="stylesheet" href="css/layout.css?v=14.0">
     <link rel="stylesheet" href="css/projects.css?v=14.0">
-    <link rel="stylesheet" href="css/ecosystem.css?v=12.5">
-    <link rel="stylesheet" href="css/buildlog.css?v=12.5">
+    <link rel="stylesheet" href="css/ecosystem.css?v=15.0">
+    <link rel="stylesheet" href="css/buildlog.css?v=15.0">
     <link rel="stylesheet" href="css/awards.css?v=12.5">
     <link rel="stylesheet" href="css/skills.css?v=14.0">
     <link rel="stylesheet" href="css/labs.css?v=14.0">
@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="css/contact.css?v=12.5">
     <link rel="stylesheet" href="css/modals.css?v=12.5">
     <link rel="stylesheet" href="css/responsive.css?v=12.5">
-    <link rel="stylesheet" href="css/show.css?v=14.0">
+    <link rel="stylesheet" href="css/show.css?v=15.0">
 </head>
 <body class="dark-mode" data-accent="volt">
 
@@ -61,10 +61,6 @@
 
     <!-- Barra de progresso de leitura/scroll acelerada por GPU (scaleX) -->
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-    <!-- Trilhos verticais de telemetria (desktops largos >= 1420px) -->
-    <div class="edge-rail left" aria-hidden="true">MATEUS CAVALHEIRO // PORTFOLIO 2026</div>
-    <div class="edge-rail right" aria-hidden="true">ISA-95 · IIOT · AI · DESIGN</div>
 
     <!-- Preview flutuante para o modo Lista dos projetos -->
     <div class="hover-preview" id="hover-preview" aria-hidden="true">
@@ -421,11 +417,9 @@
             </div>
         </div>
 
-        <!-- ================= 02. ECOSSISTEMA INTEGRADO ISA-95 (MISSION CONTROL COMPACTO — 6 SISTEMAS) ================= -->
+        <!-- ================= 02. ECOSSISTEMA INTEGRADO ISA-95 (STICKY SPLIT SCROLLYTELLING — 6 SISTEMAS) ================= -->
         <section class="section-block" id="sec-ecosystem">
             <div class="container">
-                <div class="eco-pin-runway" id="eco-pin-runway">
-                    <div class="eco-pin-sticky">
                 <div class="section-head">
                     <div class="section-title-group reveal-heading" data-reveal>
                         <div class="reveal-inner">
@@ -449,42 +443,41 @@
                             <i class="fa-solid fa-play"></i>
                             <span data-i18n="ecoRunBtn">Run Scenario</span>
                         </button>
-                        <button type="button" class="eco-skip-tour-btn" id="eco-skip-tour-btn" onclick="if(window.ShowEngine&&ShowEngine.skipEcoTour)ShowEngine.skipEcoTour()">
+                        <button type="button" class="eco-skip-tour-btn" id="eco-skip-tour-btn" onclick="if(window.ShowEngine&&ShowEngine.skipEcoTour){ShowEngine.skipEcoTour();}else{document.getElementById('sec-evidence')?.scrollIntoView({behavior:'smooth'});}">
                             <i class="fa-solid fa-forward"></i>
                             <span data-i18n="ecoSkipTour">Skip Tour</span>
                         </button>
                     </div>
                 </div>
 
-                <div class="eco-blueprint spotlight-card">
-                    <!-- Barra compacta: 4 Cenários Reais Interativos + Legenda das Conexões -->
-                    <div class="eco-deck-toolbar">
-                        <div class="eco-scenario-pills" role="group" aria-label="Interactive scenarios">
-                            <button type="button" class="eco-sc-btn active" data-eco-sc="parallel" onclick="selectEcoScenario('parallel')">
-                                <i class="fa-solid fa-layer-group"></i> <span data-i18n="ecoScParallel">3× 3D Parallel</span>
-                            </button>
-                            <button type="button" class="eco-sc-btn" data-eco-sc="rework" onclick="selectEcoScenario('rework')">
-                                <i class="fa-solid fa-arrows-rotate"></i> <span data-i18n="ecoScRework">Split &amp; Rework</span>
-                            </button>
-                            <button type="button" class="eco-sc-btn" data-eco-sc="abort" onclick="selectEcoScenario('abort')">
-                                <i class="fa-solid fa-ban"></i> <span data-i18n="ecoScAbort">PackML ABORT</span>
-                            </button>
-                            <button type="button" class="eco-sc-btn" data-eco-sc="fault" onclick="selectEcoScenario('fault')">
-                                <i class="fa-solid fa-bolt"></i> <span data-i18n="ecoScFault">Fault → Shed → MWO</span>
-                            </button>
-                        </div>
+                <div class="eco-scrolly-grid">
+                    <!-- Palco Fixo (Sticky no Desktop): Pirâmide ISA-95 + Cenários + Ticker ao Vivo -->
+                    <div class="eco-sticky-stage">
+                        <div class="eco-blueprint spotlight-card">
+                            <div class="eco-deck-toolbar">
+                                <div class="eco-scenario-pills" role="group" aria-label="Interactive scenarios">
+                                    <button type="button" class="eco-sc-btn active" data-eco-sc="parallel" onclick="selectEcoScenario('parallel')">
+                                        <i class="fa-solid fa-layer-group"></i> <span data-i18n="ecoScParallel">3× 3D Parallel</span>
+                                    </button>
+                                    <button type="button" class="eco-sc-btn" data-eco-sc="rework" onclick="selectEcoScenario('rework')">
+                                        <i class="fa-solid fa-arrows-rotate"></i> <span data-i18n="ecoScRework">Split &amp; Rework</span>
+                                    </button>
+                                    <button type="button" class="eco-sc-btn" data-eco-sc="abort" onclick="selectEcoScenario('abort')">
+                                        <i class="fa-solid fa-ban"></i> <span data-i18n="ecoScAbort">PackML ABORT</span>
+                                    </button>
+                                    <button type="button" class="eco-sc-btn" data-eco-sc="fault" onclick="selectEcoScenario('fault')">
+                                        <i class="fa-solid fa-bolt"></i> <span data-i18n="ecoScFault">Fault → Shed → MWO</span>
+                                    </button>
+                                </div>
 
-                        <div class="eco-legend-bar" aria-label="Connection legend">
-                            <span class="eco-leg-item"><span class="eco-leg-swatch is-cmd"></span><span data-i18n="ecoLegCmd">CMD</span></span>
-                            <span class="eco-leg-item"><span class="eco-leg-swatch is-ro"></span><span data-i18n="ecoLegRo">RO</span></span>
-                            <span class="eco-leg-item"><span class="eco-leg-swatch is-tel"></span><span data-i18n="ecoLegTel">TEL</span></span>
-                            <span class="eco-leg-item"><span class="eco-leg-swatch is-roadmap"></span><span data-i18n="ecoLegRoadmap">ROADMAP</span></span>
-                        </div>
-                    </div>
+                                <div class="eco-legend-bar" aria-label="Connection legend">
+                                    <span class="eco-leg-item"><span class="eco-leg-swatch is-cmd"></span><span data-i18n="ecoLegCmd">CMD</span></span>
+                                    <span class="eco-leg-item"><span class="eco-leg-swatch is-ro"></span><span data-i18n="ecoLegRo">RO</span></span>
+                                    <span class="eco-leg-item"><span class="eco-leg-swatch is-tel"></span><span data-i18n="ecoLegTel">TEL</span></span>
+                                    <span class="eco-leg-item"><span class="eco-leg-swatch is-roadmap"></span><span data-i18n="ecoLegRoadmap">ROADMAP</span></span>
+                                </div>
+                            </div>
 
-                    <div class="eco-main-grid">
-                        <!-- Coluna Esquerda: Pirâmide ISA-95 Compacta (640x420) + Ticker Ao Vivo Integrado -->
-                        <div class="eco-left-deck">
                             <div class="eco-pyramid-stage" id="eco-pyramid-stage">
                                 <svg class="eco-pyramid-svg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                                     <defs>
@@ -499,7 +492,6 @@
                                         </marker>
                                     </defs>
 
-                                    <!-- Camadas ISA-95 sutis na lateral direita -->
                                     <line class="eco-tier-line" x1="595" y1="46" x2="624" y2="46"/><text class="eco-tier-lbl" x="634" y="49" text-anchor="end">L4</text>
                                     <line class="eco-tier-line" x1="598" y1="153" x2="624" y2="153"/><text class="eco-tier-lbl" x="634" y="156" text-anchor="end">L3</text>
                                     <line class="eco-tier-line" x1="595" y1="245" x2="624" y2="245"/><text class="eco-tier-lbl" x="634" y="248" text-anchor="end">L2</text>
@@ -507,14 +499,11 @@
                                     <line class="eco-tier-line" x1="534" y1="387" x2="612" y2="387"/><text class="eco-tier-lbl" x="634" y="390" text-anchor="end">AMR</text>
 
                                     <!-- EXATAMENTE as 7 arestas reais (ZERO linha ligando PRAXIS a VIGILIA!) -->
-                                    <!-- 1. NEXUS -> PRAXIS [COMMAND / DISPATCH] -->
                                     <g class="eco-edge eco-edge-cmd" id="edge-nexus-praxis">
                                         <path class="eco-edge-path" d="M 240 80 L 122 116" marker-end="url(#eco-arrow-cmd)"/>
                                         <rect class="eco-edge-label-bg" x="122" y="84" width="54" height="14" rx="4"/>
                                         <text class="eco-edge-label" x="149" y="94" text-anchor="middle">CMD / OP</text>
                                     </g>
-
-                                    <!-- 2. PRAXIS -> NEXUS [TELEMETRY STREAM] -->
                                     <g class="eco-edge eco-edge-tel" id="edge-praxis-nexus">
                                         <path class="eco-edge-path" d="M 164 118 L 276 82" marker-end="url(#eco-arrow-tel)"/>
                                         <circle class="eco-pulse-dot" r="3">
@@ -523,8 +512,6 @@
                                         <rect class="eco-edge-label-bg" x="208" y="99" width="48" height="14" rx="4"/>
                                         <text class="eco-edge-label" x="232" y="109" text-anchor="middle">OK / NOK</text>
                                     </g>
-
-                                    <!-- 3. VIGILIA -> NEXUS [READ-ONLY ADVISOR] (corredor central aberto!) -->
                                     <g class="eco-edge eco-edge-ro" id="edge-vigilia-nexus">
                                         <path class="eco-edge-path" d="M 320 212 L 320 82" marker-end="url(#eco-arrow-ro)"/>
                                         <circle class="eco-pulse-dot is-ro" r="2.7">
@@ -533,8 +520,6 @@
                                         <rect class="eco-edge-label-bg" x="288" y="144" width="64" height="14" rx="4"/>
                                         <text class="eco-edge-label" x="320" y="154" text-anchor="middle">READ-ONLY</text>
                                     </g>
-
-                                    <!-- 4. VIGILIA -> AETHER [TELEMETRY STREAM] -->
                                     <g class="eco-edge eco-edge-tel" id="edge-vigilia-aether">
                                         <path class="eco-edge-path" d="M 425 245 L 494 245 Q 502 245 502 237 L 502 190" marker-end="url(#eco-arrow-tel)"/>
                                         <circle class="eco-pulse-dot" r="3">
@@ -543,22 +528,16 @@
                                         <rect class="eco-edge-label-bg" x="458" y="216" width="58" height="14" rx="4"/>
                                         <text class="eco-edge-label" x="487" y="226" text-anchor="middle">SpB / MWO</text>
                                     </g>
-
-                                    <!-- 5. VIGILIA -> VECTIS [READ-ONLY ADVISOR] -->
                                     <g class="eco-edge eco-edge-ro" id="edge-vigilia-vectis">
                                         <path class="eco-edge-path" d="M 278 278 L 278 306" marker-end="url(#eco-arrow-ro)"/>
                                         <rect class="eco-edge-label-bg" x="220" y="286" width="46" height="14" rx="4"/>
                                         <text class="eco-edge-label" x="243" y="296" text-anchor="middle">RO DB</text>
                                     </g>
-
-                                    <!-- 6. VECTIS -> VIGILIA [COMMAND / DISPATCH] -->
                                     <g class="eco-edge eco-edge-cmd" id="edge-vectis-vigilia">
                                         <path class="eco-edge-path" d="M 362 308 L 362 280" marker-end="url(#eco-arrow-cmd)"/>
                                         <rect class="eco-edge-label-bg" x="374" y="286" width="60" height="14" rx="4"/>
                                         <text class="eco-edge-label" x="404" y="296" text-anchor="middle">SHED/REST</text>
                                     </g>
-
-                                    <!-- 7. NEXUS <-> DROMOS <-> PRAXIS [ROADMAP PHYSICAL WIP] -->
                                     <g class="eco-edge eco-edge-roadmap" id="edge-dromos-roadmap">
                                         <path class="eco-edge-path" d="M 108 387 L 22 387 Q 14 387 14 379 L 14 54 Q 14 46 22 46 L 205 46"/>
                                         <path class="eco-edge-path" d="M 14 153 L 42 153"/>
@@ -567,7 +546,6 @@
                                     </g>
                                 </svg>
 
-                                <!-- 6 Nós Compactos (percentuais exatos do viewBox 640x420) -->
                                 <button type="button" class="eco-p-node active" data-eco-node="nexus" onclick="selectEcoNode('nexus')" style="left:32.03%;top:2.86%;width:35.94%;height:16.19%;--node-color:#f59e0b;">
                                     <div class="eco-p-top"><span class="eco-p-badge">L4 // APS</span><span class="eco-p-port">:8050</span></div>
                                     <div class="eco-p-title-row"><i class="fa-solid fa-layer-group"></i><strong>NEXUS</strong><span class="eco-node-led"></span></div>
@@ -615,59 +593,16 @@
                                 </button>
                             </div>
 
-                            <!-- MOBILE (<= 980px): Timeline vertical conectada sem scroll horizontal -->
-                            <div class="eco-mobile-timeline" id="eco-mobile-timeline">
-                                <button type="button" class="eco-tl-node active" data-eco-node="nexus" onclick="selectEcoNode('nexus')" style="--node-color:#f59e0b;">
-                                    <span class="eco-tl-icon"><i class="fa-solid fa-layer-group"></i></span>
-                                    <span class="eco-tl-copy"><strong>01 · NEXUS</strong><small data-eco-short="nexus">.txt v1/v2 order orchestrator &amp; risk-aware APS.</small></span>
-                                    <span class="eco-tl-meta"><span class="eco-p-badge">L4 // APS</span><span class="eco-p-port">:8050</span></span>
-                                </button>
-                                <div class="eco-tl-connector">
-                                    <span class="eco-tl-pill is-cmd">NEXUS → PRAXIS · CMD/OP</span>
-                                    <span class="eco-tl-pill is-tel">PRAXIS → NEXUS · OK/NOK</span>
-                                </div>
-                                <button type="button" class="eco-tl-node" data-eco-node="praxis" onclick="selectEcoNode('praxis')" style="--node-color:#3b82f6;">
-                                    <span class="eco-tl-icon"><i class="fa-solid fa-robot"></i></span>
-                                    <span class="eco-tl-copy"><strong>02 · PRAXIS</strong><small data-eco-short="praxis">MES execution, 6-DOF robot &amp; OpenCV vision.</small></span>
-                                    <span class="eco-tl-meta"><span class="eco-p-badge">L3 // MES</span><span class="eco-p-port">:8003</span></span>
-                                </button>
-                                <div class="eco-tl-connector">
-                                    <span class="eco-tl-pill is-ro">VIGILIA → NEXUS · RO ADVISOR</span>
-                                    <span class="eco-tl-pill is-note">No direct PRAXIS ↔ VIGILIA link</span>
-                                </div>
-                                <button type="button" class="eco-tl-node" data-eco-node="vigilia" onclick="selectEcoNode('vigilia')" style="--node-color:#c8ff00;">
-                                    <span class="eco-tl-icon"><i class="fa-solid fa-network-wired"></i></span>
-                                    <span class="eco-tl-copy"><strong>03 · VIGILIA</strong><small data-eco-short="vigilia">UNS bus, OPC UA, Sparkplug B, OEE &amp; ML.</small></span>
-                                    <span class="eco-tl-meta"><span class="eco-p-badge">L2/3 // UNS</span><span class="eco-p-port">:8000</span></span>
-                                </button>
-                                <div class="eco-tl-connector">
-                                    <span class="eco-tl-pill is-tel">VIGILIA → AETHER · SpB / MWO</span>
-                                </div>
-                                <button type="button" class="eco-tl-node" data-eco-node="aether" onclick="selectEcoNode('aether')" style="--node-color:#a855f7;">
-                                    <span class="eco-tl-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
-                                    <span class="eco-tl-copy"><strong>04 · AETHER</strong><small data-eco-short="aether">Maintenance, auto MWOs &amp; FMEA/RPN.</small></span>
-                                    <span class="eco-tl-meta"><span class="eco-p-badge">L3/4 // CMMS</span><span class="eco-p-port">:8040</span></span>
-                                </button>
-                                <div class="eco-tl-connector">
-                                    <span class="eco-tl-pill is-ro">VIGILIA → VECTIS · RO DB</span>
-                                    <span class="eco-tl-pill is-cmd">VECTIS → VIGILIA · SHED/RESTORE</span>
-                                </div>
-                                <button type="button" class="eco-tl-node" data-eco-node="vectis" onclick="selectEcoNode('vectis')" style="--node-color:#00e5ff;">
-                                    <span class="eco-tl-icon"><i class="fa-solid fa-bolt"></i></span>
-                                    <span class="eco-tl-copy"><strong>05 · VECTIS</strong><small data-eco-short="vectis">ISO 50001 energy, kVAR &amp; load shedding.</small></span>
-                                    <span class="eco-tl-meta"><span class="eco-p-badge">EMS</span><span class="eco-p-port">:8001</span></span>
-                                </button>
-                                <div class="eco-tl-connector">
-                                    <span class="eco-tl-pill is-note">NEXUS ↔ DROMOS ↔ PRAXIS · VDA 5050</span>
-                                </div>
-                                <button type="button" class="eco-tl-node is-roadmap" data-eco-node="dromos" onclick="selectEcoNode('dromos')" style="--node-color:#94a3b8;">
-                                    <span class="eco-tl-icon"><i class="fa-solid fa-truck-fast"></i></span>
-                                    <span class="eco-tl-copy"><strong>06 · DROMOS</strong><small data-eco-short="dromos">Autonomous AMR fleet moving WIP batches.</small></span>
-                                    <span class="eco-tl-meta"><span class="eco-p-badge" data-i18n="ecoInDevBadge">IN DEVELOPMENT</span><span class="eco-p-port">VDA 5050</span></span>
-                                </button>
+                            <!-- MOBILE (<= 980px): Índice compacto em chips para pular aos 6 capítulos -->
+                            <div class="eco-mobile-timeline" id="eco-mobile-timeline" role="navigation" aria-label="Ecosystem quick index">
+                                <button type="button" class="eco-tl-chip active" data-eco-node="nexus" onclick="selectEcoNode('nexus')">01 · NEXUS</button>
+                                <button type="button" class="eco-tl-chip" data-eco-node="praxis" onclick="selectEcoNode('praxis')">02 · PRAXIS</button>
+                                <button type="button" class="eco-tl-chip" data-eco-node="vigilia" onclick="selectEcoNode('vigilia')">03 · VIGILIA</button>
+                                <button type="button" class="eco-tl-chip" data-eco-node="aether" onclick="selectEcoNode('aether')">04 · AETHER</button>
+                                <button type="button" class="eco-tl-chip" data-eco-node="vectis" onclick="selectEcoNode('vectis')">05 · VECTIS</button>
+                                <button type="button" class="eco-tl-chip" data-eco-node="dromos" onclick="selectEcoNode('dromos')">06 · DROMOS</button>
                             </div>
 
-                            <!-- Ticker de Telemetria Ao Vivo embutido na mesma tela (sem rolar página!) -->
                             <div class="eco-ticker-box">
                                 <div class="eco-ticker-top">
                                     <span class="eco-ticker-scenario"><span class="live-dot"></span> <span id="eco-ticker-sc-lbl">3× 3D Parallel</span></span>
@@ -677,13 +612,11 @@
                                 <div class="eco-cycle-log" id="eco-cycle-log">Click Run Scenario or pick any node to inspect real ISA-95 couplings.</div>
                             </div>
                         </div>
-
-                        <!-- Coluna Direita: Painel de Inspeção Compacto (cabe 100% na mesma tela!) -->
-                        <div class="eco-detail-panel" id="eco-detail-panel"></div>
                     </div>
+
+                    <!-- Trilha Vertical de 6 Capítulos (sincronizada por IntersectionObserver) -->
+                    <div class="eco-chapters-track" id="eco-chapters-track"></div>
                 </div>
-                    </div><!-- /.eco-pin-sticky -->
-                </div><!-- /.eco-pin-runway -->
             </div>
         </section>
 
@@ -718,7 +651,7 @@
             </div>
         </section>
 
-        <!-- ================= 03. BUILD LOG — PROGRESSÃO PASSO A PASSO ================= -->
+        <!-- ================= 04. BUILD LOG — SCROLLYTELLING COM AURÉOLA ORBITAL ================= -->
         <section class="section-block section-alt" id="sec-buildlog">
             <div class="container">
                 <div class="section-head">
@@ -743,19 +676,18 @@
                     </div>
                 </div>
 
-                <div class="buildlog-shell spotlight-card">
-                    <div class="buildlog-top">
-                        <div class="buildlog-project-tabs" id="bl-project-tabs"></div>
-                    </div>
-
-                    <div class="bl-rail-wrap">
-                        <div class="bl-rail-track">
-                            <div class="bl-rail-fill" id="bl-rail-fill"></div>
+                <div class="bl-scrolly-grid">
+                    <!-- Palco Fixo (Sticky no Desktop): Auréola Orbital SVG + Visor 16:9 + Controles 1..5 -->
+                    <div class="bl-sticky-stage">
+                        <div class="bl-orbital-shell spotlight-card">
+                            <div class="bl-mobile-tabs" id="bl-mobile-tabs" role="tablist" aria-label="Build log projects"></div>
+                            <div class="bl-orbital-wrap" id="bl-orbital-wrap"></div>
+                            <div class="bl-subcontrols" id="bl-subcontrols"></div>
                         </div>
-                        <div class="bl-steps-row" id="bl-steps-row"></div>
                     </div>
 
-                    <div class="bl-stage-grid" id="bl-stage-grid"></div>
+                    <!-- Trilha Vertical de 7 Projetos (sincronizada por IntersectionObserver) -->
+                    <div class="bl-chapters-track" id="bl-chapters-track"></div>
                 </div>
             </div>
         </section>
@@ -1893,8 +1825,8 @@
     <script src="js/audio.js?v=12.5"></script>
     <script src="js/ui.js?v=14.1"></script>
     <script src="js/projects.js?v=14.0"></script>
-    <script src="js/ecosystem.js?v=13.3"></script>
-    <script src="js/buildlog.js?v=13.5"></script>
+    <script src="js/ecosystem.js?v=15.0"></script>
+    <script src="js/buildlog.js?v=15.0"></script>
     <script src="js/awards.js?v=12.5"></script>
     <script src="js/lab-motor.js?v=12.5"></script>
     <script src="js/lab-praescio.js?v=12.5"></script>
@@ -1905,7 +1837,7 @@
     <script src="js/lab-vectis.js?v=12.5"></script>
     <script src="js/lab-nexus.js?v=14.0"></script>
     <script src="js/github.js?v=14.0"></script>
-    <script src="js/show.js?v=14.1"></script>
+    <script src="js/show.js?v=15.0"></script>
     <script src="js/main.js?v=14.0"></script>
 </body>
 </html>

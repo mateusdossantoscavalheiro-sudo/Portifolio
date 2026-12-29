@@ -332,23 +332,8 @@ html.show-act3-ready #projects-showcase .showcase-cover.is-cover-revealed::befor
     }
 }
 
-/* ================= SHOW ENGINE — ATO 4: ECOSSISTEMA ISA-95 (SCROLL PIN, COMET TRAILS, FAULT WAVE) ================= */
-/* Desktop pinned scroll runway (sticky inside non-overflow container!) */
-.eco-pin-runway {
-    position: relative;
-}
-
-@media (min-width: 981px) {
-    html.show-act4-pin .eco-pin-runway:not(.is-skipped) {
-        height: 270vh;
-    }
-
-    html.show-act4-pin .eco-pin-runway:not(.is-skipped) > .eco-pin-sticky {
-        position: sticky;
-        top: 66px;
-        z-index: 5;
-    }
-}
+/* ================= SHOW ENGINE — ATO 4: ECOSSISTEMA ISA-95 (ASSEMBLY, COMET TRAILS, FAULT WAVE) ================= */
+/* Old .eco-pin-runway removed in favor of Sticky Split Scrollytelling in css/ecosystem.css */
 
 .eco-skip-tour-btn {
     background: var(--bg-surface);
@@ -753,5 +738,27 @@ html.show-act7-ready #sec-contact .contact-big-title.is-contact-landed {
     html.show-act7-ready #sec-contact .contact-big-title:not(.is-contact-landed) {
         opacity: 1 !important;
         transform: none !important;
+    }
+}
+
+/* ================= SCROLLYTELLING — SUBTLE SECTION ENTRANCE REVEALS (GPU-ONLY) ================= */
+html.show-sec-reveal .section-block:not(#hero) {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+        opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.show-sec-reveal .section-block.is-sec-entered {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.show-sec-reveal .section-block:not(#hero) {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
     }
 }

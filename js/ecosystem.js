@@ -1,4 +1,4 @@
-/* ================= 02. VIRALDI ISA-95 COMPACT MISSION CONTROL DECK (6 SYSTEMS + 4 SCENARIOS) ================= */
+/* ================= 02. VIRALDI ISA-95 STICKY SPLIT SCROLLYTELLING (6 SYSTEMS + 4 SCENARIOS) ================= */
 const ecosystemTourOrder = ["nexus", "praxis", "vigilia", "aether", "vectis", "dromos"];
 
 const ecosystemScenarios = {
@@ -126,22 +126,11 @@ const ecosystemScenarios = {
 
 const ecosystemNodes = {
     nexus: {
-        id: "nexus",
-        step: "01",
-        name: "NEXUS",
-        port: ":8050",
-        level: "ISA-95 L4 // APS",
-        icon: "fa-layer-group",
-        accentColor: "#f59e0b",
-        cover: "./assets/nexus/cover.jpg",
-        isRoadmap: false,
-        labMode: null,
+        id: "nexus", step: "01", name: "NEXUS", port: ":8050", level: "ISA-95 L4 // APS",
+        icon: "fa-layer-group", accentColor: "#f59e0b", cover: "./assets/nexus/cover.jpg",
+        isRoadmap: false, labMode: "nexus",
         standards: ["ISA-95", "IEC 62264", "IATF 16949", "Argon2id", "RBAC", "SQLite WAL", "PackML ABORT"],
-        metrics: [
-            { label: "PARALLEL 3D", val: "1.95× / -48.6%" },
-            { label: "AUTO-REWORK", val: "39 / 39 OK" },
-            { label: "ADVISOR", val: "RO > 1.5s FB" }
-        ],
+        metrics: [{ label: "PARALLEL 3D", val: "1.95× / -48.6%" }, { label: "AUTO-REWORK", val: "39 / 39 OK" }, { label: "ADVISOR", val: "RO > 1.5s FB" }],
         edgesOut: [
             { kind: "cmd", to: "praxis", textKey: "ecoEdgeNexusPraxisCmd" },
             { kind: "tel", from: "praxis", to: "nexus", textKey: "ecoEdgePraxisNexusTel" },
@@ -149,96 +138,34 @@ const ecosystemNodes = {
             { kind: "roadmap", to: "dromos", textKey: "ecoEdgeNexusDromos" }
         ],
         edgeIds: ["edge-nexus-praxis", "edge-praxis-nexus", "edge-vigilia-nexus", "edge-dromos-roadmap"],
-        pt: {
-            shortRole: "Orquestrador .txt v1/v2 e sequenciamento APS.",
-            title: "NEXUS // APS & Order Orchestrator",
-            industryRole: "Planejamento (APS): decide o que, quanto e em qual ordem produzir — acima da execução peça a peça do MES.",
-            desc: "Split por risco após leitura read-only do VIGILIA (fallback > 1.5s), 3 células 3D simultâneas no PRAXIS (367.9s → 189.04s), retrabalho direcionado (39/39 OK) e cancelamento bilateral via MQTT PackML ABORT."
-        },
-        en: {
-            shortRole: ".txt v1/v2 order orchestrator & risk-aware APS.",
-            title: "NEXUS // APS & Order Orchestrator",
-            industryRole: "Planning (APS): decides what, how much, and in what order to produce — distinct from piece-by-piece MES execution.",
-            desc: "Risk-aware batch splits via read-only VIGILIA health (> 1.5s fallback), 3 concurrent 3D cells in PRAXIS (367.9s → 189.04s), targeted rework (39/39 OK), and bilateral MQTT PackML ABORT."
-        },
-        es: {
-            shortRole: "Orquestador .txt v1/v2 y APS por riesgo.",
-            title: "NEXUS // APS y Orquestador",
-            industryRole: "Planificación (APS): define qué, cuánto y en qué orden producir — sobre la ejecución MES.",
-            desc: "División por riesgo tras lectura read-only de VIGILIA (fallback > 1.5s), 3 celdas 3D paralelas (1.95×), retrabajo dirigido (39/39 OK) y cancelación MQTT PackML ABORT."
-        },
-        de: {
-            shortRole: ".txt v1/v2 Auftragsorchestrierung & Risiko-APS.",
-            title: "NEXUS // APS & Auftragsorchestrierung",
-            industryRole: "Planung (APS): legt fest, was, wie viel und in welcher Reihenfolge gefertigt wird.",
-            desc: "Risiko-Split via Read-only-VIGILIA (Fallback > 1.5s), 3 parallele 3D-Zellen (1.95×), gezielte Nacharbeit (39/39 OK) und MQTT PackML ABORT."
-        }
+        pt: { shortRole: "Orquestrador .txt v1/v2 e APS.", title: "NEXUS // APS & Order Orchestrator", industryRole: "Planejamento (APS): decide o que, quanto e em qual ordem produzir — acima da execução peça a peça do MES.", desc: "Split por risco após leitura read-only do VIGILIA (fallback > 1.5s), 3 células 3D simultâneas no PRAXIS (367.9s → 189.04s), retrabalho direcionado (39/39 OK) e cancelamento bilateral via MQTT PackML ABORT." },
+        en: { shortRole: ".txt v1/v2 orchestrator & APS.", title: "NEXUS // APS & Order Orchestrator", industryRole: "Planning (APS): decides what, how much, and in what order to produce — distinct from piece-by-piece MES execution.", desc: "Risk-aware batch splits via read-only VIGILIA health (> 1.5s fallback), 3 concurrent 3D cells in PRAXIS (367.9s → 189.04s), targeted rework (39/39 OK), and bilateral MQTT PackML ABORT." },
+        es: { shortRole: "Orquestador .txt v1/v2 y APS.", title: "NEXUS // APS y Orquestador", industryRole: "Planificación (APS): define qué, cuánto y en qué orden producir — sobre la ejecución MES.", desc: "División por riesgo tras lectura read-only de VIGILIA (fallback > 1.5s), 3 celdas 3D paralelas (1.95×), retrabajo dirigido (39/39 OK) y cancelación MQTT PackML ABORT." },
+        de: { shortRole: ".txt v1/v2 Orchestrierung & APS.", title: "NEXUS // APS & Auftragsorchestrierung", industryRole: "Planung (APS): legt fest, was, wie viel und in welcher Reihenfolge gefertigt wird.", desc: "Risiko-Split via Read-only-VIGILIA (Fallback > 1.5s), 3 parallele 3D-Zellen (1.95×), gezielte Nacharbeit (39/39 OK) und MQTT PackML ABORT." }
     },
     praxis: {
-        id: "praxis",
-        step: "02",
-        name: "PRAXIS",
-        port: ":8003",
-        level: "ISA-95 L3 // MES",
-        icon: "fa-robot",
-        accentColor: "#3b82f6",
-        cover: "./assets/praxis/cover.jpg",
-        isRoadmap: false,
-        labMode: "praxis",
+        id: "praxis", step: "02", name: "PRAXIS", port: ":8003", level: "ISA-95 L3 // MES",
+        icon: "fa-robot", accentColor: "#3b82f6", cover: "./assets/praxis/cover.jpg",
+        isRoadmap: false, labMode: "praxis",
         standards: ["ISA-95 L3", "PackML", "C# .NET 8 (20 Hz)", "Three.js", "OpenCV :8002", "MQTT :1884"],
-        metrics: [
-            { label: "OT ENGINE", val: "C# · 20 Hz" },
-            { label: "CELLS", val: "3× 3D Twin" },
-            { label: "VISION", val: "OpenCV CPU" }
-        ],
+        metrics: [{ label: "OT ENGINE", val: "C# · 20 Hz" }, { label: "CELLS", val: "3× 3D Twin" }, { label: "VISION", val: "OpenCV CPU" }],
         edgesOut: [
             { kind: "cmd", from: "nexus", to: "praxis", textKey: "ecoEdgeNexusPraxisCmd" },
             { kind: "tel", to: "nexus", textKey: "ecoEdgePraxisNexusTel" },
             { kind: "roadmap", to: "dromos", textKey: "ecoEdgePraxisDromos" }
         ],
         edgeIds: ["edge-nexus-praxis", "edge-praxis-nexus", "edge-dromos-roadmap"],
-        pt: {
-            shortRole: "Execução MES, robô 6-DOF e visão OpenCV.",
-            title: "PRAXIS // MES & 3D Digital Twin",
-            industryRole: "Execução (MES): controla como produzir, receitas de célula, estados PackML e inspeção óptica OK/NOK.",
-            desc: "Recebe OPs do NEXUS (sem acoplamento direto ao VIGILIA), executa até 3 células 3D simultâneas em C# 20 Hz e reporta OK/NOK ao NEXUS."
-        },
-        en: {
-            shortRole: "MES execution, 6-DOF robot & OpenCV vision.",
-            title: "PRAXIS // MES & 3D Digital Twin",
-            industryRole: "Execution (MES): controls how to manufacture, active recipes, PackML states, and optical OK/NOK inspection.",
-            desc: "Receives OPs from NEXUS (zero direct coupling to VIGILIA), runs up to 3 concurrent 3D cells on a 20 Hz C# engine, and reports OK/NOK to NEXUS."
-        },
-        es: {
-            shortRole: "Ejecución MES, robot 6-DOF y visión OpenCV.",
-            title: "PRAXIS // MES y Gemelo Digital 3D",
-            industryRole: "Ejecución (MES): controla cómo producir, recetas, PackML e inspección óptica OK/NOK.",
-            desc: "Recibe OPs de NEXUS (sin enlace directo a VIGILIA), ejecuta 3 celdas 3D en C# 20 Hz y reporta OK/NOK a NEXUS."
-        },
-        de: {
-            shortRole: "MES-Ausführung, 6-DOF-Roboter & OpenCV.",
-            title: "PRAXIS // MES & 3D Digital Twin",
-            industryRole: "Ausführung (MES): steuert Rezepte, PackML-Zustände und optische OK/NOK-Prüfung.",
-            desc: "Empfängt OPs von NEXUS (keine direkte Kopplung zu VIGILIA), fährt 3 parallele 3D-Zellen (20 Hz C#) und meldet OK/NOK zurück."
-        }
+        pt: { shortRole: "MES, robô 6-DOF e visão OpenCV.", title: "PRAXIS // MES & 3D Digital Twin", industryRole: "Execução (MES): controla como produzir, receitas de célula, estados PackML e inspeção óptica OK/NOK.", desc: "Recebe OPs do NEXUS (sem acoplamento direto ao VIGILIA), executa até 3 células 3D simultâneas em C# 20 Hz e reporta OK/NOK ao NEXUS." },
+        en: { shortRole: "MES, 6-DOF robot & OpenCV.", title: "PRAXIS // MES & 3D Digital Twin", industryRole: "Execution (MES): controls how to manufacture, active recipes, PackML states, and optical OK/NOK inspection.", desc: "Receives OPs from NEXUS (zero direct coupling to VIGILIA), runs up to 3 concurrent 3D cells on a 20 Hz C# engine, and reports OK/NOK to NEXUS." },
+        es: { shortRole: "MES, robot 6-DOF y OpenCV.", title: "PRAXIS // MES y Gemelo Digital 3D", industryRole: "Ejecución (MES): controla cómo producir, recetas, PackML e inspección óptica OK/NOK.", desc: "Recibe OPs de NEXUS (sin enlace directo a VIGILIA), ejecuta 3 celdas 3D en C# 20 Hz y reporta OK/NOK a NEXUS." },
+        de: { shortRole: "MES, 6-DOF-Roboter & OpenCV.", title: "PRAXIS // MES & 3D Digital Twin", industryRole: "Ausführung (MES): steuert Rezepte, PackML-Zustände und optische OK/NOK-Prüfung.", desc: "Empfängt OPs von NEXUS (keine direkte Kopplung zu VIGILIA), fährt 3 parallele 3D-Zellen (20 Hz C#) und meldet OK/NOK zurück." }
     },
     vigilia: {
-        id: "vigilia",
-        step: "03",
-        name: "VIGILIA",
-        port: ":8000",
-        level: "ISA-95 L2/L3 // UNS",
-        icon: "fa-network-wired",
-        accentColor: "#c8ff00",
-        cover: "./assets/vigilia/cover.jpg",
-        isRoadmap: false,
-        labMode: "vigilia",
+        id: "vigilia", step: "03", name: "VIGILIA", port: ":8000", level: "ISA-95 L2/L3 // UNS",
+        icon: "fa-network-wired", accentColor: "#c8ff00", cover: "./assets/vigilia/cover.jpg",
+        isRoadmap: false, labMode: "vigilia",
         standards: ["OPC UA 4840–4843", "Sparkplug B PB", "ISO 22400", "IEC 62443", "Z-Score ML"],
-        metrics: [
-            { label: "WIRE FRAME", val: "~182 B PB" },
-            { label: "ANALYTICS", val: "OEE + Z-Score" },
-            { label: "FAILSAFE", val: "LWT / DDEATH" }
-        ],
+        metrics: [{ label: "WIRE FRAME", val: "~182 B PB" }, { label: "ANALYTICS", val: "OEE + Z-Score" }, { label: "FAILSAFE", val: "LWT / DDEATH" }],
         edgesOut: [
             { kind: "ro", to: "nexus", textKey: "ecoEdgeVigiliaNexusRo" },
             { kind: "tel", to: "aether", textKey: "ecoEdgeVigiliaAetherTel" },
@@ -246,170 +173,55 @@ const ecosystemNodes = {
             { kind: "cmd", from: "vectis", to: "vigilia", textKey: "ecoEdgeVectisVigiliaCmd" }
         ],
         edgeIds: ["edge-vigilia-nexus", "edge-vigilia-aether", "edge-vigilia-vectis", "edge-vectis-vigilia"],
-        pt: {
-            shortRole: "UNS, OPC UA, Sparkplug B, OEE e ML.",
-            title: "VIGILIA // UNS, SCADA/IIoT & ML",
-            industryRole: "Supervisão (SCADA/UNS): coleta telemetria, mantém historiador e sinaliza anomalias em tempo real.",
-            desc: "Alimenta AETHER (MWOs), VECTIS (historiador elétrico) e NEXUS (conselheiro read-only). Sem conexão direta com PRAXIS."
-        },
-        en: {
-            shortRole: "UNS bus, OPC UA, Sparkplug B, OEE & ML.",
-            title: "VIGILIA // UNS, SCADA/IIoT & ML",
-            industryRole: "Supervision (SCADA/UNS): collects telemetry, maintains the historian, and flags live anomalies.",
-            desc: "Feeds AETHER (MWOs), VECTIS (energy historian), and NEXUS (read-only advisor). No direct connection to PRAXIS."
-        },
-        es: {
-            shortRole: "UNS, OPC UA, Sparkplug B, OEE y ML.",
-            title: "VIGILIA // UNS, SCADA/IIoT y ML",
-            industryRole: "Supervisión (SCADA/UNS): recolecta telemetría, mantiene historiador y detecta anomalías.",
-            desc: "Alimenta AETHER (MWOs), VECTIS (energía) y NEXUS (read-only). Sin enlace directo a PRAXIS."
-        },
-        de: {
-            shortRole: "UNS, OPC UA, Sparkplug B, OEE & ML.",
-            title: "VIGILIA // UNS, SCADA/IIoT & ML",
-            industryRole: "Überwachung (SCADA/UNS): sammelt Telemetrie, führt den Historian und erkennt Anomalien.",
-            desc: "Speist AETHER (MWOs), VECTIS (Energie) und NEXUS (Read-only). Keine direkte Kopplung zu PRAXIS."
-        }
+        pt: { shortRole: "UNS, OPC UA, Sparkplug B e ML.", title: "VIGILIA // UNS, SCADA/IIoT & ML", industryRole: "Supervisão (SCADA/UNS): coleta telemetria, mantém historiador e sinaliza anomalias em tempo real.", desc: "Alimenta AETHER (MWOs), VECTIS (historiador elétrico) e NEXUS (conselheiro read-only). Sem conexão direta com PRAXIS." },
+        en: { shortRole: "UNS, OPC UA, SpB & ML.", title: "VIGILIA // UNS, SCADA/IIoT & ML", industryRole: "Supervision (SCADA/UNS): collects telemetry, maintains the historian, and flags live anomalies.", desc: "Feeds AETHER (MWOs), VECTIS (energy historian), and NEXUS (read-only advisor). No direct connection to PRAXIS." },
+        es: { shortRole: "UNS, OPC UA, SpB y ML.", title: "VIGILIA // UNS, SCADA/IIoT y ML", industryRole: "Supervisión (SCADA/UNS): recolecta telemetría, mantiene historiador y detecta anomalías.", desc: "Alimenta AETHER (MWOs), VECTIS (energía) y NEXUS (read-only). Sin enlace directo a PRAXIS." },
+        de: { shortRole: "UNS, OPC UA, SpB & ML.", title: "VIGILIA // UNS, SCADA/IIoT & ML", industryRole: "Überwachung (SCADA/UNS): sammelt Telemetrie, führt den Historian und erkennt Anomalien.", desc: "Speist AETHER (MWOs), VECTIS (Energie) und NEXUS (Read-only). Keine direkte Kopplung zu PRAXIS." }
     },
     aether: {
-        id: "aether",
-        step: "04",
-        name: "AETHER",
-        port: ":8040",
-        level: "ISA-95 L3/L4 // CMMS",
-        icon: "fa-screwdriver-wrench",
-        accentColor: "#a855f7",
-        cover: "./assets/aether/cover.jpg",
-        isRoadmap: false,
-        labMode: "aether",
+        id: "aether", step: "04", name: "AETHER", port: ":8040", level: "ISA-95 L3/L4 // CMMS",
+        icon: "fa-screwdriver-wrench", accentColor: "#a855f7", cover: "./assets/aether/cover.jpg",
+        isRoadmap: false, labMode: "aether",
         standards: ["CMMS", "FMEA / RPN", "MTBF / MTTR", "Ai KPI", "Sparkplug B", "Argon2id"],
-        metrics: [
-            { label: "TRIAGE", val: "AUTO MWO" },
-            { label: "ENGINE", val: "FMEA / RPN" },
-            { label: "RELIABILITY", val: "MTBF · Ai" }
-        ],
-        edgesOut: [
-            { kind: "tel", from: "vigilia", to: "aether", textKey: "ecoEdgeVigiliaAetherTel" }
-        ],
+        metrics: [{ label: "TRIAGE", val: "AUTO MWO" }, { label: "ENGINE", val: "FMEA / RPN" }, { label: "RELIABILITY", val: "MTBF · Ai" }],
+        edgesOut: [{ kind: "tel", from: "vigilia", to: "aether", textKey: "ecoEdgeVigiliaAetherTel" }],
         edgeIds: ["edge-vigilia-aether"],
-        pt: {
-            shortRole: "Manutenção, MWOs automáticas e FMEA/RPN.",
-            title: "AETHER // CMMS & Reliability",
-            industryRole: "Manutenção (CMMS): converte alarmes em ordens de serviço (MWOs), gestão de peças e confiabilidade.",
-            desc: "Escuta DDATA/DDEATH e Z-Score ≥ 80 do VIGILIA via Sparkplug B, abrindo MWOs com diagnóstico FMEA/RPN e MTBF/MTTR/Ai."
-        },
-        en: {
-            shortRole: "Maintenance, auto MWOs & FMEA/RPN.",
-            title: "AETHER // CMMS & Reliability",
-            industryRole: "Maintenance (CMMS): turns alarms into traceable MWOs, spare-part deduction, and reliability KPIs.",
-            desc: "Consumes VIGILIA DDATA/DDEATH and Z-Score ≥ 80 over Sparkplug B to auto-open FMEA-guided MWOs and track MTBF/MTTR/Ai."
-        },
-        es: {
-            shortRole: "Mantenimiento, MWOs automáticas y FMEA.",
-            title: "AETHER // CMMS y Confiabilidad",
-            industryRole: "Mantenimiento (CMMS): convierte alarmas en MWOs trazables, repuestos y confiabilidad.",
-            desc: "Escucha DDATA/DDEATH y Z-Score ≥ 80 de VIGILIA vía Sparkplug B abriendo MWOs con FMEA/RPN."
-        },
-        de: {
-            shortRole: "Wartung, Auto-MWOs & FMEA/RPN.",
-            title: "AETHER // CMMS & Zuverlässigkeit",
-            industryRole: "Instandhaltung (CMMS): überführt Alarme in MWOs, Ersatzteilbuchung und Zuverlässigkeits-KPIs.",
-            desc: "Empfängt DDATA/DDEATH und Z-Score ≥ 80 von VIGILIA per Sparkplug B für automatische FMEA-MWOs."
-        }
+        pt: { shortRole: "Manutenção, MWOs e FMEA/RPN.", title: "AETHER // CMMS & Reliability", industryRole: "Manutenção (CMMS): converte alarmes em ordens de serviço (MWOs), gestão de peças e confiabilidade.", desc: "Escuta DDATA/DDEATH e Z-Score ≥ 80 do VIGILIA via Sparkplug B, abrindo MWOs com diagnóstico FMEA/RPN e MTBF/MTTR/Ai." },
+        en: { shortRole: "CMMS, MWOs & FMEA/RPN.", title: "AETHER // CMMS & Reliability", industryRole: "Maintenance (CMMS): turns alarms into traceable MWOs, spare-part deduction, and reliability KPIs.", desc: "Consumes VIGILIA DDATA/DDEATH and Z-Score ≥ 80 over Sparkplug B to auto-open FMEA-guided MWOs and track MTBF/MTTR/Ai." },
+        es: { shortRole: "CMMS, MWOs y FMEA/RPN.", title: "AETHER // CMMS y Confiabilidad", industryRole: "Mantenimiento (CMMS): convierte alarmas en MWOs trazables, repuestos y confiabilidad.", desc: "Escucha DDATA/DDEATH y Z-Score ≥ 80 de VIGILIA vía Sparkplug B abriendo MWOs con FMEA/RPN." },
+        de: { shortRole: "CMMS, MWOs & FMEA/RPN.", title: "AETHER // CMMS & Zuverlässigkeit", industryRole: "Instandhaltung (CMMS): überführt Alarme in MWOs, Ersatzteilbuchung und Zuverlässigkeits-KPIs.", desc: "Empfängt DDATA/DDEATH und Z-Score ≥ 80 von VIGILIA per Sparkplug B für automatische FMEA-MWOs." }
     },
     vectis: {
-        id: "vectis",
-        step: "05",
-        name: "VECTIS",
-        port: ":8001",
-        level: "Cross-Layer // EMS",
-        icon: "fa-bolt",
-        accentColor: "#00e5ff",
-        cover: "./assets/vectis/cover.jpg",
-        isRoadmap: false,
-        labMode: "vectis",
+        id: "vectis", step: "05", name: "VECTIS", port: ":8001", level: "Cross-Layer // EMS",
+        icon: "fa-bolt", accentColor: "#00e5ff", cover: "./assets/vectis/cover.jpg",
+        isRoadmap: false, labMode: "vectis",
         standards: ["ISO 50001", "ANEEL REN 1000/2021", "P/Q/S Triangle", "kVAR Bank", "MQTT SHED"],
-        metrics: [
-            { label: "WINDOW", val: "15m Forecast" },
-            { label: "POWER", val: "P / Q / S · PF" },
-            { label: "CONTROL", val: "SHED / RESTORE" }
-        ],
+        metrics: [{ label: "WINDOW", val: "15m Forecast" }, { label: "POWER", val: "P / Q / S · PF" }, { label: "CONTROL", val: "SHED / RESTORE" }],
         edgesOut: [
             { kind: "ro", from: "vigilia", to: "vectis", textKey: "ecoEdgeVigiliaVectisRo" },
             { kind: "cmd", to: "vigilia", textKey: "ecoEdgeVectisVigiliaCmd" }
         ],
         edgeIds: ["edge-vigilia-vectis", "edge-vectis-vigilia"],
-        pt: {
-            shortRole: "Energia ISO 50001, kVAR e Load Shed.",
-            title: "VECTIS // Energy Mgmt (EMS)",
-            industryRole: "Energia (EMS): evita multas de demanda de 15 min, corrige fator de potência e alivia cargas em picos.",
-            desc: "Sincroniza `vigilia_historian.db` em read-only e dispara SHED/RESTORE bidirecional via MQTT."
-        },
-        en: {
-            shortRole: "ISO 50001 energy, kVAR & load shedding.",
-            title: "VECTIS // Energy Mgmt (EMS)",
-            industryRole: "Energy (EMS): prevents 15-min overrun penalties, corrects power factor, and sheds non-critical loads.",
-            desc: "Syncs `vigilia_historian.db` read-only and dispatches bidirectional MQTT SHED/RESTORE commands."
-        },
-        es: {
-            shortRole: "Energía ISO 50001, kVAR y corte selectivo.",
-            title: "VECTIS // Gestión Energética (EMS)",
-            industryRole: "Energía (EMS): evita multas de demanda de 15 min, corrige FP y recorta cargas en picos.",
-            desc: "Sincroniza `vigilia_historian.db` read-only y envía SHED/RESTORE vía MQTT."
-        },
-        de: {
-            shortRole: "ISO-50001-Energie, kVAR & Lastabwurf.",
-            title: "VECTIS // Energiemanagement (EMS)",
-            industryRole: "Energie (EMS): verhindert 15-Min-Laststrafen, kompensiert Blindleistung und wirft Lasten ab.",
-            desc: "Synchronisiert `vigilia_historian.db` read-only und sendet bidirektional MQTT SHED/RESTORE."
-        }
+        pt: { shortRole: "Energia ISO 50001 e Load Shed.", title: "VECTIS // Energy Mgmt (EMS)", industryRole: "Energia (EMS): evita multas de demanda de 15 min, corrige fator de potência e alivia cargas em picos.", desc: "Sincroniza `vigilia_historian.db` em read-only e dispara SHED/RESTORE bidirecional via MQTT." },
+        en: { shortRole: "ISO 50001, kVAR & Load Shed.", title: "VECTIS // Energy Mgmt (EMS)", industryRole: "Energy (EMS): prevents 15-min overrun penalties, corrects power factor, and sheds non-critical loads.", desc: "Syncs `vigilia_historian.db` read-only and dispatches bidirectional MQTT SHED/RESTORE commands." },
+        es: { shortRole: "ISO 50001, kVAR y SHED.", title: "VECTIS // Gestión Energética (EMS)", industryRole: "Energía (EMS): evita multas de demanda de 15 min, corrige FP y recorta cargas en picos.", desc: "Sincroniza `vigilia_historian.db` read-only y envía SHED/RESTORE vía MQTT." },
+        de: { shortRole: "ISO 50001, kVAR & SHED.", title: "VECTIS // Energiemanagement (EMS)", industryRole: "Energie (EMS): verhindert 15-Min-Laststrafen, kompensiert Blindleistung und wirft Lasten ab.", desc: "Synchronisiert `vigilia_historian.db` read-only und sendet bidirektional MQTT SHED/RESTORE." }
     },
     dromos: {
-        id: "dromos",
-        step: "06",
-        name: "DROMOS",
-        port: "ROADMAP",
-        level: "Intralogistics // AMR",
-        icon: "fa-truck-fast",
-        accentColor: "#94a3b8",
-        cover: "",
-        isRoadmap: true,
-        labMode: null,
+        id: "dromos", step: "06", name: "DROMOS", port: "ROADMAP", level: "Intralogistics // AMR",
+        icon: "fa-truck-fast", accentColor: "#94a3b8", cover: "",
+        isRoadmap: true, labMode: null,
         standards: ["VDA 5050", "MQTT / JSON", "A* Pathfinding", "WIP Transfer"],
-        metrics: [
-            { label: "STATUS", val: "IN DEV" },
-            { label: "PROTOCOL", val: "VDA 5050" },
-            { label: "ROUTING", val: "A* Grid" }
-        ],
+        metrics: [{ label: "STATUS", val: "IN DEV" }, { label: "PROTOCOL", val: "VDA 5050" }, { label: "ROUTING", val: "A* Grid" }],
         edgesOut: [
             { kind: "roadmap", from: "nexus", to: "dromos", textKey: "ecoEdgeNexusDromos" },
             { kind: "roadmap", from: "praxis", to: "dromos", textKey: "ecoEdgePraxisDromos" }
         ],
         edgeIds: ["edge-dromos-roadmap"],
-        pt: {
-            shortRole: "Frota AMR para transporte físico WIP.",
-            title: "DROMOS // AMR Fleet (Roadmap)",
-            industryRole: "Intralogística (AMR): movimenta lotes WIP entre células, ligando planejamento e chão de fábrica.",
-            desc: "Projeto em desenvolvimento planejado para conectar NEXUS e PRAXIS via VDA 5050 sobre MQTT/JSON e roteamento A*."
-        },
-        en: {
-            shortRole: "Autonomous AMR fleet moving WIP batches.",
-            title: "DROMOS // AMR Fleet (Roadmap)",
-            industryRole: "Intralogistics (AMR): physically ferries WIP batches between cells, bridging planning and execution.",
-            desc: "In-development project linking NEXUS and PRAXIS over VDA 5050 (MQTT/JSON) and A* pathfinding."
-        },
-        es: {
-            shortRole: "Flota AMR para lotes WIP.",
-            title: "DROMOS // Flota AMR (Roadmap)",
-            industryRole: "Intralogística (AMR): mueve lotes WIP entre celdas conectando planificación y ejecución.",
-            desc: "En desarrollo: unirá NEXUS y PRAXIS mediante VDA 5050 (MQTT/JSON) y algoritmo A*."
-        },
-        de: {
-            shortRole: "AMR-Flotte für WIP-Lose.",
-            title: "DROMOS // AMR-Flotte (Roadmap)",
-            industryRole: "Intralogistik (AMR): transportiert WIP-Lose zwischen Zellen.",
-            desc: "In Entwicklung: soll NEXUS und PRAXIS per VDA 5050 (MQTT/JSON) und A* verbinden."
-        }
+        pt: { shortRole: "Frota AMR para lotes WIP.", title: "DROMOS // AMR Fleet (Roadmap)", industryRole: "Intralogística (AMR): movimenta lotes WIP entre células, ligando planejamento e chão de fábrica.", desc: "Projeto em desenvolvimento planejado para conectar NEXUS e PRAXIS via VDA 5050 sobre MQTT/JSON e roteamento A*." },
+        en: { shortRole: "AMR fleet moving WIP batches.", title: "DROMOS // AMR Fleet (Roadmap)", industryRole: "Intralogistics (AMR): physically ferries WIP batches between cells, bridging planning and execution.", desc: "In-development project linking NEXUS and PRAXIS over VDA 5050 (MQTT/JSON) and A* pathfinding." },
+        es: { shortRole: "Flota AMR para lotes WIP.", title: "DROMOS // Flota AMR (Roadmap)", industryRole: "Intralogística (AMR): mueve lotes WIP entre celdas conectando planificación y ejecución.", desc: "En desarrollo: unirá NEXUS y PRAXIS mediante VDA 5050 (MQTT/JSON) y algoritmo A*." },
+        de: { shortRole: "AMR-Flotte für WIP-Lose.", title: "DROMOS // AMR-Flotte (Roadmap)", industryRole: "Intralogistik (AMR): transportiert WIP-Lose zwischen Zellen.", desc: "In Entwicklung: soll NEXUS und PRAXIS per VDA 5050 (MQTT/JSON) und A* verbinden." }
     }
 };
 
@@ -431,12 +243,26 @@ let activeProofTab = "all";
 let ecoProofExpanded = true;
 let ecoCycleRunning = false;
 let ecoCycleTimer = null;
+let ecoChapterObserver = null;
 
-function selectEcoNode(nodeId, userAction = true) {
+function activateEcoChapter(nodeId, opts = {}) {
     if (!ecosystemNodes[nodeId]) return;
+    const { force = false, userAction = false, overrideEdges = null } = opts;
+    // Ignore repeated calls for the already-active chapter (prevents flicker during smooth scroll!)
+    if (!force && !overrideEdges && nodeId === activeEcoNode) return;
+
     activeEcoNode = nodeId;
     if (userAction) playSfx("ecoNode", nodeId);
-    renderEcosystemSection();
+    syncEcoVisualState(overrideEdges);
+}
+
+function selectEcoNode(nodeId, userAction = true, scrollToChapter = true) {
+    if (!ecosystemNodes[nodeId]) return;
+    activateEcoChapter(nodeId, { userAction });
+    if (scrollToChapter && userAction) {
+        const ch = document.getElementById(`eco-ch-${nodeId}`);
+        if (ch) ch.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+    }
 }
 
 function selectEcoScenario(scenarioId) {
@@ -451,26 +277,24 @@ function selectEcoScenario(scenarioId) {
     }
     const sc = ecosystemScenarios[scenarioId];
     const seq = sc.steps[currentLang] || sc.steps.en;
-    activeEcoNode = seq[0].node;
+    activateEcoChapter(seq[0].node, { force: true, overrideEdges: seq[0].edges });
     setEcoTicker(seq[0].text, 0, sc.labelKey);
-    renderEcosystemSection(seq[0].edges);
 }
 
 function stepEcoTour(delta) {
     if (ecoCycleRunning) return;
     const idx = ecosystemTourOrder.indexOf(activeEcoNode);
     const nextIdx = (idx + delta + ecosystemTourOrder.length) % ecosystemTourOrder.length;
-    activeEcoNode = ecosystemTourOrder[nextIdx];
+    const nextId = ecosystemTourOrder[nextIdx];
     playSfx("ecoNav", delta);
-    renderEcosystemSection();
+    selectEcoNode(nextId, false, false);
+    const ch = document.getElementById(`eco-ch-${nextId}`);
+    if (ch) ch.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
 }
 
 function setProofTab(tab) {
     activeProofTab = tab;
-    if (!ecoProofExpanded) {
-        ecoProofExpanded = true;
-        syncProofCollapse();
-    }
+    if (!ecoProofExpanded) { ecoProofExpanded = true; syncProofCollapse(); }
     playSfx("proofTab", tab);
     renderEcosystemProofs();
 }
@@ -519,8 +343,7 @@ function runEcosystemCycle() {
 
     const advance = () => {
         const cur = seq[i];
-        activeEcoNode = cur.node;
-        renderEcosystemSection(cur.edges);
+        activateEcoChapter(cur.node, { force: true, overrideEdges: cur.edges });
         setEcoTicker(cur.text, (i + 1) / seq.length, sc.labelKey);
 
         const isFaultStep = /FAULT|ABORT|NOK|HIGH risk|RISCO ALTO|RIESGO ALTO|HIGH RISK|DDEATH/i.test(cur.text);
@@ -528,7 +351,7 @@ function runEcosystemCycle() {
             window.ShowEngine.playCometBurst(cur.edges, cur.node, isFaultStep);
         }
 
-        document.querySelectorAll(".eco-p-node, .eco-tl-node").forEach(el => {
+        document.querySelectorAll(".eco-p-node").forEach(el => {
             el.classList.toggle("is-pulsing", el.getAttribute("data-eco-node") === cur.node);
         });
 
@@ -542,27 +365,137 @@ function runEcosystemCycle() {
                 ecoCycleRunning = false;
                 if (btn) btn.disabled = false;
                 if (stageEl) stageEl.classList.remove("is-simulating");
-                document.querySelectorAll(".eco-p-node, .eco-tl-node").forEach(el => el.classList.remove("is-pulsing"));
-                renderEcosystemSection();
+                document.querySelectorAll(".eco-p-node").forEach(el => el.classList.remove("is-pulsing"));
+                syncEcoVisualState();
             }, 900);
         }
     };
     advance();
 }
 
+function syncEcoVisualState(overrideEdgeIds = null) {
+    const ui = uiStrings[currentLang] || uiStrings.en;
+    const node = ecosystemNodes[activeEcoNode] || ecosystemNodes.nexus;
+    const loc = node[currentLang] || node.en;
+    const stepIdx = ecosystemTourOrder.indexOf(node.id);
+    const stepEl = document.getElementById("eco-tour-counter");
+    if (stepEl) stepEl.textContent = `${String(stepIdx + 1).padStart(2, "0")} / 06`;
+
+    document.querySelectorAll("[data-eco-sc]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-eco-sc") === activeEcoScenario);
+    });
+    document.querySelectorAll("[data-eco-node]").forEach(el => {
+        el.classList.toggle("active", el.getAttribute("data-eco-node") === node.id);
+    });
+    document.querySelectorAll(".eco-chapter").forEach(el => {
+        el.classList.toggle("is-active", el.getAttribute("data-eco-chapter") === node.id);
+    });
+
+    const activeEdges = new Set(overrideEdgeIds || node.edgeIds);
+    document.querySelectorAll(".eco-edge").forEach(el => {
+        const isOn = activeEdges.has(el.id);
+        el.classList.toggle("is-active", isOn);
+        el.classList.toggle("is-dim", !isOn);
+    });
+
+    if (!ecoCycleRunning) {
+        const sc = ecosystemScenarios[activeEcoScenario] || ecosystemScenarios.parallel;
+        setEcoTicker(`${loc.title} — ${ui.ecoClickRunHint || "Scroll chapters or click Run Scenario."}`, (stepIdx + 1) / 6, sc.labelKey);
+    }
+}
+
+function renderEcosystemChapters() {
+    const track = document.getElementById("eco-chapters-track");
+    if (!track) return;
+    const ui = uiStrings[currentLang] || uiStrings.en;
+
+    const kindMeta = {
+        cmd: { cls: "is-cmd", lbl: "CMD" },
+        ro: { cls: "is-ro", lbl: "RO" },
+        tel: { cls: "is-tel", lbl: "TEL" },
+        roadmap: { cls: "is-roadmap", lbl: "WIP" }
+    };
+
+    track.innerHTML = ecosystemTourOrder.map(id => {
+        const node = ecosystemNodes[id];
+        const loc = node[currentLang] || node.en;
+        const connsHtml = node.edgesOut.map(c => {
+            const km = kindMeta[c.kind] || kindMeta.cmd;
+            return `<li class="eco-conn-item"><span class="eco-conn-pill ${km.cls}">${km.lbl}</span><span>${ui[c.textKey] || ""}</span></li>`;
+        }).join("");
+        const metricsHtml = node.metrics.map(m => `<div class="eco-metric-box"><span>${m.label}</span><strong>${m.val}</strong></div>`).join("");
+        const standardsHtml = node.standards.map(s => `<span class="eco-std-tag">${s}</span>`).join("");
+        const previewHtml = node.isRoadmap
+            ? `<div class="eco-preview-frame is-roadmap-frame"><i class="fa-solid ${node.icon}"></i></div>`
+            : `<div class="eco-preview-frame" onclick="openProject('${node.id}')"><img src="${node.cover}" alt="${loc.title}" loading="lazy" decoding="async"></div>`;
+        const actionsHtml = node.isRoadmap
+            ? `<div class="eco-detail-actions"><span class="eco-roadmap-action-badge"><i class="fa-solid fa-compass-drafting"></i> ${ui.ecoRoadmapNote || "ROADMAP // IN DEVELOPMENT"}</span></div>`
+            : `<div class="eco-detail-actions">
+                   <button type="button" class="open-card-btn" onclick="openProject('${node.id}')">${ui.ecoViewProject || ui.btnInspect} <i class="fa-solid fa-arrow-right"></i></button>
+                   ${node.labMode ? `<button type="button" class="lab-toggle-btn" onclick="jumpEcoToLab('${node.labMode}')"><i class="fa-solid fa-wave-square"></i> ${ui.ecoOpenLab || "SANDBOX"}</button>` : ""}
+               </div>`;
+
+        return `
+            <article class="eco-chapter ${id === activeEcoNode ? "is-active" : ""}" id="eco-ch-${id}" data-eco-chapter="${id}" style="--node-accent:${node.accentColor};">
+                <div class="eco-ch-head">
+                    ${previewHtml}
+                    <div class="eco-ch-head-meta">
+                        <div class="eco-detail-meta-row">
+                            <span class="eco-layer-chip">${node.step} / 06 · ${node.level}</span>
+                            <span class="eco-port-chip">${node.port}</span>
+                        </div>
+                        <h3 class="eco-detail-title">${loc.title}</h3>
+                    </div>
+                </div>
+                <div class="eco-industry-box">
+                    <span class="eco-sub-lbl">${ui.ecoRoleHeading || "WHAT IT DOES IN INDUSTRY"}</span>
+                    <p>${loc.industryRole}</p>
+                </div>
+                <p class="eco-detail-desc">${loc.desc}</p>
+                <div class="eco-detail-metrics">${metricsHtml}</div>
+                <div>
+                    <span class="eco-sub-lbl">${ui.ecoConnectionsHeading || "REAL ECOSYSTEM CONNECTIONS"}</span>
+                    <ul class="eco-conns-list">${connsHtml}</ul>
+                </div>
+                <div>
+                    <span class="eco-sub-lbl">${ui.ecoStandardsHeading || "STANDARDS & ENABLING TECH"}</span>
+                    <div class="eco-std-row">${standardsHtml}</div>
+                </div>
+                ${actionsHtml}
+            </article>
+        `;
+    }).join("");
+
+    initEcoChapterObserver();
+}
+
+function initEcoChapterObserver() {
+    if (ecoChapterObserver) { ecoChapterObserver.disconnect(); ecoChapterObserver = null; }
+    if (!("IntersectionObserver" in window)) return;
+    const chapters = document.querySelectorAll("#eco-chapters-track .eco-chapter");
+    if (!chapters.length) return;
+
+    ecoChapterObserver = new IntersectionObserver(entries => {
+        if (ecoCycleRunning) return;
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute("data-eco-chapter");
+                if (id) activateEcoChapter(id);
+            }
+        });
+    }, { rootMargin: "-35% 0px -35% 0px", threshold: 0.05 });
+
+    chapters.forEach(ch => ecoChapterObserver.observe(ch));
+}
+
 function renderEcosystemProofs() {
     const grid = document.getElementById("eco-proof-grid");
     if (!grid) return;
     const ui = uiStrings[currentLang] || uiStrings.en;
-
     document.querySelectorAll("[data-proof-tab]").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-proof-tab") === activeProofTab);
     });
-
-    const filtered = activeProofTab === "all"
-        ? ecosystemProofs
-        : ecosystemProofs.filter(item => item.group === activeProofTab);
-
+    const filtered = activeProofTab === "all" ? ecosystemProofs : ecosystemProofs.filter(item => item.group === activeProofTab);
     grid.innerHTML = filtered.map(item => `
         <article class="eco-proof-card" onclick="openImageLightbox('${item.src}')">
             <div class="eco-proof-media">
@@ -578,102 +511,14 @@ function renderEcosystemProofs() {
 }
 
 function renderEcosystemSection(overrideEdgeIds = null) {
-    const detailEl = document.getElementById("eco-detail-panel");
-    const stepEl = document.getElementById("eco-tour-counter");
-    if (!detailEl) return;
-
-    const ui = uiStrings[currentLang] || uiStrings.en;
-    const node = ecosystemNodes[activeEcoNode] || ecosystemNodes.nexus;
-    const loc = node[currentLang] || node.en;
-    const stepIdx = ecosystemTourOrder.indexOf(node.id);
-    if (stepEl) stepEl.textContent = `${String(stepIdx + 1).padStart(2, "0")} / 06`;
-
-    document.querySelectorAll("[data-eco-sc]").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-eco-sc") === activeEcoScenario);
-    });
-
-    document.querySelectorAll("[data-eco-node]").forEach(el => {
-        el.classList.toggle("active", el.getAttribute("data-eco-node") === node.id);
-    });
-
     Object.values(ecosystemNodes).forEach(n => {
         const nLoc = n[currentLang] || n.en;
         document.querySelectorAll(`[data-eco-short="${n.id}"]`).forEach(el => {
             el.textContent = nLoc.shortRole;
         });
     });
-
-    // Highlight exact real edges connected to active node (ZERO PRAXIS-VIGILIA coupling!)
-    const activeEdges = new Set(overrideEdgeIds || node.edgeIds);
-    document.querySelectorAll(".eco-edge").forEach(el => {
-        const isOn = activeEdges.has(el.id);
-        el.classList.toggle("is-active", isOn);
-        el.classList.toggle("is-dim", !isOn);
-    });
-
-    if (!ecoCycleRunning) {
-        const sc = ecosystemScenarios[activeEcoScenario] || ecosystemScenarios.parallel;
-        const seq = sc.steps[currentLang] || sc.steps.en;
-        setEcoTicker(`${loc.title} — ${ui.ecoClickRunHint || "Select a scenario or click Simulate."}`, 0, sc.labelKey);
-    }
-
-    const kindMeta = {
-        cmd: { cls: "is-cmd", lbl: "CMD" },
-        ro: { cls: "is-ro", lbl: "RO" },
-        tel: { cls: "is-tel", lbl: "TEL" },
-        roadmap: { cls: "is-roadmap", lbl: "WIP" }
-    };
-
-    const connsHtml = node.edgesOut.map(c => {
-        const km = kindMeta[c.kind] || kindMeta.cmd;
-        return `<li class="eco-conn-item"><span class="eco-conn-pill ${km.cls}">${km.lbl}</span><span>${ui[c.textKey] || ""}</span></li>`;
-    }).join("");
-
-    const metricsHtml = node.metrics.map(m => `
-        <div class="eco-metric-box"><span>${m.label}</span><strong>${m.val}</strong></div>
-    `).join("");
-
-    const standardsHtml = node.standards.map(s => `<span class="eco-std-tag">${s}</span>`).join("");
-
-    const previewHtml = node.isRoadmap
-        ? `<div class="eco-preview-frame is-roadmap-frame"><i class="fa-solid ${node.icon}"></i></div>`
-        : `<div class="eco-preview-frame" onclick="openProject('${node.id}')"><img src="${node.cover}" alt="${loc.title}" loading="lazy" decoding="async"></div>`;
-
-    const actionsHtml = node.isRoadmap
-        ? `<div class="eco-detail-actions"><span class="eco-roadmap-action-badge"><i class="fa-solid fa-compass-drafting"></i> ${ui.ecoRoadmapNote || "ROADMAP // IN DEVELOPMENT"}</span></div>`
-        : `<div class="eco-detail-actions">
-               <button type="button" class="open-card-btn" onclick="openProject('${node.id}')">${ui.ecoViewProject || ui.btnInspect} <i class="fa-solid fa-arrow-right"></i></button>
-               ${node.labMode ? `<button type="button" class="lab-toggle-btn" onclick="jumpEcoToLab('${node.labMode}')"><i class="fa-solid fa-wave-square"></i> ${ui.ecoOpenLab || "SANDBOX"}</button>` : ""}
-           </div>`;
-
-    detailEl.innerHTML = `
-        <div class="eco-insp-head" style="--node-accent: ${node.accentColor};">
-            ${previewHtml}
-            <div class="eco-insp-head-meta">
-                <div class="eco-detail-meta-row">
-                    <span class="eco-layer-chip">${node.level}</span>
-                    <span class="eco-port-chip">${node.port}</span>
-                </div>
-                <h3 class="eco-detail-title">${loc.title}</h3>
-            </div>
-        </div>
-        <div class="eco-industry-box" style="--node-accent: ${node.accentColor};">
-            <span class="eco-sub-lbl">${ui.ecoRoleHeading || "WHAT IT DOES IN INDUSTRY"}</span>
-            <p>${loc.industryRole}</p>
-        </div>
-        <p class="eco-detail-desc">${loc.desc}</p>
-        <div class="eco-detail-metrics">${metricsHtml}</div>
-        <div>
-            <span class="eco-sub-lbl">${ui.ecoConnectionsHeading || "REAL ECOSYSTEM CONNECTIONS"}</span>
-            <ul class="eco-conns-list">${connsHtml}</ul>
-        </div>
-        <div>
-            <span class="eco-sub-lbl">${ui.ecoStandardsHeading || "STANDARDS & ENABLING TECH"}</span>
-            <div class="eco-std-row">${standardsHtml}</div>
-        </div>
-        ${actionsHtml}
-    `;
-
+    renderEcosystemChapters();
+    syncEcoVisualState(overrideEdgeIds);
     renderEcosystemProofs();
     syncProofCollapse();
 }

@@ -292,14 +292,21 @@ const buildLogData = {
 let activeBuildProj = "nexus";
 let activeBuildStep = 0;
 let buildPlayTimer = null;
+let buildChapterObserver = null;
 
-function selectBuildProject(projId) {
+function selectBuildProject(projId, fromScroll = false) {
     if (!buildLogData[projId]) return;
+    if (fromScroll && projId === activeBuildProj) return;
+    // Always pause/clear active "Evoluir" timer when switching project (including via scroll!)
     stopBuildPlay();
     activeBuildProj = projId;
     activeBuildStep = 0;
-    playSfx("buildProject", projId);
-    renderBuildLog();
+    if (!fromScroll) playSfx("buildProject", projId);
+    renderBuildLog(true);
+    if (!fromScroll) {
+        const ch = document.getElementById(`bl-ch-${projId}`);
+        if (ch) ch.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+    }
 }
 
 function selectBuildStep(idx, userClick = true) {
@@ -351,64 +358,126 @@ function toggleBuildPlay() {
     }, 1750);
 }
 
-function renderBuildLog() {
-    const tabsEl = document.getElementById("bl-project-tabs");
-    const stepsEl = document.getElementById("bl-steps-row");
-    const railFill = document.getElementById("bl-rail-fill");
-    const stageEl = document.getElementById("bl-stage-grid");
-    if (!tabsEl || !stepsEl || !railFill || !stageEl) return;
+function initBuildChapterObserver() {
+    if (buildChapterObserver) { buildChapterObserver.disconnect(); buildChapterObserver = null; }
+    if (!("IntersectionObserver" in window)) return;
+    const chapters = document.querySelectorAll("#bl-chapters-track .bl-chapter");
+    if (!chapters.length) return;
 
-    const ui = uiStrings[currentLang] || uiStrings.pt;
-    const proj = buildLogData[activeBuildProj] || buildLogData.aether;
+    buildChapterObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const pid = entry.target.getAttribute("data-bl-chapter");
+                if (pid) selectBuildProject(pid, true);
+            }
+        });
+    }, { rootMargin: "-35% 0px -35% 0px", threshold: 0.05 });
+
+    chapters.forEach(ch => buildChapterObserver.observe(ch));
+}
+
+function renderBuildLog(animateWipe = false) {
+    const orbitalEl = document.getElementById("bl-orbital-wrap");
+    const mobileTabsEl = document.getElementById("bl-mobile-tabs");
+    const subEl = document.getElementById("bl-subcontrols");
+    const trackEl = document.getElementById("bl-chapters-track");
+    if (!orbitalEl || !subEl || !trackEl) return;
+
+    const ui = uiStrings[currentLang] || uiStrings.en;
+    const ids = Object.keys(buildLogData);
+    const proj = buildLogData[activeBuildProj] || buildLogData.nexus;
     const rawStep = proj.steps[activeBuildStep] || proj.steps[0];
-    const step = rawStep[currentLang] || rawStep.pt;
+    const step = rawStep[currentLang] || rawStep.en;
 
-    const playBtn = document.getElementById("bl-play-btn");
-    if (playBtn && !buildPlayTimer) {
-        playBtn.innerHTML = `<i class="fa-solid fa-play"></i> <span>${ui.blPlay || "Evoluir"}</span>`;
+    // 1. Mobile quick-tab bar
+    if (mobileTabsEl) {
+        mobileTabsEl.innerHTML = ids.map(id => {
+            const item = buildLogData[id];
+            return `<button type="button" class="bl-ch-step-chip ${id === activeBuildProj ? "active" : ""}" onclick="selectBuildProject('${id}')"><i class="fa-solid ${item.icon}"></i> ${item.label.split("//")[0].trim()}</button>`;
+        }).join("");
     }
 
-    tabsEl.innerHTML = Object.keys(buildLogData).map(id => {
+    // 2. Orbital Mesh SVG + 7 positioned nodes + central 16:9 preview viewer
+    const cx = 50, cy = 50, rx = 41, ry = 39;
+    const spokes = [];
+    const nodesHtml = ids.map((id, idx) => {
         const item = buildLogData[id];
+        const angle = (Math.PI * 2 * idx) / ids.length - Math.PI / 2;
+        const x = cx + Math.cos(angle) * rx;
+        const y = cy + Math.sin(angle) * ry;
+        const isOn = id === activeBuildProj;
+        spokes.push(`<line class="bl-orbit-spoke ${isOn ? "is-active" : ""}" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`);
         return `
-            <button type="button" class="bl-proj-btn ${id === activeBuildProj ? "active" : ""}" onclick="selectBuildProject('${id}')">
-                <i class="fa-solid ${item.icon}"></i> ${item.label}
+            <button type="button" class="bl-orbit-node ${isOn ? "active" : ""}" style="left:${x.toFixed(1)}%; top:${y.toFixed(1)}%;" onclick="selectBuildProject('${id}')" title="${item.label}" aria-label="${item.label}">
+                <i class="fa-solid ${item.icon}"></i>
             </button>
         `;
     }).join("");
 
-    const ratio = proj.steps.length > 1 ? activeBuildStep / (proj.steps.length - 1) : 1;
-    railFill.style.transform = `scaleX(${ratio.toFixed(3)})`;
-
-    stepsEl.innerHTML = proj.steps.map((sRaw, idx) => {
-        const s = sRaw[currentLang] || sRaw.pt;
-        const cls = idx === activeBuildStep ? "active" : idx < activeBuildStep ? "done" : "";
-        return `
-            <button type="button" class="bl-step-node ${cls}" onclick="selectBuildStep(${idx})">
-                <span class="bl-step-dot">${idx + 1}</span>
-                <span class="bl-step-lbl">${s.short}</span>
-            </button>
-        `;
-    }).join("");
-
-    stageEl.innerHTML = `
-        <div class="bl-stage-media" onclick="openImageLightbox('${rawStep.img}')">
+    orbitalEl.innerHTML = `
+        <svg class="bl-orbital-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <ellipse class="bl-orbit-ring" cx="50" cy="50" rx="${rx}" ry="${ry}"/>
+            ${spokes.join("")}
+        </svg>
+        ${nodesHtml}
+        <div class="bl-center-viewer ${animateWipe ? "is-wiping" : ""}" id="bl-center-viewer" onclick="openImageLightbox('${rawStep.img}')">
             <img src="${rawStep.img}" alt="${step.title}" loading="lazy" decoding="async">
             <span class="bl-stage-badge">${step.tag}</span>
         </div>
-        <div class="bl-stage-copy">
-            <span class="bl-phase-kicker">${proj.label} // ${ui.blStepOf || "PASSO"} 0${activeBuildStep + 1} ${ui.blOf || "DE"} 0${proj.steps.length}</span>
-            <h3 class="bl-phase-title">${step.title}</h3>
-            <p class="bl-phase-desc">${step.desc}</p>
-            <div class="bl-deliverable-box">
-                <i class="fa-solid fa-cube"></i>
-                <span>${step.deliverable}</span>
-            </div>
-            <div class="bl-stage-actions">
-                <button type="button" class="open-card-btn" onclick="openProject('${activeBuildProj}')">
-                    ${ui.btnInspect} <i class="fa-solid fa-arrow-right"></i>
-                </button>
-            </div>
+    `;
+    if (animateWipe) {
+        requestAnimationFrame(() => {
+            const v = document.getElementById("bl-center-viewer");
+            if (v) v.classList.remove("is-wiping");
+        });
+    }
+
+    // 3. Compact 5 sub-step controls + active step caption
+    const pillsHtml = proj.steps.map((_, idx) => {
+        const cls = idx === activeBuildStep ? "active" : idx < activeBuildStep ? "done" : "";
+        return `<button type="button" class="bl-step-dot-btn ${cls}" onclick="selectBuildStep(${idx})" aria-label="Step ${idx + 1}">${idx + 1}</button>`;
+    }).join("");
+
+    subEl.innerHTML = `
+        <div class="bl-sub-top">
+            <span class="bl-phase-kicker">${proj.label} · ${ui.blStepOf || "STEP"} 0${activeBuildStep + 1} / 0${proj.steps.length}</span>
+            <div class="bl-step-pills">${pillsHtml}</div>
+        </div>
+        <div class="bl-active-step-copy">
+            <strong>${step.title}</strong>
+            <p>${step.desc}</p>
+            <span class="bl-deliverable-box"><i class="fa-solid fa-cube"></i> ${step.deliverable}</span>
         </div>
     `;
+
+    // 4. Right track: 7 chapters (rendered once, then toggled active for smooth scroll!)
+    if (trackEl.children.length !== ids.length) {
+        trackEl.innerHTML = ids.map((id, pIdx) => {
+            const item = buildLogData[id];
+            const firstStep = item.steps[0][currentLang] || item.steps[0].en;
+            const chipsHtml = item.steps.map((sRaw, sIdx) => {
+                const s = sRaw[currentLang] || sRaw.en;
+                return `<button type="button" class="bl-ch-step-chip" data-bl-chip="${id}:${sIdx}" onclick="selectBuildProject('${id}'); selectBuildStep(${sIdx}, true);">0${sIdx + 1} · ${s.short}</button>`;
+            }).join("");
+            return `
+                <article class="bl-chapter ${id === activeBuildProj ? "is-active" : ""}" id="bl-ch-${id}" data-bl-chapter="${id}">
+                    <span class="bl-ch-kicker"><i class="fa-solid ${item.icon}"></i> 0${pIdx + 1} / 0${ids.length} · ${item.label}</span>
+                    <h3 class="bl-ch-title">${firstStep.title}</h3>
+                    <p class="eco-detail-desc">${firstStep.desc}</p>
+                    <div class="bl-ch-steps-list">${chipsHtml}</div>
+                    <div class="eco-detail-actions">
+                        <button type="button" class="open-card-btn" onclick="openProject('${id}')">${ui.btnInspect} <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </article>
+            `;
+        }).join("");
+        initBuildChapterObserver();
+    } else {
+        trackEl.querySelectorAll(".bl-chapter").forEach(el => {
+            el.classList.toggle("is-active", el.getAttribute("data-bl-chapter") === activeBuildProj);
+        });
+        trackEl.querySelectorAll("[data-bl-chip]").forEach(el => {
+            el.classList.toggle("active", el.getAttribute("data-bl-chip") === `${activeBuildProj}:${activeBuildStep}`);
+        });
+    }
 }
