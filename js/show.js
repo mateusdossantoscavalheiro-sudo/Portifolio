@@ -65,6 +65,13 @@
     let labBootRafId = null;
     let labBootRestoreList = [];
 
+    /* ── Act 7: Circular Wave, Multi-Scramble i18n & Magnetic Contact ── */
+    let lastWaveOrigin = { x: 0, y: 0, valid: false };
+    let waveRunning = false;
+    let i18nScrambleTimer = null;
+    let i18nScrambleRestore = [];
+    let contactLanded = false;
+
     function removeShowElement(id) {
         const el = document.getElementById(id);
         if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -480,6 +487,7 @@
         initAct3CoverReveal();
         initAct4EcosystemShow();
         initAct5Journey();
+        initAct7Details();
 
         lastScrollY = window.scrollY || 0;
         lastScrollTime = performance.now();
@@ -946,6 +954,188 @@
         radarRafId = requestAnimationFrame(tick);
     }
 
+    /* ── Act 7: Circular Wave (Theme/Accent), Visible i18n Scramble & Magnetic Contact ── */
+    function initAct7Details() {
+        document.addEventListener("pointerdown", e => {
+            lastWaveOrigin.x = e.clientX;
+            lastWaveOrigin.y = e.clientY;
+            lastWaveOrigin.valid = true;
+        }, { passive: true, capture: true });
+
+        if (reducedMotion) return;
+        document.documentElement.classList.add("show-act7-ready");
+
+        const contactSec = document.getElementById("sec-contact");
+        const contactTitle = contactSec ? contactSec.querySelector(".contact-big-title") : null;
+        if (contactSec && contactTitle && "IntersectionObserver" in window) {
+            const cObs = new IntersectionObserver(entries => {
+                if (entries[0].isIntersecting && !contactLanded) {
+                    contactLanded = true;
+                    contactTitle.classList.add("is-contact-landed");
+                    cObs.disconnect();
+                }
+            }, { threshold: 0.22 });
+            cObs.observe(contactSec);
+        }
+
+        const canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+        if (contactSec && canHover) {
+            let magTarget = null;
+            let magRaf = false;
+            let magX = 0, magY = 0;
+
+            const flushMag = () => {
+                magRaf = false;
+                if (!magTarget) return;
+                const rect = magTarget._magRect || (magTarget._magRect = magTarget.getBoundingClientRect());
+                const nx = (magX - (rect.left + rect.width * 0.5)) / Math.max(1, rect.width * 0.5);
+                const ny = (magY - (rect.top + rect.height * 0.5)) / Math.max(1, rect.height * 0.5);
+                const tx = Math.max(-9, Math.min(9, nx * 8));
+                const ty = Math.max(-6, Math.min(6, ny * 5));
+                magTarget.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+            };
+
+            contactSec.addEventListener("mousemove", e => {
+                const hit = e.target.closest(".list-item, .copy-email-btn");
+                if (magTarget && magTarget !== hit) {
+                    magTarget.style.transform = "";
+                    magTarget._magRect = null;
+                    magTarget = null;
+                }
+                if (!hit) return;
+                if (magTarget !== hit) {
+                    magTarget = hit;
+                    magTarget._magRect = hit.getBoundingClientRect();
+                }
+                magX = e.clientX;
+                magY = e.clientY;
+                if (!magRaf) {
+                    magRaf = true;
+                    requestAnimationFrame(flushMag);
+                }
+            }, { passive: true });
+
+            contactSec.addEventListener("mouseleave", () => {
+                if (magTarget) {
+                    magTarget.style.transform = "";
+                    magTarget._magRect = null;
+                    magTarget = null;
+                }
+            }, { passive: true });
+        }
+    }
+
+    function runCircularWave(applyFn, originEl = null) {
+        if (reducedMotion) {
+            applyFn();
+            return;
+        }
+
+        const vw = window.innerWidth || 1280;
+        const vh = window.innerHeight || 720;
+        let x = lastWaveOrigin.valid ? lastWaveOrigin.x : vw * 0.85;
+        let y = lastWaveOrigin.valid ? lastWaveOrigin.y : 32;
+        if (originEl && typeof originEl.getBoundingClientRect === "function") {
+            const r = originEl.getBoundingClientRect();
+            if (r.width > 0 && r.height > 0) {
+                x = r.left + r.width * 0.5;
+                y = r.top + r.height * 0.5;
+            }
+        }
+        const maxR = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y));
+
+        if (typeof document.startViewTransition !== "function" || waveRunning) {
+            applyFn();
+            const ring = document.createElement("div");
+            ring.className = "show-wave-ring";
+            ring.style.left = `${x}px`;
+            ring.style.top = `${y}px`;
+            const size = maxR * 2;
+            ring.style.width = `${size}px`;
+            ring.style.height = `${size}px`;
+            document.body.appendChild(ring);
+            setTimeout(() => { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 600);
+            return;
+        }
+
+        waveRunning = true;
+        document.documentElement.classList.add("vt-wave-active");
+        const vt = document.startViewTransition(() => {
+            applyFn();
+        });
+
+        vt.ready.then(() => {
+            try {
+                document.documentElement.animate(
+                    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR.toFixed(0)}px at ${x}px ${y}px)`] },
+                    {
+                        duration: 480,
+                        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                        pseudoElement: "::view-transition-new(root)"
+                    }
+                );
+            } catch (e) {}
+        }).catch(() => {});
+
+        vt.finished.finally(() => {
+            document.documentElement.classList.remove("vt-wave-active");
+            waveRunning = false;
+        });
+    }
+
+    function scrambleVisibleI18n() {
+        if (reducedMotion) return;
+        if (i18nScrambleTimer) {
+            clearInterval(i18nScrambleTimer);
+            i18nScrambleTimer = null;
+            i18nScrambleRestore.forEach(item => { item.el.textContent = item.target; });
+            i18nScrambleRestore = [];
+        }
+
+        const vh = window.innerHeight || 800;
+        const nodes = Array.from(document.querySelectorAll("[data-i18n]"));
+        const targets = [];
+
+        for (let i = 0; i < nodes.length && targets.length < 14; i++) {
+            const el = nodes[i];
+            if (el.id === "welcome-title") continue;
+            if (el.children.length > 0) continue;
+            const txt = (el.textContent || "").trim();
+            if (!txt || txt.length > 46 || txt.length < 2) continue;
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) continue;
+            if (rect.bottom < 0 || rect.top > vh) continue;
+            targets.push({ el, target: txt });
+        }
+
+        if (targets.length === 0) return;
+        i18nScrambleRestore = targets;
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*";
+        let step = 0;
+        const total = 10;
+
+        i18nScrambleTimer = setInterval(() => {
+            step++;
+            const progress = step / total;
+            for (let t = 0; t < targets.length; t++) {
+                const { el, target } = targets[t];
+                const rev = Math.floor(target.length * progress);
+                let out = "";
+                for (let j = 0; j < target.length; j++) {
+                    const ch = target[j];
+                    out += (ch === " " || j < rev) ? ch : chars[(j + step * 3 + t) % chars.length];
+                }
+                el.textContent = out;
+            }
+            if (step >= total) {
+                clearInterval(i18nScrambleTimer);
+                i18nScrambleTimer = null;
+                targets.forEach(it => { it.el.textContent = it.target; });
+                i18nScrambleRestore = [];
+            }
+        }, 28);
+    }
+
     window.ShowAct1 = {
         init: initShow,
         skip: () => finishAct1(true),
@@ -962,6 +1152,8 @@
         closeProjectWithVT,
         skipEcoTour,
         playCometBurst,
-        bootLabPanel
+        bootLabPanel,
+        runCircularWave,
+        scrambleVisibleI18n
     };
 })();

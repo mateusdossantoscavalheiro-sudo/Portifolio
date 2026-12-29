@@ -684,3 +684,74 @@ html.show-act4-ready .eco-edge-path.is-drawing {
         animation: none !important;
     }
 }
+
+/* ================= SHOW ENGINE — ATO 7: DETALHES (ONDA CIRCULAR, CONTATO GIGANTE & MAGNÉTICO) ================= */
+html.vt-wave-active::view-transition-old(root),
+html.vt-wave-active::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+html.vt-wave-active::view-transition-old(root) {
+    z-index: 1;
+}
+
+html.vt-wave-active::view-transition-new(root) {
+    z-index: 2;
+}
+
+/* Fallback subtle radial ring when View Transitions API is unavailable */
+.show-wave-ring {
+    position: fixed;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    background: radial-gradient(circle, rgba(var(--accent-rgb), 0.16) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 8500;
+    transform: translate(-50%, -50%) scale(0);
+    will-change: transform, opacity;
+    animation: showWaveFallback 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes showWaveFallback {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* Contact Finale: Giant title lock-in + magnetic link transitions */
+html.show-act7-ready #sec-contact .contact-big-title:not(.is-contact-landed) {
+    opacity: 0.16;
+    transform: translate3d(0, 22px, 0) scale(1.18);
+}
+
+html.show-act7-ready #sec-contact .contact-big-title {
+    transform-origin: center center;
+    transition:
+        transform 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.45s ease;
+    will-change: transform, opacity;
+}
+
+html.show-act7-ready #sec-contact .contact-big-title.is-contact-landed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    will-change: auto;
+}
+
+#sec-contact .list-item,
+#sec-contact .copy-email-btn {
+    transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.16s ease,
+        background-color 0.16s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .show-wave-ring {
+        display: none !important;
+    }
+    html.show-act7-ready #sec-contact .contact-big-title:not(.is-contact-landed) {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

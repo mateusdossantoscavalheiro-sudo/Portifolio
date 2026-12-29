@@ -31,24 +31,45 @@ function closeColorFan() {
 }
 
 function selectAccentFromFan(accent) {
-    setAccent(accent);
-    closeColorFan();
+    const swatchEl = document.querySelector(`.fan-swatch[data-accent-btn="${accent}"]`);
+    if (window.ShowEngine && window.ShowEngine.runCircularWave) {
+        window.ShowEngine.runCircularWave(() => {
+            setAccent(accent);
+            closeColorFan();
+        }, swatchEl);
+    } else {
+        setAccent(accent);
+        closeColorFan();
+    }
 }
 
 function cycleAccent() {
     const idx = (accentsOrder.indexOf(currentAccent) + 1) % accentsOrder.length;
-    setAccent(accentsOrder[idx]);
+    const emblem = document.querySelector(".pass-emblem-wrap");
+    if (window.ShowEngine && window.ShowEngine.runCircularWave) {
+        window.ShowEngine.runCircularWave(() => setAccent(accentsOrder[idx]), emblem);
+    } else {
+        setAccent(accentsOrder[idx]);
+    }
 }
 
 function toggleTheme() {
-    document.body.classList.toggle("dark-mode");
-    const isDark = document.body.classList.contains("dark-mode");
-    const icon = document.getElementById("theme-icon");
-    if (icon) icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
-    refreshThemeCache();
-    drawSkillsRadar();
-    playSfx("theme", isDark ? "dark" : "light");
-    saveState();
+    const btn = document.getElementById("theme-icon")?.closest("button") || document.getElementById("theme-icon");
+    const applyTheme = () => {
+        document.body.classList.toggle("dark-mode");
+        const isDark = document.body.classList.contains("dark-mode");
+        const icon = document.getElementById("theme-icon");
+        if (icon) icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+        refreshThemeCache();
+        drawSkillsRadar();
+        playSfx("theme", isDark ? "dark" : "light");
+        saveState();
+    };
+    if (window.ShowEngine && window.ShowEngine.runCircularWave) {
+        window.ShowEngine.runCircularWave(applyTheme, btn);
+    } else {
+        applyTheme();
+    }
 }
 
 function updateLanguageIndicators() {
@@ -173,6 +194,9 @@ function changeLanguage(lang) {
     playSfx("lang", lang);
     saveState();
     closeAllModals(true);
+    if (window.ShowEngine && window.ShowEngine.scrambleVisibleI18n) {
+        window.ShowEngine.scrambleVisibleI18n();
+    }
 }
 
 /* ================= HUD CLOCK & UNIFIED DELEGATED EVENTS (rAF) ================= */
