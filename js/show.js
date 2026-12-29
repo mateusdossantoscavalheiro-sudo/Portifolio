@@ -53,8 +53,11 @@
 
     /* ── Act 5: Build Log Scroll Fill, Grand Prix Checkered Sweep & Radar Axis Draw ── */
     let blSectionEl = null;
+    let blRailEl = null;
+    let blNodeEls = [];
     let blTop = 0;
     let blHeight = 520;
+    let lastMarqueeAppliedRate = 1.0;
     let awardsVisibleState = false;
     let awardsLastPlayAt = 0;
     let radarDrawn = false;
@@ -289,6 +292,8 @@
 
     function cacheAct5Metrics() {
         blSectionEl = document.getElementById("sec-buildlog");
+        blRailEl = document.getElementById("bl-rail-fill");
+        blNodeEls = Array.from(document.querySelectorAll("#bl-steps-row .bl-step-node"));
         if (blSectionEl) {
             const rect = blSectionEl.getBoundingClientRect();
             blTop = rect.top + (window.scrollY || 0);
@@ -297,10 +302,11 @@
     }
 
     function updateBuildLogScroll(scrollY) {
-        if (reducedMotion || window._blManualMode || !blSectionEl) return;
-        const railFill = document.getElementById("bl-rail-fill");
-        const nodes = document.querySelectorAll("#bl-steps-row .bl-step-node");
-        if (!railFill || nodes.length === 0) return;
+        if (reducedMotion || window._blManualMode || !blSectionEl || !blRailEl) return;
+        if (blNodeEls.length === 0) {
+            blNodeEls = Array.from(document.querySelectorAll("#bl-steps-row .bl-step-node"));
+            if (blNodeEls.length === 0) return;
+        }
 
         const vh = window.innerHeight || 800;
         const start = blTop - vh * 0.72;
@@ -308,10 +314,10 @@
         const p = Math.max(0, Math.min(1, (scrollY - start) / Math.max(180, end - start)));
         if (p <= 0) return;
 
-        railFill.style.transform = `scaleX(${p.toFixed(3)})`;
-        const denom = Math.max(1, nodes.length - 1);
-        for (let i = 0; i < nodes.length; i++) {
-            nodes[i].classList.toggle("is-scroll-lit", (i / denom) <= p + 0.04);
+        blRailEl.style.transform = `scaleX(${p.toFixed(3)})`;
+        const denom = Math.max(1, blNodeEls.length - 1);
+        for (let i = 0; i < blNodeEls.length; i++) {
+            blNodeEls[i].classList.toggle("is-scroll-lit", (i / denom) <= p + 0.04);
         }
     }
 
@@ -347,15 +353,16 @@
         window._showScrollBoost = scrollBoost;
         const targetRate = 1 + scrollBoost * 1.9;
         marqueeRateCurrent += (targetRate - marqueeRateCurrent) * 0.08;
-        if (Math.abs(marqueeRateCurrent - 1) < 0.01) marqueeRateCurrent = 1;
+        if (Math.abs(marqueeRateCurrent - 1) < 0.02) marqueeRateCurrent = 1;
 
-        if (marqueeTrackEl && marqueeVisible) {
+        if (marqueeTrackEl && marqueeVisible && Math.abs(marqueeRateCurrent - lastMarqueeAppliedRate) >= 0.07) {
             if (!marqueeAnim && typeof marqueeTrackEl.getAnimations === "function") {
                 const anims = marqueeTrackEl.getAnimations();
                 marqueeAnim = anims.length ? anims[0] : null;
             }
             if (marqueeAnim) {
                 marqueeAnim.playbackRate = marqueeRateCurrent;
+                lastMarqueeAppliedRate = marqueeRateCurrent;
             }
         }
     }
@@ -381,13 +388,13 @@
                     const target = outlineTargetMap.get(row) || 0;
                     const cur = outlineCurrentMap.has(row) ? outlineCurrentMap.get(row) : 0;
                     const next = cur + (target - cur) * 0.14;
-                    if (Math.abs(target - next) > 0.15) {
+                    if (Math.abs(target - next) > 0.6) {
                         outlineCurrentMap.set(row, next);
-                        row.style.transform = `translate3d(${next.toFixed(2)}px, 0, 0)`;
+                        row.style.transform = `translate3d(${next.toFixed(1)}px, 0, 0)`;
                         outlineMoving = true;
                     } else if (cur !== target || !row.style.transform) {
                         outlineCurrentMap.set(row, target);
-                        row.style.transform = `translate3d(${target.toFixed(2)}px, 0, 0)`;
+                        row.style.transform = `translate3d(${target.toFixed(1)}px, 0, 0)`;
                     }
                 }
             });

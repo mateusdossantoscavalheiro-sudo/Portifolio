@@ -272,7 +272,10 @@ function initUnifiedEvents() {
         }
     };
 
+    let _scrollIdleTimer = null;
+    let _isScrollingNow = false;
     window.addEventListener("mousemove", e => {
+        if (_isScrollingNow) return; // skip costly spotlight/tilt recalc mid-scroll!
         mouseX = e.clientX;
         mouseY = e.clientY;
         lastPointerTarget = e.target;
@@ -315,6 +318,9 @@ function initUnifiedEvents() {
     };
 
     window.addEventListener("scroll", () => {
+        _isScrollingNow = true;
+        clearTimeout(_scrollIdleTimer);
+        _scrollIdleTimer = setTimeout(() => { _isScrollingNow = false; }, 140);
         if (!scrollRafPending) {
             scrollRafPending = true;
             requestAnimationFrame(flushScrollFrame);
@@ -517,12 +523,14 @@ function getSearchableDestinations() {
     return [
         { icon: "fa-layer-group", label: `01 · ${ui.btnProjects}`, tag: "SECTION", keywords: "projetos projects vitrine", run: () => scrollToSection("sec-projects") },
         { icon: "fa-circle-nodes", label: `02 · ${ui.navEcosystem} — ISA-95 (6 Systems)`, tag: "BLUEPRINT", keywords: "ecossistema ecosystem isa-95 piramide pyramid dromos viraldi arquitetura", run: () => scrollToSection("sec-ecosystem") },
-        { icon: "fa-timeline", label: `03 · ${ui.navBuildLog} — Evolução Passo a Passo`, tag: "TIMELINE", keywords: "build log evolucao passo historia trajetoria senai centroweg", run: () => scrollToSection("sec-buildlog") },
-        { icon: "fa-trophy", label: `04 · ${ui.navAwards} — 1º Lugar Grand Prix SENAI`, tag: "AWARD", keywords: "premiacoes premios certificados senai grand prix 1 lugar", run: () => { scrollToSection("sec-awards"); setTimeout(celebrateAward, 380); } },
-        { icon: "fa-bolt", label: `05 · ${ui.btnSkills}`, tag: "SECTION", keywords: "habilidades skills radar competencias", run: () => scrollToSection("sec-skills") },
-        { icon: "fa-wave-square", label: `06 · ${ui.navLab}`, tag: "SANDBOX", keywords: "lab simulador mqtt neural sandbox 3d webgl", run: () => scrollToSection("sec-lab") },
-        { icon: "fa-brands fa-github", label: `07 · ${ui.navGithub} — Repositórios & Commits`, tag: "LIVE API", keywords: "github repos commits codigo api", run: () => scrollToSection("sec-github") },
-        { icon: "fa-paper-plane", label: `08 · ${ui.btnContact}`, tag: "SECTION", keywords: "contato whatsapp linkedin email github", run: () => scrollToSection("sec-contact") },
+        { icon: "fa-photo-film", label: `03 · ${ui.ecoProofSectionTitle || "Evidence"}`, tag: "PROOFS", keywords: "evidencias evidence provas trio integracao", run: () => scrollToSection("sec-evidence") },
+        { icon: "fa-timeline", label: `04 · ${ui.navBuildLog} — Evolução Passo a Passo`, tag: "TIMELINE", keywords: "build log evolucao passo historia trajetoria", run: () => scrollToSection("sec-buildlog") },
+        { icon: "fa-trophy", label: `05 · ${ui.navAwards} — 1º Lugar Grand Prix SENAI`, tag: "AWARD", keywords: "premiacoes premios senai grand prix 1 lugar", run: () => { scrollToSection("sec-awards"); setTimeout(celebrateAward, 380); } },
+        { icon: "fa-certificate", label: `06 · ${ui.certsTitle || "Certificates"}`, tag: "CERTS", keywords: "certificados licencas credentials linkedin", run: () => scrollToSection("sec-certs") },
+        { icon: "fa-bolt", label: `07 · ${ui.btnSkills}`, tag: "SECTION", keywords: "habilidades skills radar competencias", run: () => scrollToSection("sec-skills") },
+        { icon: "fa-wave-square", label: `08 · ${ui.navLab}`, tag: "SANDBOX", keywords: "lab simulador mqtt neural sandbox 3d webgl nexus", run: () => scrollToSection("sec-lab") },
+        { icon: "fa-brands fa-github", label: `09 · ${ui.navGithub} — Repositórios & Commits`, tag: "LIVE API", keywords: "github repos commits codigo api", run: () => scrollToSection("sec-github") },
+        { icon: "fa-paper-plane", label: `10 · ${ui.btnContact}`, tag: "SECTION", keywords: "contato whatsapp linkedin email github", run: () => scrollToSection("sec-contact") },
         { icon: "fa-layer-group", label: "NEXUS // APS — ISA-95 L4 Order Orchestrator (:8050)", tag: "PROJECT", keywords: "nexus aps erp l4 isa-95 iec 62264 iatf 16949 orders txt rework packml abort parallel", run: () => openProject("nexus") },
         { icon: "fa-screwdriver-wrench", label: "AETHER // CMMS — FMEA, MTBF & Confiabilidade", tag: "PROJECT", keywords: "aether cmms fmea rpn mtbf mttr manutencao estoque docker argon2id", run: () => openProject("aether") },
         { icon: "fa-bolt", label: "VECTIS // EMS — ISO 50001, ANEEL & Power Quality", tag: "PROJECT", keywords: "vectis ems energia iso 50001 aneel demanda capacitor kvar fp fator potencia load shed", run: () => openProject("vectis") },

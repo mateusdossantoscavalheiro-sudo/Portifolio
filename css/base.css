@@ -259,6 +259,9 @@ select:focus-visible {
     color: var(--text-primary);
     opacity: var(--topo-opacity);
     overflow: hidden;
+    contain: strict;
+    transform: translateZ(0);
+    will-change: transform;
 }
 
 .topo-svg {
@@ -266,48 +269,28 @@ select:focus-visible {
     height: 100%;
 }
 
-/* ================= SPOTLIGHT & NEON BORDER CARDS ================= */
+/* ================= SPOTLIGHT & CLEAN GPU HOVER BORDER (NO MASK-COMPOSITE PAINT LAG!) ================= */
 .spotlight-card {
     position: relative;
 }
 
-.spotlight-card::before,
-.spotlight-card::after {
+.spotlight-card::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.24s ease;
-}
-
-/* Soft Radial Surface Spotlight */
-.spotlight-card::before {
     z-index: 0;
     background: radial-gradient(
-        420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-        rgba(var(--accent-rgb), 0.10),
+        380px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+        rgba(var(--accent-rgb), 0.11),
         transparent 68%
     );
+    transition: opacity 0.2s ease;
 }
 
-/* Crisp Radial Neon Border Illumination (CSS Mask Composite, zero box-shadow animation) */
-.spotlight-card::after {
-    z-index: 3;
-    padding: 1.5px;
-    background: radial-gradient(
-        260px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-        rgba(var(--accent-rgb), 0.72),
-        transparent 68%
-    );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-}
-
-.spotlight-card:hover::before,
-.spotlight-card:hover::after {
+.spotlight-card:hover::before {
     opacity: 1;
 }
 
@@ -339,27 +322,22 @@ select:focus-visible {
     }
 }
 
-/* ================= SCROLL TITLE REVEAL (CLIP-PATH + TRANSLATEY) ================= */
+/* ================= SCROLL TITLE REVEAL (PURE GPU TRANSFORM + OPACITY, ZERO CLIP-PATH LAG) ================= */
 .reveal-heading {
     overflow: hidden;
 }
 
 html.js-ready .reveal-heading .reveal-inner {
-    transform: translate3d(0, 100%, 0);
+    transform: translate3d(0, 42%, 0);
     opacity: 0;
-    clip-path: inset(0 0 100% 0);
     transition:
-        transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.42s ease,
-        clip-path 0.56s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform, opacity, clip-path;
+        transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.32s ease;
 }
 
 html.js-ready .reveal-heading.is-revealed .reveal-inner {
     transform: translate3d(0, 0, 0);
     opacity: 1;
-    clip-path: inset(0 0 0% 0);
-    will-change: auto;
 }
 
 /* ================= GIANT OUTLINED BACKGROUND TYPOGRAPHY ================= */

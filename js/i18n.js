@@ -1133,3 +1133,29 @@ Object.assign(uiStrings.de, {
     ecoProofSectionTitle: "Validierte Integrationen",
     ecoProofSectionSub: "Live-Nachweise der Viraldi-Integrationen im Parallelbetrieb."
 });
+
+/* ================= V14.1 SEQUENTIAL SECTION SPY (00 -> 10) ================= */
+Object.assign(uiStrings.en, {
+    spyHero: "00 // TELEMETRY", spyProjects: "01 // PROJECTS", spyEco: "02 // ISA-95",
+    spyEvidence: "03 // EVIDENCE", spyBuild: "04 // BUILD LOG", spyAwards: "05 // AWARDS",
+    spyCerts: "06 // CERTS", spySkills: "07 // SKILLS", spyLab: "08 // SANDBOX",
+    spyGh: "09 // GITHUB", spyContact: "10 // CONTACT"
+});
+Object.assign(uiStrings.pt, {
+    spyHero: "00 // TELEMETRIA", spyProjects: "01 // PROJETOS", spyEco: "02 // ISA-95",
+    spyEvidence: "03 // EVIDÊNCIAS", spyBuild: "04 // BUILD LOG", spyAwards: "05 // CONQUISTAS",
+    spyCerts: "06 // CERTIFICADOS", spySkills: "07 // SKILLS", spyLab: "08 // SANDBOX",
+    spyGh: "09 // GITHUB", spyContact: "10 // CONTATO"
+});
+Object.assign(uiStrings.es, {
+    spyHero: "00 // TELEMETRÍA", spyProjects: "01 // PROYECTOS", spyEco: "02 // ISA-95",
+    spyEvidence: "03 // EVIDENCIAS", spyBuild: "04 // BUILD LOG", spyAwards: "05 // PREMIOS",
+    spyCerts: "06 // CERTIFICADOS", spySkills: "07 // SKILLS", spyLab: "08 // SANDBOX",
+    spyGh: "09 // GITHUB", spyContact: "10 // CONTACTO"
+});
+Object.assign(uiStrings.de, {
+    spyHero: "00 // TELEMETRIE", spyProjects: "01 // PROJEKTE", spyEco: "02 // ISA-95",
+    spyEvidence: "03 // NACHWEISE", spyBuild: "04 // BUILD LOG", spyAwards: "05 // ERFOLGE",
+    spyCerts: "06 // ZERTIFIKATE", spySkills: "07 // SKILLS", spyLab: "08 // SANDBOX",
+    spyGh: "09 // GITHUB", spyContact: "10 // KONTAKT"
+});
