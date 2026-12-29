@@ -288,33 +288,18 @@ html.show-act3-ready #projects-showcase .showcase-cover.is-cover-revealed::befor
     animation: showChamferSweep 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* View Transitions API morph for Project Card Cover <-> Modal Hero (zero jitter!) */
-html.vt-project-morph .modal-content,
-html.vt-project-morph .showcase-card,
-html.vt-project-morph .showcase-cover > img {
-    animation: none !important;
-    transition: none !important;
-    transform: none !important;
+/* Clean zero-shake modal entrance (replaces stretching View Transitions cover morph!) */
+#project-modal .modal-content {
+    animation: showModalFadeClean 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-::view-transition-group(show-project-cover) {
-    animation-duration: 0.34s;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+#project-modal #carousel-img {
+    transition: opacity 0.22s ease;
 }
 
-::view-transition-old(show-project-cover),
-::view-transition-new(show-project-cover) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 14px;
-    overflow: hidden;
-    mix-blend-mode: normal;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation-duration: 0.24s;
+@keyframes showModalFadeClean {
+    from { opacity: 0; transform: scale(0.975); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 /* FLIP glide class for newly entering cards on filter / view toggle */

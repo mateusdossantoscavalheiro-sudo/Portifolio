@@ -5,27 +5,49 @@
     gap: 16px;
 }
 
-/* Editorial Asymmetric Featured Card (spans full row -> 1 + 3 + 3 = 7 balanced cards!) */
+/* Editorial Asymmetric Featured Card (spans full row -> 1 + 3 + 3 = 7 balanced cards, zero crop!) */
 .showcase-card.is-featured {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 1.05fr 1.15fr;
-    align-items: stretch;
-    max-height: 295px;
+    grid-template-columns: 0.92fr 1.28fr;
+    align-items: center;
 }
 
 .showcase-card.is-featured .showcase-cover {
-    aspect-ratio: auto;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    align-self: stretch;
+}
+
+.showcase-card.is-featured .showcase-cover > img {
+    width: 100%;
     height: 100%;
-    max-height: 295px;
+    object-fit: cover;
 }
 
 .showcase-card.is-featured .showcase-body {
-    padding: 20px 24px 10px;
+    grid-column: 2;
+    grid-row: 1;
+    padding: 16px 22px 8px;
+}
+
+.showcase-card.is-featured .showcase-title {
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    margin-bottom: 6px;
+}
+
+.showcase-card.is-featured .showcase-desc {
+    -webkit-line-clamp: 3;
 }
 
 .showcase-card.is-featured .thumb-strip {
-    padding: 0 24px 16px;
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0 22px 14px;
 }
 
 @media (max-width: 1120px) {
@@ -34,7 +56,6 @@
     }
     .showcase-card.is-featured {
         grid-column: 1 / -1;
-        max-height: none;
     }
 }
 
@@ -231,7 +252,7 @@
 }
 
 .showcase-body {
-    padding: 18px 22px 22px;
+    padding: 12px 14px 14px;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -239,58 +260,71 @@
 
 .showcase-kicker {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
+    font-size: 0.63rem;
     font-weight: 700;
     color: var(--accent-text);
     text-transform: uppercase;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .showcase-title {
     font-family: 'Syne', sans-serif;
-    font-size: 1.45rem;
+    font-size: 1.08rem;
     font-weight: 800;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
     cursor: pointer;
+    line-height: 1.15;
 }
 
 .showcase-desc {
-    font-size: 0.88rem;
-    line-height: 1.6;
+    font-size: 0.78rem;
+    line-height: 1.42;
     color: var(--text-secondary);
-    margin-bottom: 16px;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .project-tags-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 18px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    gap: 4px;
+    margin-bottom: 10px;
+    mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
 }
 
 .tech-tag {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    padding: 4px 9px;
-    border-radius: 7px;
+    font-size: 0.61rem;
+    padding: 2.5px 7px;
+    border-radius: 6px;
     background: var(--bg-surface-2);
     border: 1px solid var(--border-subtle);
     color: var(--text-primary);
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .showcase-footer {
     margin-top: auto;
-    padding-top: 14px;
+    padding-top: 9px;
     border-top: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
 }
 
 .showcase-date {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
+    font-size: 0.68rem;
     color: var(--text-muted);
 }
 
@@ -298,15 +332,15 @@
     background: var(--accent);
     color: var(--accent-ink);
     border: none;
-    padding: 9px 16px;
-    border-radius: 10px;
+    padding: 7px 12px;
+    border-radius: 9px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
+    font-size: 0.68rem;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     transition: transform 0.16s ease;
 }
 

@@ -329,13 +329,13 @@
                 for (let i = 0; i < rows.length; i++) {
                     const row = rows[i];
                     const target = outlineTargetMap.get(row) || 0;
-                    const cur = outlineCurrentMap.has(row) ? outlineCurrentMap.get(row) : target;
+                    const cur = outlineCurrentMap.has(row) ? outlineCurrentMap.get(row) : 0;
                     const next = cur + (target - cur) * 0.14;
                     if (Math.abs(target - next) > 0.15) {
                         outlineCurrentMap.set(row, next);
                         row.style.transform = `translate3d(${next.toFixed(2)}px, 0, 0)`;
                         outlineMoving = true;
-                    } else if (cur !== target) {
+                    } else if (cur !== target || !row.style.transform) {
                         outlineCurrentMap.set(row, target);
                         row.style.transform = `translate3d(${target.toFixed(2)}px, 0, 0)`;
                     }
@@ -363,6 +363,9 @@
         }
         if (typeof ecoCycleRunning !== "undefined" && ecoCycleRunning) return;
 
+        // Re-sync cached runway height if images/layout changed post-load (only if invalid)
+        if (ecoRunwayRange < 200) cacheEcoRunwayMetrics();
+
         const progress = (scrollY - (ecoRunwayTop - 66)) / ecoRunwayRange;
         if (progress < -0.04 || progress > 1.04) {
             if (ecoPinActive) {
@@ -374,10 +377,13 @@
         ecoPinActive = true;
         ecoSectionEl.classList.add("is-tour-active");
         const clamped = Math.max(0, Math.min(0.999, progress));
+        const fillEl = document.getElementById("eco-ticker-fill");
+        if (fillEl) fillEl.style.transform = `scaleX(${clamped.toFixed(3)})`;
         const stepIdx = Math.floor(clamped * 6);
         if (stepIdx !== ecoLastPinStep && typeof ecosystemTourOrder !== "undefined" && typeof selectEcoNode === "function") {
             ecoLastPinStep = stepIdx;
             selectEcoNode(ecosystemTourOrder[stepIdx], false);
+            if (fillEl) fillEl.style.transform = `scaleX(${((stepIdx + 1) / 6).toFixed(3)})`;
         }
     }
 
@@ -589,64 +595,14 @@
         });
     }
 
+    /* Clean zero-shake modal open/close (no flying/stretching cover morph!) */
     function openProjectWithVT(id, renderModalFn) {
         lastOpenedProjectId = id;
-        const canVT = !reducedMotion && typeof document.startViewTransition === "function" && !activeVtRunning;
-        const srcImg = document.getElementById(`cover-img-${id}`);
-        const srcVisible = srcImg && srcImg.offsetParent !== null;
-
-        if (!canVT || !srcVisible) {
-            renderModalFn();
-            return;
-        }
-
-        activeVtRunning = true;
-        clearVtNames();
-        document.documentElement.classList.add("vt-project-morph");
-        srcImg.style.viewTransitionName = "show-project-cover";
-
-        const vt = document.startViewTransition(() => {
-            srcImg.style.viewTransitionName = "";
-            renderModalFn();
-            const dstImg = document.getElementById("carousel-img");
-            if (dstImg) dstImg.style.viewTransitionName = "show-project-cover";
-        });
-
-        vt.finished.finally(() => {
-            clearVtNames();
-            document.documentElement.classList.remove("vt-project-morph");
-            activeVtRunning = false;
-        });
+        renderModalFn();
     }
 
     function closeProjectWithVT(closeDomFn) {
-        const prjModal = document.getElementById("project-modal");
-        const isPrjOpen = prjModal && prjModal.style.display === "flex";
-        const canVT = !reducedMotion && isPrjOpen && lastOpenedProjectId && typeof document.startViewTransition === "function" && !activeVtRunning;
-        const dstImg = lastOpenedProjectId ? document.getElementById(`cover-img-${lastOpenedProjectId}`) : null;
-        const curImg = document.getElementById("carousel-img");
-
-        if (!canVT || !curImg || !dstImg || dstImg.offsetParent === null) {
-            closeDomFn();
-            return;
-        }
-
-        activeVtRunning = true;
-        clearVtNames();
-        document.documentElement.classList.add("vt-project-morph");
-        curImg.style.viewTransitionName = "show-project-cover";
-
-        const vt = document.startViewTransition(() => {
-            curImg.style.viewTransitionName = "";
-            closeDomFn();
-            dstImg.style.viewTransitionName = "show-project-cover";
-        });
-
-        vt.finished.finally(() => {
-            clearVtNames();
-            document.documentElement.classList.remove("vt-project-morph");
-            activeVtRunning = false;
-        });
+        closeDomFn();
     }
 
     /* ── Act 4: Bottom-to-Top Assembly, Pinned Scroll Tour, Comet Trails & Fault Wave ── */
@@ -662,6 +618,7 @@
 
         document.documentElement.classList.add("show-act4-ready", "show-act4-pin");
         cacheEcoRunwayMetrics();
+        window.addEventListener("load", () => { cacheDividerPositions(); cacheEcoRunwayMetrics(); }, { once: true });
 
         // One-shot bottom-to-top assembly + edge draw on first viewport entry
         if ("IntersectionObserver" in window) {
