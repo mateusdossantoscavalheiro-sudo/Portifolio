@@ -67,7 +67,7 @@ function renderProjectsShowcase() {
     const list = activeProjectCat === "all"
         ? projectsData
         : activeProjectCat === "isa95"
-            ? projectsData.filter(p => ["vigilia", "praxis", "aether"].includes(p.id))
+            ? projectsData.filter(p => ["vigilia", "vectis", "aether"].includes(p.id))
             : projectsData.filter(p => p.category === activeProjectCat);
 
     if (activeProjectView === "list") {
@@ -382,25 +382,27 @@ function inspectSkillConnection(skillText) {
     const matchIds = new Set();
 
     // TO & Industrial
-    if (norm.includes("iiot") || norm.includes("iot")) ["engine_monitoring", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
-    if (norm.includes("mqtt")) ["engine_monitoring", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
-    if (norm.includes("opc") || norm.includes("sparkplug") || norm.includes("uns") || norm.includes("isa-95")) ["vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("iiot") || norm.includes("iot")) ["engine_monitoring", "vigilia", "vectis", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("mqtt")) ["engine_monitoring", "vigilia", "vectis", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("opc") || norm.includes("sparkplug") || norm.includes("uns") || norm.includes("isa-95")) ["vigilia", "vectis", "praxis", "aether"].forEach(id => matchIds.add(id));
     if (norm.includes("mes") || norm.includes("packml")) matchIds.add("praxis");
-    if (norm.includes("telemetr")) ["engine_monitoring", "praescio", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("telemetr")) ["engine_monitoring", "praescio", "vigilia", "vectis", "praxis", "aether"].forEach(id => matchIds.add(id));
 
     // TI & Software
-    if (norm.includes("python") || norm.includes("fastapi")) ["praescio", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("python") || norm.includes("fastapi")) ["praescio", "vigilia", "vectis", "praxis", "aether"].forEach(id => matchIds.add(id));
     if (norm.includes("c#") || norm.includes(".net")) matchIds.add("praxis");
     if (norm.includes("three") || norm.includes("webgl")) matchIds.add("praxis");
     if (norm.includes("opencv") || norm.includes("visão") || norm.includes("vision") || norm.includes("visión")) matchIds.add("praxis");
     if (norm.includes("machine") || norm.includes("mlp") || norm.includes("z-score")) ["praescio", "vigilia"].forEach(id => matchIds.add(id));
     if (norm.includes("java") || norm.includes("c++")) matchIds.add("engine_monitoring");
-    if (norm.includes("sqlite") || norm.includes("postgresql")) ["vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
-    if (norm.includes("html") || norm.includes("css") || norm.includes("git")) ["engine_monitoring", "praescio", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("sqlite") || norm.includes("postgresql")) ["vigilia", "vectis", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("html") || norm.includes("css") || norm.includes("git")) ["engine_monitoring", "praescio", "vigilia", "vectis", "praxis", "aether"].forEach(id => matchIds.add(id));
 
     // Electrical & Embedded
-    if (norm.includes("esp32") || norm.includes("microcontrol") || norm.includes("mikrocontroller") || norm.includes("wokwi") || norm.includes("motor") || norm.includes("esquema") || norm.includes("schaltplan") || norm.includes("schematic")) matchIds.add("engine_monitoring");
-    if (norm.includes("sensor")) ["engine_monitoring", "vigilia", "praxis", "aether"].forEach(id => matchIds.add(id));
+    if (norm.includes("esp32") || norm.includes("microcontrol") || norm.includes("mikrocontroller") || norm.includes("wokwi") || norm.includes("esquema") || norm.includes("schaltplan") || norm.includes("schematic")) matchIds.add("engine_monitoring");
+    if (norm.includes("motor")) ["engine_monitoring", "vectis"].forEach(id => matchIds.add(id));
+    if (norm.includes("iso 50001") || norm.includes("efic") || norm.includes("energ") || norm.includes("kvar") || norm.includes("capacit") || norm.includes("kondensat") || norm.includes("aneel") || norm.includes("demanda") || norm.includes("demand") || norm.includes("lastmanage") || norm.includes("blindleist")) matchIds.add("vectis");
+    if (norm.includes("sensor")) ["engine_monitoring", "vigilia", "vectis", "praxis", "aether"].forEach(id => matchIds.add(id));
     if (norm.includes("6-dof") || norm.includes("robótica") || norm.includes("robotics") || norm.includes("robotik")) matchIds.add("praxis");
 
     // Management & Product

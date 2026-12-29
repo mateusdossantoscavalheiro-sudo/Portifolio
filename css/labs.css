@@ -1119,3 +1119,122 @@ input[type="range"] {
     }
 }
 
+/* ================= V11.0 VECTIS // EMS LAB ================= */
+.vectis-lab-console {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.vectis-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.vectis-main-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 14px;
+    align-items: stretch;
+}
+
+.vectis-chart-card,
+.vectis-triangle-card {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.vectis-canvas-box {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #080b10;
+    border: 1px solid var(--border-subtle);
+}
+
+#vectis-demand-canvas,
+#vectis-triangle-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.vectis-legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+}
+
+.vectis-leg-dot {
+    display: inline-block;
+    width: 10px;
+    height: 3px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.vectis-assets-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.vectis-asset-chip {
+    background: var(--bg-surface-2);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.vectis-asset-chip:hover { transform: translate3d(0, -1px, 0); }
+.vectis-asset-chip.run { border-color: rgba(34, 197, 94, 0.55); }
+.vectis-asset-chip.idle { border-color: rgba(245, 158, 11, 0.55); }
+.vectis-asset-chip.fault { border-color: rgba(239, 68, 68, 0.65); background: rgba(239, 68, 68, 0.08); }
+.vectis-asset-chip.shed { border-color: rgba(56, 189, 248, 0.6); opacity: 0.72; }
+
+.va-top, .va-bot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.va-top strong { font-size: 0.74rem; }
+.va-state {
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+}
+.va-bot span { font-size: 0.6rem; color: var(--text-muted); }
+.va-bot strong { font-size: 0.72rem; color: var(--accent-text); }
+
+@media (max-width: 980px) {
+    .vectis-kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .vectis-main-grid { grid-template-columns: 1fr; }
+    .vectis-assets-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+    .vectis-assets-grid { grid-template-columns: 1fr; }
+}
+

@@ -1,5 +1,46 @@
 /* ================= 03. INTERACTIVE PROJECT BUILD LOG (FULL PT/EN/ES/DE I18N) ================= */
 const buildLogData = {
+    vectis: {
+        label: "VECTIS // EMS",
+        icon: "fa-bolt",
+        steps: [
+            {
+                img: "./assets/vectis/cover.jpg",
+                pt: { tag: "01 // ESCOPO", short: "ISO 50001", title: "Camada elétrica & controle de demanda ANEEL", desc: "Criação do sistema de gestão de energia para fechar a trinca real com VIGILIA e AETHER sob regras da ANEEL REN 1000/2021.", deliverable: "Arquitetura ISO 50001 + SQLite WAL" },
+                en: { tag: "01 // SCOPE", short: "ISO 50001", title: "Electrical layer & ANEEL demand control", desc: "Building the energy management layer that completes the live-integrated trilogy with VIGILIA and AETHER under ANEEL REN 1000/2021.", deliverable: "ISO 50001 Architecture + SQLite WAL" },
+                es: { tag: "01 // ALCANCE", short: "ISO 50001", title: "Capa eléctrica y control de demanda ANEEL", desc: "Diseño del sistema energético que cierra la trinidad real con VIGILIA y AETHER bajo ANEEL REN 1000/2021.", deliverable: "Arquitectura ISO 50001 + SQLite WAL" },
+                de: { tag: "01 // KONZEPT", short: "ISO 50001", title: "Energieschicht & ANEEL-Lastmanagement", desc: "Aufbau der EMS-Ebene für die live integrierte Trilogie mit VIGILIA und AETHER nach ANEEL REN 1000/2021.", deliverable: "ISO-50001-Architektur + SQLite WAL" }
+            },
+            {
+                img: "./assets/vectis/miniature_p1.png",
+                pt: { tag: "02 // DEMANDA", short: "15m Window", title: "Previsão da janela de 15 min & triângulo P/Q/S", desc: "Modelagem trifásica com projeção ao vivo, faixa de tolerância de 5%, risco de multa 2x e banco de capacitores interativo (kVAR).", deliverable: "SVG Power Triangle + Auto-Size kVAR" },
+                en: { tag: "02 // DEMAND", short: "15m Window", title: "15-min billing forecast & P/Q/S triangle", desc: "Three-phase modeling with live projection, 5% tolerance band, 2x overrun penalty, and interactive capacitor bank (kVAR).", deliverable: "SVG Power Triangle + Auto-Size kVAR" },
+                es: { tag: "02 // DEMANDA", short: "15m Window", title: "Proyección de 15 min y triángulo P/Q/S", desc: "Modelado trifásico con proyección en vivo, tolerancia del 5%, multa 2x y banco de capacitores interactivo.", deliverable: "Triángulo SVG + Auto-Size kVAR" },
+                de: { tag: "02 // BEDARF", short: "15m-Fenster", title: "15-Min-Prognose & P/Q/S-Dreieck", desc: "Dreiphasen-Modell mit Live-Prognose, 5%-Toleranz, 2x-Straftarif und Kondensatorbank (kVAR).", deliverable: "SVG-Leistungsdreieck + Auto-Size" }
+            },
+            {
+                img: "./assets/vectis/miniature_p2.png",
+                pt: { tag: "03 // ROI", short: "IE1 → IE5", title: "Simulador financeiro de eficiência de motores", desc: "Comparativo de perdas anuais, economia em R$/ano, CO₂ evitado e payback ao migrar motores antigos (ex.: press_01 IE2 → IE4).", deliverable: "Motor Upgrade ROI Engine" },
+                en: { tag: "03 // ROI", short: "IE1 → IE5", title: "Motor efficiency upgrade ROI simulator", desc: "Annual energy loss comparison, savings, avoided CO₂, and payback calculation for upgrading IE2 → IE4 motors.", deliverable: "Motor Upgrade ROI Engine" },
+                es: { tag: "03 // ROI", short: "IE1 → IE5", title: "Simulador ROI de eficiencia de motores", desc: "Comparación de pérdidas anuales, ahorro, CO₂ evitado y retorno al migrar motores IE2 → IE4.", deliverable: "Motor Upgrade ROI Engine" },
+                de: { tag: "03 // ROI", short: "IE1 → IE5", title: "ROI-Rechner für Motoreffizienz", desc: "Jahresverlust-Vergleich, Einsparung, vermiedenes CO₂ und Amortisation beim Wechsel IE2 → IE4.", deliverable: "Motor-Upgrade-ROI-Engine" }
+            },
+            {
+                img: "./assets/ecosystem/triple_cnc_fault.jpg",
+                pt: { tag: "04 // INTEGRAÇÃO", short: "Trinca Real", title: "Validação ao vivo: VIGILIA + VECTIS + AETHER", desc: "Em falha do cnc_01 no VIGILIA, o VECTIS derrubou a carga para 0.9 kW e o AETHER abriu a MWO-2026-0022 (RPN 140) simultaneamente.", deliverable: "Sync read-only + MQTT SHED/RESTORE" },
+                en: { tag: "04 // INTEGRATION", short: "Live Trio", title: "Live validation: VIGILIA + VECTIS + AETHER", desc: "On cnc_01 FAULT in VIGILIA, VECTIS dropped draw to 0.9 kW while AETHER opened MWO-2026-0022 (RPN 140) simultaneously.", deliverable: "Read-only sync + MQTT SHED/RESTORE" },
+                es: { tag: "04 // INTEGRACIÓN", short: "Trío Real", title: "Validación real: VIGILIA + VECTIS + AETHER", desc: "Con cnc_01 en FAULT, VECTIS bajó la carga a 0.9 kW y AETHER abrió MWO-2026-0022 (RPN 140).", deliverable: "Sync read-only + MQTT SHED/RESTORE" },
+                de: { tag: "04 // INTEGRATION", short: "Live-Trio", title: "Live-Test: VIGILIA + VECTIS + AETHER", desc: "Bei cnc_01-FAULT senkte VECTIS die Last auf 0.9 kW, während AETHER MWO-2026-0022 (RPN 140) öffnete.", deliverable: "Read-only-Sync + MQTT SHED/RESTORE" }
+            },
+            {
+                img: "./assets/ecosystem/triple_conveyor_fault.jpg",
+                pt: { tag: "05 // RELES", short: "Auto-SHED", title: "Corte e religamento automático por histerese", desc: "Com banda de histerese de 10%, o VECTIS desliga cargas sheddable no pico e religa automaticamente quando a demanda estabiliza.", deliverable: "20/20 testes pytest + Docker Compose" },
+                en: { tag: "05 // RELAYS", short: "Auto-SHED", title: "Automatic hysteresis SHED & RESTORE", desc: "With a 10% hysteresis band, VECTIS sheds non-critical loads on peaks and auto-restores them once demand stabilizes.", deliverable: "20/20 pytest passing + Docker Compose" },
+                es: { tag: "05 // RELÉS", short: "Auto-SHED", title: "Corte y reconexión automática por histéresis", desc: "Con banda del 10%, VECTIS corta cargas no críticas en picos y reconecta automáticamente.", deliverable: "20/20 pytest + Docker Compose" },
+                de: { tag: "05 // RELAIS", short: "Auto-SHED", title: "Automatisches SHED & RESTORE mit Hysterese", desc: "Mit 10%-Hysterese schaltet VECTIS Lasten bei Spitzen ab und gibt sie stabil wieder frei.", deliverable: "20/20 pytest + Docker Compose" }
+            }
+        ]
+    },
     aether: {
         label: "AETHER // CMMS",
         icon: "fa-screwdriver-wrench",

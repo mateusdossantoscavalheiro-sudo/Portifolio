@@ -766,3 +766,101 @@ Object.assign(uiStrings.de, {
     spyContact: "08 // KONTAKT",
     dateLocale: "de-DE"
 });
+
+/* ================= V11.0 VECTIS I18N & TRUE TRILOGY UPDATES ================= */
+Object.assign(uiStrings.pt, {
+    ecoLoopText: "Ciclo real validado: VIGILIA monitora · VECTIS protege energia · AETHER mantém",
+    ecoRoleVectis: "Gestão ISO 50001, demanda 15 min (ANEEL), banco kVAR e SHED/RESTORE MQTT.",
+    ecoVsTitle: "VISÃO VS. AÇÃO NA FÁBRICA",
+    ecoVsVigiliaDesc: "Observa os 4 ativos reais via OPC UA, Sparkplug B, OEE e detecção de anomalias.",
+    ecoVsPraxisDesc: "Contraparte MES: envia ordens de produção, anima robô 6-DOF e inspeciona com OpenCV.",
+    labVectisTab: "EMS & Demanda VECTIS",
+    vectisContractLbl: "Contrato ANEEL",
+    vectisCapLbl: "Banco de Capacitores",
+    vectisLegReal: "Consumo Real (kW)",
+    vectisLegProj: "Projeção 15m (kW)",
+    vectisLegLimit: "Limite Contrato",
+    vectisClickHint: "Clique nos ativos para alternar RUN / IDLE / FAULT / SHED:"
+});
+
+Object.assign(uiStrings.en, {
+    ecoLoopText: "Validated live loop: VIGILIA monitors · VECTIS protects energy · AETHER maintains",
+    ecoRoleVectis: "ISO 50001 EMS, 15m ANEEL demand forecast, kVAR bank & MQTT SHED/RESTORE.",
+    ecoVsTitle: "VISION VS. ACTION ON THE FLOOR",
+    ecoVsVigiliaDesc: "Observes the 4 real assets over OPC UA, Sparkplug B, OEE & anomaly detection.",
+    ecoVsPraxisDesc: "MES counterpart: dispatches work orders, drives 6-DOF robot & runs OpenCV vision.",
+    labVectisTab: "VECTIS EMS & Demand",
+    vectisContractLbl: "ANEEL Contract",
+    vectisCapLbl: "Capacitor Bank",
+    vectisLegReal: "Actual Load (kW)",
+    vectisLegProj: "15m Forecast (kW)",
+    vectisLegLimit: "Contract Ceiling",
+    vectisClickHint: "Click assets to cycle RUN / IDLE / FAULT / SHED:"
+});
+
+Object.assign(uiStrings.es, {
+    ecoLoopText: "Ciclo real validado: VIGILIA monitorea · VECTIS protege energía · AETHER mantiene",
+    ecoRoleVectis: "Gestión ISO 50001, demanda 15 min (ANEEL), banco kVAR y SHED/RESTORE MQTT.",
+    ecoVsTitle: "VISIÓN VS. ACCIÓN EN PLANTA",
+    ecoVsVigiliaDesc: "Observa los 4 activos reales vía OPC UA, Sparkplug B, OEE y anomalías.",
+    ecoVsPraxisDesc: "Contraparte MES: despacha órdenes, anima robot 6-DOF e inspecciona con OpenCV.",
+    labVectisTab: "EMS y Demanda VECTIS",
+    vectisContractLbl: "Contrato ANEEL",
+    vectisCapLbl: "Banco de Capacitores",
+    vectisLegReal: "Consumo Real (kW)",
+    vectisLegProj: "Proyección 15m (kW)",
+    vectisLegLimit: "Límite Contrato",
+    vectisClickHint: "Haz clic en activos para alternar RUN / IDLE / FAULT / SHED:"
+});
+
+Object.assign(uiStrings.de, {
+    ecoLoopText: "Live validierter Kreis: VIGILIA überwacht · VECTIS schützt Energie · AETHER wartet",
+    ecoRoleVectis: "ISO 50001 EMS, 15-Min-Prognose (ANEEL), kVAR-Bank & MQTT SHED/RESTORE.",
+    ecoVsTitle: "SICHT VS. AKTION IN DER FABRIK",
+    ecoVsVigiliaDesc: "Überwacht die 4 Anlagen per OPC UA, Sparkplug B, OEE & Anomalien.",
+    ecoVsPraxisDesc: "MES-Gegenstück: startet Aufträge, steuert 6-DOF-Roboter & OpenCV-Prüfung.",
+    labVectisTab: "VECTIS EMS & Bedarf",
+    vectisContractLbl: "ANEEL-Vertrag",
+    vectisCapLbl: "Kondensatorbank",
+    vectisLegReal: "Ist-Leistung (kW)",
+    vectisLegProj: "15m-Prognose (kW)",
+    vectisLegLimit: "Vertragsgrenze",
+    vectisClickHint: "Klicke Anlagen für RUN / IDLE / FAULT / SHED:"
+});
+
+Object.assign(uiStrings.pt, {
+    ecoProofTitle: "EVIDÊNCIAS REAIS // TRÊS SISTEMAS AO VIVO",
+    ecoProof1Title: "Falha em cnc_01 (Simultânea)",
+    ecoProof1Desc: "VIGILIA acusa FAULT · VECTIS derruba para 0.9 kW · AETHER abre MWO-2026-0022",
+    ecoProof2Title: "Falha em conveyor_01 (Simultânea)",
+    ecoProof2Desc: "VIGILIA acusa FAULT · VECTIS derruba para 0.3 kW · AETHER abre MWO-2026-0023",
+    ecoProof3Title: "Operação Estável (4× RUN)",
+    ecoProof3Desc: "Todos os ativos sincronizados entre telemetria, demanda elétrica e confiabilidade"
+});
+Object.assign(uiStrings.en, {
+    ecoProofTitle: "LIVE EVIDENCE // THREE SYSTEMS RUNNING",
+    ecoProof1Title: "cnc_01 Fault (Simultaneous)",
+    ecoProof1Desc: "VIGILIA flags FAULT · VECTIS drops to 0.9 kW · AETHER opens MWO-2026-0022",
+    ecoProof2Title: "conveyor_01 Fault (Simultaneous)",
+    ecoProof2Desc: "VIGILIA flags FAULT · VECTIS drops to 0.3 kW · AETHER opens MWO-2026-0023",
+    ecoProof3Title: "Nominal Operation (4× RUN)",
+    ecoProof3Desc: "All assets synchronized across telemetry, power demand, and reliability KPIs"
+});
+Object.assign(uiStrings.es, {
+    ecoProofTitle: "EVIDENCIAS REALES // TRES SISTEMAS EN VIVO",
+    ecoProof1Title: "Falla en cnc_01 (Simultánea)",
+    ecoProof1Desc: "VIGILIA reporta FAULT · VECTIS baja a 0.9 kW · AETHER abre MWO-2026-0022",
+    ecoProof2Title: "Falla en conveyor_01 (Simultánea)",
+    ecoProof2Desc: "VIGILIA reporta FAULT · VECTIS baja a 0.3 kW · AETHER abre MWO-2026-0023",
+    ecoProof3Title: "Operación Estable (4× RUN)",
+    ecoProof3Desc: "Todos los activos sincronizados entre telemetría, energía y confiabilidad"
+});
+Object.assign(uiStrings.de, {
+    ecoProofTitle: "LIVE-NACHWEISE // DREI SYSTEME GLEICHZEITIG",
+    ecoProof1Title: "cnc_01-Fehler (Gleichzeitig)",
+    ecoProof1Desc: "VIGILIA meldet FAULT · VECTIS senkt auf 0.9 kW · AETHER öffnet MWO-2026-0022",
+    ecoProof2Title: "conveyor_01-Fehler (Gleichzeitig)",
+    ecoProof2Desc: "VIGILIA meldet FAULT · VECTIS senkt auf 0.3 kW · AETHER öffnet MWO-2026-0023",
+    ecoProof3Title: "Normalbetrieb (4× RUN)",
+    ecoProof3Desc: "Alle Anlagen synchron zwischen Telemetrie, Lastmanagement und Zuverlässigkeit"
+});

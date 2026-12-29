@@ -224,6 +224,51 @@ const projectsData = [
             platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
             desc: "Instandhaltungs- und Zuverlässigkeitsschicht für das Viraldi-Estamparia-Ökosystem. Verarbeitet ML-Anomalien (Score ≥ 80), DDATA-Fehler und DDEATH-Abbrüche von VIGILIA über Sparkplug B, öffnet priorisierte Instandhaltungsaufträge (MWOs) mit FMEA/RPN-Diagnose, Checklisten, Ersatzteillager und MTBF/MTTR/Ai-Kennzahlen."
         }
+    },
+    {
+        id: "vectis",
+        category: "iot",
+        date: "Dez. 2026",
+        statusKey: "statusComplete",
+        icon: "fa-bolt",
+        tags: ["ISO 50001", "ANEEL REN 1000", "FastAPI", "MQTT Load Shed", "Power Factor", "Capacitor Bank", "SQLite WAL", "Docker"],
+        github: "https://github.com/mateusdossantoscavalheiro-sudo/VECTIS",
+        demo: "",
+        docs: {
+            default: ""
+        },
+        cover: "./assets/vectis/cover.jpg",
+        images: [
+            "./assets/vectis/miniature_p1.png",
+            "./assets/vectis/miniature_p2.png",
+            "./assets/vectis/miniature_p3.png",
+            "./assets/vectis/miniature_p4.png",
+            "./assets/vectis/miniature_p5.png"
+        ],
+        pt: {
+            title: "VECTIS // EMS",
+            subtitle: "ISO 50001 • Demanda ANEEL • Power Quality",
+            platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
+            desc: "Sistema de Gestão de Energia (EMS) da trinca realmente integrada Viraldi Estamparia junto a VIGILIA e AETHER. Lê os estados reais dos ativos via VIGILIA, projeta a janela de demanda de 15 min (ANEEL REN 1000/2021), calcula triângulo de potências e banco de capacitores (kVAR), executa corte/religamento seletivo automático (SHED/RESTORE via MQTT) e calcula ROI de motores IE1→IE5."
+        },
+        en: {
+            title: "VECTIS // EMS",
+            subtitle: "ISO 50001 • ANEEL Demand • Power Quality",
+            platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
+            desc: "Energy Management System (EMS) inside the live-integrated Viraldi Stamping trilogy alongside VIGILIA and AETHER. Syncs real machine states from VIGILIA, forecasts 15-min billing windows (ANEEL REN 1000/2021), models the power triangle & capacitor bank (kVAR), dispatches automatic MQTT load shedding (SHED/RESTORE), and computes IE1→IE5 motor ROI."
+        },
+        es: {
+            title: "VECTIS // EMS",
+            subtitle: "ISO 50001 • Demanda ANEEL • Power Quality",
+            platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
+            desc: "Sistema de Gestión de Energía (EMS) de la trinidad realmente integrada Viraldi Estamparia junto a VIGILIA y AETHER. Lee estados reales desde VIGILIA, proyecta la ventana de demanda de 15 min (ANEEL REN 1000/2021), modela triángulo de potencias y banco de capacitores (kVAR), ejecuta SHED/RESTORE automático vía MQTT y calcula ROI IE1→IE5."
+        },
+        de: {
+            title: "VECTIS // EMS",
+            subtitle: "ISO 50001 • ANEEL-Bedarf • Netzqualität",
+            platform: "Python (FastAPI) • SQLite WAL • MQTT SpB • Docker",
+            desc: "Energiemanagementsystem (EMS) der live integrierten Viraldi-Stanz-Trilogie mit VIGILIA und AETHER. Synchronisiert Anlagenzustände von VIGILIA, prognostiziert 15-Min-Lastfenster (ANEEL REN 1000/2021), simuliert Leistungsdreieck & Kondensatorbank (kVAR), schaltet Lasten per MQTT (SHED/RESTORE) und berechnet IE1→IE5-ROI."
+        }
     }
 ];
 
@@ -392,10 +437,10 @@ const skillsData = [
         shortLabel: "ELÉTRICA",
         names: { pt: "Elétrica & Embarcados", en: "Electrical & Embedded", es: "Eléctrica y Embebidos", de: "Elektrotechnik & Embedded" },
         items: {
-            pt: ["ESP32 & Microcontroladores", "Sensores Industriais", "Motores Elétricos", "Prototipagem (Wokwi)", "Leitura de Esquemas", "Robótica 6-DOF & IK"],
-            en: ["ESP32 & Microcontrollers", "Industrial Sensors", "Electric Motors", "Prototyping (Wokwi)", "Schematic Reading", "6-DOF Robotics & IK"],
-            es: ["ESP32 y Microcontroladores", "Sensores Industriales", "Motores Eléctricos", "Prototipado (Wokwi)", "Lectura de Esquemas", "Robótica 6-DOF e IK"],
-            de: ["ESP32 & Mikrocontroller", "Industriesensoren", "Elektromotoren", "Prototyping (Wokwi)", "Schaltplanlesen", "6-DOF-Robotik & IK"]
+            pt: ["ESP32 & Microcontroladores", "Sensores Industriais", "Motores Elétricos", "Eficiência Energética & ISO 50001", "Correção de FP & Capacitores (kVAR)", "ANEEL & Controle de Demanda", "Prototipagem (Wokwi)", "Leitura de Esquemas", "Robótica 6-DOF & IK"],
+            en: ["ESP32 & Microcontrollers", "Industrial Sensors", "Electric Motors", "Energy Efficiency & ISO 50001", "PF Correction & Capacitors (kVAR)", "ANEEL & Demand Control", "Prototyping (Wokwi)", "Schematic Reading", "6-DOF Robotics & IK"],
+            es: ["ESP32 y Microcontroladores", "Sensores Industriales", "Motores Eléctricos", "Eficiencia Energética e ISO 50001", "Corrección de FP y Capacitores (kVAR)", "ANEEL y Control de Demanda", "Prototipado (Wokwi)", "Lectura de Esquemas", "Robótica 6-DOF e IK"],
+            de: ["ESP32 & Mikrocontroller", "Industriesensoren", "Elektromotoren", "Energieeffizienz & ISO 50001", "Blindleistung & Kondensatoren (kVAR)", "ANEEL & Lastmanagement", "Prototyping (Wokwi)", "Schaltplanlesen", "6-DOF-Robotik & IK"]
         }
     },
     {

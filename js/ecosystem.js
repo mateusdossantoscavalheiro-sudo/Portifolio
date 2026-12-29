@@ -1,42 +1,5 @@
-/* ================= 02. ECOSYSTEM ISA-95 CLOSED-LOOP BLUEPRINT ================= */
+/* ================= 02. ECOSYSTEM LIVE-INTEGRATED TRILOGY (VIGILIA -> VECTIS -> AETHER) ================= */
 const ecosystemNodes = {
-    praxis: {
-        id: "praxis",
-        level: "ISA-95 L3 // MES",
-        icon: "fa-robot",
-        cover: "./assets/praxis/cover.jpg",
-        proto: "PackML · DCMD",
-        labMode: "praxis",
-        metrics: [
-            { label: "ENGINE", val: "C# 20 Hz" },
-            { label: "TWIN 3D", val: "Three.js IK" },
-            { label: "VISION", val: "OpenCV CPU" }
-        ],
-        pt: {
-            title: "PRAXIS // Execução & Gêmeo 3D",
-            role: "Converte ordens de produção em manufatura simulada e inspeção óptica Cam 4.",
-            desc: "Responsável por despachar receitas (Furação, Usinagem e Estampagem), controlar os estados PackML dos 4 ativos industriais (cnc_01, press_01, robot_01, conveyor_01) e validar cada peça em tempo real via OpenCV.",
-            btnLab: "Abrir Célula PRAXIS"
-        },
-        en: {
-            title: "PRAXIS // Execution & 3D Twin",
-            role: "Converts production orders into simulated manufacturing and Cam 4 optical inspection.",
-            desc: "Dispatches recipes (Drilling, Machining, Stamping), supervises PackML states across the 4 shared assets (cnc_01, press_01, robot_01, conveyor_01), and inspects each part in real time with OpenCV.",
-            btnLab: "Open PRAXIS Cell"
-        },
-        es: {
-            title: "PRAXIS // Ejecución y Gemelo 3D",
-            role: "Convierte órdenes de producción en manufactura simulada e inspección óptica Cam 4.",
-            desc: "Despacha recetas (Perforado, Mecanizado y Estampado), controla estados PackML sobre los 4 activos (cnc_01, press_01, robot_01, conveyor_01) e inspecciona cada pieza en tiempo real vía OpenCV.",
-            btnLab: "Abrir Celda PRAXIS"
-        },
-        de: {
-            title: "PRAXIS // Ausführung & 3D-Twin",
-            role: "Wandelt Fertigungsaufträge in simulierte Produktion und optische Cam-4-Prüfung um.",
-            desc: "Sendet Rezepte (Bohren, Zerspanung, Stanzen), steuert PackML-Zustände der 4 Anlagen (cnc_01, press_01, robot_01, conveyor_01) und prüft jedes Teil in Echtzeit mit OpenCV.",
-            btnLab: "PRAXIS-Zelle öffnen"
-        }
-    },
     vigilia: {
         id: "vigilia",
         level: "ISA-95 L2 // UNS",
@@ -51,27 +14,64 @@ const ecosystemNodes = {
         ],
         pt: {
             title: "VIGILIA // Telemetria & Unified Namespace",
-            role: "Converge sinais de TO via OPC UA e Sparkplug B para calcular OEE e anomalias.",
-            desc: "Atua como sistema nervoso central: um Edge Gateway em trilho DIN lê os servidores OPC UA dos ativos, serializa frames Protobuf Sparkplug B e aplica detecção multivariada Z-Score para sinalizar paradas e desvios.",
+            role: "Converge sinais de TO via OPC UA e Sparkplug B para alimentar VECTIS e AETHER em tempo real.",
+            desc: "Sistema nervoso central da planta Viraldi Estamparia: lê os servidores OPC UA dos ativos (cnc_01, press_01, conveyor_01, robot_01), serializa Protobuf Sparkplug B e publica estados RUN/IDLE/FAULT/DDEATH ao vivo.",
             btnLab: "Abrir Fluxo VIGILIA"
         },
         en: {
             title: "VIGILIA // Telemetry & Unified Namespace",
-            role: "Bridges OT signals over OPC UA and Sparkplug B to compute OEE and anomalies.",
-            desc: "Acts as the central nervous system: a DIN-rail Edge Gateway reads OPC UA asset servers, serializes Sparkplug B Protobuf frames, and runs multivariate Z-Score anomaly detection for instant drift awareness.",
+            role: "Bridges OT signals over OPC UA & Sparkplug B to drive VECTIS and AETHER live.",
+            desc: "Central nervous system of Viraldi Stamping: reads OPC UA servers (cnc_01, press_01, conveyor_01, robot_01), serializes Sparkplug B Protobuf, and publishes live RUN/IDLE/FAULT/DDEATH states.",
             btnLab: "Open VIGILIA Flow"
         },
         es: {
             title: "VIGILIA // Telemetría y Unified Namespace",
-            role: "Une señales OT vía OPC UA y Sparkplug B para calcular OEE y anomalías.",
-            desc: "Funciona como sistema nervioso central: un Edge Gateway en riel DIN lee servidores OPC UA, serializa tramas Protobuf Sparkplug B y aplica detección multivariada Z-Score.",
+            role: "Une señales OT vía OPC UA y Sparkplug B alimentando VECTIS y AETHER en vivo.",
+            desc: "Sistema nervioso central de Viraldi Estamparia: lee servidores OPC UA (cnc_01, press_01, conveyor_01, robot_01), serializa Sparkplug B Protobuf y publica estados RUN/IDLE/FAULT/DDEATH.",
             btnLab: "Abrir Flujo VIGILIA"
         },
         de: {
             title: "VIGILIA // Telemetrie & Unified Namespace",
-            role: "Verbindet OT-Signale über OPC UA und Sparkplug B für OEE und Anomalieerkennung.",
-            desc: "Fungiert als zentrales Nervensystem: Ein DIN-Rail-Edge-Gateway liest OPC-UA-Server, serialisiert Sparkplug-B-Protobuf-Frames und erkennt Abweichungen per multivariatem Z-Score.",
+            role: "Verbindet OT-Signale über OPC UA & Sparkplug B live mit VECTIS und AETHER.",
+            desc: "Zentrales Nervensystem von Viraldi Stamping: liest OPC-UA-Server (cnc_01, press_01, conveyor_01, robot_01), serialisiert Sparkplug B Protobuf und sendet RUN/IDLE/FAULT/DDEATH.",
             btnLab: "VIGILIA-Fluss öffnen"
+        }
+    },
+    vectis: {
+        id: "vectis",
+        level: "ISO 50001 // EMS",
+        icon: "fa-bolt",
+        cover: "./assets/vectis/cover.jpg",
+        proto: "ANEEL · kVAR · MQTT",
+        labMode: "vectis",
+        metrics: [
+            { label: "WINDOW", val: "15m Forecast" },
+            { label: "POWER", val: "P / Q / S · PF" },
+            { label: "CONTROL", val: "SHED / RESTORE" }
+        ],
+        pt: {
+            title: "VECTIS // Gestão de Energia & Demanda",
+            role: "Lê os estados reais do VIGILIA, derruba consumo em falhas e protege o contrato ANEEL.",
+            desc: "Camada elétrica ISO 50001: sincroniza `vigilia_historian.db` em modo read-only, projeta a janela de 15 min (REN 1000/2021), corrige fator de potência (banco de capacitores kVAR) e envia corte/religamento seletivo bidirecional (SHED/RESTORE via MQTT).",
+            btnLab: "Abrir Simulador VECTIS"
+        },
+        en: {
+            title: "VECTIS // Energy Management & Demand",
+            role: "Reads live VIGILIA states, drops draw on faults, and protects the utility contract.",
+            desc: "ISO 50001 electrical layer: syncs `vigilia_historian.db` read-only, forecasts 15-min billing windows (ANEEL REN 1000/2021), sizes the capacitor bank (kVAR), and sends bidirectional MQTT SHED/RESTORE commands.",
+            btnLab: "Open VECTIS Simulator"
+        },
+        es: {
+            title: "VECTIS // Gestión de Energía y Demanda",
+            role: "Lee estados reales de VIGILIA, baja consumo en fallas y protege el contrato ANEEL.",
+            desc: "Capa eléctrica ISO 50001: sincroniza `vigilia_historian.db` read-only, proyecta la ventana de 15 min (REN 1000/2021), dimensiona banco de capacitores (kVAR) y envía comandos SHED/RESTORE vía MQTT.",
+            btnLab: "Abrir Simulador VECTIS"
+        },
+        de: {
+            title: "VECTIS // Energiemanagement & Bedarf",
+            role: "Liest Live-VIGILIA-Zustände, senkt Last bei Fehlern und schützt den Tarifvertrag.",
+            desc: "ISO-50001-Energieschicht: liest `vigilia_historian.db` read-only, prognostiziert 15-Min-Lastfenster (ANEEL REN 1000/2021), steuert Kondensatorbank (kVAR) und sendet MQTT-SHED/RESTORE.",
+            btnLab: "VECTIS-Simulator öffnen"
         }
     },
     aether: {
@@ -88,32 +88,32 @@ const ecosystemNodes = {
         ],
         pt: {
             title: "AETHER // Manutenção & Confiabilidade",
-            role: "Escuta falhas e anomalias do VIGILIA para abrir MWOs com diagnóstico FMEA.",
-            desc: "Fecha o ciclo produtivo transformando alertas DDATA, quedas DDEATH e spikes de ML (score ≥ 80) em ordens priorizadas com checklist técnico, baixa de estoque crítico e indicadores MTBF, MTTR e Disponibilidade Inerente (Ai).",
+            role: "Escuta falhas do VIGILIA para abrir MWOs com diagnóstico FMEA e baixar estoque.",
+            desc: "Fecha o ciclo validado em tempo real: ao receber DDATA/DDEATH ou Z-Score ≥ 80 do VIGILIA, abre automaticamente a MWO priorizada (ex.: MWO-2026-0022 em cnc_01) com checklist técnico e KPIs MTBF, MTTR e Disponibilidade (Ai).",
             btnLab: "Abrir Kanban AETHER"
         },
         en: {
             title: "AETHER // Maintenance & Reliability",
-            role: "Listens to VIGILIA faults and ML spikes to open FMEA-guided work orders.",
-            desc: "Closes the manufacturing loop by converting DDATA faults, DDEATH drops, and ML spikes (score ≥ 80) into prioritized MWOs with checklists, spare-parts tracking, and live MTBF, MTTR & Ai KPIs.",
+            role: "Listens to VIGILIA faults to auto-open FMEA-guided MWOs and track spare parts.",
+            desc: "Closes the validated live loop: DDATA/DDEATH or Z-Score ≥ 80 from VIGILIA automatically opens prioritized MWOs (e.g. MWO-2026-0022 on cnc_01) with checklists and live MTBF, MTTR & Availability KPIs.",
             btnLab: "Open AETHER Kanban"
         },
         es: {
             title: "AETHER // Mantenimiento y Confiabilidad",
-            role: "Escucha fallas y anomalías de VIGILIA para abrir MWOs con diagnóstico FMEA.",
-            desc: "Cierra el ciclo convirtiendo alertas DDATA, caídas DDEATH y picos ML (score ≥ 80) en órdenes priorizadas con checklist técnico, control de repuestos y métricas MTBF/MTTR/Ai.",
+            role: "Escucha fallas de VIGILIA para abrir MWOs FMEA y controlar repuestos.",
+            desc: "Cierra el ciclo real validado: alertas DDATA/DDEATH o Z-Score ≥ 80 abren MWOs priorizadas (ej.: MWO-2026-0022 en cnc_01) con checklist técnico y métricas MTBF/MTTR/Ai.",
             btnLab: "Abrir Kanban AETHER"
         },
         de: {
             title: "AETHER // Instandhaltung & Zuverlässigkeit",
-            role: "Verarbeitet VIGILIA-Fehler und ML-Spitzen zu FMEA-gestützten Aufträgen.",
-            desc: "Schließt den Regelkreis: DDATA-Fehler, DDEATH-Abbrüche und ML-Spitzen (Score ≥ 80) öffnen priorisierte MWOs mit Checklisten, Ersatzteillager und MTBF/MTTR/Ai-Kennzahlen.",
+            role: "Verarbeitet VIGILIA-Fehler zu FMEA-gestützten MWOs und Ersatzteilbuchungen.",
+            desc: "Schließt den live validierten Kreis: DDATA/DDEATH oder Z-Score ≥ 80 öffnen automatisch priorisierte MWOs (z. B. MWO-2026-0022 auf cnc_01) mit Checklisten und MTBF/MTTR/Ai-KPIs.",
             btnLab: "AETHER-Kanban öffnen"
         }
     }
 };
 
-let activeEcoNode = "vigilia";
+let activeEcoNode = "vectis";
 let ecoCycleRunning = false;
 let ecoCycleTimer = null;
 
@@ -144,28 +144,28 @@ function runEcosystemCycle() {
 
     const steps = {
         pt: [
-            { node: "praxis",  text: "01/04 · PRAXIS despachou OP-0042 (REC-EST-01) -> press_01 em EXECUTE." },
-            { node: "vigilia", text: "02/04 · VIGILIA detectou Z-Score 88.6 (DDATA) via Sparkplug B Protobuf." },
-            { node: "aether",  text: "03/04 · AETHER abriu MWO-2026-0042 automaticamente (FMEA-BRG-01 · RPN 252)." },
-            { node: "praxis",  text: "04/04 · Rolamento 6205-2RS substituído · Disponibilidade (Ai) restaurada para 99.1%!" }
+            { node: "vigilia", text: "01/04 · VIGILIA reportou cnc_01 FAULT (68.3°C · 6.19 mm/s · 0 ms) via Sparkplug B." },
+            { node: "vectis",  text: "02/04 · VECTIS derrubou cnc_01 de 30.3 kW para 0.9 kW — contrato ANEEL protegido!" },
+            { node: "aether",  text: "03/04 · AETHER abriu MWO-2026-0022 automaticamente (HIGH_VIB_NORMAL_TEMP · RPN 140)." },
+            { node: "vigilia", text: "04/04 · Ativo reparado -> VIGILIA retorna RUN · VECTIS restabelece carga · Ai recuperado!" }
         ],
         en: [
-            { node: "praxis",  text: "01/04 · PRAXIS dispatched OP-0042 (REC-EST-01) -> press_01 in EXECUTE." },
-            { node: "vigilia", text: "02/04 · VIGILIA detected Z-Score 88.6 (DDATA) over Sparkplug B Protobuf." },
-            { node: "aether",  text: "03/04 · AETHER auto-opened MWO-2026-0042 (FMEA-BRG-01 · RPN 252)." },
-            { node: "praxis",  text: "04/04 · Bearing 6205-2RS replaced · Availability (Ai) restored to 99.1%!" }
+            { node: "vigilia", text: "01/04 · VIGILIA reported cnc_01 FAULT (68.3°C · 6.19 mm/s · 0 ms) via Sparkplug B." },
+            { node: "vectis",  text: "02/04 · VECTIS dropped cnc_01 from 30.3 kW to 0.9 kW — utility contract protected!" },
+            { node: "aether",  text: "03/04 · AETHER auto-opened MWO-2026-0022 (HIGH_VIB_NORMAL_TEMP · RPN 140)." },
+            { node: "vigilia", text: "04/04 · Asset repaired -> VIGILIA resumes RUN · VECTIS restores draw · Ai recovered!" }
         ],
         es: [
-            { node: "praxis",  text: "01/04 · PRAXIS despachó OP-0042 (REC-EST-01) -> press_01 en EXECUTE." },
-            { node: "vigilia", text: "02/04 · VIGILIA detectó Z-Score 88.6 (DDATA) vía Sparkplug B Protobuf." },
-            { node: "aether",  text: "03/04 · AETHER abrió MWO-2026-0042 automáticamente (FMEA-BRG-01 · RPN 252)." },
-            { node: "praxis",  text: "04/04 · Rodamiento 6205-2RS reemplazado · Disponibilidad (Ai) en 99.1%!" }
+            { node: "vigilia", text: "01/04 · VIGILIA reportó cnc_01 FAULT (68.3°C · 6.19 mm/s · 0 ms) vía Sparkplug B." },
+            { node: "vectis",  text: "02/04 · VECTIS bajó cnc_01 de 30.3 kW a 0.9 kW — ¡contrato ANEEL protegido!" },
+            { node: "aether",  text: "03/04 · AETHER abrió MWO-2026-0022 automáticamente (HIGH_VIB_NORMAL_TEMP · RPN 140)." },
+            { node: "vigilia", text: "04/04 · Activo reparado -> VIGILIA vuelve a RUN · VECTIS restaura carga!" }
         ],
         de: [
-            { node: "praxis",  text: "01/04 · PRAXIS startete OP-0042 (REC-EST-01) -> press_01 auf EXECUTE." },
-            { node: "vigilia", text: "02/04 · VIGILIA meldete Z-Score 88.6 (DDATA) über Sparkplug B Protobuf." },
-            { node: "aether",  text: "03/04 · AETHER öffnete MWO-2026-0042 automatisch (FMEA-BRG-01 · RPN 252)." },
-            { node: "praxis",  text: "04/04 · Lager 6205-2RS ersetzt · Verfügbarkeit (Ai) wieder bei 99.1%!" }
+            { node: "vigilia", text: "01/04 · VIGILIA meldete cnc_01 FAULT (68.3°C · 6.19 mm/s · 0 ms) per Sparkplug B." },
+            { node: "vectis",  text: "02/04 · VECTIS senkte cnc_01 von 30.3 kW auf 0.9 kW — Vertrag geschützt!" },
+            { node: "aether",  text: "03/04 · AETHER öffnete MWO-2026-0022 automatisch (HIGH_VIB_NORMAL_TEMP · RPN 140)." },
+            { node: "vigilia", text: "04/04 · Anlage repariert -> VIGILIA RUN · VECTIS gibt Last frei!" }
         ]
     };
 
@@ -181,10 +181,7 @@ function runEcosystemCycle() {
             el.classList.toggle("is-pulsing", el.getAttribute("data-eco-node") === cur.node);
         });
         if (loopBar) loopBar.classList.toggle("is-active", i === seq.length - 1);
-        if (logEl) {
-            logEl.hidden = false;
-            logEl.textContent = cur.text;
-        }
+        if (logEl) { logEl.hidden = false; logEl.textContent = cur.text; }
 
         if (i < seq.length - 1) {
             playSfx("ecoStep", i);
@@ -210,7 +207,7 @@ function renderEcosystemSection() {
     if (!detailEl) return;
 
     const ui = uiStrings[currentLang] || uiStrings.pt;
-    const node = ecosystemNodes[activeEcoNode] || ecosystemNodes.vigilia;
+    const node = ecosystemNodes[activeEcoNode] || ecosystemNodes.vectis;
     const loc = node[currentLang] || node.pt;
 
     document.querySelectorAll(".eco-node").forEach(el => {

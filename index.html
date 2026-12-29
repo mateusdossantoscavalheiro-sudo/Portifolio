@@ -21,19 +21,19 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
 
     <!-- Módulos CSS especializados (ordem de cascata preservada) -->
-    <link rel="stylesheet" href="css/tokens.css?v=10.0">
-    <link rel="stylesheet" href="css/base.css?v=10.0">
-    <link rel="stylesheet" href="css/layout.css?v=10.0">
-    <link rel="stylesheet" href="css/projects.css?v=10.0">
-    <link rel="stylesheet" href="css/ecosystem.css?v=10.0">
-    <link rel="stylesheet" href="css/buildlog.css?v=10.0">
-    <link rel="stylesheet" href="css/awards.css?v=10.0">
-    <link rel="stylesheet" href="css/skills.css?v=10.0">
-    <link rel="stylesheet" href="css/labs.css?v=10.0">
-    <link rel="stylesheet" href="css/github.css?v=10.0">
-    <link rel="stylesheet" href="css/contact.css?v=10.0">
-    <link rel="stylesheet" href="css/modals.css?v=10.0">
-    <link rel="stylesheet" href="css/responsive.css?v=10.1">
+    <link rel="stylesheet" href="css/tokens.css?v=11.0">
+    <link rel="stylesheet" href="css/base.css?v=11.0">
+    <link rel="stylesheet" href="css/layout.css?v=11.0">
+    <link rel="stylesheet" href="css/projects.css?v=11.0">
+    <link rel="stylesheet" href="css/ecosystem.css?v=11.1">
+    <link rel="stylesheet" href="css/buildlog.css?v=11.0">
+    <link rel="stylesheet" href="css/awards.css?v=11.0">
+    <link rel="stylesheet" href="css/skills.css?v=11.0">
+    <link rel="stylesheet" href="css/labs.css?v=11.0">
+    <link rel="stylesheet" href="css/github.css?v=11.0">
+    <link rel="stylesheet" href="css/contact.css?v=11.0">
+    <link rel="stylesheet" href="css/modals.css?v=11.0">
+    <link rel="stylesheet" href="css/responsive.css?v=11.0">
 </head>
 <body class="dark-mode" data-accent="volt">
 
@@ -252,7 +252,7 @@
 
                         <div class="pass-stats">
                             <div class="pass-stat" onclick="scrollToSection('sec-projects')">
-                                <span class="stat-val" id="stat-projects">05</span>
+                                <span class="stat-val" id="stat-projects">06</span>
                                 <span class="stat-lbl" data-i18n="statProjects">Projetos</span>
                             </div>
                             <div class="pass-stat" onclick="scrollToSection('sec-awards')">
@@ -377,6 +377,16 @@
                             <p class="showcase-desc">Sistema CMMS de manutenção e confiabilidade integrado ao VIGILIA via MQTT Sparkplug B com triagem automática de MWOs, diagnóstico FMEA/RPN e KPIs MTBF/MTTR.</p>
                         </div>
                     </article>
+                    <article class="showcase-card spotlight-card">
+                        <div class="showcase-cover">
+                            <img src="./assets/vectis/cover.jpg" alt="VECTIS // EMS" loading="lazy" decoding="async">
+                        </div>
+                        <div class="showcase-body">
+                            <span class="showcase-kicker">ISO 50001 • Demanda ANEEL • Power Quality</span>
+                            <h3 class="showcase-title">VECTIS // EMS</h3>
+                            <p class="showcase-desc">Sistema de gestão de energia integrado ao VIGILIA e AETHER com previsão de demanda de 15 min, banco de capacitores kVAR e corte seletivo MQTT (SHED/RESTORE).</p>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -411,25 +421,7 @@
 
                 <div class="eco-blueprint spotlight-card">
                     <div class="eco-nodes-grid">
-                        <button type="button" class="eco-node" data-eco-node="praxis" onclick="selectEcoNode('praxis')">
-                            <div class="eco-node-head">
-                                <span class="eco-level-badge">L3 // MES</span>
-                                <span class="eco-node-icon"><i class="fa-solid fa-robot"></i></span>
-                            </div>
-                            <strong class="eco-node-title">PRAXIS</strong>
-                            <span class="eco-node-role" data-i18n="ecoRolePraxis">Ordens de produção, PackML, Gêmeo 3D e inspeção óptica OpenCV.</span>
-                            <div class="eco-node-proto">
-                                <span>C# 20 Hz · Three.js</span>
-                                <i class="fa-solid fa-arrow-right accent-txt"></i>
-                            </div>
-                        </button>
-
-                        <div class="eco-bridge" id="eco-bridge-1" aria-hidden="true">
-                            <span class="eco-bridge-lbl">OPC UA</span>
-                            <span class="eco-bridge-dot"></span>
-                        </div>
-
-                        <button type="button" class="eco-node active" data-eco-node="vigilia" onclick="selectEcoNode('vigilia')">
+                        <button type="button" class="eco-node" data-eco-node="vigilia" onclick="selectEcoNode('vigilia')">
                             <div class="eco-node-head">
                                 <span class="eco-level-badge">L2 // UNS</span>
                                 <span class="eco-node-icon"><i class="fa-solid fa-network-wired"></i></span>
@@ -438,6 +430,24 @@
                             <span class="eco-node-role" data-i18n="ecoRoleVigilia">Edge Gateway OT/IT, Sparkplug B Protobuf, OEE e anomalias Z-Score.</span>
                             <div class="eco-node-proto">
                                 <span>~182 B · LWT / DDEATH</span>
+                                <i class="fa-solid fa-arrow-right accent-txt"></i>
+                            </div>
+                        </button>
+
+                        <div class="eco-bridge" id="eco-bridge-1" aria-hidden="true">
+                            <span class="eco-bridge-lbl">RO SYNC / MQTT</span>
+                            <span class="eco-bridge-dot"></span>
+                        </div>
+
+                        <button type="button" class="eco-node active" data-eco-node="vectis" onclick="selectEcoNode('vectis')">
+                            <div class="eco-node-head">
+                                <span class="eco-level-badge">ISO 50001 // EMS</span>
+                                <span class="eco-node-icon"><i class="fa-solid fa-bolt"></i></span>
+                            </div>
+                            <strong class="eco-node-title">VECTIS</strong>
+                            <span class="eco-node-role" data-i18n="ecoRoleVectis">Gestão ISO 50001, demanda 15 min (ANEEL), banco kVAR e SHED/RESTORE MQTT.</span>
+                            <div class="eco-node-proto">
+                                <span>ANEEL · P/Q/S · kVAR</span>
                                 <i class="fa-solid fa-arrow-right accent-txt"></i>
                             </div>
                         </button>
@@ -463,12 +473,62 @@
 
                     <div class="eco-return-loop" id="eco-return-loop">
                         <i class="fa-solid fa-arrows-rotate"></i>
-                        <span data-i18n="ecoLoopText">Ciclo fechado ISA-95: PRAXIS executa · VIGILIA monitora · AETHER mantém</span>
+                        <span data-i18n="ecoLoopText">Ciclo real validado: VIGILIA monitora · VECTIS protege energia · AETHER mantém</span>
                     </div>
 
                     <div class="eco-cycle-log" id="eco-cycle-log" hidden></div>
 
                     <div class="eco-detail-panel" id="eco-detail-panel"></div>
+                </div>
+
+                <!-- Evidências Reais de Integração (VIGILIA + VECTIS + AETHER rodando juntos) -->
+                <div class="eco-proof-block spotlight-card">
+                    <div class="lab-control-head">
+                        <span class="mono-tag accent-txt" data-i18n="ecoProofTitle">EVIDÊNCIAS REAIS // TRÊS SISTEMAS AO VIVO</span>
+                        <span class="mono-tag">ZOOM · CLICK</span>
+                    </div>
+                    <div class="eco-proof-grid">
+                        <article class="eco-proof-card" onclick="openImageLightbox('./assets/ecosystem/triple_cnc_fault.jpg')">
+                            <img src="./assets/ecosystem/triple_cnc_fault.jpg" alt="VIGILIA + VECTIS + AETHER — cnc_01 fault" loading="lazy" decoding="async">
+                            <div class="eco-proof-meta">
+                                <strong data-i18n="ecoProof1Title">Falha em cnc_01 (Simultânea)</strong>
+                                <small data-i18n="ecoProof1Desc">VIGILIA acusa FAULT · VECTIS derruba para 0.9 kW · AETHER abre MWO-2026-0022</small>
+                            </div>
+                        </article>
+                        <article class="eco-proof-card" onclick="openImageLightbox('./assets/ecosystem/triple_conveyor_fault.jpg')">
+                            <img src="./assets/ecosystem/triple_conveyor_fault.jpg" alt="VIGILIA + VECTIS + AETHER — conveyor_01 fault" loading="lazy" decoding="async">
+                            <div class="eco-proof-meta">
+                                <strong data-i18n="ecoProof2Title">Falha em conveyor_01 (Simultânea)</strong>
+                                <small data-i18n="ecoProof2Desc">VIGILIA acusa FAULT · VECTIS derruba para 0.3 kW · AETHER abre MWO-2026-0023</small>
+                            </div>
+                        </article>
+                        <article class="eco-proof-card" onclick="openImageLightbox('./assets/ecosystem/triple_all_healthy.jpg')">
+                            <img src="./assets/ecosystem/triple_all_healthy.jpg" alt="VIGILIA + VECTIS + AETHER — 4x RUN" loading="lazy" decoding="async">
+                            <div class="eco-proof-meta">
+                                <strong data-i18n="ecoProof3Title">Operação Estável (4× RUN)</strong>
+                                <small data-i18n="ecoProof3Desc">Todos os ativos sincronizados entre telemetria, demanda elétrica e confiabilidade</small>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Companion Strip: Visão vs. Ação na Fábrica (VIGILIA × PRAXIS) -->
+                <div class="eco-versus-card spotlight-card">
+                    <div class="eco-vs-side" onclick="openProject('vigilia')">
+                        <img src="./assets/vigilia/cover.jpg" alt="VIGILIA" class="eco-vs-thumb" loading="lazy" decoding="async">
+                        <div class="eco-vs-copy">
+                            <strong>VIGILIA // OBSERVAÇÃO</strong>
+                            <small data-i18n="ecoVsVigiliaDesc">Observa os 4 ativos reais via OPC UA, Sparkplug B, OEE e detecção de anomalias.</small>
+                        </div>
+                    </div>
+                    <span class="eco-vs-badge" data-i18n="ecoVsTitle">VISÃO VS. AÇÃO NA FÁBRICA</span>
+                    <div class="eco-vs-side" onclick="openProject('praxis')">
+                        <img src="./assets/praxis/cover.jpg" alt="PRAXIS" class="eco-vs-thumb" loading="lazy" decoding="async">
+                        <div class="eco-vs-copy">
+                            <strong>PRAXIS // EXECUÇÃO MES 3D</strong>
+                            <small data-i18n="ecoVsPraxisDesc">Contraparte MES: envia ordens de produção, anima robô 6-DOF e inspeciona com OpenCV.</small>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -699,6 +759,9 @@
                         <button class="filter-pill" id="lab-tab-aether" onclick="switchLabMode('aether')">
                             <i class="fa-solid fa-screwdriver-wrench"></i> <span data-i18n="labAetherTab">CMMS &amp; FMEA AETHER</span>
                             <span class="tab-alert-badge" id="aether-open-badge" hidden>0</span>
+                        </button>
+                        <button class="filter-pill" id="lab-tab-vectis" onclick="switchLabMode('vectis')">
+                            <i class="fa-solid fa-bolt"></i> <span data-i18n="labVectisTab">EMS &amp; Demanda VECTIS</span>
                         </button>
                     </div>
                 </div>
@@ -1129,6 +1192,76 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- MODO F: VECTIS // EMS — DEMANDA 15 MIN (3 LINHAS), POWER TRIANGLE & AUTO-SHED -->
+                <div class="lab-console vectis-lab-console spotlight-card" id="lab-panel-vectis" hidden>
+                    <div class="vectis-kpi-row">
+                        <div class="v-kpi"><span>ACTIVE POWER (P)</span><strong id="vc-kpi-p">113.1 kW</strong></div>
+                        <div class="v-kpi"><span>POWER FACTOR (cos φ)</span><strong id="vc-kpi-pf">0.870</strong></div>
+                        <div class="v-kpi"><span>PROJECTED (15m)</span><strong id="vc-kpi-proj">102.5 kW</strong></div>
+                        <div class="v-kpi"><span>OVERRUN RISK</span><strong id="vc-kpi-penalty">R$ 0</strong></div>
+                        <div class="v-kpi"><span>SHEDDING RELIEF</span><strong id="vc-kpi-shed">0.0 kW</strong></div>
+                    </div>
+
+                    <div class="lab-control-head" style="flex-wrap:wrap; gap:10px;">
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span class="mono-tag" data-i18n="vectisContractLbl">Contrato ANEEL</span>
+                            <button type="button" class="v-ev-btn vc-contract-btn" data-vckw="100" onclick="setVectisContract(100)">100 kW</button>
+                            <button type="button" class="v-ev-btn vc-contract-btn active" data-vckw="130" onclick="setVectisContract(130)">130 kW</button>
+                            <button type="button" class="v-ev-btn vc-contract-btn" data-vckw="160" onclick="setVectisContract(160)">160 kW</button>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <button type="button" class="v-ev-btn active" id="vectis-auto-btn" onclick="toggleVectisAutoShed()">AUTO</button>
+                            <button type="button" class="v-ev-btn danger" onclick="triggerVectisSpike()"><i class="fa-solid fa-bolt"></i> Peak Spike</button>
+                            <span class="lab-status-badge nominal" id="vectis-status-badge">OK · ISO 50001</span>
+                            <button type="button" class="lab-toggle-btn" onclick="openProject('vectis')">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="labSeeProject">Ver Projeto</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="vectis-main-grid">
+                        <div class="vectis-chart-card">
+                            <div class="lab-control-head">
+                                <span class="mono-tag">15-MINUTE DEMAND WINDOW</span>
+                                <span class="mono-tag accent-txt">ANEEL REN 1000/2021</span>
+                            </div>
+                            <div class="vectis-canvas-box">
+                                <canvas id="vectis-demand-canvas" width="560" height="215"></canvas>
+                            </div>
+                            <div class="vectis-legend-row">
+                                <span><i class="vectis-leg-dot" style="background:#22d3ee;"></i><span data-i18n="vectisLegReal">Consumo Real (kW)</span></span>
+                                <span><i class="vectis-leg-dot" style="background:#c8ff00;"></i><span data-i18n="vectisLegProj">Projeção 15m (kW)</span></span>
+                                <span><i class="vectis-leg-dot" style="background:#ef4444;"></i><span data-i18n="vectisLegLimit">Limite Contrato</span></span>
+                            </div>
+                        </div>
+
+                        <div class="vectis-triangle-card">
+                            <div class="lab-control-head">
+                                <span class="mono-tag">POWER TRIANGLE</span>
+                                <span class="mono-tag accent-txt" id="vectis-pf-pair">0.87 → 0.87</span>
+                            </div>
+                            <div class="vectis-canvas-box">
+                                <canvas id="vectis-triangle-canvas" width="320" height="145"></canvas>
+                            </div>
+                            <label class="slider-group" style="margin:0;">
+                                <div class="slider-label-row">
+                                    <span data-i18n="vectisCapLbl">Banco de Capacitores</span>
+                                    <strong id="vectis-cap-val">0.0 kVAR</strong>
+                                </div>
+                                <input type="range" id="vectis-cap-slider" min="0" max="120" value="0" step="2" oninput="updateVectisCap(this.value)">
+                            </label>
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                                <button type="button" class="lab-toggle-btn" onclick="autoSizeVectisCap()">Auto-Size</button>
+                                <span class="mono-tag">REC: <strong id="vectis-rec-kvar" class="accent-txt">30.5 kVAR</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mono-tag" data-i18n="vectisClickHint">Clique nos ativos para alternar RUN / IDLE / FAULT / SHED:</div>
+                    <div class="vectis-assets-grid" id="vectis-assets-grid"></div>
+                    <div class="mqtt-stream" id="vectis-log-stream"></div>
+                </div>
             </div>
         </section>
 
@@ -1256,7 +1389,7 @@
 
                 <footer class="site-footer">
                     <span>© 2026 MATEUS CAVALHEIRO</span>
-                    <span class="mono-tag">TELEMETRY UI // V10.0</span>
+                    <span class="mono-tag">TELEMETRY UI // V11.0</span>
                 </footer>
             </div>
         </section>
@@ -1504,22 +1637,23 @@
     </div>
 
     <!-- Módulos JavaScript especializados (compatível com GitHub Pages e file:// local) -->
-    <script src="js/data.js?v=10.0"></script>
-    <script src="js/i18n.js?v=10.0"></script>
-    <script src="js/state.js?v=10.0"></script>
-    <script src="js/audio.js?v=10.0"></script>
-    <script src="js/ui.js?v=10.0"></script>
-    <script src="js/projects.js?v=10.0"></script>
-    <script src="js/ecosystem.js?v=10.0"></script>
-    <script src="js/buildlog.js?v=10.0"></script>
-    <script src="js/awards.js?v=10.0"></script>
-    <script src="js/lab-motor.js?v=10.0"></script>
-    <script src="js/lab-praescio.js?v=10.0"></script>
-    <script src="js/lab-vigilia.js?v=10.0"></script>
-    <script src="js/lab-praxis.js?v=10.0"></script>
-    <script src="js/lab-praxis-3d.js?v=10.0"></script>
-    <script src="js/lab-aether.js?v=10.0"></script>
-    <script src="js/github.js?v=10.0"></script>
-    <script src="js/main.js?v=10.0"></script>
+    <script src="js/data.js?v=11.1"></script>
+    <script src="js/i18n.js?v=11.1"></script>
+    <script src="js/state.js?v=11.0"></script>
+    <script src="js/audio.js?v=11.0"></script>
+    <script src="js/ui.js?v=11.0"></script>
+    <script src="js/projects.js?v=11.0"></script>
+    <script src="js/ecosystem.js?v=11.0"></script>
+    <script src="js/buildlog.js?v=11.1"></script>
+    <script src="js/awards.js?v=11.0"></script>
+    <script src="js/lab-motor.js?v=11.0"></script>
+    <script src="js/lab-praescio.js?v=11.0"></script>
+    <script src="js/lab-vigilia.js?v=11.0"></script>
+    <script src="js/lab-praxis.js?v=11.0"></script>
+    <script src="js/lab-praxis-3d.js?v=11.0"></script>
+    <script src="js/lab-aether.js?v=11.0"></script>
+    <script src="js/lab-vectis.js?v=11.0"></script>
+    <script src="js/github.js?v=11.0"></script>
+    <script src="js/main.js?v=11.0"></script>
 </body>
 </html>

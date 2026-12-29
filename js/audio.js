@@ -468,6 +468,27 @@ function playSfx(kind, param = null) {
             playNoise(0.02, 4200, 4.0, 0.012, 0, 0.15);
             playTone(param === "top" ? 880 : param === "cam4" ? 1046.5 : 739.99, 0.05, "sine", 0.016, 0);
             break;
+        /* ── VECTIS EMS Lab SFX (V11.0) ── */
+        case "vectisToggle":
+            playNoise(0.022, param ? 2600 : 1200, 3.0, 0.014, 0, -0.15);
+            playTone(param ? 523.25 : 311.13, 0.06, "triangle", 0.022, 0, param ? 698.46 : 220, 1800);
+            break;
+        case "vectisShed":
+            playNoise(0.07, 900, 2.2, 0.016, 0, 0.2);
+            playTone(440, 0.09, "sawtooth", 0.014, 0, 220, 1100, 0.2);
+            playTone(329.63, 0.11, "triangle", 0.02, 0.07, 196, 950, 0.2);
+            break;
+        case "vectisRestore":
+            playTone(349.23, 0.07, "triangle", 0.02, 0, 523.25, 2200, -0.1);
+            playTone(659.25, 0.11, "sine", 0.02, 0.06, 783.99, null, 0.1);
+            break;
+        case "vectisCap":
+            playTone(587.33 + (Number(param) || 0) * 3.2, 0.032, "sine", 0.014, 0);
+            break;
+        case "vectisSpike":
+            playTone(620, 0.07, "sawtooth", 0.016, 0, 880, 1400);
+            playTone(520, 0.10, "sawtooth", 0.016, 0.08, 320, 1100);
+            break;
         default:
             break;
     }

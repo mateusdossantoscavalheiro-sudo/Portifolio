@@ -63,6 +63,7 @@ function loadState() {
     initVigiliaLab();
     initPraxisLab();
     initAetherLab();
+    if (typeof initVectisLab === "function") initVectisLab();
     initGithubFeed();
     syncAudioButton();
     startWelcomeAutoCycle();
@@ -109,6 +110,11 @@ function switchLabMode(mode) {
     if (aPanel) aPanel.hidden = mode !== "aether";
     if (mode !== "motor" && typeof disposeMotor3D === "function") disposeMotor3D();
     if (mode !== "praxis" && typeof disposePraxis3D === "function") disposePraxis3D();
+    const vecTab = document.getElementById("lab-tab-vectis");
+    if (vecTab) vecTab.classList.toggle("active", mode === "vectis");
+    const vecPanel = document.getElementById("lab-panel-vectis");
+    if (vecPanel) vecPanel.hidden = mode !== "vectis";
+    if (mode === "vectis" && typeof drawVectisCharts === "function") drawVectisCharts();
     if (mode === "motor" && typeof motorViewMode !== "undefined" && motorViewMode === "3d" && typeof bootMotor3D === "function") {
         bootMotor3D();
     }
