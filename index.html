@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="css/layout.css?v=14.0">
     <link rel="stylesheet" href="css/projects.css?v=14.0">
     <link rel="stylesheet" href="css/ecosystem.css?v=15.0">
-    <link rel="stylesheet" href="css/buildlog.css?v=15.0">
+    <link rel="stylesheet" href="css/buildlog.css?v=15.1">
     <link rel="stylesheet" href="css/awards.css?v=12.5">
     <link rel="stylesheet" href="css/skills.css?v=14.0">
     <link rel="stylesheet" href="css/labs.css?v=14.0">
@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="css/contact.css?v=12.5">
     <link rel="stylesheet" href="css/modals.css?v=12.5">
     <link rel="stylesheet" href="css/responsive.css?v=12.5">
-    <link rel="stylesheet" href="css/show.css?v=15.0">
+    <link rel="stylesheet" href="css/show.css?v=15.1">
 </head>
 <body class="dark-mode" data-accent="volt">
 
@@ -428,26 +428,6 @@
                         </div>
                     </div>
                     <span class="section-watermark" aria-hidden="true">02</span>
-
-                    <div class="eco-tour-controls">
-                        <div class="eco-step-nav" role="group" aria-label="Guided tour navigation">
-                            <button type="button" class="eco-nav-btn" onclick="stepEcoTour(-1)" aria-label="Previous system">
-                                <i class="fa-solid fa-chevron-left"></i>
-                            </button>
-                            <span class="eco-tour-counter" id="eco-tour-counter">01 / 06</span>
-                            <button type="button" class="eco-nav-btn" onclick="stepEcoTour(1)" aria-label="Next system">
-                                <i class="fa-solid fa-chevron-right"></i>
-                            </button>
-                        </div>
-                        <button type="button" class="eco-run-btn" id="eco-run-btn" onclick="runEcosystemCycle()">
-                            <i class="fa-solid fa-play"></i>
-                            <span data-i18n="ecoRunBtn">Run Scenario</span>
-                        </button>
-                        <button type="button" class="eco-skip-tour-btn" id="eco-skip-tour-btn" onclick="if(window.ShowEngine&&ShowEngine.skipEcoTour){ShowEngine.skipEcoTour();}else{document.getElementById('sec-evidence')?.scrollIntoView({behavior:'smooth'});}">
-                            <i class="fa-solid fa-forward"></i>
-                            <span data-i18n="ecoSkipTour">Skip Tour</span>
-                        </button>
-                    </div>
                 </div>
 
                 <div class="eco-scrolly-grid">
@@ -467,6 +447,14 @@
                                     </button>
                                     <button type="button" class="eco-sc-btn" data-eco-sc="fault" onclick="selectEcoScenario('fault')">
                                         <i class="fa-solid fa-bolt"></i> <span data-i18n="ecoScFault">Fault → Shed → MWO</span>
+                                    </button>
+                                </div>
+
+                                <div class="eco-tour-controls">
+                                    <span class="eco-tour-counter" id="eco-tour-counter">01 / 06</span>
+                                    <button type="button" class="eco-run-btn" id="eco-run-btn" onclick="runEcosystemCycle()">
+                                        <i class="fa-solid fa-play"></i>
+                                        <span data-i18n="ecoRunBtn">Run Scenario</span>
                                     </button>
                                 </div>
 
@@ -662,24 +650,26 @@
                         </div>
                     </div>
                     <span class="section-watermark" aria-hidden="true">04</span>
-
-                    <div class="bl-playback">
-                        <button type="button" class="bl-ctrl-btn" onclick="stepBuildLog(-1)" aria-label="Passo anterior">
-                            <i class="fa-solid fa-chevron-left"></i>
-                        </button>
-                        <button type="button" class="bl-play-btn" id="bl-play-btn" onclick="toggleBuildPlay()">
-                            <i class="fa-solid fa-play"></i> <span>Evoluir</span>
-                        </button>
-                        <button type="button" class="bl-ctrl-btn" onclick="stepBuildLog(1)" aria-label="Próximo passo">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </button>
-                    </div>
                 </div>
 
                 <div class="bl-scrolly-grid">
-                    <!-- Palco Fixo (Sticky no Desktop): Auréola Orbital SVG + Visor 16:9 + Controles 1..5 -->
+                    <!-- Palco Fixo (Sticky no Desktop): Controles Evoluir + Auréola Orbital SVG + Visor 16:9 + Controles 1..5 + Descrição -->
                     <div class="bl-sticky-stage">
                         <div class="bl-orbital-shell spotlight-card">
+                            <div class="bl-sticky-head">
+                                <span class="bl-sticky-label"><i class="fa-solid fa-diagram-project"></i> BUILD LOG // INTERACTIVE</span>
+                                <div class="bl-playback">
+                                    <button type="button" class="bl-ctrl-btn" onclick="stepBuildLog(-1)" aria-label="Passo anterior">
+                                        <i class="fa-solid fa-chevron-left"></i>
+                                    </button>
+                                    <button type="button" class="bl-play-btn" id="bl-play-btn" onclick="toggleBuildPlay()">
+                                        <i class="fa-solid fa-play"></i> <span>Evoluir</span>
+                                    </button>
+                                    <button type="button" class="bl-ctrl-btn" onclick="stepBuildLog(1)" aria-label="Próximo passo">
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
                             <div class="bl-mobile-tabs" id="bl-mobile-tabs" role="tablist" aria-label="Build log projects"></div>
                             <div class="bl-orbital-wrap" id="bl-orbital-wrap"></div>
                             <div class="bl-subcontrols" id="bl-subcontrols"></div>
@@ -1571,7 +1561,7 @@
 
                 <footer class="site-footer">
                     <span>© 2026 MATEUS CAVALHEIRO</span>
-                    <span class="mono-tag">TELEMETRY UI // V11.0</span>
+                    <span class="mono-tag">TELEMETRY UI // V15.0</span>
                 </footer>
             </div>
         </section>
@@ -1837,7 +1827,7 @@
     <script src="js/lab-vectis.js?v=12.5"></script>
     <script src="js/lab-nexus.js?v=14.0"></script>
     <script src="js/github.js?v=14.0"></script>
-    <script src="js/show.js?v=15.0"></script>
+    <script src="js/show.js?v=15.1"></script>
     <script src="js/main.js?v=14.0"></script>
 </body>
 </html>

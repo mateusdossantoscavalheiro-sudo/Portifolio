@@ -8,26 +8,52 @@
 
 .bl-sticky-stage {
     position: sticky;
-    top: 76px;
+    top: 72px;
     align-self: start;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: 20px;
-    padding: 16px;
+    padding: 14px;
     box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
+}
+
+.bl-sticky-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 10px;
+}
+
+.bl-sticky-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bl-sticky-label i {
+    color: var(--accent-text);
 }
 
 /* Orbital Mesh + Central 16:9 Preview Viewer */
 .bl-orbital-wrap {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10.6;
+    aspect-ratio: 16 / 9.1;
+    max-height: 360px;
     background: var(--bg-surface-2);
     border: 1px solid var(--border-subtle);
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
     display: flex;
     align-items: center;

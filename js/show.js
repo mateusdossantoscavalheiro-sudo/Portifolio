@@ -461,6 +461,7 @@
         const sections = document.querySelectorAll(".section-block:not(#hero)");
         if (!sections.length) return;
         document.documentElement.classList.add("show-sec-reveal");
+        const vh = window.innerHeight || 800;
         const obs = new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -468,8 +469,15 @@
                     obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
-        sections.forEach(sec => obs.observe(sec));
+        }, { threshold: 0, rootMargin: "0px 0px 100px 0px" });
+        sections.forEach(sec => {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top < vh + 100) {
+                sec.classList.add("is-sec-entered");
+            } else {
+                obs.observe(sec);
+            }
+        });
     }
 
     function initShow() {

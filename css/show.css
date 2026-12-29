@@ -741,23 +741,18 @@ html.show-act7-ready #sec-contact .contact-big-title.is-contact-landed {
     }
 }
 
-/* ================= SCROLLYTELLING — SUBTLE SECTION ENTRANCE REVEALS (GPU-ONLY) ================= */
+/* ================= SCROLLYTELLING — SUBTLE SECTION ENTRANCE REVEALS (NEVER HIDES TALL SECTIONS!) ================= */
 html.show-sec-reveal .section-block:not(#hero) {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-    transition:
-        opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translate3d(0, 16px, 0);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html.show-sec-reveal .section-block.is-sec-entered {
-    opacity: 1;
     transform: translate3d(0, 0, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
     html.show-sec-reveal .section-block:not(#hero) {
-        opacity: 1 !important;
         transform: none !important;
         transition: none !important;
     }
