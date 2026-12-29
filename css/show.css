@@ -1,0 +1,254 @@
+/* ================= SHOW ENGINE — ATO 1: IGNIÇÃO (<= 1.2s, GPU-ONLY, 8 ACCENTS & 2 THEMES) ================= */
+
+/* Immediate bypass on repeat visits in the same session */
+html.show-skip-act1 .preloader,
+html.show-reduced .preloader {
+    display: none !important;
+}
+
+/* Preloader Upgrade: interactive skip + opposing split slats revealing center-out grid */
+html.show-act1-play .preloader {
+    pointer-events: auto;
+    cursor: pointer;
+    background: transparent;
+}
+
+html.show-act1-play .preloader-slat {
+    background: #07080b;
+    border-bottom: 4px solid var(--accent);
+    border-right: 1px solid rgba(var(--accent-rgb), 0.14);
+    height: 106%;
+    transform: translate3d(0, 0, 0);
+    will-change: transform, opacity;
+}
+
+html.show-act1-play .preloader-slat:nth-child(1) {
+    animation: showSlatUp 0.56s cubic-bezier(0.76, 0, 0.24, 1) 0.22s forwards;
+}
+html.show-act1-play .preloader-slat:nth-child(2) {
+    animation: showSlatDown 0.54s cubic-bezier(0.76, 0, 0.24, 1) 0.14s forwards;
+}
+html.show-act1-play .preloader-slat:nth-child(3) {
+    animation: showSlatUp 0.54s cubic-bezier(0.76, 0, 0.24, 1) 0.14s forwards;
+}
+html.show-act1-play .preloader-slat:nth-child(4) {
+    animation: showSlatDown 0.56s cubic-bezier(0.76, 0, 0.24, 1) 0.22s forwards;
+}
+
+html.show-act1-play .preloader-hud {
+    background: rgba(11, 14, 20, 0.96);
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.22);
+    animation: showHudIgnition 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+    will-change: transform, opacity;
+}
+
+.preloader-skip-btn {
+    position: absolute;
+    bottom: 22px;
+    right: 24px;
+    z-index: 9010;
+    background: rgba(11, 14, 20, 0.92);
+    border: 1px solid rgba(var(--accent-rgb), 0.55);
+    color: #f5f7fa;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.preloader-skip-btn:hover {
+    border-color: var(--accent);
+    transform: translate3d(0, -1px, 0);
+}
+
+/* Center-out expanding technical grid flash as slats part */
+.show-grid-iris {
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(var(--accent-rgb), 0.24) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--accent-rgb), 0.24) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: center center;
+    opacity: 0;
+    clip-path: circle(0% at 50% 50%);
+    will-change: clip-path, opacity;
+}
+
+html.show-act1-play .show-grid-iris {
+    animation: showGridIris 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+}
+
+/* Isolines trace themselves briefly with stroke-dashoffset (GPU-safe, short duration) */
+html.show-act1-play .topo-svg > path {
+    stroke: var(--accent);
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: showIsolineDraw 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+}
+
+html.show-act1-done .topo-svg > path {
+    stroke: currentColor;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+}
+
+/* #hero-card-3d spins into lock in 3D */
+html.show-act1-play #hero-card-3d {
+    transform-origin: center center;
+    animation: showHeroCardSpin 0.86s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+    will-change: transform, opacity;
+}
+
+/* Corner brackets expand outward and snap-lock onto the card */
+html.show-act1-play #hero-card-3d .pass-corner {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+html.show-act1-play #hero-card-3d .pass-corner.tl {
+    animation: showCornerTL 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
+}
+html.show-act1-play #hero-card-3d .pass-corner.tr {
+    animation: showCornerTR 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.74s forwards;
+}
+html.show-act1-play #hero-card-3d .pass-corner.bl {
+    animation: showCornerBL 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.76s forwards;
+}
+html.show-act1-play #hero-card-3d .pass-corner.br {
+    animation: showCornerBR 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.78s forwards;
+}
+
+/* Subtle hero badge/subtitle arrival during Act 1 */
+html.show-act1-play .hero-hud-row,
+html.show-act1-play #welcome-subtitle,
+html.show-act1-play #hero-search-capsule {
+    animation: showFadeLift 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+/* Fast clean exit when user skips */
+html.show-act1-skipped .preloader {
+    opacity: 0;
+    transition: opacity 0.14s ease;
+    pointer-events: none;
+}
+
+@keyframes showSlatUp {
+    0% { transform: translate3d(0, 0, 0); opacity: 1; }
+    100% { transform: translate3d(0, -108%, 0); opacity: 0.9; }
+}
+
+@keyframes showSlatDown {
+    0% { transform: translate3d(0, 0, 0); opacity: 1; }
+    100% { transform: translate3d(0, 108%, 0); opacity: 0.9; }
+}
+
+@keyframes showHudIgnition {
+    0% { transform: translate3d(-50%, -50%, 0) scale(0.92); opacity: 1; }
+    40% { transform: translate3d(-50%, -50%, 0) scale(1.04); opacity: 1; }
+    100% { transform: translate3d(-50%, -50%, 0) scale(1.12); opacity: 0; }
+}
+
+@keyframes showGridIris {
+    0% { clip-path: circle(0% at 50% 50%); opacity: 0.75; }
+    65% { clip-path: circle(95% at 50% 50%); opacity: 0.32; }
+    100% { clip-path: circle(145% at 50% 50%); opacity: 0; }
+}
+
+@keyframes showIsolineDraw {
+    0% { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: 0; }
+}
+
+@keyframes showHeroCardSpin {
+    0% {
+        opacity: 0;
+        transform: perspective(1200px) translate3d(34px, 22px, -60px) rotateY(-64deg) rotateX(14deg) scale(0.84);
+    }
+    70% {
+        opacity: 1;
+        transform: perspective(1200px) translate3d(0, -2px, 0) rotateY(5deg) rotateX(-2deg) scale(1.015);
+    }
+    100% {
+        opacity: 1;
+        transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1);
+    }
+}
+
+@keyframes showCornerTL {
+    from { opacity: 0; transform: translate3d(-22px, -22px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes showCornerTR {
+    from { opacity: 0; transform: translate3d(22px, -22px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes showCornerBL {
+    from { opacity: 0; transform: translate3d(-22px, 22px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes showCornerBR {
+    from { opacity: 0; transform: translate3d(22px, 22px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes showFadeLift {
+    from { opacity: 0; transform: translate3d(0, 14px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .show-grid-iris,
+    .preloader {
+        display: none !important;
+    }
+    .topo-svg > path {
+        stroke-dasharray: none !important;
+        stroke-dashoffset: 0 !important;
+    }
+    #hero-card-3d,
+    #hero-card-3d .pass-corner,
+    .hero-hud-row,
+    #welcome-subtitle,
+    #hero-search-capsule {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* ================= SHOW ENGINE — ATO 2: DECOLAGEM (SCROLL-LINKED, GPU-ONLY) ================= */
+.show-title-line {
+    display: inline-block;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.12s linear;
+}
+
+.hero-right.is-show-parallax,
+.show-title-line.is-show-moving,
+#welcome-subtitle.is-show-moving,
+.hero-hud-row.is-show-moving {
+    will-change: transform, opacity;
+}
+
+.hero-right {
+    transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .show-title-line,
+    .hero-right,
+    #welcome-subtitle,
+    .hero-hud-row {
+        transform: none !important;
+        opacity: 1 !important;
+        will-change: auto !important;
+    }
+}

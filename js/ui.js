@@ -76,6 +76,8 @@ function scrambleText(el, targetText) {
     let step = 0;
     const totalSteps = 12;
     clearInterval(scrambleTimer);
+    el.dataset.scrambling = "1";
+    if (window.ShowEngine && window.ShowEngine.resetTitleSplitCache) window.ShowEngine.resetTitleSplitCache();
 
     scrambleTimer = setInterval(() => {
         step++;
@@ -94,6 +96,7 @@ function scrambleText(el, targetText) {
         if (step >= totalSteps) {
             clearInterval(scrambleTimer);
             el.textContent = targetText;
+            delete el.dataset.scrambling;
         }
     }, 24);
 }
@@ -269,18 +272,22 @@ function initUnifiedEvents() {
         }
 
         if (!prefersReducedMotion && visibleKineticDividers.size > 0) {
+            const drift = window._showOutlineBoost || 0;
             visibleKineticDividers.forEach(divider => {
-                const rect = divider.getBoundingClientRect();
-                const centerDelta = (rect.top + rect.height * 0.5 - viewportHeight * 0.5) / viewportHeight;
+                const cachedCenter = typeof divider._cachedCenterY === "number"
+                    ? divider._cachedCenterY
+                    : (divider.getBoundingClientRect().top + scrollY + divider.offsetHeight * 0.5);
+                const centerDelta = (cachedCenter - scrollY - viewportHeight * 0.5) / viewportHeight;
                 const rows = divider._rows || (divider._rows = Array.from(divider.querySelectorAll(".outline-ticker-row")));
                 for (let i = 0; i < rows.length; i++) {
                     const row = rows[i];
                     const dir = Number(row.getAttribute("data-kinetic-dir")) || 1;
-                    const shift = centerDelta * dir * -150;
+                    const shift = centerDelta * dir * -150 + drift * dir;
                     row.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
                 }
             });
         }
+        if (window.ShowEngine && window.ShowEngine.onScroll) window.ShowEngine.onScroll(scrollY);
     };
 
     window.addEventListener("scroll", () => {
@@ -298,6 +305,7 @@ function initUnifiedEvents() {
                 resizeRafPending = false;
                 updateViewportMetrics();
                 if (heroCanvasResizeFn) heroCanvasResizeFn();
+                if (window.ShowEngine && window.ShowEngine.onResize) window.ShowEngine.onResize();
             });
         }
     }, { passive: true });
@@ -444,9 +452,9 @@ function initHeroCanvas() {
             ctx.fill();
         }
 
-        // Animate SVG wave inside 3D card
+        // Animate SVG wave inside 3D card (accelerates smoothly with scroll velocity!)
         if (!prefersReducedMotion && wavePath) {
-            phase += 0.06;
+            phase += 0.06 + (window._showScrollBoost || 0) * 0.16;
             const pts = [];
             for (let x = 0; x <= 280; x += 20) {
                 const y = 24 + Math.sin(x * 0.05 + phase) * 11 + Math.cos(x * 0.09 - phase * 1.4) * 5;
