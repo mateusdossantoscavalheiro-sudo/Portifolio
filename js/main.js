@@ -132,6 +132,7 @@ function switchLabMode(mode) {
     }
     if (mode === "aether") renderAetherLab();
     if (typeof syncLabDockStatuses === "function") syncLabDockStatuses();
+    if (window.ShowEngine && window.ShowEngine.bootLabPanel) window.ShowEngine.bootLabPanel(mode);
     playSfx("labTab", mode);
 }
 

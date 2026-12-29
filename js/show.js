@@ -55,10 +55,15 @@
     let blSectionEl = null;
     let blTop = 0;
     let blHeight = 520;
-    let awardsRibbonPlayed = false;
+    let awardsVisibleState = false;
+    let awardsLastPlayAt = 0;
     let radarDrawn = false;
     let radarRafId = null;
     window._blManualMode = false;
+
+    /* ── Act 6: Lab Power-On Scanline, LED Wakeup & Gauge Ramp ── */
+    let labBootRafId = null;
+    let labBootRestoreList = [];
 
     function removeShowElement(id) {
         const el = document.getElementById(id);
@@ -773,30 +778,61 @@
         }
     }
 
+    function buildCheckeredFlagSvg(sideCls) {
+        return `<svg class="show-gp-flag ${sideCls}" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="6" y="8" width="4" height="52" rx="2" fill="var(--accent)"/>
+            <g transform="rotate(-12 10 12)">
+                <rect x="10" y="10" width="40" height="28" rx="3" fill="#07080b" stroke="var(--accent)" stroke-width="2"/>
+                <rect x="12" y="12" width="9" height="8" fill="#f8fafc"/>
+                <rect x="30" y="12" width="9" height="8" fill="#f8fafc"/>
+                <rect x="21" y="20" width="9" height="8" fill="#f8fafc"/>
+                <rect x="39" y="20" width="9" height="8" fill="#f8fafc"/>
+                <rect x="12" y="28" width="9" height="8" fill="#f8fafc"/>
+                <rect x="30" y="28" width="9" height="8" fill="#f8fafc"/>
+            </g>
+        </svg>`;
+    }
+
+    function playAwardsFinishLine(awardsSec) {
+        if (!awardsSec || reducedMotion) return;
+        const old = awardsSec.querySelector(".show-gp-finish-wrap");
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+
+        const wrap = document.createElement("div");
+        wrap.className = "show-gp-finish-wrap";
+        wrap.setAttribute("aria-hidden", "true");
+        wrap.innerHTML =
+            `<div class="show-checkered-banner"></div>` +
+            buildCheckeredFlagSvg("is-left") +
+            buildCheckeredFlagSvg("is-right");
+        awardsSec.appendChild(wrap);
+
+        setTimeout(() => {
+            if (typeof celebrateAward === "function") celebrateAward();
+        }, 200);
+        setTimeout(() => {
+            if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+        }, 1150);
+    }
+
     function initAct5Journey() {
         cacheAct5Metrics();
         if (reducedMotion || !("IntersectionObserver" in window)) return;
 
-        // 1. Grand Prix checkered ribbon sweep + celebrateAward() once on first entry
+        // 1. Grand Prix checkered finish ribbon + waving flags EVERY time user scrolls into #sec-awards
         const awardsSec = document.getElementById("sec-awards");
         if (awardsSec) {
             const awObs = new IntersectionObserver(entries => {
-                if (entries[0].isIntersecting && !awardsRibbonPlayed) {
-                    awardsRibbonPlayed = true;
-                    awObs.disconnect();
-
-                    const banner = document.createElement("div");
-                    banner.className = "show-checkered-banner";
-                    banner.setAttribute("aria-hidden", "true");
-                    awardsSec.appendChild(banner);
-                    setTimeout(() => {
-                        if (typeof celebrateAward === "function") celebrateAward();
-                    }, 220);
-                    setTimeout(() => {
-                        if (banner.parentNode) banner.parentNode.removeChild(banner);
-                    }, 1100);
+                const visible = entries[0].isIntersecting;
+                if (visible && !awardsVisibleState) {
+                    const now = performance.now();
+                    if (now - awardsLastPlayAt > 1800) {
+                        awardsLastPlayAt = now;
+                        playAwardsFinishLine(awardsSec);
+                    }
                 }
-            }, { threshold: 0.25 });
+                awardsVisibleState = visible;
+            }, { threshold: 0.22 });
             awObs.observe(awardsSec);
         }
 
@@ -812,6 +848,85 @@
             }, { threshold: 0.3 });
             rObs.observe(radarCanvas);
         }
+    }
+
+    /* ── Act 6: Power-on Scanline, LED Wakeup & Instrument Ramp for each Lab ── */
+    function cancelLabBootRamp() {
+        if (labBootRafId) {
+            cancelAnimationFrame(labBootRafId);
+            labBootRafId = null;
+        }
+        labBootRestoreList.forEach(item => {
+            if (item.el) item.el.textContent = item.orig;
+        });
+        labBootRestoreList = [];
+    }
+
+    function bootLabPanel(mode) {
+        if (reducedMotion) return;
+        const panelMap = {
+            motor: "lab-panel-motor",
+            ai: "lab-panel-ai",
+            vigilia: "lab-panel-vigilia",
+            praxis: "lab-panel-praxis",
+            aether: "lab-panel-aether",
+            vectis: "lab-panel-vectis"
+        };
+        const panel = document.getElementById(panelMap[mode] || "");
+        if (!panel || panel.hidden) return;
+
+        cancelLabBootRamp();
+
+        // 1. Scanline power-on sweep
+        const oldScan = panel.querySelector(".show-lab-scanline");
+        if (oldScan && oldScan.parentNode) oldScan.parentNode.removeChild(oldScan);
+        const scan = document.createElement("div");
+        scan.className = "show-lab-scanline";
+        scan.setAttribute("aria-hidden", "true");
+        panel.appendChild(scan);
+        setTimeout(() => { if (scan.parentNode) scan.parentNode.removeChild(scan); }, 640);
+
+        // 2. Staggered LED / KPI wakeup
+        panel.classList.remove("is-lab-booting");
+        void panel.offsetWidth;
+        panel.classList.add("is-lab-booting");
+        setTimeout(() => panel.classList.remove("is-lab-booting"), 520);
+
+        // 3. Instruments ramp smoothly 0 -> real current numeric value (keeps prefix/unit intact!)
+        const readouts = panel.querySelectorAll(".gauge-num, .v-kpi strong");
+        const items = [];
+        readouts.forEach(el => {
+            const orig = (el.textContent || "").trim();
+            const match = orig.match(/^([^0-9-]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
+            if (!match) return;
+            const target = parseFloat(match[2]);
+            if (!isFinite(target) || target === 0) return;
+            const decimals = (match[2].split(".")[1] || "").length;
+            items.push({ el, orig, prefix: match[1], suffix: match[3], target, decimals });
+        });
+
+        if (items.length === 0) return;
+        labBootRestoreList = items;
+        const start = performance.now();
+        const dur = 460;
+
+        const tick = now => {
+            const t = Math.max(0, Math.min(1, (now - start) / dur));
+            const eased = 1 - Math.pow(1 - t, 3);
+            for (let i = 0; i < items.length; i++) {
+                const it = items[i];
+                const cur = it.target * eased;
+                it.el.textContent = `${it.prefix}${cur.toFixed(it.decimals)}${it.suffix}`;
+            }
+            if (t < 1) {
+                labBootRafId = requestAnimationFrame(tick);
+            } else {
+                labBootRafId = null;
+                items.forEach(it => { it.el.textContent = it.orig; });
+                labBootRestoreList = [];
+            }
+        };
+        labBootRafId = requestAnimationFrame(tick);
     }
 
     function animateRadarDraw() {
@@ -846,6 +961,7 @@
         openProjectWithVT,
         closeProjectWithVT,
         skipEcoTour,
-        playCometBurst
+        playCometBurst,
+        bootLabPanel
     };
 })();

@@ -572,3 +572,115 @@ html.show-act4-ready .eco-edge-path.is-drawing {
         display: none !important;
     }
 }
+
+/* ================= GRAND PRIX RE-TRIGGERABLE FINISH FLAGS & ATO 6: SISTEMAS AO VIVO ================= */
+.show-gp-finish-wrap {
+    position: absolute;
+    top: 38%;
+    left: 0;
+    right: 0;
+    height: 76px;
+    z-index: 40;
+    pointer-events: none;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.show-gp-flag {
+    position: absolute;
+    top: 2px;
+    width: 58px;
+    height: 58px;
+    z-index: 42;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+    will-change: transform, opacity;
+}
+
+.show-gp-flag.is-left {
+    left: 22px;
+    animation: showFlagWaveL 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.show-gp-flag.is-right {
+    right: 22px;
+    animation: showFlagWaveR 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes showFlagWaveL {
+    0% { opacity: 0; transform: translate3d(-40px, 14px, 0) rotate(-32deg) scale(0.8); }
+    24% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-10deg) scale(1.06); }
+    52% { opacity: 1; transform: translate3d(0, -3px, 0) rotate(6deg) scale(1.02); }
+    82% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-6deg) scale(1); }
+    100% { opacity: 0; transform: translate3d(-18px, -6px, 0) rotate(-18deg) scale(0.92); }
+}
+
+@keyframes showFlagWaveR {
+    0% { opacity: 0; transform: translate3d(40px, 14px, 0) scaleX(-1) rotate(-32deg) scale(0.8); }
+    24% { opacity: 1; transform: translate3d(0, 0, 0) scaleX(-1) rotate(-10deg) scale(1.06); }
+    52% { opacity: 1; transform: translate3d(0, -3px, 0) scaleX(-1) rotate(6deg) scale(1.02); }
+    82% { opacity: 1; transform: translate3d(0, 0, 0) scaleX(-1) rotate(-6deg) scale(1); }
+    100% { opacity: 0; transform: translate3d(18px, -6px, 0) scaleX(-1) rotate(-18deg) scale(0.92); }
+}
+
+/* Act 6: Active Lab Power-On Scanline Sweep + LED Wakeup */
+.lab-dock-stage .lab-console {
+    position: relative;
+    overflow: hidden;
+}
+
+.show-lab-scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent 0%, var(--accent) 22%, #ffffff 50%, var(--accent) 78%, transparent 100%);
+    box-shadow: 0 0 18px 2px rgba(var(--accent-rgb), 0.65);
+    z-index: 30;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: showLabScan 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes showLabScan {
+    0% { transform: translate3d(0, 0, 0); opacity: 0.95; }
+    80% { opacity: 0.85; }
+    100% { transform: translate3d(0, 420px, 0); opacity: 0; }
+}
+
+.lab-console.is-lab-booting .gauge-box,
+.lab-console.is-lab-booting .v-kpi,
+.lab-console.is-lab-booting .lab-status-badge {
+    animation: showLedWake 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lab-console.is-lab-booting .gauge-box:nth-child(2),
+.lab-console.is-lab-booting .v-kpi:nth-child(2) { animation-delay: 55ms; }
+.lab-console.is-lab-booting .gauge-box:nth-child(3),
+.lab-console.is-lab-booting .v-kpi:nth-child(3) { animation-delay: 110ms; }
+.lab-console.is-lab-booting .v-kpi:nth-child(4) { animation-delay: 165ms; }
+.lab-console.is-lab-booting .v-kpi:nth-child(5) { animation-delay: 220ms; }
+
+@keyframes showLedWake {
+    0% { opacity: 0.25; transform: translate3d(0, 6px, 0) scale(0.96); }
+    65% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.01); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Override banner positioning inside wrapper */
+.show-gp-finish-wrap .show-checkered-banner {
+    top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .show-gp-finish-wrap,
+    .show-lab-scanline {
+        display: none !important;
+    }
+    .lab-console.is-lab-booting .gauge-box,
+    .lab-console.is-lab-booting .v-kpi,
+    .lab-console.is-lab-booting .lab-status-badge {
+        animation: none !important;
+    }
+}
