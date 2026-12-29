@@ -1,207 +1,62 @@
-/* ================= 03. INTERACTIVE PROJECT BUILD LOG (FULL PT/EN/ES/DE I18N) ================= */
+/* ================= 04. BUILD LOG — STICKY ORBITAL SCROLLYTELLING (7x5 REAL ENGINEERING STEPS, EN/PT/ES/DE) ================= */
+/* Strict ISA-95 base-to-top order:
+   1. engine_monitoring -> 2. praescio -> 3. vigilia -> 4. praxis -> 5. aether -> 6. vectis -> 7. nexus */
+
 const buildLogData = {
-    nexus: {
-        label: "NEXUS // APS",
-        icon: "fa-layer-group",
+    engine_monitoring: {
+        label: "MOTOR // MQTT",
+        icon: "fa-microchip",
         steps: [
             {
-                img: "./assets/nexus/miniature_p2.png",
-                en: { tag: "01 // CONTRACT", short: ".txt v1/v2", title: "Standardized .txt v1/v2 order intake", desc: "Key-value order contracts (<= 64 KB) with live client preview supporting both single-recipe v1 and multi-process v2 batches.", deliverable: "Strict Parser + Safe Audit Log" },
-                pt: { tag: "01 // CONTRATO", short: ".txt v1/v2", title: "Ingestão padronizada .txt v1 e v2", desc: "Contratos KEY=VALUE (<= 64 KB) com preview ao vivo suportando lotes simples (v1) e multiprocesso simultâneo (v2).", deliverable: "Parser Estrito + Auditoria Segura" },
-                es: { tag: "01 // CONTRATO", short: ".txt v1/v2", title: "Entrada estandarizada .txt v1 y v2", desc: "Contratos KEY=VALUE (<= 64 KB) con vista previa en vivo para pedidos simples (v1) y multiproceso (v2).", deliverable: "Parser Estricto + Auditoría" },
-                de: { tag: "01 // VERTRAG", short: ".txt v1/v2", title: "Standardisierte .txt v1/v2 Auftragserfassung", desc: "KEY=VALUE-Verträge (<= 64 KB) mit Live-Vorschau für Einzelrezepte (v1) und parallele Mehrprozessaufträge (v2).", deliverable: "Strikter Parser + Audit-Log" }
+                mediaType: "image",
+                img: "./assets/engine_monitoring/miniature_p2.png",
+                en: { tag: "01 // HARDWARE", short: "ESP32 Bench", title: "Electronic prototyping in Wokwi", desc: "ESP32 wired with DHT22 temperature sensor, dual potentiometers (vibration & current), 3 status LEDs, and I2C LCD display.", deliverable: "Wokwi Schematic + Pinout Map" },
+                pt: { tag: "01 // HARDWARE", short: "Bancada ESP32", title: "Prototipagem eletrônica no Wokwi", desc: "ESP32 integrado ao sensor DHT22, dois potenciômetros (vibração e corrente), 3 LEDs de estado e display LCD I2C.", deliverable: "Esquemático Wokwi + Mapa de Pinos" },
+                es: { tag: "01 // HARDWARE", short: "Banco ESP32", title: "Prototipado electrónico en Wokwi", desc: "ESP32 conectado a DHT22, dos potenciómetros (vibración y corriente), 3 LEDs de estado y pantalla LCD I2C.", deliverable: "Esquema Wokwi + Mapa de Pines" },
+                de: { tag: "01 // HARDWARE", short: "ESP32-Aufbau", title: "Elektronik-Prototyping in Wokwi", desc: "ESP32 mit DHT22-Sensor, zwei Potentiometern (Vibration & Strom), 3 Status-LEDs und I2C-LCD-Display.", deliverable: "Wokwi-Schaltplan + Pin-Belegung" }
             },
             {
-                img: "./assets/nexus/miniature_p4.png",
-                en: { tag: "02 // ADVISOR", short: "RO Risk Split", title: "Read-only VIGILIA advisor & batch splitting", desc: "Consults VIGILIA OEE and anomaly score (graceful > 1.5s fallback). High risk splits PED-2026-0042 (20 pcs) into OP-0035 (10) + OP-0036 (10).", deliverable: "PED-2026-0042 · 20/20 OK" },
-                pt: { tag: "02 // ADVISOR", short: "Split Risco", title: "Leitura read-only do VIGILIA e split por risco", desc: "Consulta OEE e anomalia do VIGILIA (fallback > 1.5s). Sob risco alto, divide PED-2026-0042 (20 pçs) em OP-0035 (10) + OP-0036 (10).", deliverable: "PED-2026-0042 · 20/20 OK" },
-                es: { tag: "02 // ADVISOR", short: "Split Riesgo", title: "Consejero VIGILIA read-only y split por riesgo", desc: "Consulta OEE y anomalía (fallback > 1.5s). Con riesgo alto divide PED-2026-0042 en OP-0035 (10) + OP-0036 (10).", deliverable: "PED-2026-0042 · 20/20 OK" },
-                de: { tag: "02 // ADVISOR", short: "Risiko-Split", title: "Read-only-VIGILIA-Berater & Los-Splitting", desc: "Prüft OEE & Anomalie (Fallback > 1.5s). Bei hohem Risiko wird PED-2026-0042 in OP-0035 (10) + OP-0036 (10) geteilt.", deliverable: "PED-2026-0042 · 20/20 OK" }
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "C++ FIRMWARE // MQTT",
+                    title: "esp32_publisher.cpp -> HiveMQ",
+                    lines: [
+                        "BROKER   broker.hivemq.com:1883",
+                        "TOPIC    factory/motor01",
+                        "PAYLOAD  \"24.0,47,20\"  // temp,vib,amp",
+                        "",
+                        "LCD ->   T:39.4°C  V:32%  C:31A",
+                        "LED ->   GREEN=NOM | YELLOW=WARN | RED=CRIT"
+                    ]
+                },
+                en: { tag: "02 // FIRMWARE", short: "MQTT Pub", title: "Embedded C++ & MQTT telemetry stream", desc: "ESP32 connects to Wi-Fi, samples temperature, vibration, and current, updates the LCD, and publishes CSV frames to HiveMQ.", deliverable: "C++ Firmware + Topic factory/motor01" },
+                pt: { tag: "02 // FIRMWARE", short: "MQTT Pub", title: "Firmware C++ & publicação MQTT", desc: "ESP32 conecta ao Wi-Fi, lê temperatura, vibração e corrente, atualiza o LCD e publica os dados no broker HiveMQ.", deliverable: "Firmware C++ + Tópico factory/motor01" },
+                es: { tag: "02 // FIRMWARE", short: "MQTT Pub", title: "Firmware C++ y publicación MQTT", desc: "El ESP32 se conecta a Wi-Fi, lee temperatura, vibración y corriente, actualiza el LCD y publica en HiveMQ.", deliverable: "Firmware C++ + Tópico factory/motor01" },
+                de: { tag: "02 // FIRMWARE", short: "MQTT-Pub", title: "C++-Firmware & MQTT-Telemetrie", desc: "ESP32 verbindet sich per WLAN, erfasst Temperatur, Vibration und Strom, aktualisiert das LCD und sendet an HiveMQ.", deliverable: "C++-Firmware + Topic factory/motor01" }
             },
             {
-                img: "./assets/ecosystem/nexus_trio55_3cells.jpg",
-                en: { tag: "03 // PARALLEL", short: "3× 3D Cells", title: "3 simultaneous 3D cells from 1 v2 order", desc: "PED-2026-TRIO55 launched drilling, machining & stamping concurrently in PRAXIS: 367.9s sequential condensed into 189.04s wall-clock.", deliverable: "1.95× Speedup / 48.6% Faster" },
-                pt: { tag: "03 // PARALELO", short: "3× Células 3D", title: "3 células 3D simultâneas de 1 pedido v2", desc: "PED-2026-TRIO55 disparou furação, usinagem e estampagem ao mesmo tempo no PRAXIS: 367.9s sequencial caiu para 189.04s.", deliverable: "1.95× Speedup / 48.6% mais rápido" },
-                es: { tag: "03 // PARALELO", short: "3× Celdas 3D", title: "3 celdas 3D simultáneas desde 1 pedido v2", desc: "PED-2026-TRIO55 lanzó perforado, mecanizado y estampado en paralelo: 367.9s bajó a 189.04s.", deliverable: "1.95× Speedup / 48.6% más rápido" },
-                de: { tag: "03 // PARALLEL", short: "3× 3D-Zellen", title: "3 gleichzeitige 3D-Zellen aus 1 v2-Auftrag", desc: "PED-2026-TRIO55 startete Bohren, Zerspanen & Stanzen parallel in PRAXIS: 367.9s sanken auf 189.04s.", deliverable: "1.95× Speedup / 48.6% schneller" }
+                mediaType: "image",
+                img: "./assets/engine_monitoring/miniature_p3.png",
+                en: { tag: "03 // SENSING", short: "Live LCD", title: "Local readouts & threshold indicators", desc: "Real-time bench test verifying LCD telemetry (T:39.4 °C, V:32%, C:31 A) alongside immediate visual warning LEDs.", deliverable: "Calibrated Local Threshold Logic" },
+                pt: { tag: "03 // LEITURA", short: "LCD ao Vivo", title: "Leitura local & alertas em LEDs", desc: "Validação em bancada exibindo T:39.4 °C, V:32% e C:31 A no LCD com acionamento imediato dos LEDs de alerta.", deliverable: "Lógica Local de Limites Calibrada" },
+                es: { tag: "03 // LECTURA", short: "LCD en Vivo", title: "Lectura local y alertas por LEDs", desc: "Prueba en banco mostrando T:39.4 °C, V:32% y C:31 A en el LCD con LEDs de advertencia inmediatos.", deliverable: "Lógica Local de Umbrales Calibrada" },
+                de: { tag: "03 // SENSORIK", short: "Live-LCD", title: "Lokale Anzeige & Grenzwert-LEDs", desc: "Prüfstandstest mit Echtzeitwerten (T:39.4 °C, V:32%, C:31 A) und sofortiger LED-Warnanzeige.", deliverable: "Kalibrierte Grenzwertlogik" }
             },
             {
-                img: "./assets/ecosystem/nexus_split_live.png",
-                en: { tag: "04 // GOVERNANCE", short: "PackML ABORT", title: "Bilateral cancel with MQTT PackML ABORT", desc: "Pre-dispatch edits and mid-run cancellation propagate mandatory reasons straight to PRAXIS (OP-0053 ABORTED, PRIORITY_CHANGE).", deliverable: "IATF 16949 Audit Trail" },
-                pt: { tag: "04 // GOVERNANÇA", short: "PackML ABORT", title: "Cancelamento bilateral via MQTT PackML ABORT", desc: "Edição pré-despacho e cancelamento em execução propagam motivo obrigatório ao PRAXIS (OP-0053 ABORTED, PRIORITY_CHANGE).", deliverable: "Trilha de Auditoria IATF 16949" },
-                es: { tag: "04 // GOBIERNO", short: "PackML ABORT", title: "Cancelación bilateral vía MQTT PackML ABORT", desc: "Edición y cancelación en ejecución propagan motivo obligatorio a PRAXIS (OP-0053 ABORTED).", deliverable: "Auditoría IATF 16949" },
-                de: { tag: "04 // GOVERNANCE", short: "PackML ABORT", title: "Bilaterales Storno per MQTT PackML ABORT", desc: "Stornierungen im laufenden Betrieb senden den Pflichtgrund an PRAXIS (OP-0053 ABORTED, PRIORITY_CHANGE).", deliverable: "IATF-16949-Audit-Trail" }
+                mediaType: "image",
+                img: "./assets/engine_monitoring/miniature_p4.png",
+                en: { tag: "04 // BACKEND", short: "Java Client", title: "Java MQTT consumer & critical alerts", desc: "Side-by-side integration: Wokwi streams live packets (24.0,47,20) into MonitoramentoMotor.java triggering critical vibration alarms.", deliverable: "Java Maven Consumer + Alarm Engine" },
+                pt: { tag: "04 // BACKEND", short: "Cliente Java", title: "Consumo em Java & alarmes críticos", desc: "Integração lado a lado: Wokwi envia (24.0,47,20) ao MonitoramentoMotor.java disparando alerta crítico de vibração.", deliverable: "Cliente Java Maven + Motor de Alarmes" },
+                es: { tag: "04 // BACKEND", short: "Cliente Java", title: "Consumo en Java y alarmas críticas", desc: "Integración lado a lado: Wokwi envía (24.0,47,20) a MonitoramentoMotor.java activando alerta crítica de vibración.", deliverable: "Cliente Java Maven + Motor de Alarmas" },
+                de: { tag: "04 // BACKEND", short: "Java-Client", title: "Java-MQTT-Client & Kritikalarm", desc: "Live-Integration: Wokwi sendet (24.0,47,20) an MonitoramentoMotor.java und löst kritischen Vibrationsalarm aus.", deliverable: "Java-Maven-Client + Alarm-Engine" }
             },
             {
-                img: "./assets/nexus/miniature_p3.png",
-                en: { tag: "05 // REWORK", short: "39 / 39 OK", title: "Targeted per-recipe closed-loop rework", desc: "On PED-2026-TRIO67, 4 NOK parts triggered only OP-0057 (1 pc) & OP-0058 (3 pcs), completing 39/39 OK with receipt RCP-PED-2026-TRIO67.", deliverable: "Receipt RCP-PED-2026-TRIO67" },
-                pt: { tag: "05 // RETRABALHO", short: "39 / 39 OK", title: "Retrabalho direcionado por receita", desc: "Em PED-2026-TRIO67, 4 NOK dispararam apenas OP-0057 (1 pç) e OP-0058 (3 pçs), fechando 39/39 OK com recibo imutável.", deliverable: "Recibo RCP-PED-2026-TRIO67" },
-                es: { tag: "05 // RETRABAJO", short: "39 / 39 OK", title: "Retrabajo dirigido por receta", desc: "En PED-2026-TRIO67, 4 NOK dispararon solo OP-0057 (1) y OP-0058 (3), cerrando 39/39 OK con certificado.", deliverable: "Recibo RCP-PED-2026-TRIO67" },
-                de: { tag: "05 // NACHARBEIT", short: "39 / 39 OK", title: "Gezielte Nacharbeit pro Rezept", desc: "Bei PED-2026-TRIO67 lösten 4 NOK nur OP-0057 (1) & OP-0058 (3) aus und schlossen mit 39/39 OK ab.", deliverable: "Beleg RCP-PED-2026-TRIO67" }
-            }
-        ]
-    },
-    vectis: {
-        label: "VECTIS // EMS",
-        icon: "fa-bolt",
-        steps: [
-            {
-                img: "./assets/vectis/cover.jpg",
-                pt: { tag: "01 // ESCOPO", short: "ISO 50001", title: "Camada elétrica & controle de demanda ANEEL", desc: "Criação do sistema de gestão de energia para fechar a trinca real com VIGILIA e AETHER sob regras da ANEEL REN 1000/2021.", deliverable: "Arquitetura ISO 50001 + SQLite WAL" },
-                en: { tag: "01 // SCOPE", short: "ISO 50001", title: "Electrical layer & ANEEL demand control", desc: "Building the energy management layer that completes the live-integrated trilogy with VIGILIA and AETHER under ANEEL REN 1000/2021.", deliverable: "ISO 50001 Architecture + SQLite WAL" },
-                es: { tag: "01 // ALCANCE", short: "ISO 50001", title: "Capa eléctrica y control de demanda ANEEL", desc: "Diseño del sistema energético que cierra la trinidad real con VIGILIA y AETHER bajo ANEEL REN 1000/2021.", deliverable: "Arquitectura ISO 50001 + SQLite WAL" },
-                de: { tag: "01 // KONZEPT", short: "ISO 50001", title: "Energieschicht & ANEEL-Lastmanagement", desc: "Aufbau der EMS-Ebene für die live integrierte Trilogie mit VIGILIA und AETHER nach ANEEL REN 1000/2021.", deliverable: "ISO-50001-Architektur + SQLite WAL" }
-            },
-            {
-                img: "./assets/vectis/miniature_p1.png",
-                pt: { tag: "02 // DEMANDA", short: "15m Window", title: "Previsão da janela de 15 min & triângulo P/Q/S", desc: "Modelagem trifásica com projeção ao vivo, faixa de tolerância de 5%, risco de multa 2x e banco de capacitores interativo (kVAR).", deliverable: "SVG Power Triangle + Auto-Size kVAR" },
-                en: { tag: "02 // DEMAND", short: "15m Window", title: "15-min billing forecast & P/Q/S triangle", desc: "Three-phase modeling with live projection, 5% tolerance band, 2x overrun penalty, and interactive capacitor bank (kVAR).", deliverable: "SVG Power Triangle + Auto-Size kVAR" },
-                es: { tag: "02 // DEMANDA", short: "15m Window", title: "Proyección de 15 min y triángulo P/Q/S", desc: "Modelado trifásico con proyección en vivo, tolerancia del 5%, multa 2x y banco de capacitores interactivo.", deliverable: "Triángulo SVG + Auto-Size kVAR" },
-                de: { tag: "02 // BEDARF", short: "15m-Fenster", title: "15-Min-Prognose & P/Q/S-Dreieck", desc: "Dreiphasen-Modell mit Live-Prognose, 5%-Toleranz, 2x-Straftarif und Kondensatorbank (kVAR).", deliverable: "SVG-Leistungsdreieck + Auto-Size" }
-            },
-            {
-                img: "./assets/vectis/miniature_p2.png",
-                pt: { tag: "03 // ROI", short: "IE1 → IE5", title: "Simulador financeiro de eficiência de motores", desc: "Comparativo de perdas anuais, economia em R$/ano, CO₂ evitado e payback ao migrar motores antigos (ex.: press_01 IE2 → IE4).", deliverable: "Motor Upgrade ROI Engine" },
-                en: { tag: "03 // ROI", short: "IE1 → IE5", title: "Motor efficiency upgrade ROI simulator", desc: "Annual energy loss comparison, savings, avoided CO₂, and payback calculation for upgrading IE2 → IE4 motors.", deliverable: "Motor Upgrade ROI Engine" },
-                es: { tag: "03 // ROI", short: "IE1 → IE5", title: "Simulador ROI de eficiencia de motores", desc: "Comparación de pérdidas anuales, ahorro, CO₂ evitado y retorno al migrar motores IE2 → IE4.", deliverable: "Motor Upgrade ROI Engine" },
-                de: { tag: "03 // ROI", short: "IE1 → IE5", title: "ROI-Rechner für Motoreffizienz", desc: "Jahresverlust-Vergleich, Einsparung, vermiedenes CO₂ und Amortisation beim Wechsel IE2 → IE4.", deliverable: "Motor-Upgrade-ROI-Engine" }
-            },
-            {
-                img: "./assets/ecosystem/triple_cnc_fault.jpg",
-                pt: { tag: "04 // INTEGRAÇÃO", short: "Trinca Real", title: "Validação ao vivo: VIGILIA + VECTIS + AETHER", desc: "Em falha do cnc_01 no VIGILIA, o VECTIS derrubou a carga para 0.9 kW e o AETHER abriu a MWO-2026-0022 (RPN 140) simultaneamente.", deliverable: "Sync read-only + MQTT SHED/RESTORE" },
-                en: { tag: "04 // INTEGRATION", short: "Live Trio", title: "Live validation: VIGILIA + VECTIS + AETHER", desc: "On cnc_01 FAULT in VIGILIA, VECTIS dropped draw to 0.9 kW while AETHER opened MWO-2026-0022 (RPN 140) simultaneously.", deliverable: "Read-only sync + MQTT SHED/RESTORE" },
-                es: { tag: "04 // INTEGRACIÓN", short: "Trío Real", title: "Validación real: VIGILIA + VECTIS + AETHER", desc: "Con cnc_01 en FAULT, VECTIS bajó la carga a 0.9 kW y AETHER abrió MWO-2026-0022 (RPN 140).", deliverable: "Sync read-only + MQTT SHED/RESTORE" },
-                de: { tag: "04 // INTEGRATION", short: "Live-Trio", title: "Live-Test: VIGILIA + VECTIS + AETHER", desc: "Bei cnc_01-FAULT senkte VECTIS die Last auf 0.9 kW, während AETHER MWO-2026-0022 (RPN 140) öffnete.", deliverable: "Read-only-Sync + MQTT SHED/RESTORE" }
-            },
-            {
-                img: "./assets/ecosystem/triple_conveyor_fault.jpg",
-                pt: { tag: "05 // RELES", short: "Auto-SHED", title: "Corte e religamento automático por histerese", desc: "Com banda de histerese de 10%, o VECTIS desliga cargas sheddable no pico e religa automaticamente quando a demanda estabiliza.", deliverable: "20/20 testes pytest + Docker Compose" },
-                en: { tag: "05 // RELAYS", short: "Auto-SHED", title: "Automatic hysteresis SHED & RESTORE", desc: "With a 10% hysteresis band, VECTIS sheds non-critical loads on peaks and auto-restores them once demand stabilizes.", deliverable: "20/20 pytest passing + Docker Compose" },
-                es: { tag: "05 // RELÉS", short: "Auto-SHED", title: "Corte y reconexión automática por histéresis", desc: "Con banda del 10%, VECTIS corta cargas no críticas en picos y reconecta automáticamente.", deliverable: "20/20 pytest + Docker Compose" },
-                de: { tag: "05 // RELAIS", short: "Auto-SHED", title: "Automatisches SHED & RESTORE mit Hysterese", desc: "Mit 10%-Hysterese schaltet VECTIS Lasten bei Spitzen ab und gibt sie stabil wieder frei.", deliverable: "20/20 pytest + Docker Compose" }
-            }
-        ]
-    },
-    aether: {
-        label: "AETHER // CMMS",
-        icon: "fa-screwdriver-wrench",
-        steps: [
-            {
-                img: "./assets/aether/cover.jpg",
-                pt: { tag: "01 // ESCOPO", short: "Escopo", title: "Definindo a camada de manutenção da trinca", desc: "Após VIGILIA (monitoramento) e PRAXIS (execução), surgiu a lacuna da confiabilidade: transformar alertas e paradas em Ordens de Manutenção (MWOs) rastreáveis.", deliverable: "Arquitetura ISA-95 Nível 4 + SQLite WAL" },
-                en: { tag: "01 // SCOPE", short: "Scope", title: "Defining the maintenance layer of the trilogy", desc: "After VIGILIA (monitoring) and PRAXIS (execution), the reliability gap emerged: turning fault alerts and downtime into traceable Maintenance Work Orders (MWOs).", deliverable: "ISA-95 Level 4 Architecture + SQLite WAL" },
-                es: { tag: "01 // ALCANCE", short: "Alcance", title: "Definiendo la capa de mantenimiento", desc: "Tras VIGILIA (monitoreo) y PRAXIS (ejecución), surgió la brecha de confiabilidad: convertir alertas en Órdenes de Mantenimiento (MWOs) trazables.", deliverable: "Arquitectura ISA-95 Nivel 4 + SQLite WAL" },
-                de: { tag: "01 // KONZEPT", short: "Konzept", title: "Instandhaltungsschicht der Trilogie definiert", desc: "Nach VIGILIA (Monitoring) und PRAXIS (Ausführung) entstand die Zuverlässigkeitsebene: Alarme und Stillstände in nachverfolgbare MWOs umwandeln.", deliverable: "ISA-95 Level-4-Architektur + SQLite WAL" }
-            },
-            {
-                img: "./assets/aether/miniature_p3.png",
-                pt: { tag: "02 // INGESTÃO", short: "Sparkplug B", title: "Assinando eventos reais do VIGILIA via MQTT", desc: "O backend FastAPI escuta tópicos DDATA, DDEATH e scores de ML (≥ 80) do VIGILIA em Sparkplug B, realizando triagem automática.", deliverable: "Subscriber MQTT SpB + Deduplicação de falhas" },
-                en: { tag: "02 // INGESTION", short: "Sparkplug B", title: "Subscribing to live VIGILIA events over MQTT", desc: "The FastAPI backend listens to VIGILIA DDATA, DDEATH, and ML anomaly scores (≥ 80) over Sparkplug B for instant automated triage.", deliverable: "MQTT SpB Subscriber + Fault deduplication" },
-                es: { tag: "02 // INGESTA", short: "Sparkplug B", title: "Suscripción a eventos reales de VIGILIA vía MQTT", desc: "El backend FastAPI escucha tópicos DDATA, DDEATH y scores ML (≥ 80) de VIGILIA en Sparkplug B con triaje automático.", deliverable: "Suscriptor MQTT SpB + Deduplicación" },
-                de: { tag: "02 // INGESTION", short: "Sparkplug B", title: "Echtzeit-VIGILIA-Events über MQTT abonnieren", desc: "Das FastAPI-Backend empfängt DDATA, DDEATH und ML-Scores (≥ 80) von VIGILIA über Sparkplug B zur automatischen Triage.", deliverable: "MQTT-SpB-Subscriber + Fehler-Deduplizierung" }
-            },
-            {
-                img: "./assets/aether/miniature_p5.png",
-                pt: { tag: "03 // FMEA ENGINE", short: "FMEA / RPN", title: "Diagnóstico guiado com checklist técnico", desc: "Cada assinatura de falha aciona uma regra FMEA com modo de falha, causa provável, índice RPN e checklist passo a passo.", deliverable: "FMEA Drawer + Priorização CRITICAL / HIGH" },
-                en: { tag: "03 // FMEA ENGINE", short: "FMEA / RPN", title: "Guided diagnostics with technician checklists", desc: "Each fault signature triggers an FMEA rule with failure mode, probable cause, RPN score, and a step-by-step repair checklist.", deliverable: "FMEA Drawer + CRITICAL / HIGH prioritization" },
-                es: { tag: "03 // MOTOR FMEA", short: "FMEA / RPN", title: "Diagnóstico guiado con checklist técnico", desc: "Cada firma de falla activa una regla FMEA con modo de falla, causa probable, índice RPN y checklist paso a paso.", deliverable: "Panel FMEA + Priorización CRITICAL / HIGH" },
-                de: { tag: "03 // FMEA-ENGINE", short: "FMEA / RPN", title: "Geführte Diagnose mit Techniker-Checkliste", desc: "Jede Fehlersignatur löst eine FMEA-Regel mit Fehlerart, Ursache, RPN-Score und Schritt-für-Schritt-Checkliste aus.", deliverable: "FMEA-Drawer + CRITICAL / HIGH-Priorisierung" }
-            },
-            {
-                img: "./assets/aether/miniature_p4.png",
-                pt: { tag: "04 // ESTOQUE", short: "Peças", title: "Baixa automática de sobressalentes críticos", desc: "Ao encerrar uma MWO no Kanban, o sistema abate a peça consumida (rolamento 6205-2RS, sensor M12, correia) e alerta estoque baixo.", deliverable: "Controle de SKU + KPIs MTBF / MTTR / Ai" },
-                en: { tag: "04 // INVENTORY", short: "Parts", title: "Automatic deduction of critical spare parts", desc: "Closing an MWO on the Kanban deducts the consumed part (6205-2RS bearing, M12 sensor, drive belt) and flags low stock alerts.", deliverable: "SKU Tracking + MTBF / MTTR / Ai KPIs" },
-                es: { tag: "04 // STOCK", short: "Repuestos", title: "Baja automática de repuestos críticos", desc: "Al cerrar una MWO en el Kanban, el sistema descuenta la pieza consumida (rodamiento 6205-2RS, sensor M12) y alerta bajo stock.", deliverable: "Control SKU + KPIs MTBF / MTTR / Ai" },
-                de: { tag: "04 // LAGER", short: "Ersatzteile", title: "Automatische Abbuchung kritischer Ersatzteile", desc: "Beim Schließen einer MWO im Kanban wird das verbrauchte Teil (Lager 6205-2RS, Sensor M12) abgebucht und Bestand gewarnt.", deliverable: "SKU-Bestand + MTBF / MTTR / Ai-KPIs" }
-            },
-            {
-                img: "./assets/aether/miniature_p2.png",
-                pt: { tag: "05 // VALIDAÇÃO", short: "Docker & Live", title: "Fechando o ciclo lado a lado com o VIGILIA", desc: "Validação ponta a ponta com painel em tempo real, Argon2id, empacotamento Docker e sandbox interativo com limite de 5 cards por coluna.", deliverable: "Scorecard 99% Ai + Demo integrada" },
-                en: { tag: "05 // VALIDATION", short: "Docker & Live", title: "Closing the loop side-by-side with VIGILIA", desc: "End-to-end validation with live reliability scorecards, Argon2id auth, Docker packaging, and interactive Kanban sandbox.", deliverable: "99% Ai Scorecard + Integrated Demo" },
-                es: { tag: "05 // VALIDACIÓN", short: "Docker & Live", title: "Cerrando el ciclo junto a VIGILIA", desc: "Validación extremo a extremo con indicadores en tiempo real, Argon2id, Docker y sandbox interactivo.", deliverable: "Scorecard 99% Ai + Demo integrada" },
-                de: { tag: "05 // VALIDIERUNG", short: "Docker & Live", title: "Kreislauf Seite an Seite mit VIGILIA geschlossen", desc: "Ende-zu-Ende-Test mit Echtzeit-Scorecards, Argon2id-Auth, Docker-Setup und interaktivem Kanban-Sandbox-Labor.", deliverable: "99% Ai-Scorecard + Integrierte Demo" }
-            }
-        ]
-    },
-    praxis: {
-        label: "PRAXIS // MES 3D",
-        icon: "fa-robot",
-        steps: [
-            {
-                img: "./assets/praxis/cover.jpg",
-                pt: { tag: "01 // CONCEITO", short: "MES L3", title: "Comandando os mesmos ativos do VIGILIA", desc: "Planejamento de um MES em malha fechada capaz de receber ordens de produção (OP) e acionar exatamente cnc_01, press_01, robot_01 e conveyor_01.", deliverable: "Receitas REC-FUR-01, REC-USI-01 e REC-EST-01" },
-                en: { tag: "01 // CONCEPT", short: "MES L3", title: "Commanding the exact same assets as VIGILIA", desc: "Designing a closed-loop MES that receives production orders and drives cnc_01, press_01, robot_01, and conveyor_01.", deliverable: "Recipes REC-FUR-01, REC-USI-01 & REC-EST-01" },
-                es: { tag: "01 // CONCEPTO", short: "MES L3", title: "Comandando los mismos activos de VIGILIA", desc: "Diseño de un MES en lazo cerrado que recibe órdenes y acciona exactamente cnc_01, press_01, robot_01 y conveyor_01.", deliverable: "Recetas REC-FUR-01, REC-USI-01 y REC-EST-01" },
-                de: { tag: "01 // KONZEPT", short: "MES L3", title: "Steuerung derselben Anlagen wie VIGILIA", desc: "Planung eines geschlossenen MES, das Fertigungsaufträge an cnc_01, press_01, robot_01 und conveyor_01 ausführt.", deliverable: "Rezepte REC-FUR-01, REC-USI-01 & REC-EST-01" }
-            },
-            {
-                img: "./assets/praxis/miniature_p3.jpg",
-                pt: { tag: "02 // OT ENGINE", short: "C# 20 Hz", title: "Motor determinístico em C# (.NET 8)", desc: "Física operacional a 20 Hz com estados PackML (IDLE, EXECUTE, HOLD, ABORT) e transmissão contínua via WebSocket.", deliverable: "PackML ISA-TR88.00.02 + Broker UNS" },
-                en: { tag: "02 // OT ENGINE", short: "C# 20 Hz", title: "Deterministic C# (.NET 8) OT Engine", desc: "20 Hz operational physics with PackML states (IDLE, EXECUTE, HOLD, ABORT) streamed continuously over WebSocket.", deliverable: "PackML ISA-TR88.00.02 + UNS Broker" },
-                es: { tag: "02 // MOTOR OT", short: "C# 20 Hz", title: "Motor determinista en C# (.NET 8)", desc: "Física operativa a 20 Hz con estados PackML (IDLE, EXECUTE, HOLD, ABORT) transmitidos vía WebSocket.", deliverable: "PackML ISA-TR88.00.02 + Broker UNS" },
-                de: { tag: "02 // OT-ENGINE", short: "C# 20 Hz", title: "Deterministische C# (.NET 8) OT-Engine", desc: "20-Hz-Anlagenphysik mit PackML-Zuständen (IDLE, EXECUTE, HOLD, ABORT) und Live-WebSocket-Stream.", deliverable: "PackML ISA-TR88.00.02 + UNS-Broker" }
-            },
-            {
-                img: "./assets/praxis/miniature_p4.jpg",
-                pt: { tag: "03 // GÊMEO 3D", short: "Three.js", title: "Célula robótica 3D sob demanda com WebGL único", desc: "Modelagem em Three.js com braço 6-DOF (IK), câmeras Orbit / Robot POV e dispose() ao sair para liberar 100% da GPU.", deliverable: "Single-WebGL Selector + 3 células ativas" },
-                en: { tag: "03 // 3D TWIN", short: "Three.js", title: "On-demand 3D robotic cell (Single-WebGL)", desc: "Three.js cell featuring a 6-DOF IK robot arm, Orbit / Robot POV cameras, and clean dispose() to free 100% of GPU memory.", deliverable: "Single-WebGL Selector + 3 active cells" },
-                es: { tag: "03 // GEMELO 3D", short: "Three.js", title: "Celda robótica 3D bajo demanda (Single-WebGL)", desc: "Escena Three.js con brazo 6-DOF (IK), cámaras Orbit / Robot POV y dispose() para liberar 100% de la GPU.", deliverable: "Selector Single-WebGL + 3 celdas activas" },
-                de: { tag: "03 // 3D-TWIN", short: "Three.js", title: "On-Demand-3D-Roboterzelle (Single-WebGL)", desc: "Three.js-Zelle mit 6-DOF-IK-Roboterarm, Orbit / Robot POV-Kameras und dispose() zur vollständigen GPU-Freigabe.", deliverable: "Single-WebGL-Selector + 3 aktive Zellen" }
-            },
-            {
-                img: "./assets/praxis/miniature_p1.jpg",
-                pt: { tag: "04 // VISÃO", short: "OpenCV", title: "Inspeção óptica Cam 4 em tempo real", desc: "Cada peça passa sob o scanner óptico onde OpenCV avalia conformidade (OK / NOK), alimentando a taxa de qualidade do OEE.", deliverable: "Robot POV + Optical Scanner HoughCircles" },
-                en: { tag: "04 // VISION", short: "OpenCV", title: "Real-time Cam 4 optical inspection", desc: "Every part rides under the optical scanner where OpenCV checks quality (OK / NOK), feeding live OEE metrics.", deliverable: "Robot POV + HoughCircles Optical Scanner" },
-                es: { tag: "04 // VISIÓN", short: "OpenCV", title: "Inspección óptica Cam 4 en tiempo real", desc: "Cada pieza pasa bajo el escáner óptico donde OpenCV evalúa conformidad (OK / NOK) para el OEE.", deliverable: "Robot POV + Escáner óptico HoughCircles" },
-                de: { tag: "04 // VISION", short: "OpenCV", title: "Optische Echtzeit-Prüfung mit Cam 4", desc: "Jedes Teil läuft unter dem Scanner durch, wo OpenCV die Qualität (OK / NOK) für den Live-OEE bewertet.", deliverable: "Robot POV + HoughCircles-Scanner" }
-            },
-            {
-                img: "./assets/praxis/miniature_p2.png",
-                pt: { tag: "05 // RASTREIO", short: "Histórico", title: "Fila de lotes, métricas e encerramento", desc: "Tabela consolidada de ordens com progresso em tempo real, inspeção OK/NOK, taxa de defeitos e short-close.", deliverable: "Work Order Queue & History em SQLite" },
-                en: { tag: "05 // TRACKING", short: "History", title: "Batch queue, quality rates & completion", desc: "Consolidated work-order table with real-time progress bars, OK/NOK counts, fault rate, and short-close reasons.", deliverable: "SQLite Work Order Queue & History" },
-                es: { tag: "05 // TRAZABILIDAD", short: "Historial", title: "Cola de lotes, métricas y cierre", desc: "Tabla consolidada de órdenes con progreso en tiempo real, conteo OK/NOK y tasa de defectos.", deliverable: "Cola e historial de órdenes en SQLite" },
-                de: { tag: "05 // HISTORIE", short: "Historie", title: "Auftragswarteschlange & Qualitätsrate", desc: "Konsolidierte Auftragstabelle mit Echtzeit-Fortschritt, OK/NOK-Zählung, Fehlerquote und Abschlussstatus.", deliverable: "SQLite-Auftragsqueue & Historie" }
-            }
-        ]
-    },
-    vigilia: {
-        label: "VIGILIA // UNS",
-        icon: "fa-network-wired",
-        steps: [
-            {
-                img: "./assets/vigilia/cover.jpg",
-                pt: { tag: "01 // OT_NET", short: "OPC UA", title: "Expondo 4 máquinas via servidores OPC UA", desc: "Nós IEC 62541 isolados (portas 4840–4843) expondo temperatura, vibração, ciclo, peças boas e refugo de cada ativo.", deliverable: "Namespace urn:viraldi:stamping:*" },
-                en: { tag: "01 // OT_NET", short: "OPC UA", title: "Exposing 4 assets via OPC UA servers", desc: "Isolated IEC 62541 servers (ports 4840–4843) exposing temperature, vibration, cycle time, good parts, and scrap.", deliverable: "Namespace urn:viraldi:stamping:*" },
-                es: { tag: "01 // OT_NET", short: "OPC UA", title: "Exponiendo 4 activos vía servidores OPC UA", desc: "Servidores IEC 62541 aislados (puertos 4840–4843) con temperatura, vibración, ciclo y piezas.", deliverable: "Namespace urn:viraldi:stamping:*" },
-                de: { tag: "01 // OT_NET", short: "OPC UA", title: "4 Anlagen über OPC-UA-Server bereitstellen", desc: "Isolierte IEC-62541-Server (Ports 4840–4843) mit Temperatur, Vibration, Zykluszeit und Stückzahlen.", deliverable: "Namespace urn:viraldi:stamping:*" }
-            },
-            {
-                img: "./assets/vigilia/miniature_p1.jpg",
-                pt: { tag: "02 // GATEWAY", short: "Edge PLC", title: "Ponte de convergência OT/IT em trilho DIN", desc: "Gateway lê ETH0 (OPC UA), normaliza as tags e protege a rede OT com ACLs e publicação segura em ETH1.", deliverable: "line_01_gw / line_02_gw • LWT armado" },
-                en: { tag: "02 // GATEWAY", short: "Edge PLC", title: "DIN-rail OT/IT convergence bridge", desc: "Intermediate gateway reads ETH0 (OPC UA), normalizes tags, and protects the OT network with ACLs and ETH1 uplink.", deliverable: "line_01_gw / line_02_gw • LWT armed" },
-                es: { tag: "02 // GATEWAY", short: "Edge PLC", title: "Puente de convergencia OT/IT en riel DIN", desc: "El gateway lee ETH0 (OPC UA), normaliza etiquetas y protege la red OT con ACLs hacia ETH1.", deliverable: "line_01_gw / line_02_gw • LWT activo" },
-                de: { tag: "02 // GATEWAY", short: "Edge PLC", title: "DIN-Rail-Konvergenzbrücke OT/IT", desc: "Das Gateway liest ETH0 (OPC UA), normalisiert Tags und schützt das OT-Netz per ACL auf ETH1.", deliverable: "line_01_gw / line_02_gw • LWT aktiv" }
-            },
-            {
-                img: "./assets/vigilia/miniature_p2.png",
-                pt: { tag: "03 // PROTOCOLO", short: "Sparkplug B", title: "Payload binário Protobuf leve no fio", desc: "Sparkplug B v3.0 (~182 B por frame) com certificados DBIRTH, DDATA e queda instantânea via DDEATH/NDEATH.", deliverable: "Tópicos spBv1.0/viraldi_stamping/#" },
-                en: { tag: "03 // PROTOCOL", short: "Sparkplug B", title: "Lightweight binary Protobuf wire payload", desc: "Sparkplug B v3.0 (~182 B/frame) featuring DBIRTH, DDATA, and instant drop detection via DDEATH/NDEATH.", deliverable: "Topics spBv1.0/viraldi_stamping/#" },
-                es: { tag: "03 // PROTOCOLO", short: "Sparkplug B", title: "Carga binaria Protobuf ligera", desc: "Sparkplug B v3.0 (~182 B por trama) con certificados DBIRTH, DDATA y detección DDEATH/NDEATH.", deliverable: "Tópicos spBv1.0/viraldi_stamping/#" },
-                de: { tag: "03 // PROTOKOLL", short: "Sparkplug B", title: "Schlanke binäre Protobuf-Nutzlast", desc: "Sparkplug B v3.0 (~182 B/Frame) mit DBIRTH, DDATA und sofortiger Ausfallerkennung per DDEATH/NDEATH.", deliverable: "Topics spBv1.0/viraldi_stamping/#" }
-            },
-            {
-                img: "./assets/vigilia/miniature_p3.jpg",
-                pt: { tag: "04 // ANALYTICS", short: "OEE & ML", title: "Detecção multivariada Z-Score e paradas", desc: "Cálculo ao vivo de OEE (Disponibilidade × Performance × Qualidade) e desvios antes que virem falha crítica.", deliverable: "Score Z-Score + Override de auditoria" },
-                en: { tag: "04 // ANALYTICS", short: "OEE & ML", title: "Multivariate Z-Score drift & downtime", desc: "Live OEE calculation (Availability × Performance × Quality) catching anomalies before critical breakdown.", deliverable: "Z-Score Model + Audit override" },
-                es: { tag: "04 // ANALÍTICA", short: "OEE & ML", title: "Detección multivariada Z-Score y paradas", desc: "Cálculo OEE en tiempo real detectando anomalías antes de una falla crítica.", deliverable: "Modelo Z-Score + Auditoría" },
-                de: { tag: "04 // ANALYSE", short: "OEE & ML", title: "Multivariate Z-Score-Erkennung & Stillstände", desc: "Live-OEE-Berechnung (Verfügbarkeit × Leistung × Qualität) zur Früherkennung vor Totalausfall.", deliverable: "Z-Score-Modell + Audit-Override" }
-            },
-            {
-                img: "./assets/vigilia/miniature_p4.jpg",
-                pt: { tag: "05 // IHM WEB", short: "Dashboard", title: "Painel multi-idioma com 4 abas operacionais", desc: "Interface unificada de Telemetria, OEE & ML, Digital Twin e Gateway HMI com controle de sessão.", deliverable: "Plataforma completa PT/EN/ES/DE" },
-                en: { tag: "05 // WEB HMI", short: "Dashboard", title: "Multi-language 4-tab operational HMI", desc: "Unified Telemetry, OEE & ML, Digital Twin, and Gateway HMI interface with session auth.", deliverable: "Full PT/EN/ES/DE platform" },
-                es: { tag: "05 // HMI WEB", short: "Dashboard", title: "Panel multi-idioma con 4 pestañas", desc: "Interfaz unificada de Telemetría, OEE & ML, Gemelo Digital y Gateway HMI.", deliverable: "Plataforma completa PT/EN/ES/DE" },
-                de: { tag: "05 // WEB-HMI", short: "Dashboard", title: "Mehrsprachige 4-Tab-HMI-Oberfläche", desc: "Einheitliches Dashboard für Telemetrie, OEE & ML, Digital Twin und Gateway-HMI.", deliverable: "Plattform in PT/EN/ES/DE" }
+                mediaType: "image",
+                img: "./assets/engine_monitoring/miniature_p1.png",
+                en: { tag: "05 // DELIVERY", short: "Docs + Lab", title: "Technical PDF & interactive web motor", desc: "Concluded at CentroWEG with full PDF engineering documentation and recreated in this portfolio as a live 2D/3D motor lab.", deliverable: "PDF Report + Interactive Motor Lab" },
+                pt: { tag: "05 // ENTREGA", short: "PDF + Lab", title: "Relatório técnico & motor web interativo", desc: "Concluído no CentroWEG com documentação PDF completa e recriado no portfólio como laboratório interativo 2D/3D.", deliverable: "Relatório PDF + Lab Motor Interativo" },
+                es: { tag: "05 // ENTREGA", short: "PDF + Lab", title: "Informe técnico y motor web interactivo", desc: "Finalizado en CentroWEG con documentación PDF y recreado en este portafolio como laboratorio interactivo 2D/3D.", deliverable: "Informe PDF + Lab Motor Interactivo" },
+                de: { tag: "05 // ABGABE", short: "PDF + Lab", title: "Technischer Bericht & Web-Motorlabor", desc: "Am CentroWEG mit PDF-Dokumentation abgeschlossen und hier als interaktives 2D/3D-Motorlabor umgesetzt.", deliverable: "PDF-Bericht + Interaktives Labor" }
             }
         ]
     },
@@ -210,94 +65,462 @@ const buildLogData = {
         icon: "fa-brain",
         steps: [
             {
-                img: "./assets/praescio/cover.jpg",
-                pt: { tag: "01 // CONCEITO", short: "Ideia", title: "Survival horror industrial com IA adaptativa", desc: "Jogo 2D top-down onde o inimigo coleta hábitos reais do jogador para antecipar rotas e emboscadas.", deliverable: "GDD + Base Python & Pygame" },
-                en: { tag: "01 // CONCEPT", short: "Idea", title: "Industrial survival horror with adaptive AI", desc: "2D top-down game where the hunter learns actual player habits to anticipate routes and ambushes.", deliverable: "GDD + Python & Pygame core" },
-                es: { tag: "01 // CONCEPTO", short: "Idea", title: "Survival horror industrial con IA adaptativa", desc: "Juego 2D top-down donde el enemigo aprende tus hábitos reales para anticipar rutas.", deliverable: "GDD + Base Python & Pygame" },
-                de: { tag: "01 // KONZEPT", short: "Idee", title: "Industrie-Survival-Horror mit adaptiver KI", desc: "2D-Top-Down-Spiel, bei dem der Gegner echte Gewohnheiten lernt, um Routen vorherzusehen.", deliverable: "GDD + Python & Pygame-Basis" }
-            },
-            {
+                mediaType: "image",
                 img: "./assets/praescio/miniature_p1.jpg",
-                pt: { tag: "02 // MAPA & LUZ", short: "Cenário", title: "Setores críticos e iluminação dinâmica", desc: "Complexo industrial com gerador G1, câmeras CFTV, dutos de ventilação e feixe de lanterna com tensão visual.", deliverable: "Mapa 2D top-down + HUD imersivo" },
-                en: { tag: "02 // MAP & LIGHT", short: "World", title: "Critical sectors & dynamic lighting", desc: "Industrial facility featuring Generator G1, CCTV room, air vents, and dynamic flashlight cone.", deliverable: "2D top-down map + Immersive HUD" },
-                es: { tag: "02 // MAPA Y LUZ", short: "Escenario", title: "Sectores críticos e iluminación dinámica", desc: "Complejo industrial con generador G1, cámaras CCTV, ductos y linterna dinámica.", deliverable: "Mapa 2D + HUD inmersivo" },
-                de: { tag: "02 // KARTE & LICHT", short: "Szenario", title: "Kritische Sektoren & dynamisches Licht", desc: "Industrieanlage mit Generator G1, CCTV-Raum, Lüftungsschächten und Taschenlampenkegel.", deliverable: "2D-Top-Down-Karte + HUD" }
+                en: { tag: "01 // MAP GEN", short: "4 Topologies", title: "Procedural facility maps with BFS check", desc: "Generates 4 architectural layouts (Double Grid, Perimeter Ring, Asymmetric Wing, H-Bunker) mirrored and verified reachable by BFS.", deliverable: "world/map.py + BFS Reachability Proof" },
+                pt: { tag: "01 // MAPAS", short: "4 Topologias", title: "Mapas procedurais validados por BFS", desc: "Gera 4 layouts (Double Grid, Perimeter Ring, Asymmetric Wing, H-Bunker) espelhados e validados por busca em largura (BFS).", deliverable: "world/map.py + Validação BFS" },
+                es: { tag: "01 // MAPAS", short: "4 Topologías", title: "Mapas procedurales validados con BFS", desc: "Genera 4 diseños (Double Grid, Perimeter Ring, Asymmetric Wing, H-Bunker) reflejados y validados por BFS.", deliverable: "world/map.py + Validación BFS" },
+                de: { tag: "01 // KARTEN", short: "4 Topologien", title: "Prozedurale Karten mit BFS-Prüfung", desc: "Erzeugt 4 Layouts (Double Grid, Perimeter Ring, Asymmetric Wing, H-Bunker), gespiegelt und per BFS verifiziert.", deliverable: "world/map.py + BFS-Prüfung" }
             },
             {
-                img: "./assets/praescio/miniature_p2.jpg",
-                pt: { tag: "03 // TELEMETRIA", short: "Sensores", title: "Captura comportamental em tempo real", desc: "Instrumentação das decisões do jogador formando vetores contínuos de telemetria comportamental.", deliverable: "Buffer de eventos em memória volátil" },
-                en: { tag: "03 // TELEMETRY", short: "Sensors", title: "Real-time behavioral capture", desc: "Instrumenting player choices (flashlight, generator, vents, CCTV) into continuous telemetry vectors.", deliverable: "Volatile memory event buffer" },
-                es: { tag: "03 // TELEMETRÍA", short: "Sensores", title: "Captura conductual en tiempo real", desc: "Instrumentación de decisiones del jugador formando vectores continuos de telemetría.", deliverable: "Buffer de eventos volátil" },
-                de: { tag: "03 // TELEMETRIE", short: "Sensoren", title: "Echtzeit-Verhaltenserfassung", desc: "Erfassung aller Spieleraktionen als kontinuierliche Telemetrievektoren.", deliverable: "Flüchtiger Event-Speicherpuffer" }
-            },
-            {
+                mediaType: "image",
                 img: "./assets/praescio/miniature_p3.jpg",
-                pt: { tag: "04 // DUAL-AI", short: "MLP", title: "Rede Neural recalculando contra-ataques", desc: "O preditor ajusta pesos a cada ação, elevando a probabilidade de emboscadas nos setores mais frequentados.", deliverable: "Simulador interativo no Sandbox" },
-                en: { tag: "04 // DUAL-AI", short: "MLP", title: "Neural Net recalculating counter-moves", desc: "The predictor shifts weights after each action, increasing ambush odds in overused sectors.", deliverable: "Interactive Sandbox Simulator" },
-                es: { tag: "04 // DUAL-AI", short: "MLP", title: "Red Neuronal recalculando emboscadas", desc: "El predictor ajusta pesos tras cada acción, aumentando la amenaza en sectores repetidos.", deliverable: "Simulador interactivo en Sandbox" },
-                de: { tag: "04 // DUAL-AI", short: "MLP", title: "Neuronales Netz berechnet Gegenmaßnahmen", desc: "Der Prädiktor passt Gewichte nach jeder Aktion an und erhöht Hinterhalt-Chancen.", deliverable: "Interaktiver Sandbox-Simulator" }
+                en: { tag: "02 // SENSES", short: "No GPS Cheat", title: "Honest raycast sight & 48 spatial SFX", desc: "The Entity never reads player coordinates: hunts rely strictly on raycast vision, flashlight cone detection, and wall-muffled sound.", deliverable: "Raycast + Acoustic Propagation + 48 SFX" },
+                pt: { tag: "02 // SENTIDOS", short: "Sem GPS Cheat", title: "Visão raycast honesta & 48 SFX espaciais", desc: "A Entidade nunca lê suas coordenadas: caça apenas pelo que vê (raycast/lanterna) ou ouve (som abafado por paredes).", deliverable: "Raycast + Áudio Acústico + 48 SFX" },
+                es: { tag: "02 // SENTIDOS", short: "Sin GPS Cheat", title: "Visión raycast honesta y 48 SFX espaciales", desc: "La Entidad nunca lee coordenadas: caza solo por visión raycast, cono de linterna y sonido amortiguado por muros.", deliverable: "Raycast + Propagación Acústica + 48 SFX" },
+                de: { tag: "02 // SINNE", short: "Kein GPS-Cheat", title: "Ehrliches Raycast & 48 Stereo-SFX", desc: "Die Entität liest nie Koordinaten: Jagd basiert nur auf Raycast-Sicht, Lichtkegel und gedämpften Geräuschen.", deliverable: "Raycast + Akustik + 48 Stereo-SFX" }
             },
             {
-                img: "./assets/praescio/miniature_p4.jpg",
-                pt: { tag: "05 // RELEASE", short: "Build", title: "Publicação contínua no GitHub Releases", desc: "Versão jogável com botão direto de instalação no portfólio enquanto novas mecânicas evoluem.", deliverable: "Builds públicas no GitHub Releases" },
-                en: { tag: "05 // RELEASE", short: "Build", title: "Continuous builds on GitHub Releases", desc: "Playable release linked directly to the Install button while new mechanics keep evolving.", deliverable: "Public GitHub Releases builds" },
-                es: { tag: "05 // RELEASE", short: "Build", title: "Publicación continua en GitHub Releases", desc: "Versión jugable con botón de instalación directa mientras siguen las mejoras.", deliverable: "Builds públicas en GitHub Releases" },
-                de: { tag: "05 // RELEASE", short: "Build", title: "Laufende Builds auf GitHub Releases", desc: "Spielbare Version direkt über den Install-Button verlinkt.", deliverable: "Öffentliche GitHub-Releases" }
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "DUAL-AI // PURE PYTHON MLP",
+                    title: "brain/local_agent.py + global_agent.py",
+                    lines: [
+                        "INPUT (8)   SIGHT, SOUND, TRAIL, OUTAGE,",
+                        "            HAB_LGT, HAB_G1, HAB_VNT, SEARCH",
+                        "HIDDEN (6)  Policy Gradient Online Backprop",
+                        "OUTPUT (6)  HUNT | TRACK | GUARD_G1",
+                        "            CUT_ROUTE | SET_TRAP | SEARCH",
+                        "PERSIST     global_memory.json (EMA Transfer)"
+                    ]
+                },
+                en: { tag: "03 // DUAL-AI", short: "8->6->6 MLP", title: "Online Volatile AI + Global EMA Memory", desc: "Pure-Python 8->6->6 MLP learns habits mid-shift via Policy Gradient while Global AI transfers tactics into global_memory.json.", deliverable: "Zero-Dep MLP + EMA Transfer Learning" },
+                pt: { tag: "03 // DUAL-AI", short: "MLP 8->6->6", title: "IA Volátil online + IA Global (EMA)", desc: "Rede neural MLP 8->6->6 em Python puro aprende hábitos via Policy Gradient enquanto a IA Global persiste em global_memory.json.", deliverable: "MLP Zero-Dep + Transfer Learning EMA" },
+                es: { tag: "03 // DUAL-AI", short: "MLP 8->6->6", title: "IA Volátil online + IA Global (EMA)", desc: "Red neuronal MLP 8->6->6 en Python puro aprende hábitos con Policy Gradient y consolida memoria en global_memory.json.", deliverable: "MLP Zero-Dep + Transfer Learning EMA" },
+                de: { tag: "03 // DUAL-AI", short: "MLP 8->6->6", title: "Volatile Online-KI + Globales EMA-Gedächtnis", desc: "Reines Python-MLP (8->6->6) lernt Gewohnheiten per Policy Gradient; globale KI speichert in global_memory.json.", deliverable: "Zero-Dep-MLP + EMA-Transfer-Learning" }
+            },
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "SHIFT LOOP // 00:00 -> 06:00 AM",
+                    title: "night_manager.py & minigames.py",
+                    lines: [
+                        "DURATION   7m30s per night shift",
+                        "TASKS (5)  Panels · Folders · Oil · Valves · Trash",
+                        "HAZARDS    G1 Blackout QTE · Toxic Gas (02:00 AM)",
+                        "STEALTH    1st-Person Locker · Heartbeat Rhythm",
+                        "SAVES      %LOCALAPPDATA%\\PRAESCIO"
+                    ]
+                },
+                en: { tag: "04 // GAMEPLAY", short: "Shift Loop", title: "7m30s shift, gas leaks & locker stealth", desc: "Balances 5 rotating facility tasks, Generator G1 QTE blackouts, gas mask filters, CCTV tablet, and 1st-person locker stealth.", deliverable: "night_manager.py + minigames.py" },
+                pt: { tag: "04 // GAMEPLAY", short: "Ciclo Turno", title: "Turno 7m30s, gás tóxico & stealth no armário", desc: "Equilibra 5 tarefas rotativas, QTE no gerador G1, máscara de gás, tablet CFTV e stealth em 1ª pessoa no armário.", deliverable: "night_manager.py + minigames.py" },
+                es: { tag: "04 // GAMEPLAY", short: "Ciclo Turno", title: "Turno 7m30s, gas tóxico y sigilo en taquilla", desc: "Equilibra 5 tareas rotativas, QTE en generador G1, máscara de gas, tablet CCTV y sigilo en primera persona.", deliverable: "night_manager.py + minigames.py" },
+                de: { tag: "04 // GAMEPLAY", short: "Schicht-Loop", title: "7m30s-Schicht, Gaslecks & Spind-Stealth", desc: "Kombiniert 5 rotierende Aufgaben, Generator-G1-QTE, Gasmaske, CCTV-Tablet und Ego-Stealth im Spind.", deliverable: "night_manager.py + minigames.py" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/praescio/cover.jpg",
+                en: { tag: "05 // RELEASE", short: "Win & Linux", title: "i18n, isolated saves & GitHub Releases", desc: "Shipped with EN/PT-BR/ES/DE UI, non-blocking update checker, PyInstaller Windows build, and GitHub Actions Linux binary.", deliverable: "v1.6.0 PRAESCIO.exe & PRAESCIO-linux" },
+                pt: { tag: "05 // RELEASE", short: "Win & Linux", title: "i18n, saves isolados & GitHub Releases", desc: "Entregue com i18n completo, verificador de atualização, build Windows (PyInstaller) e binário Linux via GitHub Actions.", deliverable: "v1.6.0 PRAESCIO.exe & PRAESCIO-linux" },
+                es: { tag: "05 // RELEASE", short: "Win & Linux", title: "i18n, guardados aislados y GitHub Releases", desc: "Publicado con i18n, verificador de actualizaciones, build Windows (PyInstaller) y binario Linux en GitHub Actions.", deliverable: "v1.6.0 PRAESCIO.exe & PRAESCIO-linux" },
+                de: { tag: "05 // RELEASE", short: "Win & Linux", title: "i18n, isolierte Saves & GitHub Releases", desc: "Mit Mehrsprachigkeit, Update-Checker, PyInstaller-Windows-Build und GitHub-Actions-Linux-Binary veröffentlicht.", deliverable: "v1.6.0 PRAESCIO.exe & PRAESCIO-linux" }
             }
         ]
     },
-    engine_monitoring: {
-        label: "Motor MQTT",
-        icon: "fa-microchip",
+    vigilia: {
+        label: "VIGILIA // UNS",
+        icon: "fa-network-wired",
         steps: [
             {
-                img: "./assets/engine_monitoring/cover.jpg",
-                pt: { tag: "01 // ESCOPO", short: "Problema", title: "Supervisão de motor industrial no CentroWEG", desc: "Monitorar temperatura e vibração em bancada para identificar sobrecarga antes da falha.", deliverable: "Documentação técnica + Arquitetura IoT" },
-                en: { tag: "01 // SCOPE", short: "Problem", title: "Industrial motor supervision at CentroWEG", desc: "Monitoring temperature and vibration on a test bench to catch overload before failure.", deliverable: "Technical docs + IoT Architecture" },
-                es: { tag: "01 // ALCANCE", short: "Problema", title: "Supervisión de motor en CentroWEG", desc: "Monitoreo de temperatura y vibración para detectar sobrecargas antes de la falla.", deliverable: "Documentación técnica + Arquitectura IoT" },
-                de: { tag: "01 // KONZEPT", short: "Problem", title: "Industriemotor-Überwachung am CentroWEG", desc: "Erfassung von Temperatur und Vibration zur Früherkennung von Überlast.", deliverable: "Technische Doku + IoT-Architektur" }
+                mediaType: "image",
+                img: "./assets/vigilia/miniature_p4.jpg",
+                en: { tag: "01 // OT_NET", short: "OPC UA", title: "4 OPC UA asset simulators (4840-4843)", desc: "press_01, cnc_01, conveyor_01, and robot_01 expose IEC 62541 tags under urn:viraldi:stamping:* with live cycle & fault states.", deliverable: "simulator/machine_sim.py (4 Ports)" },
+                pt: { tag: "01 // OT_NET", short: "OPC UA", title: "4 simuladores OPC UA (portas 4840-4843)", desc: "press_01, cnc_01, conveyor_01 e robot_01 expõem tags IEC 62541 em urn:viraldi:stamping:* com ciclo e falhas ao vivo.", deliverable: "simulator/machine_sim.py (4 Portas)" },
+                es: { tag: "01 // OT_NET", short: "OPC UA", title: "4 simuladores OPC UA (puertos 4840-4843)", desc: "press_01, cnc_01, conveyor_01 y robot_01 exponen etiquetas IEC 62541 en urn:viraldi:stamping:* con fallas en vivo.", deliverable: "simulator/machine_sim.py (4 Puertos)" },
+                de: { tag: "01 // OT_NET", short: "OPC UA", title: "4 OPC-UA-Simulatoren (Ports 4840-4843)", desc: "press_01, cnc_01, conveyor_01 und robot_01 liefern IEC-62541-Tags unter urn:viraldi:stamping:*.", deliverable: "simulator/machine_sim.py (4 Ports)" }
             },
             {
-                img: "./assets/engine_monitoring/miniature_p2.png",
-                pt: { tag: "02 // HARDWARE", short: "ESP32", title: "Prototipagem eletrônica no Wokwi", desc: "Sensores, display LCD, alertas e firmware C++ no ESP32 validados em simulação.", deliverable: "Esquemático funcional + Firmware C++" },
-                en: { tag: "02 // HARDWARE", short: "ESP32", title: "Electronic prototyping in Wokwi", desc: "Sensors, LCD display, alerts, and embedded C++ firmware validated in simulation.", deliverable: "Working schematic + C++ Firmware" },
-                es: { tag: "02 // HARDWARE", short: "ESP32", title: "Prototipado electrónico en Wokwi", desc: "Sensores, LCD, alertas y firmware C++ en ESP32 validados en simulación.", deliverable: "Esquema funcional + Firmware C++" },
-                de: { tag: "02 // HARDWARE", short: "ESP32", title: "Elektronik-Prototyping in Wokwi", desc: "Sensoren, LCD-Display, Warnungen und C++-Firmware auf ESP32 simuliert.", deliverable: "Schaltplan + C++-Firmware" }
+                mediaType: "image",
+                img: "./assets/vigilia/miniature_p1.jpg",
+                en: { tag: "02 // GATEWAY", short: "Sparkplug B", title: "Binary Sparkplug B Protobuf gateways", desc: "line_01_gw & line_02_gw encode OPC UA tags into ~182 B binary Protobuf frames with NBIRTH/DBIRTH/DDATA/DDEATH and armed LWT.", deliverable: "spBv1.0/viraldi_stamping/# (< 5s LWT)" },
+                pt: { tag: "02 // GATEWAY", short: "Sparkplug B", title: "Edge Gateways Sparkplug B Protobuf", desc: "line_01_gw e line_02_gw convertem tags OPC UA em frames Protobuf (~182 B) com NBIRTH/DBIRTH/DDATA/DDEATH e LWT armado.", deliverable: "spBv1.0/viraldi_stamping/# (LWT < 5s)" },
+                es: { tag: "02 // GATEWAY", short: "Sparkplug B", title: "Edge Gateways Sparkplug B Protobuf", desc: "line_01_gw y line_02_gw codifican OPC UA en tramas Protobuf (~182 B) con NBIRTH/DBIRTH/DDATA/DDEATH y LWT activo.", deliverable: "spBv1.0/viraldi_stamping/# (LWT < 5s)" },
+                de: { tag: "02 // GATEWAY", short: "Sparkplug B", title: "Binäre Sparkplug-B-Protobuf-Gateways", desc: "line_01_gw & line_02_gw kodieren OPC UA in ~182-B-Protobuf-Frames mit NBIRTH/DBIRTH/DDATA/DDEATH und LWT.", deliverable: "spBv1.0/viraldi_stamping/# (LWT < 5s)" }
             },
             {
-                img: "./assets/engine_monitoring/miniature_p1.png",
-                pt: { tag: "03 // PROTOCOLO", short: "MQTT", title: "Telemetria via broker HiveMQ", desc: "Tópicos JSON leves publicando RPM, temperatura e vibração em tempo real.", deliverable: "Tópico factory/motor01 • QoS" },
-                en: { tag: "03 // PROTOCOL", short: "MQTT", title: "Telemetry over HiveMQ broker", desc: "Lightweight JSON topics streaming RPM, temperature, and vibration in real time.", deliverable: "Topic factory/motor01 • QoS" },
-                es: { tag: "03 // PROTOCOLO", short: "MQTT", title: "Telemetría vía broker HiveMQ", desc: "Tópicos JSON ligeros publicando RPM, temperatura y vibración en vivo.", deliverable: "Tópico factory/motor01 • QoS" },
-                de: { tag: "03 // PROTOKOLL", short: "MQTT", title: "Telemetrie über HiveMQ-Broker", desc: "Schlanke JSON-Topics für RPM, Temperatur und Vibration in Echtzeit.", deliverable: "Topic factory/motor01 • QoS" }
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "HISTORIAN // OEE & ML",
+                    title: "vigilia_historian.db (SQLite WAL)",
+                    lines: [
+                        "PRAGMA journal_mode=WAL; busy_timeout=5000;",
+                        "TABLES telemetry · asset_events · downtime",
+                        "OEE    A = Trun/Tplan | P = Tideal*N/Trun",
+                        "       Q = Ngood/(Ngood+Nbad)  [ISO 22400]",
+                        "ML     IsolationForest / Z-Score (60s window)",
+                        "OUT    anomaly_score 0..100 + TTF estimate (h)"
+                    ]
+                },
+                en: { tag: "03 // ANALYTICS", short: "WAL + OEE/ML", title: "SQLite WAL historian, OEE & anomaly ML", desc: "Decodes Protobuf into vigilia_historian.db (WAL), computes ISO 22400 OEE + downtime Pareto, and runs IsolationForest/Z-Score.", deliverable: "oee_calculator.py + anomaly_detector.py" },
+                pt: { tag: "03 // ANALYTICS", short: "WAL + OEE/ML", title: "Historian SQLite WAL, OEE & ML", desc: "Decodifica Protobuf em vigilia_historian.db (WAL), calcula OEE ISO 22400 + Pareto e roda IsolationForest/Z-Score.", deliverable: "oee_calculator.py + anomaly_detector.py" },
+                es: { tag: "03 // ANALÍTICA", short: "WAL + OEE/ML", title: "Historian SQLite WAL, OEE y ML", desc: "Decodifica Protobuf en vigilia_historian.db (WAL), calcula OEE ISO 22400 + Pareto y ejecuta IsolationForest/Z-Score.", deliverable: "oee_calculator.py + anomaly_detector.py" },
+                de: { tag: "03 // ANALYSE", short: "WAL + OEE/ML", title: "SQLite-WAL-Historian, OEE & ML", desc: "Dekodiert Protobuf in vigilia_historian.db (WAL), berechnet ISO-22400-OEE und IsolationForest/Z-Score.", deliverable: "oee_calculator.py + anomaly_detector.py" }
             },
             {
-                img: "./assets/engine_monitoring/miniature_p3.png",
-                pt: { tag: "04 // BACKEND", short: "Java", title: "Recepção e lógica em Java", desc: "Aplicação consumidora tratando pacotes MQTT, sinalizando estados nominais/críticos e histórico.", deliverable: "Cliente Java integrado ao broker" },
-                en: { tag: "04 // BACKEND", short: "Java", title: "MQTT consumer & alert logic in Java", desc: "Backend app parsing broker packets, flagging nominal/critical states, and logging history.", deliverable: "Java broker consumer client" },
-                es: { tag: "04 // BACKEND", short: "Java", title: "Consumo y lógica en Java", desc: "Aplicación consumidora tratando paquetes MQTT y estados nominal/crítico.", deliverable: "Cliente Java integrado al broker" },
-                de: { tag: "04 // BACKEND", short: "Java", title: "MQTT-Verarbeitung & Alarmlogik in Java", desc: "Backend-Anwendung wertet Pakete aus und erkennt Nominal-/Kritisch-Zustände.", deliverable: "Java-MQTT-Client" }
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "HARDENING // IEC 62443",
+                    title: "vigilia_auth.db · Mosquitto ACL · HTTPS",
+                    lines: [
+                        "AUTH    Argon2id + SHA-256 opaque HttpOnly cookie",
+                        "SETUP   BEGIN IMMEDIATE atomic first-admin lock",
+                        "LIMIT   5 login attempts / min per (IP, user)",
+                        "MQTT    gw_line01/02 (W) · historian_ro (R)",
+                        "NET     ot_net (internal) != it_net + Cloudflare"
+                    ]
+                },
+                en: { tag: "04 // SECURITY", short: "OT/IT Hardening", title: "Defense-in-depth auth, ACL & Purdue net", desc: "Isolates vigilia_auth.db (Argon2id, RBAC, audit_logs), Mosquitto least-privilege ACLs, Purdue Docker nets, and Cloudflare HTTPS.", deliverable: "auth.py + mosquitto/acl.conf + TLS" },
+                pt: { tag: "04 // SEGURANÇA", short: "Hardening OT/IT", title: "Autenticação, ACL & isolamento Purdue", desc: "Isola vigilia_auth.db (Argon2id, RBAC, audit_logs), ACLs no Mosquitto, redes Docker ot_net/it_net e HTTPS Cloudflare.", deliverable: "auth.py + mosquitto/acl.conf + TLS" },
+                es: { tag: "04 // SEGURIDAD", short: "Hardening OT/IT", title: "Auth, ACL y aislamiento Purdue", desc: "Aísla vigilia_auth.db (Argon2id, RBAC, audit_logs), ACLs en Mosquitto, redes ot_net/it_net y HTTPS Cloudflare.", deliverable: "auth.py + mosquitto/acl.conf + TLS" },
+                de: { tag: "04 // SICHERHEIT", short: "OT/IT-Hardening", title: "Auth, ACL & Purdue-Netzwerktrennung", desc: "Trennt vigilia_auth.db (Argon2id, RBAC, audit_logs), Mosquitto-ACLs, Docker ot_net/it_net und Cloudflare-HTTPS.", deliverable: "auth.py + mosquitto/acl.conf + TLS" }
             },
             {
-                img: "./assets/engine_monitoring/miniature_p4.png",
-                pt: { tag: "05 // ENTREGA", short: "Documentado", title: "Relatório técnico e simulador web", desc: "Finalizado com PDF técnico de sala de aula e reproduzido no portfólio com motor interativo ao vivo.", deliverable: "PDF no card + Lab Motor 2D/3D" },
-                en: { tag: "05 // DELIVERY", short: "Documented", title: "Technical report & live web simulator", desc: "Delivered with classroom technical PDF and recreated in the portfolio with a live 2D/3D motor.", deliverable: "PDF on card + Live 2D/3D Lab" },
-                es: { tag: "05 // ENTREGA", short: "Documentado", title: "Informe técnico y simulador web", desc: "Entregado con PDF técnico y recreado en el portafolio con motor interactivo.", deliverable: "PDF en tarjeta + Lab 2D/3D" },
-                de: { tag: "05 // ABGABE", short: "Dokumentiert", title: "Technischer Bericht & Web-Simulator", desc: "Mit technischem PDF abgeschlossen und im Portfolio als Live-2D/3D-Motor umgesetzt.", deliverable: "PDF in Karte + Live-2D/3D-Labor" }
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "RESILIENCE // DDEATH < 5s",
+                    title: "Sparkplug B Failure Proof (Verified)",
+                    lines: [
+                        "22:17:15  press_01 simulator stopped (Ctrl+C)",
+                        "22:17:17  line_01_gw fires DDEATH (2s elapsed)",
+                        "22:17:17  Historian logs EVENT -> OFFLINE",
+                        "HUD       01 TELEMETRY | 02 OEE/ML |",
+                        "          03 DIGITAL TWIN | 04 GATEWAY HMI"
+                    ]
+                },
+                en: { tag: "05 // RESILIENCE", short: "DDEATH < 5s", title: "Verified DDEATH detection & 4-tab HUD", desc: "Killing press_01 flips the asset OFFLINE in ~2s via Sparkplug B DDEATH, persisted in SQLite and reflected across all 4 HUD tabs.", deliverable: "9-Container Stack + DDEATH Evidence" },
+                pt: { tag: "05 // RESILIÊNCIA", short: "DDEATH < 5s", title: "Queda DDEATH validada & HUD de 4 abas", desc: "Ao derrubar press_01, o gateway publica DDEATH em ~2s, o Historian grava OFFLINE e o HUD atualiza instantaneamente.", deliverable: "Stack 9 Containers + Evidência DDEATH" },
+                es: { tag: "05 // RESILIENCIA", short: "DDEATH < 5s", title: "Detección DDEATH validada y HUD 4 pestañas", desc: "Al detener press_01, el gateway emite DDEATH en ~2s, el Historian registra OFFLINE y el HUD se actualiza al instante.", deliverable: "Stack 9 Contenedores + Prueba DDEATH" },
+                de: { tag: "05 // RESILIENZ", short: "DDEATH < 5s", title: "DDEATH-Erkennung & 4-Tab-HUD verifiziert", desc: "Nach Stopp von press_01 sendet das Gateway in ~2s DDEATH, der Historian speichert OFFLINE im 4-Tab-HUD.", deliverable: "9-Container-Stack + DDEATH-Nachweis" }
+            }
+        ]
+    },
+    praxis: {
+        label: "PRAXIS // MES 3D",
+        icon: "fa-robot",
+        steps: [
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "ZONE 2 DMZ // MOSQUITTO :1884",
+                    title: "mosquitto/config/acl.conf (IEC 62443)",
+                    lines: [
+                        "user praxis_mes",
+                        "  W spBv1.0/viraldi_estamparia/DCMD/.../#",
+                        "  R spBv1.0/viraldi_estamparia/{NBIRTH,DDATA}/#",
+                        "",
+                        "user praxis_ot_engine",
+                        "  R .../DCMD/.../#  |  W .../{NBIRTH,DDATA}/#"
+                    ]
+                },
+                en: { tag: "01 // DMZ BROKER", short: "ACL :1884", title: "Native Mosquitto DMZ & strict ACLs", desc: "Dedicated broker on port 1884 isolates MES command publishing (DCMD) from OT Engine telemetry (BIRTH/DEATH/DDATA).", deliverable: "mosquitto.conf + acl.conf (Port 1884)" },
+                pt: { tag: "01 // BROKER DMZ", short: "ACL :1884", title: "Mosquitto local & ACL estrita", desc: "Broker dedicado na porta 1884 isola comandos do MES (DCMD) da telemetria do Motor OT (BIRTH/DEATH/DDATA).", deliverable: "mosquitto.conf + acl.conf (Porta 1884)" },
+                es: { tag: "01 // BROKER DMZ", short: "ACL :1884", title: "Mosquitto local y ACL estricta", desc: "Broker dedicado en el puerto 1884 que aísla comandos MES (DCMD) de telemetría OT (BIRTH/DEATH/DDATA).", deliverable: "mosquitto.conf + acl.conf (Puerto 1884)" },
+                de: { tag: "01 // DMZ-BROKER", short: "ACL :1884", title: "Lokaler Mosquitto & strikte ACLs", desc: "Dedizierter Broker auf Port 1884 trennt MES-Befehle (DCMD) von OT-Telemetrie (BIRTH/DEATH/DDATA).", deliverable: "mosquitto.conf + acl.conf (Port 1884)" }
+            },
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "ZONE 1 OT // C# .NET 8",
+                    title: "CellSimulator.cs + TwinWebSocketHub.cs",
+                    lines: [
+                        "CELLS   FURACAO · USINAGEM · ESTAMPAGEM",
+                        "LOOP    PeriodicTimer 50ms (20 Hz WS :5050)",
+                        "STATE   PackML IDLE->STARTING->EXECUTE->IDLE",
+                        "QUEUE   Per-process FIFO + MICRO_STOP MTBF",
+                        "RULE    20 Hz stays local; MES gets DDATA only"
+                    ]
+                },
+                en: { tag: "02 // OT ENGINE", short: "C# 20 Hz", title: "Headless C# (.NET 8) PackML engine", desc: "Runs all 3 cells concurrently at 20 Hz with FIFO queues, asset micro-stoppages, and local WebSocket streaming on :5050.", deliverable: "PraxisOtEngine + ws://127.0.0.1:5050" },
+                pt: { tag: "02 // MOTOR OT", short: "C# 20 Hz", title: "Motor OT headless em C# (.NET 8)", desc: "Roda as 3 células em paralelo a 20 Hz com filas FIFO, micro-paradas realistas e WebSocket local na porta 5050.", deliverable: "PraxisOtEngine + ws://127.0.0.1:5050" },
+                es: { tag: "02 // MOTOR OT", short: "C# 20 Hz", title: "Motor OT headless en C# (.NET 8)", desc: "Ejecuta las 3 celdas en paralelo a 20 Hz con colas FIFO, micro-paradas y WebSocket local en el puerto 5050.", deliverable: "PraxisOtEngine + ws://127.0.0.1:5050" },
+                de: { tag: "02 // OT-ENGINE", short: "C# 20 Hz", title: "Headless C# (.NET 8) PackML-Engine", desc: "Führt alle 3 Zellen parallel mit 20 Hz, FIFO-Warteschlange, Mikro-Stopps und WebSocket auf :5050 aus.", deliverable: "PraxisOtEngine + ws://127.0.0.1:5050" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/praxis/miniature_p2.png",
+                en: { tag: "03 // MES CORE", short: "MES :8003", title: "FastAPI MES, OEE & serial genealogy", desc: "SQLite WAL stores work orders, serial_units, and execution_events. Blocks /local-admin externally (403 on CF-Connecting-IP).", deliverable: "MES Core :8003 + Work Order History" },
+                pt: { tag: "03 // MES CORE", short: "MES :8003", title: "MES FastAPI, OEE & genealogia por SN", desc: "SQLite WAL grava work_orders, serial_units e execution_events. Bloqueia /local-admin externamente (403).", deliverable: "MES Core :8003 + Histórico de OPs" },
+                es: { tag: "03 // MES CORE", short: "MES :8003", title: "MES FastAPI, OEE y genealogía por SN", desc: "SQLite WAL guarda work_orders, serial_units y execution_events. Bloquea /local-admin externamente (403).", deliverable: "MES Core :8003 + Historial de OPs" },
+                de: { tag: "03 // MES-CORE", short: "MES :8003", title: "FastAPI-MES, OEE & Serien-Genealogie", desc: "SQLite WAL speichert work_orders, serial_units & execution_events. Blockiert /local-admin extern (403).", deliverable: "MES-Core :8003 + Auftragshistorie" }
+            },
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "COMPUTER VISION // OPENCV CPU",
+                    title: "vision-service-python/vision_api.py :8002",
+                    lines: [
+                        "INPUT   Cam 4 WebGLRenderTarget 320x240 PNG",
+                        "ROUTE   POST http://127.0.0.1:8002/inspect",
+                        "ALGO    HoughCircles · Canny · Contour Area",
+                        "LATENCY < 100 ms CPU (zero CUDA/PyTorch)",
+                        "BACKUP  500 ms timeout -> SYNTHETIC_FALLBACK"
+                    ]
+                },
+                en: { tag: "04 // VISION", short: "OpenCV :8002", title: "CPU geometric inspection + fallback", desc: "OpenCV inspects Cam 4 frames in < 100 ms returning OK/NOK and defect bounding boxes; background cells never stall.", deliverable: "REAL_OPENCV + SYNTHETIC_FALLBACK" },
+                pt: { tag: "04 // VISÃO", short: "OpenCV :8002", title: "Inspeção geométrica em CPU + fallback", desc: "OpenCV analisa frames da Cam 4 em < 100 ms retornando OK/NOK e defeito; células em background nunca travam.", deliverable: "REAL_OPENCV + SYNTHETIC_FALLBACK" },
+                es: { tag: "04 // VISIÓN", short: "OpenCV :8002", title: "Inspección geométrica CPU + fallback", desc: "OpenCV evalúa frames de Cam 4 en < 100 ms devolviendo OK/NOK; las celdas en segundo plano nunca se bloquean.", deliverable: "REAL_OPENCV + SYNTHETIC_FALLBACK" },
+                de: { tag: "04 // VISION", short: "OpenCV :8002", title: "CPU-Geometrieprüfung + Fallback", desc: "OpenCV prüft Cam-4-Frames in < 100 ms auf OK/NOK; Hintergrundzellen blockieren dank Fallback niemals.", deliverable: "REAL_OPENCV + SYNTHETIC_FALLBACK" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/praxis/miniature_p1.jpg",
+                en: { tag: "05 // 3D TWIN", short: "Three.js :5173", title: "Single-WebGL 3D cell & 6-DOF IK robot", desc: "Analytical 6-DOF robot arm, 4 camera rigs (Cam 3 Robot POV shown), 15 metallic workpiece models, and full dispose() on exit.", deliverable: "360° Factory Hall + Single WebGL" },
+                pt: { tag: "05 // GÊMEO 3D", short: "Three.js :5173", title: "Célula 3D WebGL único & robô 6-DOF IK", desc: "Braço 6-DOF com cinemática inversa, 4 câmeras (Cam 3 Robot POV), 15 variações de peça e dispose() completo ao sair.", deliverable: "Galpão 360° + WebGL Único" },
+                es: { tag: "05 // GEMELO 3D", short: "Three.js :5173", title: "Celda 3D WebGL único y robot 6-DOF IK", desc: "Brazo 6-DOF con IK analítica, 4 cámaras (Cam 3 Robot POV), 15 piezas metálicas y dispose() completo al salir.", deliverable: "Nave 360° + WebGL Único" },
+                de: { tag: "05 // 3D-TWIN", short: "Three.js :5173", title: "Single-WebGL-3D-Zelle & 6-DOF-IK-Roboter", desc: "Analytischer 6-DOF-Roboterarm, 4 Kameras (Cam 3 Robot POV), 15 Werkstücke und dispose() beim Verlassen.", deliverable: "360°-Werkhalle + Single WebGL" }
+            }
+        ]
+    },
+    aether: {
+        label: "AETHER // CMMS",
+        icon: "fa-screwdriver-wrench",
+        steps: [
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "CMMS FOUNDATION // PORT :8040",
+                    title: "aether_cmms.db & aether_auth.db (WAL)",
+                    lines: [
+                        "TABLES  assets · fmea_rules · spare_parts",
+                        "        maintenance_orders · mwo_parts_used",
+                        "ROLES   admin · engineer · technician · viewer",
+                        "AUTH    Argon2id + SHA-256 cookie + audit_logs",
+                        "SETUP   BEGIN IMMEDIATE one-time admin lock"
+                    ]
+                },
+                en: { tag: "01 // FOUNDATION", short: "CMMS DB", title: "Isolated CMMS schema & hardened auth", desc: "Dual SQLite WAL databases separate maintenance orders, FMEA rules, and spare parts from Argon2id RBAC authentication.", deliverable: "engine/db.py + dashboard/auth.py" },
+                pt: { tag: "01 // FUNDAÇÃO", short: "Banco CMMS", title: "Schema CMMS isolado & auth blindada", desc: "Dois bancos SQLite WAL separam ordens de manutenção, regras FMEA e peças da autenticação Argon2id/RBAC.", deliverable: "engine/db.py + dashboard/auth.py" },
+                es: { tag: "01 // BASE", short: "BD CMMS", title: "Esquema CMMS aislado y auth segura", desc: "Dos bases SQLite WAL separan órdenes MWO, reglas FMEA y repuestos de la autenticación Argon2id/RBAC.", deliverable: "engine/db.py + dashboard/auth.py" },
+                de: { tag: "01 // BASIS", short: "CMMS-DB", title: "Isoliertes CMMS-Schema & Auth", desc: "Zwei SQLite-WAL-Datenbanken trennen MWOs, FMEA-Regeln und Ersatzteile von Argon2id-RBAC.", deliverable: "engine/db.py + dashboard/auth.py" }
+            },
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "AUTO-TRIAGE // SPARKPLUG B",
+                    title: "uns/viraldi_stamping/aether/mwo/{asset}",
+                    lines: [
+                        "SUB  spBv1.0/viraldi_stamping/DDATA/+/+",
+                        "     spBv1.0/viraldi_stamping/DDEATH/+/+",
+                        "     uns/viraldi_stamping/ml/anomaly/+",
+                        "",
+                        "RULE Cooldown dedup -> auto MWO (CRITICAL)",
+                        "EX   press_01 FAULT -> MWO-2026-0007 (RPN 140)"
+                    ]
+                },
+                en: { tag: "02 // AUTO-TRIAGE", short: "MQTT Bridge", title: "Automated fault-to-MWO triage pipeline", desc: "Subscribes to VIGILIA FAULT, DDEATH, and anomaly >= 80 frames, deduplicates bursts, and auto-opens prioritized MWOs.", deliverable: "engine/mqtt_bridge.py + Cooldown" },
+                pt: { tag: "02 // TRIAGEM", short: "Ponte MQTT", title: "Triagem automática de falhas em MWOs", desc: "Assina FAULT, DDEATH e anomalia >= 80 do VIGILIA, evita duplicidade por cooldown e abre MWOs priorizadas.", deliverable: "engine/mqtt_bridge.py + Cooldown" },
+                es: { tag: "02 // TRIAJE", short: "Puente MQTT", title: "Triaje automático de fallas en MWOs", desc: "Escucha FAULT, DDEATH y anomalía >= 80 de VIGILIA, aplica cooldown anti-duplicados y abre MWOs.", deliverable: "engine/mqtt_bridge.py + Cooldown" },
+                de: { tag: "02 // TRIAGE", short: "MQTT-Bridge", title: "Automatische Fehler-zu-MWO-Triage", desc: "Abonniert FAULT, DDEATH & Anomalie >= 80, vermeidet Duplikate per Cooldown und erstellt MWOs.", deliverable: "engine/mqtt_bridge.py + Cooldown" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/aether/miniature_p5.png",
+                en: { tag: "03 // FMEA / RPN", short: "Diagnostics", title: "Interactive FMEA drawer & LOTO steps", desc: "MWO-2026-0007 matched FMEA-MNT-02 (RPN 140, S x O x D) with probable cause, checkable LOTO checklist, and spare part selector.", deliverable: "fmea_engine.py + Checklist Drawer" },
+                pt: { tag: "03 // FMEA / RPN", short: "Diagnóstico", title: "Painel FMEA & checklist técnico LOTO", desc: "MWO-2026-0007 associou FMEA-MNT-02 (RPN 140, S x O x D) com causa provável, checklist LOTO e consumo de peças.", deliverable: "fmea_engine.py + Painel Checklist" },
+                es: { tag: "03 // FMEA / RPN", short: "Diagnóstico", title: "Panel FMEA y checklist técnico LOTO", desc: "MWO-2026-0007 activó FMEA-MNT-02 (RPN 140, S x O x D) con causa probable, checklist LOTO y repuestos.", deliverable: "fmea_engine.py + Panel Checklist" },
+                de: { tag: "03 // FMEA / RPN", short: "Diagnose", title: "FMEA-Drawer & LOTO-Checkliste", desc: "MWO-2026-0007 traf FMEA-MNT-02 (RPN 140, S x O x D) mit Ursache, LOTO-Checkliste und Ersatzteilwahl.", deliverable: "fmea_engine.py + Checklisten-Drawer" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/aether/miniature_p2.png",
+                en: { tag: "04 // RELIABILITY", short: "MTBF / MTTR", title: "Availability scorecard & stock alerts", desc: "Calculates live MTBF, MTTR, and Inherent Availability (Ai = MTBF/(MTBF+MTTR)) vs 98% target plus LOW_STOCK alerts.", deliverable: "reliability_calc.py + SKU Deduction" },
+                pt: { tag: "04 // CONFIABILIDADE", short: "MTBF / MTTR", title: "Scorecard Ai% & alerta de estoque baixo", desc: "Calcula MTBF, MTTR e Disponibilidade Inerente (Ai) frente à meta de 98% e sinaliza peças abaixo do mínimo.", deliverable: "reliability_calc.py + Baixa SKU" },
+                es: { tag: "04 // CONFIABILIDAD", short: "MTBF / MTTR", title: "Scorecard Ai% y alertas de stock bajo", desc: "Calcula MTBF, MTTR y Disponibilidad Inherente (Ai) frente al 98% y alerta repuestos bajo mínimo.", deliverable: "reliability_calc.py + Baja SKU" },
+                de: { tag: "04 // ZUVERLÄSSIGKEIT", short: "MTBF / MTTR", title: "Ai%-Scorecard & Mindestbestandswarnung", desc: "Berechnet MTBF, MTTR und Verfügbarkeit (Ai) gegen 98%-Ziel inkl. LOW_STOCK-Ersatzteilwarnungen.", deliverable: "reliability_calc.py + SKU-Abbuchung" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/ecosystem/triple_cnc_fault.jpg",
+                en: { tag: "05 // LIVE TRIO", short: "cnc_01 Fault", title: "VIGILIA + VECTIS + AETHER synchronized", desc: "Live cnc_01 FAULT dropped power in VECTIS (0.9 kW) while AETHER auto-opened MWO-2026-0022 (RPN 140) in real time.", deliverable: "End-to-End 3-System Validation" },
+                pt: { tag: "05 // TRINCA VIVA", short: "Falha cnc_01", title: "VIGILIA + VECTIS + AETHER em sincronia", desc: "Falha real em cnc_01 derrubou a carga no VECTIS (0.9 kW) e abriu automaticamente MWO-2026-0022 (RPN 140) no AETHER.", deliverable: "Validação Real de 3 Sistemas" },
+                es: { tag: "05 // TRÍO REAL", short: "Falla cnc_01", title: "VIGILIA + VECTIS + AETHER sincronizados", desc: "Falla real en cnc_01 bajó la carga en VECTIS (0.9 kW) y abrió MWO-2026-0022 (RPN 140) en AETHER.", deliverable: "Validación Real de 3 Sistemas" },
+                de: { tag: "05 // LIVE-TRIO", short: "cnc_01-Fault", title: "VIGILIA + VECTIS + AETHER synchron", desc: "Ein echter cnc_01-FAULT senkte VECTIS auf 0.9 kW und öffnete automatisch MWO-2026-0022 (RPN 140).", deliverable: "Echte 3-System-Validierung" }
+            }
+        ]
+    },
+    vectis: {
+        label: "VECTIS // EMS",
+        icon: "fa-bolt",
+        steps: [
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "EMS FOUNDATION // PORT :8001",
+                    title: "vectis_energy.db & vectis_auth.db (WAL)",
+                    lines: [
+                        "TABLES  energy_assets · power_telemetry",
+                        "        demand_windows · shed_events",
+                        "ASSETS  press(75kW) · cnc(37kW) · conv(11kW)",
+                        "TIERS   CRITICAL · HIGH · SHEDDABLE (IE1-IE5)",
+                        "TESTS   20/20 pytest passing · Docker Compose"
+                    ]
+                },
+                en: { tag: "01 // FOUNDATION", short: "EMS CRUD", title: "ISO 50001 substation schema & RBAC", desc: "Dual SQLite WAL databases model IE1-IE5 motor assets, criticality tiers, 15-min billing windows, and shed audit logs.", deliverable: "Full Assets CRUD + 20/20 pytest" },
+                pt: { tag: "01 // FUNDAÇÃO", short: "CRUD EMS", title: "Schema ISO 50001 & RBAC elétrico", desc: "Dois bancos SQLite WAL modelam motores IE1-IE5, criticidade, janelas de 15 min e auditoria de corte de carga.", deliverable: "CRUD de Ativos + 20/20 pytest" },
+                es: { tag: "01 // BASE", short: "CRUD EMS", title: "Esquema ISO 50001 y RBAC eléctrico", desc: "Dos bases SQLite WAL modelan motores IE1-IE5, criticidad, ventanas de 15 min y auditoría de cortes.", deliverable: "CRUD de Activos + 20/20 pytest" },
+                de: { tag: "01 // BASIS", short: "EMS-CRUD", title: "ISO-50001-Schema & Elektro-RBAC", desc: "Zwei SQLite-WAL-DBs modellieren IE1-IE5-Motoren, Prioritäten, 15-Min-Fenster und Audit-Logs.", deliverable: "Anlagen-CRUD + 20/20 pytest" }
+            },
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "POWER QUALITY // THREE-PHASE",
+                    title: "Triangle & Capacitor Bank Sizing",
+                    lines: [
+                        "S  = sqrt(3) * V_L * I_L / 1000   [kVA]",
+                        "P  = S * cos(phi)                 [kW]",
+                        "Q  = sqrt(S^2 - P^2)              [kVAR]",
+                        "",
+                        "Qc = P * (tan(acos(PF1)) - tan(acos(PF2)))",
+                        "TARGET  cos(phi) >= 0.92 (0.96 Auto-Size)"
+                    ]
+                },
+                en: { tag: "02 // PHYSICS", short: "P/Q/S & kVAR", title: "Power triangle & capacitor sizing", desc: "Computes real three-phase P, Q, S, PF, and THD_i, sizing kVAR capacitor banks live to avoid reactive energy fees.", deliverable: "Dual-Layer SVG Triangle + 0-120 kVAR" },
+                pt: { tag: "02 // FÍSICA", short: "P/Q/S & kVAR", title: "Triângulo de potência & banco kVAR", desc: "Calcula P, Q, S, FP e THD_i trifásicos em tempo real, dimensionando capacitores para evitar cobrança de reativo.", deliverable: "Triângulo SVG Duplo + 0-120 kVAR" },
+                es: { tag: "02 // FÍSICA", short: "P/Q/S y kVAR", title: "Triángulo de potencia y banco kVAR", desc: "Calcula P, Q, S, FP y THD_i trifásicos, dimensionando capacitores para evitar penalizaciones reactivas.", deliverable: "Triángulo SVG Doble + 0-120 kVAR" },
+                de: { tag: "02 // PHYSIK", short: "P/Q/S & kVAR", title: "Leistungsdreieck & kVAR-Kompensation", desc: "Berechnet P, Q, S, cos(phi) und THD_i und dimensioniert Kondensatorbänke gegen Blindstromstrafen.", deliverable: "Dual-Layer-SVG + 0-120 kVAR" }
+            },
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "ANEEL REN 1000/2021 // 15 MIN",
+                    title: "demand_controller.py & efficiency_roi.py",
+                    lines: [
+                        "D_proj = 4 * (E(t) + P_inst * (15 - t) / 60)",
+                        "BAND   5% contract tolerance (GREEN / BLUE)",
+                        "FINE   (D - D_contract) * T_d * 2  [> 105%]",
+                        "UFER   Reactive excess alert if PF < 0.92",
+                        "ROI    E_saved = P_m * (1/n1 - 1/n2) * H_op"
+                    ]
+                },
+                en: { tag: "03 // FORECAST", short: "ANEEL 15m", title: "15-min demand overrun & IE2->IE5 ROI", desc: "Projects end-of-window demand against contracted kW, computes 2x overrun penalties, and models motor upgrade payback.", deliverable: "REN 1000/2021 Engine + CO2 ROI" },
+                pt: { tag: "03 // PREVISÃO", short: "ANEEL 15m", title: "Projeção 15 min & ROI IE2->IE5", desc: "Projeta a demanda ao fim da janela de 15 min, calcula multa de 2x acima de 105% e payback da troca de motores.", deliverable: "Motor REN 1000/2021 + ROI CO2" },
+                es: { tag: "03 // PRONÓSTICO", short: "ANEEL 15m", title: "Proyección 15 min y ROI IE2->IE5", desc: "Proyecta la demanda al final de los 15 min, calcula multa 2x y payback al migrar motores IE2->IE5.", deliverable: "Motor REN 1000/2021 + ROI CO2" },
+                de: { tag: "03 // PROGNOSE", short: "ANEEL 15m", title: "15-Min-Prognose & IE2->IE5-ROI", desc: "Prognostiziert den 15-Min-Bedarf, berechnet 2x-Strafen und Amortisation neuer IE4/IE5-Motoren.", deliverable: "REN-1000/2021-Engine + CO2-ROI" }
+            },
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "BIDIRECTIONAL GATE // MQTT QoS 1",
+                    title: "uns/viraldi_stamping/vectis/loadshed/{id}",
+                    lines: [
+                        "IN   ../VIGILIA/vigilia_historian.db?mode=ro",
+                        "     Stale heartbeat > 30s -> OFFLINE (0 kW)",
+                        "OUT  {\"action\":\"SHED\",\"asset\":\"conveyor_01\",",
+                        "      \"kw_relieved\":11.2,\"projected_kw\":146.2}",
+                        "RULE Auto-RESTORE below threshold - 10%"
+                    ]
+                },
+                en: { tag: "04 // LOAD SHED", short: "RO + SHED", title: "Read-only VIGILIA gate & hysteresis", desc: "Reads VIGILIA strictly read-only with 30s heartbeat check; publishes SHED at >= 92% and auto-RESTORE after 10% hysteresis.", deliverable: "Zero-Write RO Sync + MQTT SHED" },
+                pt: { tag: "04 // ALÍVIO", short: "RO + SHED", title: "Gate VIGILIA RO & corte por histerese", desc: "Lê o VIGILIA em modo read-only (timeout 30s); publica SHED em >= 92% e RESTORE automático após 10% de histerese.", deliverable: "Sync RO Zero-Escrita + MQTT SHED" },
+                es: { tag: "04 // CORTE", short: "RO + SHED", title: "Gate VIGILIA RO e histéresis 10%", desc: "Lee VIGILIA en solo lectura (timeout 30s); envía SHED en >= 92% y RESTORE automático tras 10% de histéresis.", deliverable: "Sync RO + MQTT SHED/RESTORE" },
+                de: { tag: "04 // LASTABWURF", short: "RO + SHED", title: "Read-only-Gate & 10%-Hysterese", desc: "Liest VIGILIA nur lesend (30s-Timeout); sendet SHED ab 92% und automatisches RESTORE nach 10% Hysterese.", deliverable: "RO-Sync + MQTT SHED/RESTORE" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/ecosystem/triple_conveyor_fault.jpg",
+                en: { tag: "05 // LIVE TRIO", short: "conv_01 Fault", title: "Bidirectional SHED & fault cascade", desc: "conveyor_01 FAULT dropped draw to 0.3 kW in VECTIS while AETHER opened MWO-2026-0023; RESTORE resumed RUN 27s later.", deliverable: "Validated Live Trio & Auto-RESTORE" },
+                pt: { tag: "05 // TRINCA VIVA", short: "Falha conv_01", title: "Cascata de falha & SHED/RESTORE", desc: "Falha em conveyor_01 derrubou a carga para 0.3 kW no VECTIS e abriu MWO-2026-0023 no AETHER; RESTORE religou 27s depois.", deliverable: "Trinca Real & Auto-RESTORE" },
+                es: { tag: "05 // TRÍO REAL", short: "Falla conv_01", title: "Cascada de falla y SHED/RESTORE", desc: "Falla en conveyor_01 bajó la carga a 0.3 kW y abrió MWO-2026-0023 en AETHER; RESTORE reactivó 27s después.", deliverable: "Trío Real y Auto-RESTORE" },
+                de: { tag: "05 // LIVE-TRIO", short: "conv_01-Fault", title: "Fehlerkaskade & SHED/RESTORE", desc: "conveyor_01-FAULT senkte VECTIS auf 0.3 kW und öffnete MWO-2026-0023; RESTORE lief 27s später.", deliverable: "Live-Trio & Auto-RESTORE" }
+            }
+        ]
+    },
+    nexus: {
+        label: "NEXUS // APS",
+        icon: "fa-layer-group",
+        steps: [
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "CONTRACT v2 // PORT :8050",
+                    title: "examples/order_v2_trio_all3.txt (<= 64 KB)",
+                    lines: [
+                        "ORDER_ID=PED-2026-TRIO",
+                        "CUSTOMER=Viraldi Integrated Line",
+                        "SPLIT_POLICY=SINGLE  |  MAX_REWORK_CYCLES=2",
+                        "ITEMS=PART-A100:REC-FUR-01:8,",
+                        "      PART-B200:REC-USI-01:6,",
+                        "      PART-C300:REC-EST-01:12"
+                    ]
+                },
+                en: { tag: "01 // CONTRACT", short: ".txt v1/v2", title: "Auth, WAL DB & strict .txt parser", desc: "Argon2id/RBAC baseline with UTF-8 KEY=VALUE allowlist parser (<= 64 KB) accepting single v1 or multi-process v2 orders.", deliverable: "Strict Parser + nexus_erp.db (WAL)" },
+                pt: { tag: "01 // CONTRATO", short: ".txt v1/v2", title: "Auth, SQLite WAL & parser .txt v1/v2", desc: "Base Argon2id/RBAC com parser estrito KEY=VALUE (<= 64 KB) para pedidos simples (v1) e multiprocesso (v2).", deliverable: "Parser Estrito + nexus_erp.db (WAL)" },
+                es: { tag: "01 // CONTRATO", short: ".txt v1/v2", title: "Auth, SQLite WAL y parser .txt v1/v2", desc: "Base Argon2id/RBAC con parser estricto KEY=VALUE (<= 64 KB) para pedidos simples (v1) y multiproceso (v2).", deliverable: "Parser Estricto + nexus_erp.db (WAL)" },
+                de: { tag: "01 // VERTRAG", short: ".txt v1/v2", title: "Auth, SQLite WAL & strikter .txt-Parser", desc: "Argon2id/RBAC-Basis mit striktem KEY=VALUE-Parser (<= 64 KB) für Einzel- (v1) und Mehrprozessaufträge (v2).", deliverable: "Strikter Parser + nexus_erp.db (WAL)" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/nexus/miniature_p4.png",
+                en: { tag: "02 // ADVISOR", short: "RO Risk Split", title: "VigiliaAdvisor RO & risk-aware split", desc: "Mirrors VIGILIA assets read-only (fallback > 1.5s). High risk splits PED-2026-0042 (20 pcs) into max 10 pcs/OP batches.", deliverable: "Graceful > 1.5s Fallback + Split" },
+                pt: { tag: "02 // ADVISOR", short: "Split Risco", title: "VigiliaAdvisor RO & split por risco", desc: "Espelha ativos do VIGILIA em read-only (fallback > 1.5s). Sob risco alto, divide PED-2026-0042 em lotes de até 10 pçs.", deliverable: "Fallback > 1.5s + Split Automático" },
+                es: { tag: "02 // ADVISOR", short: "Split Riesgo", title: "VigiliaAdvisor RO y split por riesgo", desc: "Refleja activos de VIGILIA en solo lectura (fallback > 1.5s). Riesgo alto divide PED-2026-0042 en lotes de 10.", deliverable: "Fallback > 1.5s + Split Automático" },
+                de: { tag: "02 // ADVISOR", short: "Risiko-Split", title: "VigiliaAdvisor RO & Risiko-Splitting", desc: "Spiegelt VIGILIA-Anlagen read-only (Fallback > 1.5s). Hohes Risiko teilt PED-2026-0042 in max. 10-Stück-Lose.", deliverable: "Fallback > 1.5s + Auto-Split" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/ecosystem/nexus_trio55_3cells.jpg",
+                en: { tag: "03 // PARALLEL", short: "3x 3D Cells", title: "3 simultaneous 3D cells (1.95x speedup)", desc: "One v2 file (PED-2026-TRIO55) launched drilling, machining & stamping concurrently in PRAXIS: 367.9s -> 189.04s wall-clock.", deliverable: "1.95x Speedup / 48.6% Faster" },
+                pt: { tag: "03 // PARALELO", short: "3x Células 3D", title: "3 células 3D simultâneas (1.95x)", desc: "Um único .txt v2 (PED-2026-TRIO55) acionou furação, usinagem e estampagem juntas no PRAXIS: 367.9s -> 189.04s.", deliverable: "1.95x Speedup / 48.6% mais rápido" },
+                es: { tag: "03 // PARALELO", short: "3x Celdas 3D", title: "3 celdas 3D simultáneas (1.95x)", desc: "Un solo .txt v2 (PED-2026-TRIO55) lanzó perforado, mecanizado y estampado en paralelo: 367.9s -> 189.04s.", deliverable: "1.95x Speedup / 48.6% más rápido" },
+                de: { tag: "03 // PARALLEL", short: "3x 3D-Zellen", title: "3 parallele 3D-Zellen (1.95x Speedup)", desc: "Ein v2-Auftrag (PED-2026-TRIO55) startete alle 3 Zellen gleichzeitig in PRAXIS: 367.9s -> 189.04s.", deliverable: "1.95x Speedup / 48.6% schneller" }
+            },
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "GOVERNANCE // IATF 16949",
+                    title: "Edit & Mid-Run Cancel -> PackML ABORT",
+                    lines: [
+                        "PUT  /api/v1/orders/{id}         // pre-dispatch",
+                        "POST /api/v1/orders/{id}/cancel  // reason req.",
+                        "1.   Delete QUEUED sibling OPs first (no race)",
+                        "2.   PRAXIS fires MQTT PackML ABORT",
+                        "EX   OP-0053 -> ABORTED (PRIORITY_CHANGE)"
+                    ]
+                },
+                en: { tag: "04 // GOVERNANCE", short: "PackML ABORT", title: "Bilateral cancel with MQTT PackML ABORT", desc: "Pre-dispatch edits and mid-run cancellation with mandatory reasons halt active PRAXIS cells cleanly (OP-0053 ABORTED).", deliverable: "Mandatory Reason + audit_logs" },
+                pt: { tag: "04 // GOVERNANÇA", short: "PackML ABORT", title: "Cancelamento bilateral PackML ABORT", desc: "Edição pré-despacho e cancelamento em execução com motivo obrigatório param a célula no PRAXIS (OP-0053 ABORTED).", deliverable: "Motivo Obrigatório + audit_logs" },
+                es: { tag: "04 // GOBIERNO", short: "PackML ABORT", title: "Cancelación bilateral PackML ABORT", desc: "Edición y cancelación en ejecución con motivo obligatorio detienen la celda en PRAXIS (OP-0053 ABORTED).", deliverable: "Motivo Obligatorio + audit_logs" },
+                de: { tag: "04 // GOVERNANCE", short: "PackML ABORT", title: "Bilaterales Storno per PackML ABORT", desc: "Änderungen und Stornos im Lauf mit Pflichtgrund stoppen PRAXIS-Zellen sauber (OP-0053 ABORTED).", deliverable: "Pflichtgrund + audit_logs" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/nexus/miniature_p3.png",
+                en: { tag: "05 // REWORK", short: "39 / 39 OK", title: "Order Tracker, rework & receipt engine", desc: "Tracks child OPs & immutable receipts (PED-2026-0042 20/20 OK). On TRIO67, 4 NOK spawned only OP-0057/0058 -> 39/39 OK.", deliverable: "Receipt RCP-PED-2026-TRIO67" },
+                pt: { tag: "05 // RETRABALHO", short: "39 / 39 OK", title: "Order Tracker, retrabalho & recibos", desc: "Acompanha OPs filhas e recibos (PED-2026-0042 20/20 OK). No TRIO67, 4 NOK geraram apenas OP-0057/0058 -> 39/39 OK.", deliverable: "Recibo RCP-PED-2026-TRIO67" },
+                es: { tag: "05 // RETRABAJO", short: "39 / 39 OK", title: "Order Tracker, retrabajo y recibos", desc: "Rastrea OPs hijas y recibos (PED-2026-0042 20/20 OK). En TRIO67, 4 NOK crearon solo OP-0057/0058 -> 39/39 OK.", deliverable: "Recibo RCP-PED-2026-TRIO67" },
+                de: { tag: "05 // NACHARBEIT", short: "39 / 39 OK", title: "Order Tracker, Nacharbeit & Belege", desc: "Verfolgt Unteraufträge & Belege (PED-2026-0042 20/20 OK). Bei TRIO67 führten 4 NOK zu OP-0057/0058 -> 39/39 OK.", deliverable: "Beleg RCP-PED-2026-TRIO67" }
             }
         ]
     }
 };
 
-let activeBuildProj = "nexus";
+let activeBuildProj = "engine_monitoring";
 let activeBuildStep = 0;
 let buildPlayTimer = null;
 let buildChapterObserver = null;
+let lastRenderedBuildLang = null;
+
+function escapeBuildHtml(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
 
 function selectBuildProject(projId, fromScroll = false) {
     if (!buildLogData[projId]) return;
     if (fromScroll && projId === activeBuildProj) return;
-    // Always pause/clear active "Evoluir" timer when switching project (including via scroll!)
     stopBuildPlay();
     activeBuildProj = projId;
     activeBuildStep = 0;
@@ -318,7 +541,7 @@ function selectBuildStep(idx, userClick = true) {
         stopBuildPlay();
         playSfx("buildStep", activeBuildStep);
     }
-    renderBuildLog();
+    renderBuildLog(true);
 }
 
 function stepBuildLog(delta) {
@@ -329,33 +552,33 @@ function stepBuildLog(delta) {
 
 function stopBuildPlay() {
     if (buildPlayTimer) { clearInterval(buildPlayTimer); buildPlayTimer = null; }
-    const ui = uiStrings[currentLang] || uiStrings.pt;
+    const ui = uiStrings[currentLang] || uiStrings.en;
     const playBtn = document.getElementById("bl-play-btn");
-    if (playBtn) playBtn.innerHTML = `<i class="fa-solid fa-play"></i> <span>${ui.blPlay || "Evoluir"}</span>`;
+    if (playBtn) playBtn.innerHTML = `<i class="fa-solid fa-play"></i> <span>${ui.blPlay || "Play Steps"}</span>`;
 }
 
 function toggleBuildPlay() {
-    const ui = uiStrings[currentLang] || uiStrings.pt;
+    const ui = uiStrings[currentLang] || uiStrings.en;
     if (buildPlayTimer) { stopBuildPlay(); playSfx("closeModal"); return; }
     const proj = buildLogData[activeBuildProj];
     if (!proj) return;
     playSfx("buildPlay");
     if (activeBuildStep >= proj.steps.length - 1) activeBuildStep = 0;
-    renderBuildLog();
+    renderBuildLog(true);
 
     const playBtn = document.getElementById("bl-play-btn");
-    if (playBtn) playBtn.innerHTML = `<i class="fa-solid fa-pause"></i> <span>${ui.blPause || "Pausar"}</span>`;
+    if (playBtn) playBtn.innerHTML = `<i class="fa-solid fa-pause"></i> <span>${ui.blPause || "Pause"}</span>`;
 
     buildPlayTimer = setInterval(() => {
         if (activeBuildStep < proj.steps.length - 1) {
             activeBuildStep++;
             playSfx("buildStep", activeBuildStep);
-            renderBuildLog();
+            renderBuildLog(true);
         } else {
             stopBuildPlay();
             playSfx("buildDone");
         }
-    }, 1750);
+    }, 1850);
 }
 
 function initBuildChapterObserver() {
@@ -376,6 +599,36 @@ function initBuildChapterObserver() {
     chapters.forEach(ch => buildChapterObserver.observe(ch));
 }
 
+function renderBuildCenterMedia(rawStep, step, ui, animateWipe) {
+    const wipeCls = animateWipe ? "is-wiping" : "";
+    if (rawStep.mediaType === "blueprint" && rawStep.blueprint) {
+        const bp = rawStep.blueprint;
+        const codeText = bp.lines.map(escapeBuildHtml).join("\n");
+        return `
+            <div class="bl-center-viewer is-blueprint ${wipeCls}" id="bl-center-viewer">
+                <div class="bl-bp-head">
+                    <span class="bl-bp-badge"><i class="fa-solid fa-diagram-project"></i> ${escapeBuildHtml(bp.badge)}</span>
+                    <span class="bl-bp-kind">${ui.blBlueprintTag || "BLUEPRINT"}</span>
+                </div>
+                <div class="bl-bp-title">${escapeBuildHtml(bp.title)}</div>
+                <pre class="bl-bp-code">${codeText}</pre>
+                <div class="bl-bp-foot">
+                    <span>${escapeBuildHtml(step.tag)}</span>
+                    <span class="bl-bp-deliv"><i class="fa-solid fa-cube"></i> ${escapeBuildHtml(step.deliverable)}</span>
+                </div>
+            </div>
+        `;
+    }
+
+    return `
+        <div class="bl-center-viewer is-image ${wipeCls}" id="bl-center-viewer" onclick="openImageLightbox('${rawStep.img}')" title="${escapeBuildHtml(ui.blZoomHint || "Click to enlarge")}">
+            <img src="${rawStep.img}" alt="${escapeBuildHtml(step.title)}" loading="lazy" decoding="async">
+            <span class="bl-stage-badge">${escapeBuildHtml(step.tag)}</span>
+            <span class="bl-kind-pill"><i class="fa-regular fa-image"></i> ${ui.blImageTag || "REAL PROOF"}</span>
+        </div>
+    `;
+}
+
 function renderBuildLog(animateWipe = false) {
     const orbitalEl = document.getElementById("bl-orbital-wrap");
     const mobileTabsEl = document.getElementById("bl-mobile-tabs");
@@ -385,19 +638,25 @@ function renderBuildLog(animateWipe = false) {
 
     const ui = uiStrings[currentLang] || uiStrings.en;
     const ids = Object.keys(buildLogData);
-    const proj = buildLogData[activeBuildProj] || buildLogData.nexus;
+    const proj = buildLogData[activeBuildProj] || buildLogData.engine_monitoring;
     const rawStep = proj.steps[activeBuildStep] || proj.steps[0];
     const step = rawStep[currentLang] || rawStep.en;
 
+    // Update Play/Pause button label to stay synced with active language
+    const playBtn = document.getElementById("bl-play-btn");
+    if (playBtn && !buildPlayTimer) {
+        playBtn.innerHTML = `<i class="fa-solid fa-play"></i> <span>${ui.blPlay || "Play Steps"}</span>`;
+    }
+
     // 1. Mobile quick-tab bar
     if (mobileTabsEl) {
-        mobileTabsEl.innerHTML = ids.map(id => {
+        mobileTabsEl.innerHTML = ids.map((id, idx) => {
             const item = buildLogData[id];
-            return `<button type="button" class="bl-ch-step-chip ${id === activeBuildProj ? "active" : ""}" onclick="selectBuildProject('${id}')"><i class="fa-solid ${item.icon}"></i> ${item.label.split("//")[0].trim()}</button>`;
+            return `<button type="button" class="bl-ch-step-chip ${id === activeBuildProj ? "active" : ""}" onclick="selectBuildProject('${id}')"><i class="fa-solid ${item.icon}"></i> 0${idx + 1} · ${item.label.split("//")[0].trim()}</button>`;
         }).join("");
     }
 
-    // 2. Orbital Mesh SVG + 7 positioned nodes + central 16:9 preview viewer
+    // 2. Orbital Mesh SVG + 7 ordered nodes + central 16:9 media viewer (image or blueprint)
     const cx = 50, cy = 50, rx = 41, ry = 39;
     const spokes = [];
     const nodesHtml = ids.map((id, idx) => {
@@ -408,7 +667,7 @@ function renderBuildLog(animateWipe = false) {
         const isOn = id === activeBuildProj;
         spokes.push(`<line class="bl-orbit-spoke ${isOn ? "is-active" : ""}" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`);
         return `
-            <button type="button" class="bl-orbit-node ${isOn ? "active" : ""}" style="left:${x.toFixed(1)}%; top:${y.toFixed(1)}%;" onclick="selectBuildProject('${id}')" title="${item.label}" aria-label="${item.label}">
+            <button type="button" class="bl-orbit-node ${isOn ? "active" : ""}" style="left:${x.toFixed(1)}%; top:${y.toFixed(1)}%;" onclick="selectBuildProject('${id}')" title="0${idx + 1} · ${item.label}" aria-label="${item.label}">
                 <i class="fa-solid ${item.icon}"></i>
             </button>
         `;
@@ -420,10 +679,7 @@ function renderBuildLog(animateWipe = false) {
             ${spokes.join("")}
         </svg>
         ${nodesHtml}
-        <div class="bl-center-viewer ${animateWipe ? "is-wiping" : ""}" id="bl-center-viewer" onclick="openImageLightbox('${rawStep.img}')">
-            <img src="${rawStep.img}" alt="${step.title}" loading="lazy" decoding="async">
-            <span class="bl-stage-badge">${step.tag}</span>
-        </div>
+        ${renderBuildCenterMedia(rawStep, step, ui, animateWipe)}
     `;
     if (animateWipe) {
         requestAnimationFrame(() => {
@@ -444,26 +700,30 @@ function renderBuildLog(animateWipe = false) {
             <div class="bl-step-pills">${pillsHtml}</div>
         </div>
         <div class="bl-active-step-copy">
-            <strong>${step.title}</strong>
-            <p>${step.desc}</p>
-            <span class="bl-deliverable-box"><i class="fa-solid fa-cube"></i> ${step.deliverable}</span>
+            <strong>${escapeBuildHtml(step.title)}</strong>
+            <p>${escapeBuildHtml(step.desc)}</p>
+            <span class="bl-deliverable-box"><i class="fa-solid fa-cube"></i> ${escapeBuildHtml(step.deliverable)}</span>
         </div>
     `;
 
-    // 4. Right track: 7 chapters (rendered once, then toggled active for smooth scroll!)
-    if (trackEl.children.length !== ids.length) {
+    // 4. Right track: 7 chapters (rebuild when count OR language changes)
+    if (trackEl.children.length !== ids.length || lastRenderedBuildLang !== currentLang) {
+        lastRenderedBuildLang = currentLang;
         trackEl.innerHTML = ids.map((id, pIdx) => {
             const item = buildLogData[id];
             const firstStep = item.steps[0][currentLang] || item.steps[0].en;
             const chipsHtml = item.steps.map((sRaw, sIdx) => {
                 const s = sRaw[currentLang] || sRaw.en;
-                return `<button type="button" class="bl-ch-step-chip" data-bl-chip="${id}:${sIdx}" onclick="selectBuildProject('${id}'); selectBuildStep(${sIdx}, true);">0${sIdx + 1} · ${s.short}</button>`;
+                const isBp = sRaw.mediaType === "blueprint";
+                const miniIcon = isBp ? "fa-diagram-project" : "fa-image";
+                const activeChip = id === activeBuildProj && sIdx === activeBuildStep ? "active" : "";
+                return `<button type="button" class="bl-ch-step-chip ${activeChip}" data-bl-chip="${id}:${sIdx}" onclick="selectBuildProject('${id}'); selectBuildStep(${sIdx}, true);"><i class="fa-solid ${miniIcon}"></i> 0${sIdx + 1} · ${escapeBuildHtml(s.short)}</button>`;
             }).join("");
             return `
                 <article class="bl-chapter ${id === activeBuildProj ? "is-active" : ""}" id="bl-ch-${id}" data-bl-chapter="${id}">
                     <span class="bl-ch-kicker"><i class="fa-solid ${item.icon}"></i> 0${pIdx + 1} / 0${ids.length} · ${item.label}</span>
-                    <h3 class="bl-ch-title">${firstStep.title}</h3>
-                    <p class="eco-detail-desc">${firstStep.desc}</p>
+                    <h3 class="bl-ch-title">${escapeBuildHtml(firstStep.title)}</h3>
+                    <p class="eco-detail-desc">${escapeBuildHtml(firstStep.desc)}</p>
                     <div class="bl-ch-steps-list">${chipsHtml}</div>
                     <div class="eco-detail-actions">
                         <button type="button" class="open-card-btn" onclick="openProject('${id}')">${ui.btnInspect} <i class="fa-solid fa-arrow-right"></i></button>
