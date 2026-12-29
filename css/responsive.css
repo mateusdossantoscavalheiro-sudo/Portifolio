@@ -171,20 +171,330 @@
 }
 
 @media (max-width: 640px) {
+    html,
+    body,
+    .page-shell,
+    .section-block {
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    /* Topbar compact for phones */
     .topbar {
-        padding: 0 14px;
+        height: 60px;
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .logo-wrapper {
+        width: 34px;
+        height: 34px;
+        padding: 4px;
+    }
+
+    .brand-name {
+        font-size: 0.86rem;
+    }
+
+    .hud-clock {
+        display: none;
+    }
+
+    .topbar-actions {
+        gap: 6px;
+    }
+
+    .color-box-btn,
+    .pill-btn,
+    .icon-pill-btn,
+    .audio-pill-btn {
+        height: 34px;
+    }
+
+    .color-box-btn {
+        padding: 0 8px;
+        gap: 5px;
+    }
+
+    .audio-pill-btn {
+        padding: 0 9px;
+    }
+
+    .pill-btn {
+        padding: 0 9px;
+        gap: 5px;
+        font-size: 0.74rem;
+    }
+
+    .icon-pill-btn {
+        width: 34px;
     }
 
     .container {
-        padding: 0 18px;
+        padding: 0 14px;
     }
 
+    /* Hero section mobile proportions */
+    .hero-section {
+        min-height: auto;
+        padding: 86px 0 44px;
+    }
+
+    .hero-grid {
+        gap: 28px;
+    }
+
+    .hero-title {
+        font-size: clamp(1.72rem, 8.2vw, 2.35rem);
+        line-height: 1.06;
+        overflow-wrap: anywhere;
+        margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+        font-size: 0.92rem;
+        line-height: 1.55;
+        margin-bottom: 20px;
+    }
+
+    .command-capsule {
+        padding: 12px;
+        border-radius: 18px;
+    }
+
+    .capsule-actions,
+    .capsule-actions-5 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+
+    .action-chip {
+        padding: 9px 10px;
+        font-size: 0.78rem;
+    }
+
+    .telemetry-pass {
+        max-width: 100%;
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    /* Sections & typography */
+    .section-block {
+        padding: 54px 0;
+    }
+
+    .section-head {
+        margin-bottom: 22px;
+        gap: 14px;
+    }
+
+    .section-title {
+        font-size: clamp(1.42rem, 6.8vw, 1.95rem);
+        line-height: 1.08;
+        overflow-wrap: anywhere;
+    }
+
+    .section-watermark {
+        display: none;
+    }
+
+    .outline-ticker-row {
+        font-size: clamp(2.6rem, 11vw, 4.2rem);
+    }
+
+    /* Projects */
     .projects-showcase-grid {
         grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .showcase-card,
+    .spotlight-card {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .showcase-body {
+        padding: 14px 16px 16px;
+    }
+
+    .showcase-title {
+        font-size: 1.2rem;
+    }
+
+    .thumb-strip {
+        padding: 8px 14px 0;
+        overflow-x: auto;
+    }
+
+    .showcase-footer {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* Awards */
+    .awards-selector {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .award-stage-inner {
+        padding: 22px 16px;
+    }
+
+    .gp-stage-title {
+        font-size: clamp(1.35rem, 6.4vw, 1.85rem);
+    }
+
+    .gp-actions-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Labs mobile layout */
+    .lab-mode-switch {
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .lab-mode-switch .filter-pill {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 7px 12px;
+        font-size: 0.76rem;
+    }
+
+    .lab-console {
+        padding: 14px;
+        border-radius: 18px;
+        gap: 14px;
+    }
+
+    .lab-monitor,
+    .vigilia-detail-card,
+    .vigilia-monitor,
+    .aether-fmea-panel {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .vigilia-top-strip {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .vigilia-asset-bar,
+    .vigilia-event-bar,
+    .praxis-recipe-row,
+    .praxis-batch-row {
+        flex-wrap: wrap;
+    }
+
+    .vigilia-json,
+    .mqtt-stream {
+        max-width: 100%;
+        overflow-x: auto;
+        font-size: 0.66rem;
+    }
+
+    .v-topic-row {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .v-topic-row code {
+        word-break: break-all;
+        font-size: 0.66rem;
+    }
+
+    .praescio-scene-wrap,
+    .vigilia-pipeline-wrap,
+    .aether-asset-wrap {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .praxis-3d-wrap {
+        height: 200px;
+    }
+
+    .sector-pad,
+    .lab-gauges,
+    .v-kpi-strip,
+    .aether-kanban,
+    .aether-parts-list,
+    .aether-kpi-row {
+        grid-template-columns: 1fr;
+    }
+
+    .fmea-select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .fmea-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Contact & Email bar */
+    .contact-hero-box {
+        padding: 22px 16px;
+        border-radius: 20px;
+    }
+
+    .contact-big-title {
+        font-size: clamp(1.6rem, 7.5vw, 2.2rem);
+    }
+
+    .email-copy-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .email-text {
+        font-size: 0.76rem;
+        word-break: break-all;
+        text-align: center;
+    }
+
+    .copy-email-btn {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .contact-bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Modals */
+    .modal-overlay {
+        padding: 10px;
+        align-items: flex-end;
+    }
+
+    .modal-content,
+    .modal-lg,
+    .modal-sm {
+        width: 100%;
+        max-width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 16px 14px;
+        border-radius: 20px 20px 14px 14px;
     }
 
     .project-grid {
         flex-direction: column;
+        gap: 16px;
     }
 
     .project-divider {
@@ -192,16 +502,27 @@
         height: 1px;
     }
 
-    .contact-hero-box {
-        padding: 26px 20px;
+    .carousel-thumb-strip {
+        overflow-x: auto;
     }
 
-    .sector-pad,
-    .lab-gauges,
-    .v-kpi-strip,
-    .aether-kanban,
-    .aether-parts-list {
-        grid-template-columns: 1fr;
+    .quick-fab {
+        bottom: 14px;
+        right: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    #audio-label {
+        display: none;
+    }
+
+    .hud-coords {
+        display: none;
+    }
+
+    .capsule-actions-5 .action-chip:last-child {
+        grid-column: 1 / -1;
     }
 }
 
