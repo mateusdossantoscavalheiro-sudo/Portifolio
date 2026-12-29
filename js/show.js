@@ -51,6 +51,15 @@
     let ecoRunwayRange = 1;
     let ecoPinActive = false;
 
+    /* ── Act 5: Build Log Scroll Fill, Grand Prix Checkered Sweep & Radar Axis Draw ── */
+    let blSectionEl = null;
+    let blTop = 0;
+    let blHeight = 520;
+    let awardsRibbonPlayed = false;
+    let radarDrawn = false;
+    let radarRafId = null;
+    window._blManualMode = false;
+
     function removeShowElement(id) {
         const el = document.getElementById(id);
         if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -263,6 +272,35 @@
             div._rows = Array.from(div.querySelectorAll(".outline-ticker-row"));
         });
         cacheEcoRunwayMetrics();
+        cacheAct5Metrics();
+    }
+
+    function cacheAct5Metrics() {
+        blSectionEl = document.getElementById("sec-buildlog");
+        if (blSectionEl) {
+            const rect = blSectionEl.getBoundingClientRect();
+            blTop = rect.top + (window.scrollY || 0);
+            blHeight = Math.max(300, blSectionEl.offsetHeight || 520);
+        }
+    }
+
+    function updateBuildLogScroll(scrollY) {
+        if (reducedMotion || window._blManualMode || !blSectionEl) return;
+        const railFill = document.getElementById("bl-rail-fill");
+        const nodes = document.querySelectorAll("#bl-steps-row .bl-step-node");
+        if (!railFill || nodes.length === 0) return;
+
+        const vh = window.innerHeight || 800;
+        const start = blTop - vh * 0.72;
+        const end = blTop + blHeight * 0.35 - vh * 0.3;
+        const p = Math.max(0, Math.min(1, (scrollY - start) / Math.max(180, end - start)));
+        if (p <= 0) return;
+
+        railFill.style.transform = `scaleX(${p.toFixed(3)})`;
+        const denom = Math.max(1, nodes.length - 1);
+        for (let i = 0; i < nodes.length; i++) {
+            nodes[i].classList.toggle("is-scroll-lit", (i / denom) <= p + 0.04);
+        }
     }
 
     function cacheEcoRunwayMetrics() {
@@ -401,6 +439,7 @@
         applyHeroTakeoff(scrollY);
         updateKineticTargets(scrollY);
         updateEcoPinnedTour(scrollY);
+        updateBuildLogScroll(scrollY);
         ensureShowRaf();
     }
 
@@ -435,6 +474,7 @@
         initAct2Observers();
         initAct3CoverReveal();
         initAct4EcosystemShow();
+        initAct5Journey();
 
         lastScrollY = window.scrollY || 0;
         lastScrollTime = performance.now();
@@ -731,6 +771,64 @@
             stage.classList.add("is-fault-flash");
             setTimeout(() => stage.classList.remove("is-fault-flash"), 650);
         }
+    }
+
+    function initAct5Journey() {
+        cacheAct5Metrics();
+        if (reducedMotion || !("IntersectionObserver" in window)) return;
+
+        // 1. Grand Prix checkered ribbon sweep + celebrateAward() once on first entry
+        const awardsSec = document.getElementById("sec-awards");
+        if (awardsSec) {
+            const awObs = new IntersectionObserver(entries => {
+                if (entries[0].isIntersecting && !awardsRibbonPlayed) {
+                    awardsRibbonPlayed = true;
+                    awObs.disconnect();
+
+                    const banner = document.createElement("div");
+                    banner.className = "show-checkered-banner";
+                    banner.setAttribute("aria-hidden", "true");
+                    awardsSec.appendChild(banner);
+                    setTimeout(() => {
+                        if (typeof celebrateAward === "function") celebrateAward();
+                    }, 220);
+                    setTimeout(() => {
+                        if (banner.parentNode) banner.parentNode.removeChild(banner);
+                    }, 1100);
+                }
+            }, { threshold: 0.25 });
+            awObs.observe(awardsSec);
+        }
+
+        // 2. Skills Radar draws axis-by-axis when entering viewport
+        const radarCanvas = document.getElementById("skills-radar");
+        if (radarCanvas && typeof drawSkillsRadar === "function") {
+            const rObs = new IntersectionObserver(entries => {
+                if (entries[0].isIntersecting && !radarDrawn) {
+                    radarDrawn = true;
+                    rObs.disconnect();
+                    animateRadarDraw();
+                }
+            }, { threshold: 0.3 });
+            rObs.observe(radarCanvas);
+        }
+    }
+
+    function animateRadarDraw() {
+        if (radarRafId) cancelAnimationFrame(radarRafId);
+        const start = performance.now();
+        const dur = 860;
+        const tick = now => {
+            if (document.hidden) {
+                radarRafId = requestAnimationFrame(tick);
+                return;
+            }
+            const t = Math.max(0, Math.min(1, (now - start) / dur));
+            drawSkillsRadar(t);
+            if (t < 1) radarRafId = requestAnimationFrame(tick);
+            else radarRafId = null;
+        };
+        radarRafId = requestAnimationFrame(tick);
     }
 
     window.ShowAct1 = {

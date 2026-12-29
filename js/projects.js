@@ -540,7 +540,7 @@ function renderSkillsModal() {
     updateViewportMetrics();
 }
 
-function drawSkillsRadar() {
+function drawSkillsRadar(progress = 1) {
     const canvas = document.getElementById("skills-radar");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -549,6 +549,7 @@ function drawSkillsRadar() {
     const cx = w / 2;
     const cy = h / 2 + 4;
     const radius = 96;
+    const pGlobal = Math.max(0, Math.min(1, progress));
 
     ctx.clearRect(0, 0, w, h);
 
@@ -557,8 +558,9 @@ function drawSkillsRadar() {
     const labelColor = cachedIsDark ? "#cbd5e1" : "#283244";
     const n = skillsData.length;
 
+    const ringScale = 1 - Math.pow(1 - Math.min(1, pGlobal * 1.4), 3);
     for (let ring = 1; ring <= 4; ring++) {
-        const r = (radius / 4) * ring;
+        const r = (radius / 4) * ring * ringScale;
         ctx.beginPath();
         for (let i = 0; i < n; i++) {
             const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
@@ -577,10 +579,15 @@ function drawSkillsRadar() {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
+    const axisScales = [];
     for (let i = 0; i < n; i++) {
+        const rawA = Math.max(0, Math.min(1, pGlobal * 1.45 - i * 0.1));
+        const aEase = pGlobal >= 0.999 ? 1 : (1 - Math.pow(1 - rawA, 3));
+        axisScales.push(aEase);
+
         const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
-        const x = cx + Math.cos(angle) * radius;
-        const y = cy + Math.sin(angle) * radius;
+        const x = cx + Math.cos(angle) * (radius * aEase);
+        const y = cy + Math.sin(angle) * (radius * aEase);
 
         ctx.beginPath();
         ctx.moveTo(cx, cy);
@@ -591,8 +598,11 @@ function drawSkillsRadar() {
         const lx = cx + Math.cos(angle) * (radius + 26);
         const ly = cy + Math.sin(angle) * (radius + 20);
         const isHighlighted = activeSkillFilter === skillsData[i].id;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, aEase));
         ctx.fillStyle = isHighlighted ? accent : labelColor;
         ctx.fillText(skillsData[i].shortLabel, lx, ly);
+        ctx.restore();
     }
 
     ctx.beginPath();
@@ -600,16 +610,16 @@ function drawSkillsRadar() {
     for (let i = 0; i < n; i++) {
         const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
         const boost = activeSkillFilter === skillsData[i].id ? 1.0 : skillsData[i].score;
-        const r = radius * boost;
+        const r = radius * boost * axisScales[i];
         const x = cx + Math.cos(angle) * r;
         const y = cy + Math.sin(angle) * r;
-        pts.push({ x, y, active: activeSkillFilter === skillsData[i].id });
+        pts.push({ x, y, active: activeSkillFilter === skillsData[i].id, a: axisScales[i] });
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
     }
     ctx.closePath();
     ctx.save();
-    ctx.globalAlpha = cachedIsDark ? 0.17 : 0.22;
+    ctx.globalAlpha = (cachedIsDark ? 0.17 : 0.22) * ringScale;
     ctx.fillStyle = accent;
     ctx.fill();
     ctx.restore();
@@ -619,6 +629,7 @@ function drawSkillsRadar() {
 
     for (let i = 0; i < pts.length; i++) {
         const pt = pts[i];
+        if (pt.a <= 0.05) continue;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, pt.active ? 5.5 : 3.8, 0, Math.PI * 2);
         ctx.fillStyle = accent;

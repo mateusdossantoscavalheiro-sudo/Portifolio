@@ -307,6 +307,7 @@ function selectBuildStep(idx, userClick = true) {
     if (!proj) return;
     activeBuildStep = Math.max(0, Math.min(proj.steps.length - 1, idx));
     if (userClick) {
+        window._blManualMode = true;
         stopBuildPlay();
         playSfx("buildStep", activeBuildStep);
     }
