@@ -435,29 +435,6 @@
                     <div class="eco-sticky-stage">
                         <div class="eco-blueprint spotlight-card">
                             <div class="eco-deck-toolbar">
-                                <div class="eco-scenario-pills" role="group" aria-label="Interactive scenarios">
-                                    <button type="button" class="eco-sc-btn active" data-eco-sc="parallel" onclick="selectEcoScenario('parallel')">
-                                        <i class="fa-solid fa-layer-group"></i> <span data-i18n="ecoScParallel">3× 3D Parallel</span>
-                                    </button>
-                                    <button type="button" class="eco-sc-btn" data-eco-sc="rework" onclick="selectEcoScenario('rework')">
-                                        <i class="fa-solid fa-arrows-rotate"></i> <span data-i18n="ecoScRework">Split &amp; Rework</span>
-                                    </button>
-                                    <button type="button" class="eco-sc-btn" data-eco-sc="abort" onclick="selectEcoScenario('abort')">
-                                        <i class="fa-solid fa-ban"></i> <span data-i18n="ecoScAbort">PackML ABORT</span>
-                                    </button>
-                                    <button type="button" class="eco-sc-btn" data-eco-sc="fault" onclick="selectEcoScenario('fault')">
-                                        <i class="fa-solid fa-bolt"></i> <span data-i18n="ecoScFault">Fault → Shed → MWO</span>
-                                    </button>
-                                </div>
-
-                                <div class="eco-tour-controls">
-                                    <span class="eco-tour-counter" id="eco-tour-counter">01 / 06</span>
-                                    <button type="button" class="eco-run-btn" id="eco-run-btn" onclick="runEcosystemCycle()">
-                                        <i class="fa-solid fa-play"></i>
-                                        <span data-i18n="ecoRunBtn">Run Scenario</span>
-                                    </button>
-                                </div>
-
                                 <div class="eco-legend-bar" aria-label="Connection legend">
                                     <span class="eco-leg-item"><span class="eco-leg-swatch is-cmd"></span><span data-i18n="ecoLegCmd">CMD</span></span>
                                     <span class="eco-leg-item"><span class="eco-leg-swatch is-ro"></span><span data-i18n="ecoLegRo">RO</span></span>
@@ -589,15 +566,6 @@
                                 <button type="button" class="eco-tl-chip" data-eco-node="aether" onclick="selectEcoNode('aether')">04 · AETHER</button>
                                 <button type="button" class="eco-tl-chip" data-eco-node="vectis" onclick="selectEcoNode('vectis')">05 · VECTIS</button>
                                 <button type="button" class="eco-tl-chip" data-eco-node="dromos" onclick="selectEcoNode('dromos')">06 · DROMOS</button>
-                            </div>
-
-                            <div class="eco-ticker-box">
-                                <div class="eco-ticker-top">
-                                    <span class="eco-ticker-scenario"><span class="live-dot"></span> <span id="eco-ticker-sc-lbl">3× 3D Parallel</span></span>
-                                    <span>LIVE TRACE</span>
-                                </div>
-                                <div class="eco-ticker-progress"><div class="eco-ticker-fill" id="eco-ticker-fill"></div></div>
-                                <div class="eco-cycle-log" id="eco-cycle-log">Click Run Scenario or pick any node to inspect real ISA-95 couplings.</div>
                             </div>
                         </div>
                     </div>
