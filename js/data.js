@@ -330,6 +330,17 @@ const awardsData = [
             cream2: "#E5E0D5"
         },
         verticalWord: "CERTIFICADO",
+        logoGp: "./assets/awards/grand_prix_logo.png",
+        logoTeam: "./assets/awards/sinergia_logo.png",
+        logoProject: "./assets/awards/routemind_logo.png",
+        teamName: "Sinergia",
+        teamMembers: [
+            "Claudio Litz",
+            "Henrique Schorck",
+            "Lais Berndt",
+            "Mateus dos Santos Cavalheiro",
+            "Ryhan Schütz"
+        ],
         partners: ["SENAI", "PETROBRAS", "LHOIST", "SCHNEIDER ELECTRIC", "IVECO GROUP", "VALE"],
         pt: {
             pillLabel: "1º Lugar • Grand Prix SENAI",
@@ -338,10 +349,19 @@ const awardsData = [
             titleMain: "GRAND PRIX SENAI",
             titleAccent: "DE INOVAÇÃO",
             themeValue: "Robótica Colaborativa e Automação de Processos",
-            desc: "Conquista do 1º lugar no desafio do Grand Prix SENAI de Inovação, desenvolvendo soluções aplicadas em robótica colaborativa e automação industrial sob desafios reais propostos por grandes indústrias.",
+            desc: "Conquista coletiva do 1º lugar nacional com a equipe Sinergia, desenvolvendo o RouteMind sob desafios reais propostos por grandes indústrias.",
             dateChallenge: "13–14 Abr. 2026",
             locationIssued: "Brasília • 25 Mai. 2026",
-            signer: "Chancela: Diretoria Geral SENAI"
+            signer: "Diretoria Geral SENAI",
+            teamHeading: "EQUIPE SINERGIA",
+            teamCredit: "Vitória construída em conjunto — mérito de todos os 5 integrantes.",
+            projKicker: "PROJETO VENCEDOR // VALE — PORTO DE PONTA DA MADEIRA",
+            projPillars: [
+                { icon: "fa-triangle-exclamation", title: "O Desafio", text: "Roteirização em tempo real para veículos pesados e equipes sob interdições ferroviárias, chuva, lama e picos de trânsito." },
+                { icon: "fa-route", title: "A Solução (RouteMind)", text: "Algoritmo dinâmico (A* / Dijkstra) que pondera tipo de solo, clima, dimensões do veículo e bloqueios futuros." },
+                { icon: "fa-walkie-talkie", title: "Diferencial Zero-Tela", text: "Instruções em voz via rádios TETRA (Text-to-Speech): operação mãos-livres, foco na pista e mais segurança." }
+            ],
+            ndaNote: "Imagens do protótipo preservadas por confidencialidade industrial."
         },
         en: {
             pillLabel: "1st Place • Grand Prix SENAI",
@@ -350,10 +370,19 @@ const awardsData = [
             titleMain: "SENAI GRAND PRIX",
             titleAccent: "OF INNOVATION",
             themeValue: "Collaborative Robotics & Process Automation",
-            desc: "1st place winner in the SENAI Innovation Grand Prix challenge, engineering applied solutions in collaborative robotics and industrial process automation backed by major industry partners.",
+            desc: "Collective 1st place national victory with Team Sinergia, building RouteMind to tackle real-world challenges proposed by major industry leaders.",
             dateChallenge: "Apr 13–14, 2026",
             locationIssued: "Brasília • May 25, 2026",
-            signer: "Endorsed: SENAI General Directorate"
+            signer: "SENAI General Directorate",
+            teamHeading: "TEAM SINERGIA",
+            teamCredit: "A shared victory — full credit to all 5 teammates.",
+            projKicker: "WINNING PROJECT // VALE — PONTA DA MADEIRA PORT",
+            projPillars: [
+                { icon: "fa-triangle-exclamation", title: "The Challenge", text: "Real-time routing for heavy vehicles and field teams across rail blocks, rain, mud, and peak port congestion." },
+                { icon: "fa-route", title: "The Solution (RouteMind)", text: "Dynamic A* / Dijkstra routing weighted by surface type, weather, vehicle dimensions, and scheduled closures." },
+                { icon: "fa-walkie-talkie", title: "Zero-Screen Voice", text: "Hands-free turn-by-turn audio over TETRA radios (Text-to-Speech), keeping drivers focused on the road." }
+            ],
+            ndaNote: "Prototype visuals withheld due to industrial confidentiality."
         },
         es: {
             pillLabel: "1º Lugar • Grand Prix SENAI",
@@ -362,10 +391,19 @@ const awardsData = [
             titleMain: "GRAND PRIX SENAI",
             titleAccent: "DE INNOVACIÓN",
             themeValue: "Robótica Colaborativa y Automatización de Procesos",
-            desc: "Ganador del 1º lugar en el desafío Grand Prix SENAI de Innovación, desarrollando soluciones en robótica colaborativa y automatización industrial junto a grandes empresas del sector.",
+            desc: "Victoria nacional colectiva del 1º lugar junto al equipo Sinergia, creando RouteMind para desafíos reales de grandes industrias.",
             dateChallenge: "13–14 Abr. 2026",
             locationIssued: "Brasilia • 25 May. 2026",
-            signer: "Aval: Dirección General SENAI"
+            signer: "Dirección General SENAI",
+            teamHeading: "EQUIPO SINERGIA",
+            teamCredit: "Una victoria compartida por los 5 integrantes.",
+            projKicker: "PROYECTO GANADOR // VALE — PUERTO PONTA DA MADEIRA",
+            projPillars: [
+                { icon: "fa-triangle-exclamation", title: "El Desafío", text: "Ruteo en tiempo real para vehículos pesados bajo bloqueos ferroviarios, lluvia, barro y picos de tráfico." },
+                { icon: "fa-route", title: "La Solución (RouteMind)", text: "Algoritmo dinámico (A* / Dijkstra) que evalúa suelo, clima, dimensiones del vehículo y cierres programados." },
+                { icon: "fa-walkie-talkie", title: "Voz Cero-Pantalla", text: "Instrucciones por voz vía radios TETRA (Text-to-Speech): operación manos libres y mayor seguridad vial." }
+            ],
+            ndaNote: "Imágenes del prototipo protegidas por confidencialidad industrial."
         },
         de: {
             pillLabel: "1. Platz • Grand Prix SENAI",
@@ -374,10 +412,19 @@ const awardsData = [
             titleMain: "GRAND PRIX SENAI",
             titleAccent: "FÜR INNOVATION",
             themeValue: "Kollaborative Robotik & Prozessautomatisierung",
-            desc: "1. Platz beim Grand Prix SENAI für Innovation mit praxisnahen Lösungen für kollaborative Robotik und industrielle Prozessautomatisierung in Zusammenarbeit mit führenden Industrieunternehmen.",
+            desc: "Gemeinsamer 1. Platz auf nationaler Ebene mit Team Sinergia – Entwicklung von RouteMind für reale Herausforderungen der Industrie.",
             dateChallenge: "13.–14. Apr. 2026",
             locationIssued: "Brasília • 25. Mai 2026",
-            signer: "Direktion SENAI National"
+            signer: "Direktion SENAI National",
+            teamHeading: "TEAM SINERGIA",
+            teamCredit: "Ein gemeinsamer Erfolg aller 5 Teammitglieder.",
+            projKicker: "SIEGERPROJEKT // VALE — HAFEN PONTA DA MADEIRA",
+            projPillars: [
+                { icon: "fa-triangle-exclamation", title: "Die Herausforderung", text: "Echtzeit-Routing für Schwerfahrzeuge bei Bahnsperrungen, Regen, Schlamm und Spitzenverkehr im Hafen." },
+                { icon: "fa-route", title: "Die Lösung (RouteMind)", text: "Dynamisches A* / Dijkstra-Routing nach Bodenart, Wetter, Fahrzeugmaßen und geplanten Sperrungen." },
+                { icon: "fa-walkie-talkie", title: "Zero-Screen-Stimme", text: "Freihändige Sprachanweisungen über TETRA-Funk (Text-to-Speech) für maximale Fahrsicherheit." }
+            ],
+            ndaNote: "Prototyp-Bilder unterliegen industrieller Vertraulichkeit."
         }
     }
 ];

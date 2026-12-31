@@ -15,7 +15,7 @@ let cardImageIndices = {};
 let activeAwardId = "grand_prix_senai_2026";
 let awardConfettiAnim = null;
 
-let activeSkillFilter = "all";
+let activeSkillFilter = "to";
 let skillSearchQuery = "";
 let selectedSkillName = "";
 

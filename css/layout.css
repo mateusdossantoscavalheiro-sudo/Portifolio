@@ -816,10 +816,6 @@ body:not(.dark-mode) .pass-logo {
     will-change: transform;
 }
 
-.marquee-band:hover .marquee-track {
-    animation-play-state: paused;
-}
-
 .marquee-track span {
     font-family: 'Syne', sans-serif;
     font-weight: 800;

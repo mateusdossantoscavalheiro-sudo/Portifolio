@@ -293,8 +293,8 @@ body.dark-mode .eco-pulse-dot { fill: #00e5ff; }
     padding: 20px;
     gap: 12px;
     opacity: 0.38;
-    transform: translate3d(0, 10px, 0);
-    transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 0.65s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.42s ease;
     box-shadow: var(--shadow-card);
 }
 

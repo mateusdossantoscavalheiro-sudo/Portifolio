@@ -479,88 +479,115 @@ function inspectSkillConnection(skillText) {
 let expandedSkillCats = new Set();
 
 function toggleSkillCat(catId) {
-    if (expandedSkillCats.has(catId)) expandedSkillCats.delete(catId);
-    else expandedSkillCats.add(catId);
+    activeSkillFilter = (activeSkillFilter === catId) ? "all" : catId;
     playSfx("skillTab", catId);
     renderSkillsModal();
 }
 
 function toggleAllSkills() {
-    const allOpen = skillsData.every(c => expandedSkillCats.has(c.id));
-    if (allOpen) expandedSkillCats.clear();
-    else skillsData.forEach(c => expandedSkillCats.add(c.id));
-    playSfx("viewToggle", allOpen ? "list" : "grid");
+    activeSkillFilter = "all";
+    playSfx("viewToggle", "grid");
     renderSkillsModal();
 }
 
 function renderSkillsModal() {
-    const tabsEl = document.getElementById("skills-tabs");
     const contentEl = document.getElementById("skills-content");
     const countEl = document.getElementById("radar-total-count");
-    if (!tabsEl || !contentEl) return;
+    if (!contentEl) return;
 
-    const ui = uiStrings[currentLang];
+    const ui = uiStrings[currentLang] || uiStrings.en;
 
     let totalSkills = 0;
     skillsData.forEach(c => { totalSkills += (c.items[currentLang] || c.items.pt).length; });
     if (countEl) countEl.textContent = `${totalSkills} SKILLS`;
 
-    const allOpen = skillsData.every(c => expandedSkillCats.has(c.id));
-    let tabsHtml = `
-        <button class="skill-tab-btn ${activeSkillFilter === "all" ? "active" : ""}" onclick="setSkillFilter('all')">
-            <i class="fa-solid fa-border-all"></i> ${ui.skillsAll}
-        </button>
-    `;
-
-    skillsData.forEach(cat => {
+    // Default to first domain when entering fresh (or keep "all" if explicitly picked / searching)
+    const tilesHtml = skillsData.map(cat => {
         const label = cat.names[currentLang] || cat.names.pt;
-        tabsHtml += `
-            <button class="skill-tab-btn ${activeSkillFilter === cat.id ? "active" : ""}" onclick="setSkillFilter('${cat.id}')">
-                <i class="fa-solid ${cat.icon}"></i> ${label}
+        const count = (cat.items[currentLang] || cat.items.pt).length;
+        const typeLbl = cat.type === "soft" ? ui.softTag : ui.hardTag;
+        const isActive = activeSkillFilter === cat.id;
+        return `
+            <button type="button" class="skill-domain-tile ${isActive ? "active" : ""}" onclick="toggleSkillCat('${cat.id}')" aria-pressed="${isActive}">
+                <div class="sdt-top">
+                    <span class="sdt-icon"><i class="fa-solid ${cat.icon}"></i></span>
+                    <span class="sdt-count">${count}</span>
+                </div>
+                <span class="sdt-title">${label}</span>
+                <span class="sdt-type">${typeLbl}</span>
             </button>
         `;
-    });
-    tabsHtml += `
-        <button type="button" class="skill-toggle-all-btn" onclick="toggleAllSkills()">
-            <i class="fa-solid ${allOpen ? "fa-compress" : "fa-expand"}"></i> ${allOpen ? (ui.skillsCollapseAll || "Collapse All") : (ui.skillsExpandAll || "Expand All")}
-        </button>
-    `;
-    tabsEl.innerHTML = tabsHtml;
-
-    const filteredCats = activeSkillFilter === "all"
-        ? skillsData
-        : skillsData.filter(cat => cat.id === activeSkillFilter);
-
-    contentEl.innerHTML = filteredCats.map(cat => {
-        const title = cat.names[currentLang] || cat.names.pt;
-        const rawItems = cat.items[currentLang] || cat.items.pt;
-        const items = skillSearchQuery
-            ? rawItems.filter(s => s.toLowerCase().includes(skillSearchQuery))
-            : rawItems;
-
-        if (items.length === 0) return "";
-        const tag = cat.type === "soft" ? ui.softTag : ui.hardTag;
-        const isExpanded = Boolean(skillSearchQuery) || activeSkillFilter !== "all" || expandedSkillCats.has(cat.id);
-
-        return `
-            <section class="skill-category-card spotlight-card ${isExpanded ? "" : "is-collapsed"}">
-                <button type="button" class="skill-cat-header" onclick="toggleSkillCat('${cat.id}')" aria-expanded="${isExpanded}">
-                    <span class="skill-cat-icon"><i class="fa-solid ${cat.icon}"></i></span>
-                    <h3 class="skill-cat-title">${title}</h3>
-                    <span class="skill-cat-count">${items.length}</span>
-                    <span class="skill-cat-tag">${tag}</span>
-                    <i class="fa-solid fa-chevron-down skill-cat-chevron"></i>
-                </button>
-                <div class="skill-pills">
-                    ${items.map(skill => {
-                        const escaped = skill.replace(/'/g, "\\'");
-                        const isSel = selectedSkillName === skill;
-                        return `<button type="button" class="skill-pill ${isSel ? "selected" : ""}" onclick="inspectSkillConnection('${escaped}')">${skill}</button>`;
-                    }).join("")}
-                </div>
-            </section>
-        `;
     }).join("");
+
+    let stageTitle = ui.skillsAll || "All";
+    let stageIcon = "fa-border-all";
+    let stageBody = "";
+
+    if (skillSearchQuery) {
+        const blocks = skillsData.map(cat => {
+            const label = cat.names[currentLang] || cat.names.pt;
+            const items = (cat.items[currentLang] || cat.items.pt).filter(s => s.toLowerCase().includes(skillSearchQuery));
+            if (!items.length) return "";
+            return `
+                <div class="skill-group-block">
+                    <span class="skill-group-label">${label.toUpperCase()} · ${items.length}</span>
+                    <div class="skill-pills">
+                        ${items.map(skill => {
+                            const escaped = skill.replace(/'/g, "\\'");
+                            return `<button type="button" class="skill-pill ${selectedSkillName === skill ? "selected" : ""}" onclick="inspectSkillConnection('${escaped}')">${skill}</button>`;
+                        }).join("")}
+                    </div>
+                </div>
+            `;
+        }).filter(Boolean).join("");
+        stageBody = blocks || `<p class="skills-empty-msg">${ui.noProjectMatch || "No matching skills."}</p>`;
+        stageTitle = `"${skillSearchQuery}"`;
+        stageIcon = "fa-magnifying-glass";
+    } else if (activeSkillFilter === "all") {
+        stageBody = skillsData.map(cat => {
+            const label = cat.names[currentLang] || cat.names.pt;
+            const items = cat.items[currentLang] || cat.items.pt;
+            return `
+                <div class="skill-group-block">
+                    <span class="skill-group-label">${label.toUpperCase()} · ${items.length}</span>
+                    <div class="skill-pills">
+                        ${items.map(skill => {
+                            const escaped = skill.replace(/'/g, "\\'");
+                            return `<button type="button" class="skill-pill ${selectedSkillName === skill ? "selected" : ""}" onclick="inspectSkillConnection('${escaped}')">${skill}</button>`;
+                        }).join("")}
+                    </div>
+                </div>
+            `;
+        }).join("");
+    } else {
+        const cat = skillsData.find(c => c.id === activeSkillFilter) || skillsData[0];
+        stageTitle = cat.names[currentLang] || cat.names.pt;
+        stageIcon = cat.icon;
+        const items = cat.items[currentLang] || cat.items.pt;
+        stageBody = `
+            <div class="skill-pills">
+                ${items.map(skill => {
+                    const escaped = skill.replace(/'/g, "\\'");
+                    return `<button type="button" class="skill-pill ${selectedSkillName === skill ? "selected" : ""}" onclick="inspectSkillConnection('${escaped}')">${skill}</button>`;
+                }).join("")}
+            </div>
+        `;
+    }
+
+    contentEl.innerHTML = `
+        <div class="skills-domain-grid">${tilesHtml}</div>
+        <div class="skills-stage">
+            <div class="skills-stage-head">
+                <div class="skills-stage-title"><i class="fa-solid ${stageIcon}"></i> <span>${stageTitle}</span></div>
+                <div class="skills-stage-actions">
+                    <button type="button" class="skill-show-all-btn ${activeSkillFilter === "all" ? "active" : ""}" onclick="toggleAllSkills()">
+                        <i class="fa-solid fa-border-all"></i> ${ui.skillsAll || "All"} (${totalSkills})
+                    </button>
+                </div>
+            </div>
+            ${stageBody}
+        </div>
+    `;
 
     drawSkillsRadar();
     updateViewportMetrics();

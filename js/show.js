@@ -558,7 +558,7 @@
                         coverRevealObs.unobserve(cover);
                     }
                 });
-            }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+            }, { threshold: 0.22, rootMargin: "0px 0px -12% 0px" });
         }
         observeProjectCovers();
     }
@@ -576,7 +576,7 @@
                 cover.classList.add("is-cover-revealed");
                 return;
             }
-            cover.style.transitionDelay = `${Math.min(idx * 45, 220)}ms`;
+            cover.style.transitionDelay = `${Math.min(idx * 95, 480)}ms`;
             coverRevealObs.observe(cover);
         });
     }
@@ -703,7 +703,7 @@
 
     function assemblePyramid() {
         const order = ["dromos", "vectis", "vigilia", "praxis", "aether", "nexus"];
-        const delays = { dromos: 0, vectis: 90, vigilia: 180, praxis: 270, aether: 270, nexus: 370 };
+        const delays = { dromos: 0, vectis: 160, vigilia: 320, praxis: 480, aether: 480, nexus: 660 };
         order.forEach(id => {
             const el = document.querySelector(`.eco-p-node[data-eco-node="${id}"]`);
             if (!el) return;
@@ -714,7 +714,7 @@
         const edgePaths = document.querySelectorAll("#eco-pyramid-stage .eco-edge-path");
         edgePaths.forEach((p, idx) => {
             p.setAttribute("pathLength", "100");
-            p.style.animationDelay = `${180 + idx * 75}ms`;
+            p.style.animationDelay = `${280 + idx * 120}ms`;
             p.classList.add("is-drawing");
         });
         setTimeout(() => {
@@ -723,7 +723,7 @@
                 p.style.animationDelay = "";
                 p.removeAttribute("pathLength");
             });
-        }, 1450);
+        }, 2600);
     }
 
     function skipEcoTour() {
@@ -840,16 +840,25 @@
             awObs.observe(awardsSec);
         }
 
-        // 2. Skills Radar draws axis-by-axis when entering viewport
+        // 2. Skills Radar draws axis-by-axis bidirectionally (resets when leaving viewport!)
         const radarCanvas = document.getElementById("skills-radar");
         if (radarCanvas && typeof drawSkillsRadar === "function") {
             const rObs = new IntersectionObserver(entries => {
-                if (entries[0].isIntersecting && !radarDrawn) {
-                    radarDrawn = true;
-                    rObs.disconnect();
-                    animateRadarDraw();
+                const visible = entries[0].isIntersecting;
+                if (visible) {
+                    if (!radarDrawn) {
+                        radarDrawn = true;
+                        animateRadarDraw();
+                    }
+                } else {
+                    radarDrawn = false;
+                    if (radarRafId) {
+                        cancelAnimationFrame(radarRafId);
+                        radarRafId = null;
+                    }
+                    drawSkillsRadar(0);
                 }
-            }, { threshold: 0.3 });
+            }, { threshold: 0.28, rootMargin: "0px 0px -8% 0px" });
             rObs.observe(radarCanvas);
         }
     }
@@ -937,7 +946,7 @@
     function animateRadarDraw() {
         if (radarRafId) cancelAnimationFrame(radarRafId);
         const start = performance.now();
-        const dur = 860;
+        const dur = 1750;
         const tick = now => {
             if (document.hidden) {
                 radarRafId = requestAnimationFrame(tick);
@@ -967,7 +976,7 @@
         if (contactSec && contactTitle && "IntersectionObserver" in window) {
             const cObs = new IntersectionObserver(entries => {
                 contactTitle.classList.toggle("is-contact-landed", entries[0].isIntersecting);
-            }, { threshold: 0.2 });
+            }, { threshold: 0.32 });
             cObs.observe(contactSec);
         }
 

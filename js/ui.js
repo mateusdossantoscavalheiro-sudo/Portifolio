@@ -351,12 +351,12 @@ function initScrollRevealsAndKinetic() {
         return;
     }
 
-    // Bidirectional Section Title Reveal (appears approaching, resets leaving — matches Hero card & flags!)
+    // Bidirectional Section Title Reveal (slow silky entrance when clearly in view, smooth reset on exit)
     const revealObs = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             entry.target.classList.toggle("is-revealed", entry.isIntersecting);
         });
-    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+    }, { threshold: 0.2, rootMargin: "0px 0px -12% 0px" });
 
     revealEls.forEach(el => revealObs.observe(el));
 

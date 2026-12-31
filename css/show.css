@@ -261,8 +261,8 @@ html.show-act3-ready #projects-showcase .showcase-cover:not(.is-cover-revealed) 
 
 html.show-act3-ready #projects-showcase .showcase-cover {
     transition:
-        clip-path 0.58s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.42s ease;
+        clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: clip-path, opacity;
 }
 
@@ -285,7 +285,7 @@ html.show-act3-ready #projects-showcase .showcase-cover::before {
 }
 
 html.show-act3-ready #projects-showcase .showcase-cover.is-cover-revealed::before {
-    animation: showChamferSweep 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: showChamferSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Clean zero-shake modal entrance (replaces stretching View Transitions cover morph!) */
@@ -366,10 +366,10 @@ html.show-act4-ready #sec-ecosystem .eco-p-node:not(.is-assembled) {
 
 html.show-act4-ready #sec-ecosystem .eco-p-node {
     transition:
-        opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.18s ease,
-        box-shadow 0.18s ease;
+        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
 }
 
 html.show-act4-ready #sec-ecosystem .eco-p-node.is-assembled {
@@ -392,7 +392,7 @@ html.show-act4-ready #sec-ecosystem .eco-p-node.is-assembled {
 html.show-act4-ready .eco-edge-path.is-drawing {
     stroke-dasharray: 100 !important;
     stroke-dashoffset: 100;
-    animation: showEdgeDraw 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: showEdgeDraw 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes showEdgeDraw {
@@ -712,8 +712,8 @@ html.show-act7-ready #sec-contact .contact-big-title:not(.is-contact-landed) {
 html.show-act7-ready #sec-contact .contact-big-title {
     transform-origin: center center;
     transition:
-        transform 0.62s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.45s ease;
+        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.95s ease;
     will-change: transform, opacity;
 }
 
@@ -743,8 +743,8 @@ html.show-act7-ready #sec-contact .contact-big-title.is-contact-landed {
 
 /* ================= SCROLLYTELLING — SUBTLE SECTION ENTRANCE REVEALS (NEVER HIDES TALL SECTIONS!) ================= */
 html.show-sec-reveal .section-block:not(#hero) {
-    transform: translate3d(0, 16px, 0);
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translate3d(0, 28px, 0);
+    transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.show-sec-reveal .section-block.is-sec-entered {
@@ -755,5 +755,87 @@ html.show-sec-reveal .section-block.is-sec-entered {
     html.show-sec-reveal .section-block:not(#hero) {
         transform: none !important;
         transition: none !important;
+    }
+}
+
+/* ================= ZERO-GRAVITY IDLE FLOAT & CONTAINED AMBIENT DEPTH (SILKY 60 FPS) ================= */
+@keyframes showZeroG {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes showZeroGSoft {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -6px, 0); }
+}
+
+/* Silky sine-eased float ONLY on crisp vector emblems (removed from canvas & huge text to prevent stair-stepping!) */
+.eco-preview-frame.is-roadmap-frame i {
+    animation: showZeroGSoft 4.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.gp-logo-img {
+    animation: showZeroGSoft 4.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+/* Strictly clipped ambient depth glows (zero blur filter, zero horizontal overflow!) */
+#hero,
+#sec-awards,
+#sec-contact {
+    position: relative;
+    overflow: clip;
+}
+
+#hero::after,
+#sec-awards::before,
+#sec-contact::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    opacity: 0.14;
+    background: radial-gradient(circle, rgba(var(--accent-rgb), 0.75) 0%, transparent 68%);
+}
+
+#hero::after {
+    width: 460px;
+    height: 460px;
+    right: -120px;
+    top: 10%;
+}
+
+#sec-awards::before {
+    width: 380px;
+    height: 380px;
+    left: -140px;
+    top: 22%;
+}
+
+#sec-contact::before {
+    width: 440px;
+    height: 440px;
+    right: -140px;
+    bottom: -100px;
+}
+
+#hero > .container,
+#sec-awards > .container,
+#sec-contact > .container {
+    position: relative;
+    z-index: 2;
+}
+
+body:not(.dark-mode) #hero::after,
+body:not(.dark-mode) #sec-awards::before,
+body:not(.dark-mode) #sec-contact::before {
+    opacity: 0.08;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eco-preview-frame.is-roadmap-frame i,
+    .gp-logo-img {
+        animation: none !important;
+        will-change: auto !important;
     }
 }
