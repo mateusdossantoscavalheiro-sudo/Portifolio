@@ -531,6 +531,7 @@ function getSearchableDestinations() {
         { icon: "fa-wave-square", label: `08 · ${ui.navLab}`, tag: "SANDBOX", keywords: "lab simulador mqtt neural sandbox 3d webgl nexus", run: () => scrollToSection("sec-lab") },
         { icon: "fa-brands fa-github", label: `09 · ${ui.navGithub} — Repositórios & Commits`, tag: "LIVE API", keywords: "github repos commits codigo api", run: () => scrollToSection("sec-github") },
         { icon: "fa-paper-plane", label: `10 · ${ui.btnContact}`, tag: "SECTION", keywords: "contato whatsapp linkedin email github", run: () => scrollToSection("sec-contact") },
+        { icon: "fa-truck-fast", label: "DROMOS // AMR — VDA 5050 Fleet Control Tower (:8060)", tag: "PROJECT", keywords: "dromos amr agv vda 5050 whca iso 3691-4 lidar intralogistica fleet andon rework", run: () => openProject("dromos") },
         { icon: "fa-layer-group", label: "NEXUS // APS — ISA-95 L4 Order Orchestrator (:8050)", tag: "PROJECT", keywords: "nexus aps erp l4 isa-95 iec 62264 iatf 16949 orders txt rework packml abort parallel", run: () => openProject("nexus") },
         { icon: "fa-screwdriver-wrench", label: "AETHER // CMMS — FMEA, MTBF & Confiabilidade", tag: "PROJECT", keywords: "aether cmms fmea rpn mtbf mttr manutencao estoque docker argon2id", run: () => openProject("aether") },
         { icon: "fa-bolt", label: "VECTIS // EMS — ISO 50001, ANEEL & Power Quality", tag: "PROJECT", keywords: "vectis ems energia iso 50001 aneel demanda capacitor kvar fp fator potencia load shed", run: () => openProject("vectis") },

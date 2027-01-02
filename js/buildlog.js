@@ -501,6 +501,72 @@ const buildLogData = {
                 de: { tag: "05 // NACHARBEIT", short: "39 / 39 OK", title: "Order Tracker, Nacharbeit & Belege", desc: "Verfolgt Unteraufträge & Belege (PED-2026-0042 20/20 OK). Bei TRIO67 führten 4 NOK zu OP-0057/0058 -> 39/39 OK.", deliverable: "Beleg RCP-PED-2026-TRIO67" }
             }
         ]
+    },
+    dromos: {
+        label: "DROMOS // AMR",
+        icon: "fa-truck-fast",
+        steps: [
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "PIVOT // 3D -> 2D CONTROL TOWER",
+                    title: "48x30 Orthographic Grid & Offscreen Cache",
+                    lines: [
+                        "PIVOT    3D overhead -> 2D top-down SCADA/WMS",
+                        "GRID     48 x 30 tiles (64x64 sprite cache)",
+                        "PERF     Zero shadowBlur · Locked 60 FPS",
+                        "LAYERS   base_grid (FLOOR/WALL) + overlays",
+                        "STYLE    Industrial White Matte · Dark/Light"
+                    ]
+                },
+                en: { tag: "01 // PIVOT", short: "2D Tower", title: "Pivot from 3D to 2D Control Tower", desc: "Moved from noisy 3D to a crisp 48x30 orthographic Control Tower with offscreen static caching locked at 60 FPS.", deliverable: "60 FPS Canvas + 2-Layer Schema" },
+                pt: { tag: "01 // PIVÔ", short: "Torre 2D", title: "Pivô do 3D para Torre de Controle 2D", desc: "Migrou de 3D pesado para uma Torre 2D 48x30 com cache offscreen estático cravado em 60 FPS.", deliverable: "Canvas 60 FPS + Schema 2 Camadas" },
+                es: { tag: "01 // PIVOTE", short: "Torre 2D", title: "Pivote de 3D a Torre de Control 2D", desc: "Pasó de 3D pesado a una Torre 2D 48x30 con caché offscreen estático fijo en 60 FPS.", deliverable: "Canvas 60 FPS + Esquema 2 Capas" },
+                de: { tag: "01 // PIVOT", short: "2D-Leitstand", title: "Wechsel von 3D zu 2D-Leitstand", desc: "Statt überladenem 3D ein klarer 48x30-Leitstand mit Offscreen-Cache und konstanten 60 FPS.", deliverable: "60-FPS-Canvas + 2-Ebenen-Schema" }
+            },
+            {
+                mediaType: "blueprint",
+                blueprint: {
+                    badge: "PATHFINDING // 8-DIR WHCA*",
+                    title: "engine/whca_planner.py (ISO 3691-4)",
+                    lines: [
+                        "TABLE    3D (x, y, t) reservation window",
+                        "MOVE     Cardinal 1.0 | Diagonal sqrt(2)",
+                        "HEUR     Octile distance + reverse-Dijkstra",
+                        "SAFETY   Strict no-corner-cutting + ONE_WAY",
+                        "FLEET    Ignore parked IDLE/CHARGING AMRs"
+                    ]
+                },
+                en: { tag: "02 // WHCA*", short: "8-Dir Path", title: "8-Directional WHCA* & ISO 3691-4", desc: "Cooperative space-time reservations prevent collisions, deadlocks, and X-crossings with Octile heuristics and no corner cutting.", deliverable: "Zero-Deadlock Cooperative Router" },
+                pt: { tag: "02 // WHCA*", short: "Rota 8-Dir", title: "WHCA* 8-Direcional & ISO 3691-4", desc: "Reservas espaço-tempo evitam colisões, deadlocks e cruzamentos em X com heurística Octile e sem corte de canto.", deliverable: "Roteador Cooperativo Sem Deadlock" },
+                es: { tag: "02 // WHCA*", short: "Ruta 8-Dir", title: "WHCA* 8-Direccional e ISO 3691-4", desc: "Reservas espacio-tiempo evitan colisiones, bloqueos y cruces en X con heurística Octile sin cortar esquinas.", deliverable: "Enrutador Cooperativo Sin Bloqueos" },
+                de: { tag: "02 // WHCA*", short: "8-Dir-Route", title: "8-Direktionales WHCA* & ISO 3691-4", desc: "Raum-Zeit-Reservierungen verhindern Kollisionen, Deadlocks und X-Kreuzungen mit Octile-Heuristik.", deliverable: "Kollisionsfreier Flottenrouter" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/dromos/miniature_p2.jpg",
+                en: { tag: "03 // EDITOR", short: "2-Layer Map", title: "Modular 2-layer Layout Editor", desc: "Split Blocks/Areas & Elements picker with sprite thumbnails, axis rack extension, BFS topology check, and strict placement rules.", deliverable: "3 Presets + BFS Topology Gate" },
+                pt: { tag: "03 // EDITOR", short: "Mapa 2 Cam.", title: "Editor modular de layout em 2 camadas", desc: "Seletor separado de Áreas e Elementos com sprites, extensão por eixo, validação BFS e regras estritas de posicionamento.", deliverable: "3 Presets + Validador BFS" },
+                es: { tag: "03 // EDITOR", short: "Mapa 2 Capas", title: "Editor modular de layout en 2 capas", desc: "Selector separado de Áreas y Elementos con sprites, extensión por eje, validación BFS y reglas estrictas.", deliverable: "3 Presets + Validador BFS" },
+                de: { tag: "03 // EDITOR", short: "2-Ebenen", title: "Modularer 2-Ebenen-Layout-Editor", desc: "Getrennte Auswahl für Zonen und Elemente mit Sprites, Achsenerweiterung, BFS-Prüfung und strengen Platzierungsregeln.", deliverable: "3 Presets + BFS-Topologie-Gate" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/dromos/miniature_p3.jpg",
+                en: { tag: "04 // VDA 5050", short: "LiDAR & VDA", title: "VDA 5050 Inspector & LiFePO4 physics", desc: "Standardized JSON/MQTT order & instantActions frames, 360° virtual LiDAR fields, DEAD_BATTERY rescue, and 90% charge lock.", deliverable: "VDA 5050 v2.x + Rescue Workflow" },
+                pt: { tag: "04 // VDA 5050", short: "LiDAR & VDA", title: "Inspetor VDA 5050 & bateria LiFePO4", desc: "Frames JSON/MQTT (order/instantActions), campos LiDAR 360°, resgate de bateria em 0% e trava de recarga em 90%.", deliverable: "VDA 5050 v2.x + Fluxo de Resgate" },
+                es: { tag: "04 // VDA 5050", short: "LiDAR y VDA", title: "Inspector VDA 5050 y batería LiFePO4", desc: "Tramas JSON/MQTT (order/instantActions), LiDAR 360°, rescate en 0% y bloqueo de carga al 90%.", deliverable: "VDA 5050 v2.x + Flujo de Rescate" },
+                de: { tag: "04 // VDA 5050", short: "LiDAR & VDA", title: "VDA-5050-Inspektor & LiFePO4-Akku", desc: "Standardisierte JSON/MQTT-Frames, 360°-LiDAR-Felder, Akku-Rettung bei 0% und 90%-Ladesperre.", deliverable: "VDA 5050 v2.x + Rettungslogik" }
+            },
+            {
+                mediaType: "image",
+                img: "./assets/ecosystem/dromos_amrs_rework.jpg",
+                en: { tag: "05 // LIVE TRIO", short: "45/45 + 1 RW", title: "NEXUS + PRAXIS + DROMOS closed-loop", desc: "On PED-2026-TRIO-DROMO, AMR #01 hauled the 1 NOK tote to Rework while #02/#03 pulled RAW stock next to live Andon boards.", deliverable: "Receipt RCP-PED-2026-TRIO-DROMO" },
+                pt: { tag: "05 // TRIO REAL", short: "45/45 + 1 RW", title: "NEXUS + PRAXIS + DROMOS ao vivo", desc: "Em PED-2026-TRIO-DROMO, AMR #01 levou 1 caixa NOK ao Retrabalho enquanto #02/#03 puxaram matéria-prima com Andon ao vivo.", deliverable: "Recibo RCP-PED-2026-TRIO-DROMO" },
+                es: { tag: "05 // TRÍO REAL", short: "45/45 + 1 RW", title: "NEXUS + PRAXIS + DROMOS en vivo", desc: "En PED-2026-TRIO-DROMO, AMR #01 llevó 1 caja NOK a Retrabajo mientras #02/#03 repusieron materia prima con Andon.", deliverable: "Recibo RCP-PED-2026-TRIO-DROMO" },
+                de: { tag: "05 // LIVE-TRIO", short: "45/45 + 1 RW", title: "NEXUS + PRAXIS + DROMOS live", desc: "Bei PED-2026-TRIO-DROMO brachte AMR #01 1 NOK-Kiste zur Nacharbeit, #02/#03 holten Rohmaterial bei Live-Andon.", deliverable: "Beleg RCP-PED-2026-TRIO-DROMO" }
+            }
+        ]
     }
 };
 
@@ -581,22 +647,71 @@ function toggleBuildPlay() {
     }, 1850);
 }
 
-function initBuildChapterObserver() {
-    if (buildChapterObserver) { buildChapterObserver.disconnect(); buildChapterObserver = null; }
-    if (!("IntersectionObserver" in window)) return;
-    const chapters = document.querySelectorAll("#bl-chapters-track .bl-chapter");
+let blScrollTicking = false;
+let blScrollBound = false;
+
+function updateBuildScrollyProgress() {
+    blScrollTicking = false;
+    const track = document.getElementById("bl-chapters-track");
+    if (!track) return;
+    const chapters = track.querySelectorAll(".bl-chapter");
     if (!chapters.length) return;
 
-    buildChapterObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const pid = entry.target.getAttribute("data-bl-chapter");
-                if (pid) selectBuildProject(pid, true);
-            }
+    const isMobile = window.innerWidth <= 980;
+    if (isMobile || (typeof prefersReducedMotion !== "undefined" && prefersReducedMotion)) {
+        chapters.forEach(ch => {
+            ch.style.removeProperty("--ch-op");
+            ch.style.removeProperty("--ch-ty");
+            ch.style.removeProperty("--ch-sc");
         });
-    }, { rootMargin: "-35% 0px -35% 0px", threshold: 0.05 });
+        return;
+    }
 
-    chapters.forEach(ch => buildChapterObserver.observe(ch));
+    const trackRect = track.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    if (trackRect.bottom < -120 || trackRect.top > vh + 120) return;
+
+    const vpCenter = 72 + (vh - 72) * 0.45;
+    let bestId = null;
+    let bestDist = Infinity;
+
+    chapters.forEach(ch => {
+        const r = ch.getBoundingClientRect();
+        const chCenter = r.top + r.height * 0.5;
+        const absDist = Math.abs(chCenter - vpCenter);
+        const norm = Math.min(1, absDist / (Math.max(r.height * 0.92, vh * 0.48)));
+        const ease = 1 - norm * norm * (3 - 2 * norm); // smoothstep proximity 1 -> 0
+        const op = 0.22 + 0.78 * ease;
+        const ty = (1 - ease) * (chCenter > vpCenter ? 18 : -14);
+        const sc = 0.968 + 0.032 * ease;
+        ch.style.setProperty("--ch-op", op.toFixed(3));
+        ch.style.setProperty("--ch-ty", `${ty.toFixed(1)}px`);
+        ch.style.setProperty("--ch-sc", sc.toFixed(3));
+        if (absDist < bestDist) {
+            bestDist = absDist;
+            bestId = ch.getAttribute("data-bl-chapter");
+        }
+    });
+
+    if (bestId && bestId !== activeBuildProj) {
+        selectBuildProject(bestId, true);
+    }
+}
+
+function initBuildChapterObserver() {
+    if (buildChapterObserver) { buildChapterObserver.disconnect(); buildChapterObserver = null; }
+    if (!blScrollBound) {
+        blScrollBound = true;
+        const onScrollOrResize = () => {
+            if (!blScrollTicking) {
+                blScrollTicking = true;
+                requestAnimationFrame(updateBuildScrollyProgress);
+            }
+        };
+        window.addEventListener("scroll", onScrollOrResize, { passive: true });
+        window.addEventListener("resize", onScrollOrResize, { passive: true });
+    }
+    requestAnimationFrame(updateBuildScrollyProgress);
 }
 
 function renderBuildCenterMedia(rawStep, step, ui, animateWipe) {

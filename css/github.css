@@ -1,4 +1,59 @@
 /* ================= 07. LIVE GITHUB TELEMETRY FEED ================= */
+/* Seamless atmospheric fade from 08 // SANDBOX into 09 // GITHUB */
+#sec-github {
+    position: relative;
+    border-top: none;
+    padding-top: 64px;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        color-mix(in srgb, var(--bg-alt) 52%, transparent) 30px,
+        var(--bg-alt) 82px,
+        var(--bg-alt) 100%
+    );
+}
+
+#sec-github::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(86%, 980px);
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(var(--accent-rgb), 0.22) 22%,
+        rgba(var(--accent-rgb), 0.6) 50%,
+        rgba(var(--accent-rgb), 0.22) 78%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+#sec-github::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 1100px);
+    height: 96px;
+    background: radial-gradient(
+        ellipse 54% 90% at 50% 18%,
+        rgba(var(--accent-rgb), 0.085) 0%,
+        transparent 72%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+#sec-github > .container {
+    position: relative;
+    z-index: 1;
+}
+
 .gh-bento-shell {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);

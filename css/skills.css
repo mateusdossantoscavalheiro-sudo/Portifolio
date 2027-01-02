@@ -33,19 +33,19 @@
 /* Unified 2-column matrix: Radar (left) + Single Non-Duplicated Skill Deck (right) */
 .skills-matrix-layout {
     display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-columns: 308px minmax(0, 1fr);
     gap: 18px;
-    align-items: stretch;
+    align-items: start;
 }
 
 .radar-panel {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: 18px;
-    padding: 16px;
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 6px;
 }
 
 .radar-header {
@@ -66,7 +66,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 255px;
+    min-height: 224px;
 }
 
 #skills-radar {
@@ -76,18 +76,64 @@
 }
 
 .radar-caption {
-    margin-top: 10px;
-    font-size: 0.78rem;
-    line-height: 1.48;
+    margin-top: 6px;
+    font-size: 0.74rem;
+    line-height: 1.38;
     color: var(--text-secondary);
     text-align: center;
     padding-top: 10px;
     border-top: 1px solid var(--border-subtle);
-    min-height: 44px;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+.radar-connected-head {
+    display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 3px;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 0.72rem;
+    color: var(--text-primary);
+}
+.radar-connected-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px solid var(--accent-border);
+}
+.radar-connected-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+}
+.radar-proj-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+    white-space: nowrap;
+}
+.radar-proj-chip:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+    transform: translate3d(0, -1px, 0);
 }
 
 /* Right Column: 5 Domain Selector Tiles + Single Focused Skill Stage */

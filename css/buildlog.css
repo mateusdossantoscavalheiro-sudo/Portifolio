@@ -10,14 +10,30 @@
     position: sticky;
     top: 72px;
     align-self: start;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 20px;
-    padding: 14px;
-    box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+.bl-sticky-stage .section-head {
+    margin-bottom: 0;
+    gap: 6px;
+}
+
+.bl-sticky-stage .section-title {
+    font-size: clamp(1.32rem, 2.15vw, 1.85rem);
+    line-height: 1.05;
+}
+
+.bl-orbital-shell {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .bl-sticky-head {
@@ -50,7 +66,7 @@
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9.1;
-    max-height: 360px;
+    max-height: 238px;
     background: var(--bg-surface-2);
     border: 1px solid var(--border-subtle);
     border-radius: 14px;
@@ -348,21 +364,21 @@
     background: var(--bg-surface-2);
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
-    padding: 10px 12px;
+    padding: 8px 11px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
 }
 
 .bl-active-step-copy strong {
     font-family: 'Syne', sans-serif;
-    font-size: 0.94rem;
+    font-size: 0.88rem;
     font-weight: 800;
 }
 
 .bl-active-step-copy p {
-    font-size: 0.74rem;
-    line-height: 1.4;
+    font-size: 0.71rem;
+    line-height: 1.35;
     color: var(--text-secondary);
 }
 
@@ -401,7 +417,7 @@
 }
 
 .bl-chapter {
-    min-height: 54vh;
+    min-height: 58vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -410,16 +426,16 @@
     border: 1.5px solid var(--border-subtle);
     border-radius: 20px;
     padding: 18px 20px;
-    opacity: 0.4;
-    transform: translate3d(0, 18px, 0);
-    transition: opacity 0.65s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.42s ease;
+    opacity: var(--ch-op, 0.36);
+    transform: translate3d(0, var(--ch-ty, 14px), 0) scale(var(--ch-sc, 0.975));
+    will-change: opacity, transform;
+    transition: border-color 0.32s ease, box-shadow 0.32s ease;
     box-shadow: var(--shadow-card);
 }
 
 .bl-chapter.is-active {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
     border-color: var(--accent);
+    box-shadow: var(--shadow-card), 0 0 0 1px rgba(var(--accent-rgb), 0.25);
 }
 
 .bl-ch-kicker {

@@ -61,6 +61,8 @@ const AETHER_MAX_PER_COL = 5;
 let aetherOrders = [];
 let aetherSelectedId = null;
 let aetherRafStarted = false;
+let aetherUnreadCount = 0;
+let aetherLatestAlert = null;
 let aetherParts = [
     { sku: "BLT-DRV-HTD", name: "HTD Timing Drive Belt 8M-720", qty: 1, min: 2 },
     { sku: "BRG-6205-2RS", name: "Deep Groove Ball Bearing 6205-2RS", qty: 2, min: 2 },
@@ -129,7 +131,47 @@ function triggerAetherFromVigilia(assetId, vigiliaEv) {
     pushAetherLog(`AUTO_TRIAGE ${src}(${assetId}) -> ${mwoId} [${sig} · RPN ${rule.rpn}]`);
     playSfx("mwoOpen");
     showToast(`AETHER capturou ${vigiliaEv} em ${assetId} → ${mwoId}`);
+    if (typeof labMode !== "undefined" && labMode !== "aether") {
+        aetherUnreadCount++;
+        aetherLatestAlert = { mwoId, assetId, sig, rpn: rule.rpn };
+        showAetherLiveBanner();
+    }
     renderAetherLab();
+}
+
+function showAetherLiveBanner() {
+    const banner = document.getElementById("aether-live-banner");
+    const tab = document.getElementById("lab-tab-aether");
+    if (tab) tab.classList.add("has-unread");
+    if (!banner || !aetherLatestAlert) return;
+    const ui = uiStrings[currentLang] || uiStrings.en;
+    const a = aetherLatestAlert;
+    banner.hidden = false;
+    banner.innerHTML = `
+        <span class="aether-live-banner-info">
+            <i class="fa-solid fa-bell"></i>
+            <span>${ui.aetherAlertTitle || "AETHER MWO OPENED"}: ${a.mwoId} · ${a.assetId} (${a.sig} · RPN ${a.rpn})</span>
+        </span>
+        <div class="aether-live-banner-actions">
+            <button type="button" class="aether-banner-open-btn" onclick="openAetherFromAlert()">${ui.aetherAlertOpen || "Open AETHER →"}</button>
+            <button type="button" class="aether-banner-close-btn" onclick="dismissAetherAlert()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    `;
+}
+
+function openAetherFromAlert() {
+    if (aetherLatestAlert && aetherLatestAlert.mwoId) aetherSelectedId = aetherLatestAlert.mwoId;
+    dismissAetherAlert();
+    if (typeof switchLabMode === "function") switchLabMode("aether");
+}
+
+function dismissAetherAlert() {
+    aetherUnreadCount = 0;
+    aetherLatestAlert = null;
+    const banner = document.getElementById("aether-live-banner");
+    if (banner) banner.hidden = true;
+    const tab = document.getElementById("lab-tab-aether");
+    if (tab) tab.classList.remove("has-unread");
 }
 
 function simulateFaultFromVigiliaBridge() {

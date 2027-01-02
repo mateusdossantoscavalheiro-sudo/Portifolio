@@ -11,25 +11,25 @@ const ecosystemScenarios = {
                 { node: "nexus",   edges: ["edge-nexus-praxis"], text: "01/04 · NEXUS (:8050) parses 1 v2 .txt order PED-2026-TRIO55 (26 pcs, 3 recipes)." },
                 { node: "vigilia", edges: ["edge-vigilia-nexus"], text: "02/04 · VIGILIA (:8000) polled READ-ONLY (graceful > 1.5s FALLBACK safe)." },
                 { node: "praxis",  edges: ["edge-nexus-praxis", "edge-praxis-nexus"], text: "03/04 · PRAXIS (:8003) executes 3 concurrent 3D cells: 367.9s → 189.04s (1.95× faster!)." },
-                { node: "dromos",  edges: ["edge-dromos-roadmap"], text: "04/04 · DROMOS [ROADMAP] slated to ferry finished WIP batches via VDA 5050 / A*." }
+                { node: "dromos",  edges: ["edge-dromos-roadmap"], text: "04/04 · DROMOS (:8060) ferries RAW/OK/NOK crates via 8-Dir WHCA* (VDA 5050)." }
             ],
             pt: [
                 { node: "nexus",   edges: ["edge-nexus-praxis"], text: "01/04 · NEXUS (:8050) lê 1 contrato .txt v2 PED-2026-TRIO55 (26 pçs, 3 receitas)." },
                 { node: "vigilia", edges: ["edge-vigilia-nexus"], text: "02/04 · VIGILIA (:8000) consultado READ-ONLY (fallback gracioso > 1.5s)." },
                 { node: "praxis",  edges: ["edge-nexus-praxis", "edge-praxis-nexus"], text: "03/04 · PRAXIS (:8003) roda 3 células 3D em paralelo: 367.9s → 189.04s (1.95×!)." },
-                { node: "dromos",  edges: ["edge-dromos-roadmap"], text: "04/04 · DROMOS [ROADMAP] previsto para mover lotes WIP via VDA 5050 / A*." }
+                { node: "dromos",  edges: ["edge-dromos-roadmap"], text: "04/04 · DROMOS (:8060) transporta caixas RAW/OK/NOK via WHCA* 8-Dir (VDA 5050)." }
             ],
             es: [
                 { node: "nexus",   edges: ["edge-nexus-praxis"], text: "01/04 · NEXUS (:8050) analiza 1 contrato .txt v2 PED-2026-TRIO55 (26 uds, 3 recetas)." },
                 { node: "vigilia", edges: ["edge-vigilia-nexus"], text: "02/04 · VIGILIA (:8000) consultado READ-ONLY (fallback > 1.5s)." },
                 { node: "praxis",  edges: ["edge-nexus-praxis", "edge-praxis-nexus"], text: "03/04 · PRAXIS (:8003) lanza 3 celdas 3D en paralelo: 367.9s → 189.04s (1.95×)." },
-                { node: "dromos",  edges: ["edge-dromos-roadmap"], text: "04/04 · DROMOS [ROADMAP] previsto para mover lotes WIP vía VDA 5050 / A*." }
+                { node: "dromos",  edges: ["edge-dromos-roadmap"], text: "04/04 · DROMOS (:8060) mueve cajas RAW/OK/NOK vía WHCA* 8-Dir (VDA 5050)." }
             ],
             de: [
                 { node: "nexus",   edges: ["edge-nexus-praxis"], text: "01/04 · NEXUS (:8050) liest 1 .txt-v2-Auftrag PED-2026-TRIO55 (26 Teile, 3 Rezepte)." },
                 { node: "vigilia", edges: ["edge-vigilia-nexus"], text: "02/04 · VIGILIA (:8000) READ-ONLY abgefragt (Fallback > 1.5s)." },
                 { node: "praxis",  edges: ["edge-nexus-praxis", "edge-praxis-nexus"], text: "03/04 · PRAXIS (:8003) startet 3 parallele 3D-Zellen: 367.9s → 189.04s (1.95×)." },
-                { node: "dromos",  edges: ["edge-dromos-roadmap"], text: "04/04 · DROMOS [ROADMAP] für physischen WIP-Transfer via VDA 5050 / A* geplant." }
+                { node: "dromos",  edges: ["edge-dromos-roadmap"], text: "04/04 · DROMOS (:8060) fährt RAW/OK/NOK-Kisten per 8-Dir WHCA* (VDA 5050)." }
             ]
         }
     },
@@ -135,7 +135,7 @@ const ecosystemNodes = {
             { kind: "cmd", to: "praxis", textKey: "ecoEdgeNexusPraxisCmd" },
             { kind: "tel", from: "praxis", to: "nexus", textKey: "ecoEdgePraxisNexusTel" },
             { kind: "ro", from: "vigilia", to: "nexus", textKey: "ecoEdgeVigiliaNexusRo" },
-            { kind: "roadmap", to: "dromos", textKey: "ecoEdgeNexusDromos" }
+            { kind: "ro", to: "dromos", textKey: "ecoEdgeNexusDromos" }
         ],
         edgeIds: ["edge-nexus-praxis", "edge-praxis-nexus", "edge-vigilia-nexus", "edge-dromos-roadmap"],
         pt: { shortRole: "Orquestrador .txt v1/v2 e APS.", title: "NEXUS // APS & Order Orchestrator", industryRole: "Planejamento (APS): decide o que, quanto e em qual ordem produzir — acima da execução peça a peça do MES.", desc: "Split por risco após leitura read-only do VIGILIA (fallback > 1.5s), 3 células 3D simultâneas no PRAXIS (367.9s → 189.04s), retrabalho direcionado (39/39 OK) e cancelamento bilateral via MQTT PackML ABORT." },
@@ -152,7 +152,7 @@ const ecosystemNodes = {
         edgesOut: [
             { kind: "cmd", from: "nexus", to: "praxis", textKey: "ecoEdgeNexusPraxisCmd" },
             { kind: "tel", to: "nexus", textKey: "ecoEdgePraxisNexusTel" },
-            { kind: "roadmap", to: "dromos", textKey: "ecoEdgePraxisDromos" }
+            { kind: "tel", to: "dromos", textKey: "ecoEdgePraxisDromos" }
         ],
         edgeIds: ["edge-nexus-praxis", "edge-praxis-nexus", "edge-dromos-roadmap"],
         pt: { shortRole: "MES, robô 6-DOF e visão OpenCV.", title: "PRAXIS // MES & 3D Digital Twin", industryRole: "Execução (MES): controla como produzir, receitas de célula, estados PackML e inspeção óptica OK/NOK.", desc: "Recebe OPs do NEXUS (sem acoplamento direto ao VIGILIA), executa até 3 células 3D simultâneas em C# 20 Hz e reporta OK/NOK ao NEXUS." },
@@ -208,24 +208,30 @@ const ecosystemNodes = {
         de: { shortRole: "ISO 50001, kVAR & SHED.", title: "VECTIS // Energiemanagement (EMS)", industryRole: "Energie (EMS): verhindert 15-Min-Laststrafen, kompensiert Blindleistung und wirft Lasten ab.", desc: "Synchronisiert `vigilia_historian.db` read-only und sendet bidirektional MQTT SHED/RESTORE." }
     },
     dromos: {
-        id: "dromos", step: "06", name: "DROMOS", port: "ROADMAP", level: "Intralogistics // AMR",
-        icon: "fa-truck-fast", accentColor: "#94a3b8", cover: "",
-        isRoadmap: true, labMode: null,
-        standards: ["VDA 5050", "MQTT / JSON", "A* Pathfinding", "WIP Transfer"],
-        metrics: [{ label: "STATUS", val: "IN DEV" }, { label: "PROTOCOL", val: "VDA 5050" }, { label: "ROUTING", val: "A* Grid" }],
+        id: "dromos", step: "06", name: "DROMOS", port: ":8060", level: "ISA-95 L2/3 // AMR",
+        icon: "fa-truck-fast", accentColor: "#14b8a6", cover: "./assets/dromos/cover.jpg",
+        isRoadmap: false, labMode: null,
+        standards: ["VDA 5050 v2.x", "ISO 3691-4", "8-Dir WHCA*", "IEC 62443", "SQLite WAL", "Argon2id"],
+        metrics: [{ label: "MAP GRID", val: "48×30 · 2L" }, { label: "ROUTING", val: "8-Dir WHCA*" }, { label: "INTEGRATION", val: "45/45 + 1 RW" }],
         edgesOut: [
-            { kind: "roadmap", from: "nexus", to: "dromos", textKey: "ecoEdgeNexusDromos" },
-            { kind: "roadmap", from: "praxis", to: "dromos", textKey: "ecoEdgePraxisDromos" }
+            { kind: "ro", from: "nexus", to: "dromos", textKey: "ecoEdgeNexusDromos" },
+            { kind: "tel", from: "praxis", to: "dromos", textKey: "ecoEdgePraxisDromos" }
         ],
         edgeIds: ["edge-dromos-roadmap"],
-        pt: { shortRole: "Frota AMR para lotes WIP.", title: "DROMOS // AMR Fleet (Roadmap)", industryRole: "Intralogística (AMR): movimenta lotes WIP entre células, ligando planejamento e chão de fábrica.", desc: "Projeto em desenvolvimento planejado para conectar NEXUS e PRAXIS via VDA 5050 sobre MQTT/JSON e roteamento A*." },
-        en: { shortRole: "AMR fleet moving WIP batches.", title: "DROMOS // AMR Fleet (Roadmap)", industryRole: "Intralogistics (AMR): physically ferries WIP batches between cells, bridging planning and execution.", desc: "In-development project linking NEXUS and PRAXIS over VDA 5050 (MQTT/JSON) and A* pathfinding." },
-        es: { shortRole: "Flota AMR para lotes WIP.", title: "DROMOS // Flota AMR (Roadmap)", industryRole: "Intralogística (AMR): mueve lotes WIP entre celdas conectando planificación y ejecución.", desc: "En desarrollo: unirá NEXUS y PRAXIS mediante VDA 5050 (MQTT/JSON) y algoritmo A*." },
-        de: { shortRole: "AMR-Flotte für WIP-Lose.", title: "DROMOS // AMR-Flotte (Roadmap)", industryRole: "Intralogistik (AMR): transportiert WIP-Lose zwischen Zellen.", desc: "In Entwicklung: soll NEXUS und PRAXIS per VDA 5050 (MQTT/JSON) und A* verbinden." }
+        pt: { shortRole: "Torre AMR VDA 5050 e WHCA*.", title: "DROMOS // AMR Control Tower", industryRole: "Intralogística (AMR): movimenta lotes RAW, OK e NOK entre estoque, células PRAXIS e retrabalho com segurança ISO 3691-4.", desc: "Conecta-se em modo viewer (read-only) ao NEXUS (:8050) para despachar missões reais e ao PRAXIS (:8003) para exibir painéis Andon ao vivo nas paredes." },
+        en: { shortRole: "VDA 5050 AMR & WHCA* tower.", title: "DROMOS // AMR Control Tower", industryRole: "Intralogistics (AMR): ferries RAW, OK, and NOK crates between racks, PRAXIS cells, and rework under ISO 3691-4 safety.", desc: "Polls NEXUS (:8050) read-only for real closed-receipt missions and PRAXIS (:8003) for live wall-mounted Andon panels." },
+        es: { shortRole: "Torre AMR VDA 5050 y WHCA*.", title: "DROMOS // Torre de Control AMR", industryRole: "Intralogística (AMR): mueve cajas RAW, OK y NOK entre estantes, celdas PRAXIS y retrabajo bajo ISO 3691-4.", desc: "Consulta NEXUS (:8050) read-only para misiones reales y PRAXIS (:8003) para paneles Andon en vivo." },
+        de: { shortRole: "VDA-5050-AMR & WHCA*-Leitstand.", title: "DROMOS // AMR Control Tower", industryRole: "Intralogistik (AMR): bewegt RAW-, OK- und NOK-Kisten zwischen Lager, PRAXIS und Nacharbeit nach ISO 3691-4.", desc: "Liest NEXUS (:8050) read-only für reale Fahraufträge und PRAXIS (:8003) für Live-Andon-Tafeln." }
     }
 };
 
 const ecosystemProofs = [
+    { group: "intralogistics", src: "./assets/ecosystem/dromos_nexus_dispatch.png", alt: "NEXUS Command Deck — PED-2026-TRIO-DROMO", titleKey: "ecoProofIntra1Title", descKey: "ecoProofIntra1Desc", badge: "NEXUS DISPATCH" },
+    { group: "intralogistics", src: "./assets/ecosystem/dromos_praxis_running.png", alt: "PRAXIS Running Queue — OP-0059/60/61", titleKey: "ecoProofIntra2Title", descKey: "ecoProofIntra2Desc", badge: "PRAXIS 3× RUN" },
+    { group: "intralogistics", src: "./assets/ecosystem/dromos_live_andon.jpg", alt: "DROMOS Live Andon Panels — FUR/EST/USI", titleKey: "ecoProofIntra3Title", descKey: "ecoProofIntra3Desc", badge: "LIVE ANDON" },
+    { group: "intralogistics", src: "./assets/ecosystem/dromos_praxis_completed.png", alt: "PRAXIS Completed — OP-0062 Rework", titleKey: "ecoProofIntra4Title", descKey: "ecoProofIntra4Desc", badge: "AUTO REWORK" },
+    { group: "intralogistics", src: "./assets/ecosystem/dromos_nexus_timeline.png", alt: "NEXUS Batch Split & Rework Timeline", titleKey: "ecoProofIntra5Title", descKey: "ecoProofIntra5Desc", badge: "45/45 + 1 RW" },
+    { group: "intralogistics", src: "./assets/ecosystem/dromos_amrs_rework.jpg", alt: "DROMOS AMRs — NOK Rework & RAW Replenish", titleKey: "ecoProofIntra6Title", descKey: "ecoProofIntra6Desc", badge: "AMR FLEET" },
     { group: "execution", src: "./assets/ecosystem/nexus_trio55_3cells.jpg", alt: "NEXUS + PRAXIS — 3 simultaneous 3D cells", titleKey: "ecoProofExec6Title", descKey: "ecoProofExec6Desc", badge: "3× 3D CELLS" },
     { group: "execution", src: "./assets/ecosystem/nexus_trio_op0034.png", alt: "NEXUS + PRAXIS + VIGILIA — OP-0034", titleKey: "ecoProofExec2Title", descKey: "ecoProofExec2Desc", badge: "OP-0034 LIVE" },
     { group: "execution", src: "./assets/ecosystem/nexus_split_live.png", alt: "NEXUS + PRAXIS — split batch", titleKey: "ecoProofExec5Title", descKey: "ecoProofExec5Desc", badge: "RISK SPLIT" },
@@ -469,23 +475,70 @@ function renderEcosystemChapters() {
     initEcoChapterObserver();
 }
 
-function initEcoChapterObserver() {
-    if (ecoChapterObserver) { ecoChapterObserver.disconnect(); ecoChapterObserver = null; }
-    if (!("IntersectionObserver" in window)) return;
-    const chapters = document.querySelectorAll("#eco-chapters-track .eco-chapter");
+let ecoScrollTicking = false;
+let ecoScrollBound = false;
+
+function updateEcoScrollyProgress() {
+    ecoScrollTicking = false;
+    if (ecoCycleRunning) return;
+    const track = document.getElementById("eco-chapters-track");
+    if (!track) return;
+    const chapters = track.querySelectorAll(".eco-chapter");
     if (!chapters.length) return;
 
-    ecoChapterObserver = new IntersectionObserver(entries => {
-        if (ecoCycleRunning) return;
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.getAttribute("data-eco-chapter");
-                if (id) activateEcoChapter(id);
-            }
+    const isMobile = window.innerWidth <= 980;
+    if (isMobile || (typeof prefersReducedMotion !== "undefined" && prefersReducedMotion)) {
+        chapters.forEach(ch => {
+            ch.style.removeProperty("--ch-op");
+            ch.style.removeProperty("--ch-ty");
+            ch.style.removeProperty("--ch-sc");
         });
-    }, { rootMargin: "-35% 0px -35% 0px", threshold: 0.05 });
+        return;
+    }
 
-    chapters.forEach(ch => ecoChapterObserver.observe(ch));
+    const trackRect = track.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    if (trackRect.bottom < -120 || trackRect.top > vh + 120) return;
+
+    const vpCenter = 72 + (vh - 72) * 0.45;
+    let bestId = null;
+    let bestDist = Infinity;
+
+    chapters.forEach(ch => {
+        const r = ch.getBoundingClientRect();
+        const chCenter = r.top + r.height * 0.5;
+        const absDist = Math.abs(chCenter - vpCenter);
+        const norm = Math.min(1, absDist / (Math.max(r.height * 0.92, vh * 0.48)));
+        const ease = 1 - norm * norm * (3 - 2 * norm); // smoothstep proximity 1 -> 0
+        const op = 0.22 + 0.78 * ease;
+        const ty = (1 - ease) * (chCenter > vpCenter ? 18 : -14);
+        const sc = 0.968 + 0.032 * ease;
+        ch.style.setProperty("--ch-op", op.toFixed(3));
+        ch.style.setProperty("--ch-ty", `${ty.toFixed(1)}px`);
+        ch.style.setProperty("--ch-sc", sc.toFixed(3));
+        if (absDist < bestDist) {
+            bestDist = absDist;
+            bestId = ch.getAttribute("data-eco-chapter");
+        }
+    });
+
+    if (bestId) activateEcoChapter(bestId);
+}
+
+function initEcoChapterObserver() {
+    if (ecoChapterObserver) { ecoChapterObserver.disconnect(); ecoChapterObserver = null; }
+    if (!ecoScrollBound) {
+        ecoScrollBound = true;
+        const onScrollOrResize = () => {
+            if (!ecoScrollTicking) {
+                ecoScrollTicking = true;
+                requestAnimationFrame(updateEcoScrollyProgress);
+            }
+        };
+        window.addEventListener("scroll", onScrollOrResize, { passive: true });
+        window.addEventListener("resize", onScrollOrResize, { passive: true });
+    }
+    requestAnimationFrame(updateEcoScrollyProgress);
 }
 
 function renderEcosystemProofs() {
@@ -500,7 +553,7 @@ function renderEcosystemProofs() {
         <article class="eco-proof-card" onclick="openImageLightbox('${item.src}')">
             <div class="eco-proof-media">
                 <img src="${item.src}" alt="${item.alt}" loading="lazy" decoding="async">
-                <span class="eco-proof-badge ${item.group === "execution" ? "is-exec" : "is-energy"}">${item.badge}</span>
+                <span class="eco-proof-badge ${item.group === "execution" ? "is-exec" : item.group === "intralogistics" ? "is-intra" : "is-energy"}">${item.badge}</span>
             </div>
             <div class="eco-proof-meta">
                 <strong>${ui[item.titleKey] || item.alt}</strong>

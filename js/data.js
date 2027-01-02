@@ -314,6 +314,51 @@ const projectsData = [
             platform: "FastAPI (:8050) • SQLite WAL • Argon2id • RBAC",
             desc: "Level-4-Auftragsorchestrierer (ISA-95 / IEC 62264 / IATF 16949) an der Spitze von Viraldi Stamping. Verarbeitet .txt-Verträge v1/v2 (<= 64 KB) mit risikobasiertem Batch-Split über Read-only-VIGILIA-Status (Fallback > 1.5s), steuert 3 gleichzeitige 3D-Zellen in PRAXIS (PED-2026-TRIO55: 367.9s -> 189.04s, 1.95x / 48.6% schneller), führt gezielte Nacharbeit pro Rezept aus (PED-2026-TRIO67: 39/39 OK) und sendet MQTT PackML ABORT bei Stornos."
         }
+    },
+    {
+        id: "dromos",
+        category: "iot",
+        date: "Jan. 2027",
+        statusKey: "statusComplete",
+        icon: "fa-truck-fast",
+        tags: ["VDA 5050", "WHCA*", "ISO 3691-4", "ISA-95", "FastAPI", "SQLite WAL", "Canvas 2D", "Argon2id"],
+        github: "https://github.com/mateusdossantoscavalheiro-sudo/DROMOS",
+        demo: "",
+        docs: {
+            default: ""
+        },
+        cover: "./assets/dromos/cover.jpg",
+        images: [
+            "./assets/dromos/miniature_p1.jpg",
+            "./assets/dromos/miniature_p2.jpg",
+            "./assets/dromos/miniature_p3.jpg",
+            "./assets/dromos/miniature_p4.jpg",
+            "./assets/dromos/miniature_p5.jpg"
+        ],
+        pt: {
+            title: "DROMOS // AMR",
+            subtitle: "VDA 5050 • 8-Dir WHCA* • Torre de Controle AMR",
+            platform: "FastAPI (:8060) • HTML5 Canvas 60 FPS • SQLite WAL",
+            desc: "Camada autônoma de intralogística que fecha o ecossistema Viraldi (6 sistemas). Orquestra frota AMR em malha 48x30 com pathfinding cooperativo WHCA* 8-direcional (sem deadlocks nem corte de canto ISO 3691-4), editor modular em 2 camadas, bateria LiFePO4 com resgate automático, painéis Andon ao vivo do PRAXIS (:8003) e disparo de missões reais a partir de recibos do NEXUS (:8050)."
+        },
+        en: {
+            title: "DROMOS // AMR",
+            subtitle: "VDA 5050 • 8-Dir WHCA* • AMR Control Tower",
+            platform: "FastAPI (:8060) • HTML5 Canvas 60 FPS • SQLite WAL",
+            desc: "Autonomous intralogistics layer completing the 6-system Viraldi ecosystem. Orchestrates an AMR fleet on a 48x30 grid using 8-directional Space-Time WHCA* pathfinding (zero deadlocks, strict ISO 3691-4 no-corner-cutting), a 2-layer map editor, LiFePO4 battery rescue physics, live PRAXIS Andon wall panels (:8003), and real dispatch triggered by NEXUS receipts (:8050)."
+        },
+        es: {
+            title: "DROMOS // AMR",
+            subtitle: "VDA 5050 • 8-Dir WHCA* • Torre de Control AMR",
+            platform: "FastAPI (:8060) • HTML5 Canvas 60 FPS • SQLite WAL",
+            desc: "Capa autónoma de intralogística que completa los 6 sistemas del ecosistema Viraldi. Orquesta una flota AMR en cuadrícula 48x30 con WHCA* 8-direccional (sin bloqueos, ISO 3691-4), editor en 2 capas, física de batería LiFePO4 con rescate, paneles Andon en vivo de PRAXIS (:8003) y misiones reales disparadas por recibos de NEXUS (:8050)."
+        },
+        de: {
+            title: "DROMOS // AMR",
+            subtitle: "VDA 5050 • 8-Dir WHCA* • AMR-Leitstand",
+            platform: "FastAPI (:8060) • HTML5 Canvas 60 FPS • SQLite WAL",
+            desc: "Autonome Intralogistik-Ebene, die das 6-System-Viraldi-Ökosystem abschließt. Steuert eine AMR-Flotte auf einem 48x30-Raster mit 8-direktionalem WHCA* (kollisionsfrei, ISO 3691-4), 2-Ebenen-Editor, LiFePO4-Akku-Rettung, Live-Andon-Tafeln von PRAXIS (:8003) und realen Fahraufträgen aus NEXUS-Belegen (:8050)."
+        }
     }
 ];
 

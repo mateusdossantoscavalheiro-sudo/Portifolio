@@ -1283,67 +1283,54 @@ input[type="range"] {
 }
 
 
-/* ================= DOCKED SIMULATOR WORKBENCH (MINIMIZED LIVE SIDE RAIL + MAXIMIZED STAGE) ================= */
+/* ================= DOCKED SIMULATOR WORKBENCH (COMPACT TOP BAR + MAXIMIZED STAGE) ================= */
 .lab-workbench {
-    display: grid;
-    grid-template-columns: 224px minmax(0, 1fr);
-    gap: 14px;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .lab-dock-rail {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    border-radius: 18px;
-    padding: 10px;
+    border-radius: 16px;
+    padding: 8px 10px;
     box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    position: sticky;
-    top: 76px;
-}
-
-.lab-dock-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 2px 6px 6px;
-    border-bottom: 1px dashed var(--border-subtle);
-    margin-bottom: 2px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.58rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .lab-dock-list {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
+    flex: 1;
+    min-width: 0;
 }
 
 .lab-dock-item {
     position: relative;
-    width: 100%;
-    text-align: left;
     background: var(--bg-surface-2);
     border: 1.5px solid var(--border-subtle);
-    border-radius: 12px;
-    padding: 9px 10px;
+    border-radius: 10px;
+    padding: 6px 9px;
     cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 6px;
     color: var(--text-primary);
     font-family: inherit;
     transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.14s ease;
+    white-space: nowrap;
 }
 
 .lab-dock-item:hover {
     border-color: var(--accent-border);
-    transform: translate3d(2px, 0, 0);
+    transform: translate3d(0, -1px, 0);
 }
 
 .lab-dock-item.active {
@@ -1356,60 +1343,50 @@ input[type="range"] {
     color: var(--accent-ink);
 }
 
+.lab-dock-item.has-unread {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.12);
+    animation: aetherDockPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes aetherDockPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+    50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+}
+
 .dock-item-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     color: var(--accent-text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     flex-shrink: 0;
-}
-
-.dock-item-copy {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
 }
 
 .dock-item-copy strong {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
+    font-size: 0.67rem;
     font-weight: 700;
-    line-height: 1.1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.dock-item-copy small {
-    font-size: 0.58rem;
-    color: var(--text-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1;
 }
 
 .dock-item-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 3px;
+    display: inline-flex;
+    align-items: center;
     flex-shrink: 0;
 }
 
 .dock-status-pill {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.52rem;
+    font-size: 0.49rem;
     font-weight: 700;
-    padding: 2px 5px;
-    border-radius: 5px;
+    padding: 2px 4px;
+    border-radius: 4px;
     background: rgba(34, 197, 94, 0.14);
     color: #16a34a;
     border: 1px solid rgba(34, 197, 94, 0.35);
@@ -1440,28 +1417,9 @@ body.dark-mode .dock-status-pill.is-alert {
     color: #f87171;
 }
 
-.dock-bridge-box {
-    margin-top: 4px;
-    padding: 9px;
-    border-radius: 11px;
-    background: var(--bg-surface-2);
-    border: 1px dashed var(--border-strong);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.dock-bridge-box small {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.56rem;
-    color: var(--text-muted);
-    line-height: 1.3;
-}
-
 .dock-fault-btn {
-    width: 100%;
-    padding: 6px 8px;
-    border-radius: 8px;
+    padding: 7px 11px;
+    border-radius: 9px;
     border: 1px solid rgba(239, 68, 68, 0.5);
     background: rgba(239, 68, 68, 0.12);
     color: #dc2626;
@@ -1472,7 +1430,9 @@ body.dark-mode .dock-status-pill.is-alert {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: background-color 0.14s ease;
 }
 
@@ -1481,7 +1441,63 @@ body.dark-mode .dock-fault-btn {
 }
 
 .dock-fault-btn:hover {
-    background: rgba(239, 68, 68, 0.22);
+    background: rgba(239, 68, 68, 0.24);
+}
+
+/* Clickable live alert banner when AETHER catches a fault while minimized */
+.aether-live-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 9px 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1.5px solid rgba(239, 68, 68, 0.65);
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    animation: aetherBannerIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.aether-live-banner[hidden] { display: none !important; }
+@keyframes aetherBannerIn {
+    from { opacity: 0; transform: translate3d(0, -6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.aether-live-banner-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #dc2626;
+    font-weight: 700;
+}
+body.dark-mode .aether-live-banner-info { color: #fca5a5; }
+.aether-live-banner-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.aether-banner-open-btn {
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: none;
+    background: #ef4444;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.aether-banner-close-btn {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.65rem;
 }
 
 .lab-dock-stage {
@@ -1504,41 +1520,71 @@ body.dark-mode .dock-fault-btn {
     gap: 10px;
 }
 
-@media (max-width: 1040px) {
-    .lab-workbench {
-        grid-template-columns: 1fr;
-    }
-
-    .lab-dock-rail {
-        position: static;
-    }
-
-    .lab-dock-list {
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: 4px;
-        scrollbar-width: thin;
-    }
-
-    .lab-dock-item {
-        min-width: 148px;
-        flex: 0 0 auto;
-    }
-
-    .lab-dock-item:hover {
-        transform: none;
-    }
-
-    .dock-bridge-box {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .dock-fault-btn {
-        width: auto;
-        white-space: nowrap;
-    }
+/* DROMOS // AMR 2-Column Control Tower (Side Controls + Unstretched 16:9 Grid) */
+.dromos-lab-console {
+    display: grid;
+    grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+}
+.dromos-side-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.dromos-top-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+.dromos-side-controls .gauge-box {
+    padding: 7px 10px;
+}
+.dromos-side-controls .gauge-num {
+    font-size: 0.92rem;
+}
+.dromos-action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+.dromos-action-grid .lab-toggle-btn,
+.dromos-util-row .lab-toggle-btn {
+    min-width: 0;
+    flex: 0 0 auto;
+    padding: 7px 8px;
+    font-size: 0.69rem;
+    white-space: nowrap;
+}
+.dromos-util-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+.dromos-canvas-wrap {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#dromos-grid-canvas {
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+    border-radius: 9px;
+    cursor: crosshair;
+}
+@media (max-width: 980px) {
+    .dromos-lab-console { grid-template-columns: 1fr; }
+}
+@media (max-width: 780px) {
+    .lab-dock-list { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 3px; scrollbar-width: thin; }
+    .dock-fault-btn { width: 100%; }
 }
 
 /* ================= V14.0 COMPACT PRAESCIO, COMPACT VIGILIA & NEXUS LAB ================= */
@@ -1571,46 +1617,191 @@ body.dark-mode .dock-fault-btn {
     font-size: 0.74rem;
 }
 
-/* VIGILIA compact so 100% fits in 1 desktop screen */
+/* VIGILIA lean 1-screen layout (tiny unreadable canvas hidden; crisp 4-node flow kept!) */
 #lab-panel-vigilia {
-    gap: 8px;
+    gap: 10px;
     padding: 14px;
 }
 #lab-panel-vigilia .vigilia-pipeline-wrap {
-    max-height: 128px;
-    overflow: hidden;
-}
-#lab-panel-vigilia #vigilia-pipeline-canvas {
-    width: 100%;
-    height: 128px;
-    object-fit: contain;
-    display: block;
+    display: none !important;
 }
 #lab-panel-vigilia .vigilia-flow-stage {
-    gap: 6px;
+    gap: 8px;
 }
 #lab-panel-vigilia .v-node {
-    padding: 8px 10px;
-    gap: 2px;
+    padding: 14px 12px;
+    gap: 4px;
+}
+#lab-panel-vigilia .v-node i {
+    font-size: 1.25rem;
+}
+#lab-panel-vigilia .v-node strong {
+    font-size: 0.86rem;
 }
 #lab-panel-vigilia .vigilia-bottom-grid {
-    gap: 10px;
+    display: block;
 }
-#lab-panel-vigilia .vigilia-detail-card,
-#lab-panel-vigilia .vigilia-monitor {
-    padding: 10px 12px;
-    gap: 7px;
+#lab-panel-vigilia .vigilia-detail-card {
+    padding: 12px 14px;
+    gap: 9px;
 }
-#lab-panel-vigilia .vigilia-json {
-    max-height: 108px;
-    font-size: 0.66rem;
-    overflow-y: auto;
+#lab-panel-vigilia .lab-hint {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    margin: 0;
 }
 #lab-panel-vigilia .v-kpi-strip {
-    gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
 }
 #lab-panel-vigilia .v-kpi {
-    padding: 6px 8px;
+    padding: 7px 10px;
+}
+#lab-panel-vigilia .lab-btn-row {
+    margin-top: 0;
+    gap: 8px;
+}
+#lab-panel-vigilia .lab-toggle-btn {
+    padding: 8px 12px;
+    font-size: 0.74rem;
+    min-width: 0;
+}
+
+/* AETHER compact 1-screen layout */
+#lab-panel-aether {
+    gap: 8px;
+    padding: 12px 14px;
+}
+#lab-panel-aether .aether-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 7px;
+    align-items: stretch;
+}
+#lab-panel-aether .v-kpi {
+    padding: 5px 9px;
+}
+#lab-panel-aether .aether-top-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+#lab-panel-aether .aether-top-actions .lab-toggle-btn {
+    padding: 6px 10px;
+    font-size: 0.69rem;
+    min-width: 0;
+    white-space: nowrap;
+}
+#lab-panel-aether .aether-main-grid {
+    gap: 10px;
+    align-items: stretch;
+}
+#lab-panel-aether .aether-left-col {
+    gap: 8px;
+}
+#lab-panel-aether .aether-asset-wrap {
+    max-height: 96px;
+    display: flex;
+    justify-content: center;
+    background: #080b10;
+}
+#lab-panel-aether #aether-asset-canvas {
+    width: auto;
+    max-width: 100%;
+    height: 96px;
+    display: block;
+}
+#lab-panel-aether .aether-fmea-panel {
+    padding: 9px 11px;
+    gap: 6px;
+}
+#lab-panel-aether .aether-fmea-body {
+    min-height: 0;
+    padding: 8px 10px;
+    gap: 5px;
+    font-size: 0.72rem;
+}
+#lab-panel-aether .fmea-checklist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+}
+#lab-panel-aether .fmea-check-item {
+    font-size: 0.65rem;
+    line-height: 1.24;
+}
+#lab-panel-aether .aether-parts-box {
+    padding: 7px 9px;
+    gap: 5px;
+}
+#lab-panel-aether .aether-parts-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+}
+#lab-panel-aether .aether-part-row {
+    padding: 5px 7px;
+}
+#lab-panel-aether .aether-kanban {
+    gap: 6px;
+}
+#lab-panel-aether .aether-col {
+    padding: 6px;
+    min-height: 120px;
+}
+@media (max-width: 980px) {
+    #lab-panel-aether .aether-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #lab-panel-aether .fmea-checklist { grid-template-columns: 1fr; }
+}
+
+/* VECTIS compact & crisp 1-screen layout */
+#lab-panel-vectis {
+    gap: 6px;
+    padding: 10px 12px;
+}
+#lab-panel-vectis .vectis-kpi-row {
+    gap: 6px;
+}
+#lab-panel-vectis .v-kpi {
+    padding: 4px 8px;
+}
+#lab-panel-vectis .vectis-main-grid {
+    gap: 8px;
+}
+#lab-panel-vectis .vectis-chart-card,
+#lab-panel-vectis .vectis-triangle-card {
+    padding: 8px 10px;
+    gap: 6px;
+}
+#lab-panel-vectis .vectis-canvas-box {
+    display: flex;
+    justify-content: center;
+    background: #080b10;
+}
+#lab-panel-vectis #vectis-demand-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 560 / 150;
+    display: block;
+}
+#lab-panel-vectis #vectis-triangle-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 340 / 104;
+    display: block;
+}
+#lab-panel-vectis .slider-group {
+    padding: 5px 9px;
+    gap: 3px;
+}
+#lab-panel-vectis .lab-toggle-btn {
+    padding: 5px 9px;
+    font-size: 0.7rem;
+}
+#lab-panel-vectis .vectis-asset-chip {
+    padding: 5px 8px;
+    gap: 2px;
 }
 
 /* NEXUS // APS Interactive Sandbox */

@@ -65,6 +65,7 @@ function loadState() {
     initAetherLab();
     if (typeof initVectisLab === "function") initVectisLab();
     if (typeof initNexusLab === "function") initNexusLab();
+    if (typeof initDromosLab === "function") initDromosLab();
     initGithubFeed();
     syncAudioButton();
     syncLabDockStatuses();
@@ -82,7 +83,7 @@ function scrollToSection(id) {
     const el = document.getElementById(id);
     if (!el) return;
     playSfx("nav");
-    const y = el.getBoundingClientRect().top + window.scrollY - 70;
+    const y = el.getBoundingClientRect().top + window.scrollY - 60;
     window.scrollTo({ top: Math.max(0, y), behavior: prefersReducedMotion ? "auto" : "smooth" });
 }
 
@@ -126,6 +127,12 @@ function switchLabMode(mode) {
     const nxPanel = document.getElementById("lab-panel-nexus");
     if (nxPanel) nxPanel.hidden = mode !== "nexus";
     if (mode === "nexus" && typeof renderNexusLab === "function") renderNexusLab();
+    const drTab = document.getElementById("lab-tab-dromos");
+    if (drTab) drTab.classList.toggle("active", mode === "dromos");
+    const drPanel = document.getElementById("lab-panel-dromos");
+    if (drPanel) drPanel.hidden = mode !== "dromos";
+    if (mode === "dromos" && typeof drawDromosFrame === "function") drawDromosFrame();
+    if (mode === "aether" && typeof dismissAetherAlert === "function") dismissAetherAlert();
     if (mode === "motor" && typeof motorViewMode !== "undefined" && motorViewMode === "3d" && typeof bootMotor3D === "function") {
         bootMotor3D();
     }
@@ -188,6 +195,11 @@ function syncLabDockStatuses() {
     if (typeof nexusState !== "undefined") {
         const nt = nexusState === "ABORTED" ? "is-alert" : nexusState === "REWORKING" ? "is-warn" : "";
         setPill("dock-stat-nexus", nexusState === "COMPLETED" ? "OK" : nexusState === "REWORKING" ? "RWK" : nexusState.slice(0, 5), nt);
+    }
+
+    if (typeof updateDromosHud === "function" && typeof dromosAmrs !== "undefined" && dromosAmrs.length) {
+        const rescuing = dromosAmrs.some(a => a.state === "RESCUE" || a.state === "CHARGING");
+        setPill("dock-stat-dromos", rescuing ? "RESC" : dromosAutoMode ? "AUTO" : "SUPV", rescuing ? "is-warn" : "");
     }
 }
 

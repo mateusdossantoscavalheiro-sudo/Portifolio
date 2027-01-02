@@ -213,12 +213,15 @@ function pushVectisLog(text) {
 function drawVectisCharts() {
     const tot = getVectisTotals();
 
-    // 1. 3-LINE DEMAND WINDOW CHART
+    // 1. 3-LINE DEMAND WINDOW CHART (crisp HiDPI 2x logical 560x180)
     const dCanvas = document.getElementById("vectis-demand-canvas");
     if (dCanvas) {
         const ctx = dCanvas.getContext("2d");
-        const w = dCanvas.width, h = dCanvas.height;
-        const padL = 38, padR = 14, padT = 18, padB = 24;
+        const w = 560, h = 180;
+        const dpr = dCanvas.width / w;
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const padL = 38, padR = 14, padT = 18, padB = 22;
         const cw = w - padL - padR, ch = h - padT - padB;
         const maxKw = Math.max(180, vectisContractKw * 1.32, tot.projKw * 1.12);
         const yOf = kw => padT + ch - (Math.min(maxKw, Math.max(0, kw)) / maxKw) * ch;
@@ -306,20 +309,24 @@ function drawVectisCharts() {
         ctx.beginPath();
         ctx.arc(w - padR, yOf(tot.projKw), 4.5, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
     }
 
-    // 2. POWER TRIANGLE (uncorrected vs corrected kVAR)
+    // 2. POWER TRIANGLE (crisp HiDPI 2x logical 340x122)
     const tCanvas = document.getElementById("vectis-triangle-canvas");
     if (tCanvas) {
         const ctx = tCanvas.getContext("2d");
-        const w = tCanvas.width, h = tCanvas.height;
+        const w = 340, h = 122;
+        const dpr = tCanvas.width / w;
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.fillStyle = "#080b10";
         ctx.fillRect(0, 0, w, h);
 
-        const ox = 24, oy = h - 24;
+        const ox = 24, oy = h - 22;
         const maxP = 150, maxQ = 100;
-        const scaleX = (w - 64) / Math.max(maxP, tot.totalP);
-        const scaleY = (h - 52) / Math.max(maxQ, tot.totalQ, 20);
+        const scaleX = (w - 82) / Math.max(maxP, tot.totalP);
+        const scaleY = (h - 46) / Math.max(maxQ, tot.totalQ, 20);
         const px = ox + tot.totalP * scaleX;
         const qRawY = oy - tot.totalQ * scaleY;
         const qNetY = oy - tot.netQ * scaleY;
@@ -348,5 +355,6 @@ function drawVectisCharts() {
         ctx.fillText(`Q ${tot.netQ.toFixed(0)} kVAR`, Math.min(w - 74, px + 6), (oy + qNetY) / 2 + 3);
         ctx.fillStyle = "#38bdf8";
         ctx.fillText(`S ${tot.totalS.toFixed(1)} kVA`, ox + 4, Math.max(14, qNetY - 6));
+        ctx.restore();
     }
 }

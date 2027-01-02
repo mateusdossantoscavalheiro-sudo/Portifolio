@@ -832,7 +832,7 @@ body:not(.dark-mode) .pass-logo {
 .section-block {
     position: relative;
     z-index: 10;
-    padding: 52px 0;
+    padding: 36px 0;
 }
 
 .section-alt {
@@ -846,8 +846,8 @@ body:not(.dark-mode) .pass-logo {
     align-items: flex-end;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 14px;
 }
 
 .section-index {
